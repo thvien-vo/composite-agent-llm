@@ -361,3 +361,10 @@ c10fe87cef6567dc0442aa6c823edf17a3de07d3c7787394234bee0c4b695dac *pilot_cases_ex
 - Không sửa mã Agent; 8 đề xuất sửa ở mục 7h.
 - Việc 8 đã bắt đầu song song từ 16:31 (hình vẽ, venv_fig). Chưa cài gói mới.
 - Ollama: đã dỡ gemma3 lúc 16:52. MATLAB: các lượt dùng engine trong tiến trình con, đóng khi tiến trình kết thúc.
+
+## 17:00 — Việc 8: XONG (16:31–17:00, trong hạn 6 h)
+- 11 hình (F1–F7 TikZ, R1–R4 matplotlib), đúng cỡ in. Chữ ≥ 8 pt (một cột), ≥ 9 pt (F1, hai cột), không tính chỉ số
+  của công thức. PNG 200 dpi < 1 MB.
+- Nguồn số: docs/figures/SOURCES.md. Báo cáo: 08_hinh_ve.md.
+- venv_fig: không cài thêm gói. MATLAB (data_fsdt.py) đã đóng.
+- .git/info/exclude: thêm docs/figures/src/build/.
