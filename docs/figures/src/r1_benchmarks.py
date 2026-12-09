@@ -9,6 +9,7 @@ y axis: |relative difference| in % (log scale); values below 1e-6 % are drawn at
 Grey band: one unit of the last printed digit (0.01 / lambda), i.e. the resolution of the printed table.
 """
 import json
+import math
 import os
 
 import figstyle as fs
@@ -45,9 +46,9 @@ def main():
         pts.append((xo + i, "opt", 100 * abs(d["rel_diff_vs_published"]), d["case"],
                     100 * 0.01 / d["published_best"]))
     fig, ax = plt.subplots(figsize=(fs.W1, 5.4 * fs.CM))
-    style = {"b": ("o", fs.MECH, r"$\lambda_{\mathrm{b}}$"),
-             "cs": ("s", fs.LLM, r"$\lambda_{\mathrm{cs}}$"),
-             "cr": ("D", fs.DATA_ML, r"$\lambda_{\mathrm{cr}}$"),
+    style = {"b": ("o", fs.MECH, r"$\lambda_{\mbox{\scriptsize b}}$"),
+             "cs": ("s", fs.LLM, r"$\lambda_{\mbox{\scriptsize cs}}$"),
+             "cr": ("D", fs.DATA_ML, r"$\lambda_{\mbox{\scriptsize cr}}$"),
              "opt": ("*", fs.PY, "exact optimum")}
     for xx, kind, rel, case, res in pts:
         m, c, _ = style[kind]
@@ -59,6 +60,12 @@ def main():
     ax.text(-0.5, 1.25, r"tolerance 1\,\%", color=fs.ERR, ha="left", va="bottom")
     ax.set_yscale("log")
     ax.set_ylim(5e-7, 4)
+    # powers of ten written with a 7 pt exponent (\scriptsize; the default superscript would be 6 pt)
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+    ax.yaxis.set_major_locator(FixedLocator([1e-6, 1e-4, 1e-2, 1.0]))
+    ax.yaxis.set_minor_locator(NullLocator())
+    ax.yaxis.set_major_formatter(FuncFormatter(
+        lambda v, _: r"$10$\raisebox{0.8ex}{\scriptsize $" + f"{round(math.log10(v)):d}" + "$}"))
     ax.set_ylabel(r"$|$relative difference$|$ (\%)")
     tick_x = [(g[1] + g[2]) / 2 for g in groups] + [xo + i for i in range(len(b["exact_optima"]))]
     tick_l = [g[0] for g in groups] + [d["case"][-1] for d in b["exact_optima"]]

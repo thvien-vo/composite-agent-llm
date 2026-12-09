@@ -51,19 +51,19 @@ def main():
             k, n, ka = data[m][rk]
             p, lo, hi = fs.wilson(k, n)
             x = i + (j - 0.5) * w
-            ax.bar(x, 100 * p, w * 0.9, color=col, alpha=0.35, edgecolor=col, lw=1.2)
+            ax.bar(x, 100 * p, w * 0.9, color=col, alpha=0.85, edgecolor=col, lw=1.2)
             ax.errorbar(x, 100 * p, yerr=[[max(0.0, 100 * (p - lo))], [max(0.0, 100 * (hi - p))]], color="black",
                         lw=0.8, capsize=2)
             if ka != k:
                 ax.plot(x, 100 * ka / n, "D", ms=3.5, mfc="white", mec="black", mew=0.8, zorder=4)
-            ax.text(x, 2, f"{k}/{n}", ha="center", va="bottom", rotation=90)
+            ax.text(x, 2, f"{k}/{n}", ha="center", va="bottom", rotation=90, color="white")
     ax.set_xticks(range(len(routes)))
     ax.set_xticklabels([r[1] for r in routes])
     ax.set_ylabel(r"correct (\%)")
     ax.set_ylim(0, 105)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.tick_params(axis="x", length=0)
-    hand = [Patch(facecolor=c, alpha=0.5, edgecolor=c, label=n) for _, n, c in models]
+    hand = [Patch(facecolor=c, alpha=0.85, edgecolor=c, label=n) for _, n, c in models]
     hand.append(Line2D([], [], ls="", marker="D", ms=3.5, mfc="white", mec="black", label="C5 audited"))
     ax.legend(handles=hand, loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=3, handlelength=1.0,
               columnspacing=0.8, borderaxespad=0.2)

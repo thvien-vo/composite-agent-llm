@@ -41,17 +41,17 @@ def main():
         lam = r["objective"].strip() == "max lambda"
         col = fs.MECH if lam else fs.LLM
         proven = r["status"].lower().startswith("proven")
-        ax.bar(x, v, w * 0.9, color=col, alpha=0.35 if j == 0 else 0.75, edgecolor=col, linewidth=1.2,
+        ax.bar(x, v, w * 0.9, color=col, alpha=0.5 if j == 0 else 1.0, edgecolor=col, linewidth=1.2,
                hatch=None if proven else "////")
-        ax.text(x, v + 2, f"{v:.1f}" + ("" if proven else r"$^{\ast}$"), ha="center", va="bottom", rotation=90)
+        ax.text(x, v + 2, f"{v:.1f}" + ("" if proven else r"\raisebox{0.8ex}{\scriptsize $\ast$}"), ha="center", va="bottom", rotation=90)
     ax.set_xticks(range(len(cases)))
     ax.set_xticklabels(cases)
     ax.set_xlabel("load case")
     ax.set_ylabel(r"improvement over QI, same $N$ (\%)")
     ax.set_ylim(0, 128)
     ax.set_xlim(-0.6, len(cases) - 0.4)
-    leg = [Patch(facecolor=fs.MECH, alpha=0.55, edgecolor=fs.MECH, label=r"increase of $\lambda_{\mathrm{cr}}$"),
-           Patch(facecolor=fs.LLM, alpha=0.55, edgecolor=fs.LLM, label=r"decrease of compliance $c$"),
+    leg = [Patch(facecolor=fs.MECH, alpha=0.8, edgecolor=fs.MECH, label=r"increase of $\lambda_{\mbox{\scriptsize cr}}$"),
+           Patch(facecolor=fs.LLM, alpha=0.8, edgecolor=fs.LLM, label=r"decrease of compliance $c$"),
            Patch(facecolor="#cccccc", edgecolor="#999999", label=r"light: $t = 0.125$ mm"),
            Patch(facecolor="#777777", edgecolor="#555555", label=r"dark: $t = 0.183$ mm")]
     ax.legend(handles=leg, loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, handlelength=1.2,

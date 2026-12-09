@@ -36,7 +36,7 @@ def main():
             k, n = data[s]
             p, lo, hi = fs.wilson(k, n)
             x = i + (j - 0.5) * w
-            ax.bar(x, 100 * p, w * 0.92, color=col, alpha=0.35, edgecolor=col, linewidth=1.2,
+            ax.bar(x, 100 * p, w * 0.92, color=col, alpha=0.85, edgecolor=col, linewidth=1.2,
                    label=name if i == 0 else None)
             ax.errorbar(x, 100 * p, yerr=[[max(0.0, 100 * (p - lo))], [max(0.0, 100 * (hi - p))]], color="black", lw=0.8, capsize=2.5)
             ax.text(x, 100 * hi + 2, f"{k}/{n}", ha="center", va="bottom")
