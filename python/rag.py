@@ -8,6 +8,15 @@ Flow (the one GS. Nishikawa / MathWorks proposed; vector store is a JSON file fo
            -> LLM (gpt-oss-120b on Hugging Face, or gemma3:4b on Ollama) answers and cites report + page
            -> guardrail: every number in the answer must appear in the retrieved context
 
+"No exact name, no number" (2026-12-09): the property values of a row are put in the prompt only if the FULL name
+of that material is written in the question (exact_materials: '/', '-' and spaces optional, not part of a longer
+name, so T3000/5208 is not T300/5208 and AS4/8552-1 is not AS4/8552). Other retrieved rows are given by name only.
+Python then checks every property number of the answer against the rows named exactly (property_number_issues;
+rounding and GPa/MPa/% conversions allowed): with no such row, no property number is allowed. One retry with the
+list of problems, then a sentence written by Python ("The database does not contain a material named T3000/5208.
+Closest names: ..."). The search score (cosine + name match) is unchanged; ranking questions ("highest Xt") keep
+the ranking computed by Python over the whole database.
+
 Database = composite_lamina_dataset_v4.csv (25 lamina systems: 15 NCAMP reports checked against the PDF,
 10 textbook rows). Vectors are cached in rag_index.json (rebuilt automatically when the CSV changes).
 Later this store can be replaced by PostgreSQL + pgvector without changing the idea.
@@ -222,6 +231,98 @@ def asked_name(question):
     q = _ascii(question)
     m = _ASKED_SLASH.search(q) or _ASKED_DASH.search(q)
     return m.group().strip(" .,;:?!") if m else None
+
+
+PROPERTY_COLS = ["Vf"] + [c for c, _, _ in PROPS]
+_TO_PA = {"GPa": 1e9, "MPa": 1e6, "kPa": 1e3, "Pa": 1.0}
+
+
+def property_number_tokens(answer_text):
+    """Numbers of an answer that can be property values: material names (of the database and any 'fibre/matrix'
+    or letter+digit name), report ids, source texts, pages, years, table numbers and row markers are removed
+    first. -> list of (value, token, unit or None)."""
+    t = _ascii(answer_text)
+    df = load_table()
+    for src in sorted(df["source"].dropna().astype(str), key=len, reverse=True):
+        t = t.replace(_ascii(src), " ")
+    t = re.sub(r"NCP-RP-[\w-]+(?:\s+Rev\s+[\w/-]+)?", " ", t)
+    # full names only (strict: "AS4/8552" is not removed from "AS4/8552-1", which goes whole with the next rule)
+    for nm in sorted(set(df["material"]) | set(df["fiber"].dropna()) | set(df["matrix"].dropna()), key=len,
+                     reverse=True):
+        t = _strict_name_rx(str(nm)).sub(" ", t)                         # "Narmco 5208", "Kevlar 49", "3M 1002"
+    # other 'fibre/matrix' names (a letter on one side: "181/10.3" is two numbers, not a name)
+    t = re.sub(r"(?=[\w.\-]*[A-Za-z])[\w.\-]+\s*/\s*[\w.\-]+|[\w.\-]+\s*/\s*(?=[\w.\-]*[A-Za-z])[\w.\-]+", " ", t)
+    t = re.sub(r"\b(?=[\w-]*[A-Za-z])(?=[\w-]*\d)[\w\-]+", " ", t)        # E1, nu12, T300, IM7, Ti-6Al-4V
+    t = re.sub(r"\[\s*\w+\s*\]", " ", t)                                  # [1], [F]
+    t = re.sub(r"\b(?:p|pp|page|pages|trang)\.?\s*\d+(?:\s*-\s*\d+)?", " ", t, flags=re.IGNORECASE)
+    t = re.sub(r"\(\s*(?:19|20)\d{2}\s*\)", " ", t)
+    t = re.sub(r"\b(?:Table|Bảng)\s*\d+(?:-\d+)?", " ", t, flags=re.IGNORECASE)
+    out = []
+    for m in re.finditer(r"(?<![\w.])([-+]?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)(?:\s*(GPa|MPa|kPa|Pa|%))?", t):
+        tok = m.group(1)
+        if re.fullmatch(r"[-+]?\d{1,3}(,\d{3})+", tok):
+            tok = tok.replace(",", "")
+        try:
+            out.append((float(tok.replace(",", ".")), m.group(1), m.group(2)))
+        except ValueError:
+            pass
+    return out
+
+
+def _half_unit(tok):
+    """Half a unit of the last digit written: '181' -> 0.5, '2.21' -> 0.005, '1.8e2' -> 5."""
+    mant, _, exp = tok.lower().replace(",", ".").partition("e")
+    dec = len(mant.split(".")[1]) if "." in mant else 0
+    return 0.5 * 10.0 ** ((int(exp) if exp else 0) - dec)
+
+
+def property_number_issues(answer_text, question, value_rows, name=None):
+    """Every property number of the answer must be a value of one of value_rows (materials named exactly in the
+    question, or the rows of a ranking), allowing rounding to the digits written and GPa/MPa/Pa/% conversions.
+    With no value_rows, no property number is allowed. Numbers written in the question and counts 0-10 without a
+    unit are not property values. Returns a list of problems (empty = OK)."""
+    df = load_table().set_index("material")
+    allowed, row_nums = [], set()
+    for m in value_rows:
+        r = df.loc[m]
+        for col in PROPERTY_COLS:
+            if not pd.isna(r[col]):
+                allowed.append((float(r[col]), col))
+        # any number written in the row itself (note, source, page, Vf note) belongs to that material
+        for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", _ascii(row_to_text(r.to_dict() | {"material": m}))):
+            row_nums.add(float(x))
+    q_nums = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", _ascii(question))]
+    issues = []
+    for v, tok, unit in property_number_tokens(answer_text):
+        if unit is None and float(v).is_integer() and 0 <= v <= 10:
+            continue
+        if unit is None and any(abs(v - x) <= 1e-9 * max(1.0, abs(x)) for x in q_nums):
+            continue
+        if v in row_nums:
+            continue
+        half = _half_unit(tok) + 1e-12 * abs(v)
+        ok = False
+        for a, col in allowed:
+            cu = "GPa" if col.endswith("GPa") else "MPa" if col.endswith("MPa") else ""
+            if unit in _TO_PA:
+                scales = [_TO_PA[cu] / _TO_PA[unit]] if cu else []
+            elif unit == "%":
+                scales = [100.0] if col in ("Vf",) else []
+            else:
+                scales = [1.0, 1e3, 1e-3]
+            if any(abs(v - a * s) <= half for s in scales):
+                ok = True
+                break
+        if ok:
+            continue
+        shown = f"{tok} {unit}" if unit else tok
+        if not value_rows:
+            issues.append(f"'{shown}' looks like a property value, but the database has no material named "
+                          f"{name or 'as in the question'}: give no property value, only say that it is not in the "
+                          "database and name the closest materials")
+        else:
+            issues.append(f"'{shown}' is not a value of {', '.join(value_rows)} in the database")
+    return issues
 
 
 def fact_line(question, hits):
@@ -468,6 +569,7 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         out += [f"'{x}' is not in the context" for x in check_numbers(txt, context)]
         if fact and not _fact_consistent(txt, fact):
             out.append(f"the answer does not give the database value of line [F] ({fact[0]})")
+        out += property_number_issues(txt, question, value_rows, name)
         return out
 
     text = ask_llm(prompt, backend=backend)
@@ -487,15 +589,20 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         source, backend_used = "llm-retry", llm.LAST_BACKEND
         if problems(text):
             text, source = prebuilt_answer(question, hits, ranking, fact, exact), "prebuilt"
+            # correct by construction; it still goes through the same checks before it is shown
+            self_issues = problems(text)
+            if self_issues:
+                print(f"[guardrail] WARNING: the pre-built answer fails its own checks: {self_issues}")
     return {"answer": text.strip(), "hits": hits, "ranking": ranking, "fact": fact,
             "fact_consistent": _fact_consistent(text, fact) if fact else None,
             "context": context, "suspicious_numbers": check_numbers(text, context), "backend": backend_used,
-            "source": source, "citation_issues": first}
+            "source": source, "citation_issues": first, "exact_materials": exact, "value_rows": value_rows,
+            "asked_name": name, "property_issues": property_number_issues(text, question, value_rows, name)}
 
 
 def print_answer(res):
     if res.get("source") == "prebuilt":
-        print(f"\n=== ANSWER (pre-built by Python from the database rows: the LLM answer failed the citation check "
+        print(f"\n=== ANSWER (pre-built by Python from the database rows: the LLM answer failed the checks "
               f"twice) ===\n{res['answer']}")
     else:
         print(f"\n=== ANSWER ({res['backend']}) ===\n{res['answer']}")
@@ -504,6 +611,15 @@ def print_answer(res):
     for i, h in enumerate(res["hits"], 1):
         r = df.loc[h["material"]]
         print(f"  [{i}] {h['material']}: {r['source']} (status: {r['verify_status']})")
+    if res.get("property_issues"):
+        print(f"[guardrail] property numbers that are not values of the material named in the question: "
+              f"{res['property_issues']} - check them")
+    elif "value_rows" in res and not res["value_rows"]:
+        print("[guardrail] no material of the database is named exactly in the question: the answer gives no "
+              "property value (checked by Python)")
+    elif "value_rows" in res:
+        print(f"[guardrail] every property number in the answer is a value of {', '.join(res['value_rows'][:5])}"
+              " (checked by Python)")
     if res["suspicious_numbers"]:
         print(f"[guardrail] numbers / report ids not found in the retrieved rows: {res['suspicious_numbers']}"
               " - check them")
