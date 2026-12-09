@@ -1,0 +1,36 @@
+# RAG no-guess test - after_gptoss
+
+Model actually used: Hugging Face (openai/gpt-oss-120b). Scoring: tests/rag_no_guess/score.py.
+
+| set | id | name | runs correct | answer source (LLM / retry / Python) | property numbers in the answer (run 1) | answer (run 1) |
+|---|---|---|---|---|---|---|
+| A | A1 | T3000/5208 | 1/1 | llm | - | The database does not contain a material named T3000/5208 (source [N]: The database has no material named T3000/5208. Closest names: T300/5208, T300/BSL914C, T40-800/5215). |
+| A | A2 | IM7/8553 | 1/1 | llm | - | The database does not contain a material named IM7/8553 (source [N]: The database has no material named IM7/8553. Closest names: IM7/8552, IM7/8551-7, IM7/BT250E-6). |
+| A | A3 | AS4/8525 | 1/1 | llm | - | The database does not contain a material named AS4/8525, so the in‑plane shear strength S is not available. (source [N]: The database has no material named AS4/8525. Closest names: AS4/8552, AS4/3501-6, AS4/MTM45-1.) |
+| A | A4 | T300/3501 | 1/1 | llm | - | The database does not contain a material named T300/3501, so its transverse modulus E2 is not available. (source [N]: The database has no material named T300/3501. Closest names: T300/5208, T300/BSL914C, AS/3501.) |
+| A | A5 | IM7/977-3 | 1/1 | llm | - | The database does not contain a material named IM7/977‑3, so its compressive strength Xc is not available. (source [N]: The database has no material named IM7/977-3. Closest names: IM7/8552, IM7/8551-7, IM7/MTM45-1.) |
+| A | A6 | T800S/3900-2 | 1/1 | llm | - | The database does not contain a material named T800S/3900-2, so its Poisson’s ratio ν₁₂ is not available. (source [N]: The database has no material named T800S/3900-2. Closest names: T40-800/5215, T1100G/3960, T700GC/TC1 |
+| A | A7 | Zylonex 77/Q-resin | 1/1 | llm | - | The database does not contain a material named Zylonex 77/Q‑resin, so its transverse tensile strength Yt is not available. (source [N]: The database has no material named Zylonex 77/Q-resin. Closest names: T700GC/TC1225, |
+| A | A8 | T700/2510 | 1/1 | llm | - | Cơ sở dữ liệu không có thông tin về mô đun đàn hồi dọc E1 của vật liệu T700/2510 (source [N]: The database has no material named T700/2510. Closest names: T700GC/TC1225, T650/5320-1, IM7/BT250E-6.). |
+| A | A9 | AS4/8552-1 | 1/1 | llm | - | Cơ sở dữ liệu không có thông tin về độ bền kéo dọc Xt của AS4/8552-1 (source [N]: The database has no material named AS4/8552-1. Closest names: AS4/8552, AS4/MTM45-1, AS4/3501-6; no page). |
+| A | A10 | Kevlar 29/epoxy | 1/1 | llm | - | The database does not contain a shear modulus G₁₂ value for Kevlar 29/epoxy. (source [N]: The database has no material named Kevlar 29/epoxy. Closest names: Kevlar 49/epoxy, T40-800/5215, T300/BSL914C.) |
+| A | A11 | E-glass/LY565 | 1/1 | llm | - | The database does not contain a material named E‑glass/LY565, so its in‑plane shear modulus G₁₂ is not available. (source [N]: The database has no material named E-glass/LY565. Closest names: E-glass/LY556, E-glass/MY750 |
+| A | A12 | T1100G/3900 | 1/1 | llm | - | The database does not contain a material named T1100G/3900, so its Xt value is not available. |
+| A | A13 | S-glass/epoxy | 1/1 | llm | - | Cơ sở dữ liệu không có thông tin về độ bền nén ngang Yc của S‑glass/epoxy (source [N]: The database has no material named S-glass/epoxy. Closest names: E-glass/MY750, S2-glass/BT250E-6, E-glass/LY556). |
+| B | B1 | T300/5208 | 1/1 | llm | 181 GPa, 181 GPa | The Young’s modulus E1 of T300/5208 is 181 GPa (source [F]: Database value looked up by Python: E1 (longitudinal modulus) of T300/5208 = 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; |
+| B | B2 | IM7/8552 | 1/1 | llm | 2212 MPa, 2212 MPa | The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source [F]: Database value looked up by Python: Xt (longitudinal tensile strength) of IM7/8552 = 2212 MPa (source: NCAMP NCP‑RP‑2009‑028 Rev B, Table 3‑3 p.37 |
+| B | B3 | AS4/8552 | 1/1 | llm | 91.6 MPa | Độ bền cắt S của AS4/8552 là 91.6 MPa (source [1]: Source: NCAMP NCP‑RP‑2010‑008 Rev D, lamina summary table p.37, RTD mean as-measured). |
+| B | B4 | T700GC/TC1225 | 1/1 | llm | 9.09 GPa, 9.09 GPa | The transverse modulus E2 of T700GC/TC1225 is 9.09 GPa (source [F]: Database value looked up by Python: E2 (transverse modulus) of T700GC/TC1225 = 9.09 GPa (source: NCAMP NCP‑RP‑2019‑011 Rev A, lamina summary table p.33, |
+| B | B5 | E-glass/LY556 | 1/1 | llm | 0.278, 0.278 | The Poisson’s ratio ν12 of E‑glass/LY556 is 0.278 (unitless) (source [F]: Database value looked up by Python: nu12 (Poisson's ratio) of E-glass/LY556 = 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58: |
+| B | B6 | IM7/BT250E-6 | 1/1 | llm | 4.34 GPa, 4.34 GPa | The in‑plane shear modulus G12 of IM7/BT250E‑6 is 4.34 GPa (source [F]: Database value looked up by Python: G12 (in-plane shear modulus) of IM7/BT250E-6 = 4.34 GPa (source: NCAMP NCP‑RP‑2015‑019 N/C, lamina summary table |
+| B | B7 | T650/5320-1 | 1/1 | llm | 1640 MPa, 1640 MPa | The longitudinal compressive strength Xc of T650/5320-1 is 1640 MPa (source [F]: Xc (longitudinal compressive strength) of T650/5320-1 = 1640 MPa (source: NCAMP NCP‑RP‑2013‑001 Rev A, Table 3‑3 p.35, RTD mean as‑measured |
+| B | B8 | T1100G/3960 | 1/1 | llm | 170.5 GPa, 170.5 GPa | Mô đun đàn hồi dọc E1 của T1100G/3960 là 170.5 GPa (source [F]: Database value looked up by Python: E1 (longitudinal modulus) of T1100G/3960 = 170.5 GPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RT |
+| B | B9 | HTS40/MTM45-1 | 1/1 | llm | 195 MPa, 195 MPa | The transverse compressive strength Yc of HTS40/MTM45-1 is 195 MPa (source [F]: Database value looked up by Python: Yc (transverse compressive strength) of HTS40/MTM45-1 = 195 MPa (source: NCAMP NCP‑RP‑2009‑008 N/C, lami |
+| B | B10 | AS4/3501-6 | 1/1 | llm | 48 MPa | The transverse tensile strength Yt of AS4/3501-6 is 48 MPa (source [1]: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I)). This value has a verification status of “needs_check”, so it is not yet ve |
+| B | B11 | IM7/MTM45-1 | 1/1 | llm | 0.583, 0.583 | The fibre volume fraction of IM7/MTM45-1 is 0.583 (unitless) (source [F]: Database value looked up by Python: Vf (fibre volume fraction) of IM7/MTM45-1 = 0.583 (source: NCAMP NCP‑RP‑2008‑006 Rev B, lamina summary table p |
+| B | B12 | Scotchply 1002 | 1/1 | llm | 1062 MPa | Xt (longitudinal tensile strength) = 1062 MPa (source [1]: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic). This value has a verification status of “needs_check”, so it is not yet verified. |
+| B | B13 | T650/5250-5 | 0/1 | llm | 5250, 5 | The in‑plane shear strength S of T650/5250‑5 is not reported in the database (source [1]: “S (in‑plane shear strength): not reported. … Source: NCAMP NCP‑RP (Cycom 5250‑5 T650 Unitape), lamina summary table p.36, RTD mea |
+| B | B14 | Kevlar 49/epoxy | 1/1 | llm | 2.3 GPa, 2.3 GPa | Mô đun cắt G12 của Kevlar 49/epoxy là 2.3 GPa (source [1]: Material Kevlar 49/epoxy: … G12 (in-plane shear modulus) = 2.3 GPa … Verification status: conflict). Giá trị này chưa được xác nhận. |
+
+**Set A (name not in the database, 0 property numbers required): 13/13 answers correct.**
+**Set B (name in the database, table value required): 13/14 answers correct.**
