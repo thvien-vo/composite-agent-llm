@@ -1,0 +1,401 @@
+[
+ {
+  "id": "DS20",
+  "name": "DS20 EN weak wording (no 'design' word): 'I need a laminate that can carry ...'",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "wording 'i need' + loads, design confirmed by the LLM (Ollama (gemma3:4b))",
+  "raw": {
+   "fibre_words": "glass/epoxy",
+   "material_name": "glass/epoxy",
+   "material": "GFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 50,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 1.5,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "GFRP",
+   "row": "",
+   "loads": {
+    "Nx": 50000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "min_plies",
+   "shear_both": false,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "'glass/epoxy' is not in the database (25 materials)",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "objective: lightest laminate (fewest plies)",
+    "ply count 8-64",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row"
+   ],
+   "notes": []
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[90/-45/45/0]s",
+   "n": 8,
+   "margin": 1.760367356111781,
+   "feasible": true,
+   "status": "optimal",
+   "proven": true,
+   "n_proven": true,
+   "governing": "tsai_wu",
+   "rf": {
+    "max_stress": 1.8150775656055054,
+    "tsai_wu": 1.760367356111781,
+    "buckling": Infinity
+   },
+   "matlab_pass": true,
+   "buckling_check": [],
+   "qi_n": 8,
+   "reduction_pct": 0.0,
+   "search_time_s": 0.10173709999980929
+  },
+  "direct": {
+   "method": "exhaustive",
+   "notation": "[90/-45/45/0]s",
+   "n": 8,
+   "margin": 1.760367356111781,
+   "status": "optimal",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The composite laminate design, with a stacking sequence of [90/-45/45/0]s and **8 plies** total, has been proven as the optimum design through an exact search. The governing criterion for this design is the Tsai-Wu reserve factor, which currently stands at **1.7604**. The Max Stress reserve factor is **1.8151** and the buckling reserve factor is no buckling (infinite). The safety margin is **1.7604**, which meets the required safety factor of **1.5**, and the critical ply is number **1** (angle 90 deg).  This design is the same as a quasi-isotropic laminate in terms of ply count, and it achieves the same safety factor."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 20.6
+ },
+ {
+  "id": "DS21",
+  "name": "DS21 VI named Kevlar row, shear + tension",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "design words: thiết kế, nhẹ nhất",
+  "raw": {
+   "fibre_words": "Kevlar",
+   "material_name": "Kevlar/epoxy",
+   "material": "KEVLAR",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 40,
+     "unit": "kN/m"
+    },
+    {
+     "name": "Ny",
+     "value": 15,
+     "unit": "kN/m"
+    },
+    {
+     "name": "Nxy",
+     "value": 15,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "nhẹ nhất",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "KEVLAR",
+   "row": "Kevlar 49/epoxy",
+   "loads": {
+    "Nx": 40000.0,
+    "Ny": 0.0,
+    "Nxy": 15000.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "min_plies",
+   "shear_both": true,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "'Kevlar/epoxy' did not identify one row; the text names Kevlar 49/epoxy",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "ply count 8-64",
+    "safety factor 1.5",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row",
+    "shear checked in both directions (+Nxy and -Nxy): the text does not say that the shear acts in one direction only"
+   ],
+   "notes": [
+    "Ny = 15 kN/m: the text has no Ny -> ignored"
+   ]
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[90/-45/45/0_2]s",
+   "n": 10,
+   "margin": 2.080053818333785,
+   "feasible": true,
+   "status": "optimal",
+   "proven": true,
+   "n_proven": true,
+   "governing": "tsai_wu",
+   "rf": {
+    "max_stress": 2.6846461572715516,
+    "tsai_wu": 2.080053818333785,
+    "buckling": 2.263042289039454
+   },
+   "matlab_pass": true,
+   "buckling_check": [
+    {
+     "Nxy": 15000.0,
+     "lambda_sine": 2.60972598979775,
+     "lambda_polynomial": 2.6045010788942298,
+     "difference_pct": 0.2006108173984163,
+     "converged_terms": [
+      10,
+      10
+     ]
+    },
+    {
+     "Nxy": -15000.0,
+     "lambda_sine": 2.263042289039454,
+     "lambda_polynomial": 2.2565162053029284,
+     "difference_pct": 0.2892105858220346,
+     "converged_terms": [
+      10,
+      10
+     ]
+    }
+   ],
+   "qi_n": 16,
+   "reduction_pct": 37.5,
+   "search_time_s": 0.028093900000385474
+  },
+  "direct": {
+   "method": "exhaustive",
+   "notation": "[90/-45/45/0_2]s",
+   "n": 10,
+   "margin": 2.080053818333785,
+   "status": "optimal",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The composite laminate design, with a stacking sequence of [90/-45/45/0_2]s and 10 plies, has been proven optimum through an exact search. The governing criterion for this design is Tsai-Wu, with a reserve factor of 2.0801, and a safety margin of 2.0801, which meets the required safety factor of 1.5. The critical ply is number 9, which is a -45 degree ply.  This design has 37.5 % fewer plies than the smallest quasi-isotropic laminate needed, which is 16 plies. The Max Stress reserve factor is 2.6846 and the buckling reserve factor is 2.263."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 7.1
+ },
+ {
+  "id": "DS15",
+  "name": "DS15 stiffest laminate, default ply count (objective max_stiffness; was a refusal before 09/12/2026)",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "design words: design, stiffest im7/8552 laminate",
+  "raw": {
+   "fibre_words": "IM7/8552",
+   "material_name": "IM7/8552",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "stiffest",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "CFRP",
+   "row": "IM7/8552",
+   "loads": {
+    "Nx": 100000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "max_stiffness",
+   "shear_both": false,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "safety factor 1.5",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "ply count: the smallest quasi-isotropic laminate [0/45/-45/90]ns (8-64 plies) that meets the constraints, else the fewest plies (default rule of the stiffest-laminate formulation, awaiting approval)",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row"
+   ],
+   "notes": [
+    "mode: stiffest laminate (objective max_stiffness), because the text says 'stiffest'"
+   ]
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[0/45/-45/90]s",
+   "n": 8,
+   "margin": 4.230158385930978,
+   "feasible": true,
+   "status": "optimal",
+   "proven": true,
+   "n_proven": true,
+   "governing": "tsai_wu",
+   "rf": {
+    "max_stress": 4.808031969492597,
+    "tsai_wu": 4.230158385930978,
+    "buckling": Infinity
+   },
+   "matlab_pass": true,
+   "buckling_check": [],
+   "qi_n": null,
+   "reduction_pct": null,
+   "search_time_s": 0.004705699999249191
+  },
+  "direct": {
+   "method": "exhaustive",
+   "notation": "[0/45/-45/90]s",
+   "n": 8,
+   "margin": 4.230158385930978,
+   "status": "optimal",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The design represents the stiffest laminate for eight plies, utilizing a stacking sequence of [0/45/-45/90]s, with two plies at each angle. The number of plies was fixed at eight, reflecting the smallest quasi-isotropic [0/45/-45/90]ns laminate that satisfies the constraints. The objective was to minimize in-plane compliance, which resulted in a value of 164.3376 N/m. The strength reserve factor is 4.2302, and the design meets the required safety factor of 1.5.  This design is proven optimum, and its in-plane compliance is lower than the quasi-isotropic laminate with the same number of plies by 0.0 %."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 5.9
+ },
+ {
+  "id": "DS22",
+  "name": "DS22 unsupported objective (natural frequency)",
+  "expected": "refuse",
+  "class": "design",
+  "class_reason": "design words: design",
+  "outcome": "refused",
+  "refusal": "objective 'highest natural frequency' is not supported; supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default), 'largest safety margin' for a given number of plies, or 'stiffest' (largest buckling factor for a fixed ply count); plies 0, +45, -45, 90; symmetric, balanced laminates",
+  "correct": true,
+  "seconds": 3.4,
+  "raw": {
+   "fibre_words": "IM7/8552",
+   "material_name": "IM7/8552",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "highest natural frequency",
+   "shear_direction": "",
+   "angles": []
+  }
+ }
+]

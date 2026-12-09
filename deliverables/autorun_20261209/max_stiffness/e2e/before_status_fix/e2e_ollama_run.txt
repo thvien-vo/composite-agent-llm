@@ -1,0 +1,13 @@
+S0: PASS  mode=max_stiffness N=24 (given)  [45/-45_2/45/-45/45_2/-45/0/90_2/0]s  lambda16=1.6979759 status=optimal same_seq=None rel=None matlab=True expl=llm  26.2 s
+S1: PASS  mode=max_stiffness N=24 (given)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=3.0072529 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  9.0 s
+S2: PASS  mode=max_stiffness N=24 (QI_ks)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=3.0072529 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  8.5 s
+S3: PASS  mode=max_stiffness N=40 (given)  [45_2/-45_2/45/-45_2/45/-45/45/-45_3/45_3/0/90_2/0]s  lambda16=3.3169706 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  39.6 s
+S4: PASS  mode=max_stiffness N=32 (given)  [90_4/45/90_3/-45_3/45/0/45/0_2]s  lambda16=10.038938 status=optimal same_seq=True rel=4.954507531925084e-15 matlab=True expl=llm  28.5 s
+S5: PASS  mode=max_stiffness N=24 (given)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=2.8797773 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  10.8 s
+S6: PASS  mode=max_stiffness N=24 (given)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=6.2783755 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  8.8 s
+S7: PASS  mode=max_stiffness N=24 (given)  [0_4/45/0_3/90/-45/90_2]s  c=2892.7482548776647 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  7.5 s
+S8: PASS  mode=max_stiffness N=16 (given)  [45/-45_2/45/-45/45/0/90]s  lambda16=2.6900459 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  9.8 s
+S9: PASS  mode=min_plies N=20 (None)  [45/-45/45/-45_3/45_2/0/90]s  status=None same_seq=None rel=None matlab=None expl=None  4.3 s  [mode min_plies]
+
+10/10 cases correct
+ALL PASS

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "DS20",
+  "name": "DS20 EN weak wording (no 'design' word): 'I need a laminate that can carry ...'",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "wording 'i need' + loads, design confirmed by the LLM (Hugging Face (openai/gpt-oss-120b))",
+  "raw": {
+   "fibre_words": "glass/epoxy",
+   "material_name": "glass/epoxy",
+   "material": "GFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 50,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 1.5,
+   "ply_thickness": 0,
+   "plate_a": 0,
+   "plate_b": 0,
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "GFRP",
+   "row": "",
+   "loads": {
+    "Nx": 50000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "min_plies",
+   "shear_both": false,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "'glass/epoxy' is not in the database (25 materials)",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "objective: lightest laminate (fewest plies)",
+    "ply count 8-64",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row"
+   ],
+   "notes": []
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[90/-45/45/0]s",
+   "n": 8,
+   "margin": 1.760367356111781,
+   "feasible": true,
+   "status": "optimal",
+   "proven": true,
+   "n_proven": true,
+   "governing": "tsai_wu",
+   "rf": {
+    "max_stress": 1.8150775656055054,
+    "tsai_wu": 1.760367356111781,
+    "buckling": Infinity
+   },
+   "matlab_pass": true,
+   "buckling_check": [],
+   "qi_n": 8,
+   "reduction_pct": 0.0,
+   "search_time_s": 0.09878449999996519
+  },
+  "direct": {
+   "method": "exhaustive",
+   "notation": "[90/-45/45/0]s",
+   "n": 8,
+   "margin": 1.760367356111781,
+   "status": "optimal",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The laminate uses the symmetric stacking sequence [90/-45/45/0]s, giving a total of 8 plies: 2 plies at 0 deg, 2 plies at +45 deg, 2 plies at –45 deg, and 2 plies at 90 deg. The result status is proven optimum (exact search). The safety margin is 1.7604, which exceeds the required safety factor of 1.5, and the governing criterion is Tsai‑Wu. The Max Stress reserve factor is 1.8151, the Tsai‑Wu reserve factor is 1.7604, and the buckling reserve factor is no buckling (infinite). The design meets the safety factor. A quasi‑isotropic laminate would also need 8 plies, so the ply count is the same as the quasi‑isotropic [0/45/–45/90]ns laminate that meets the same safety factor."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 10.2
+ }
+]
