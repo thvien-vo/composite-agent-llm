@@ -43,7 +43,14 @@ LLM_STEPS = [  # existing LLM benchmarks (gemma3:4b only); run with --llm; each 
     ("bench_rag_holdout", ["benchmark_rag.py", "--set", "holdout", "--backends", "ollama"], "llm"),
     ("bench_design", ["benchmark_design.py", "--backend", "ollama", "--explain"], "llm"),
 ]
-EXTRA = []  # later tasks append their own suites here (name, args, kind) - see tests/README.md
+EXTRA = [  # suites added by the autorun of 2026-12-09 (absolute paths; run from python/ like the others)
+    ("guardrail_compare", [os.path.join(ROOT, "tests", "guardrail", "run_compare_cases.py")], "unit"),
+    ("guardrail_wiring", [os.path.join(ROOT, "tests", "guardrail", "test_wiring.py")], "unit"),       # fake LLM
+    ("rag_guarantee", [os.path.join(ROOT, "tests", "rag_no_guess", "test_guarantee.py")], "unit"),    # fake LLM
+]
+LLM_STEPS.append(  # RAG "no exact name, no number": 27 questions, 1 run each (the full 3-run test is run by hand)
+    ("rag_no_guess", [os.path.join(ROOT, "tests", "rag_no_guess", "run_rag_no_guess.py"), "--label", "regression",
+                      "--repeat", "1"], "llm"))
 
 
 def free_ram_gb():
@@ -82,9 +89,11 @@ def summarize(name, text, code):
     info["ALL_PASS"] = "ALL PASS" in text
     info["PASS_marker"] = bool(re.search(r"->\s*PASS", text))
     scores = re.findall(r"\|\s*\*\*(\d+/\d+)\*\*", text)
+    scores += re.findall(r"\|\s*fully correct\s*\|\s*(\d+/\d+)", text)         # benchmark_design.py
+    scores += re.findall(r"\*\*Set [AB] [^*]*?(\d+/\d+) answers correct", text)   # rag_no_guess
     if scores:
         info["scores"] = scores
-    m = re.search(r"Saved (.+?)\.md", text)
+    m = re.search(r"Saved (.+?)\.json\s*/\s*\.md", text) or re.search(r"Saved (.+?)\.md", text)
     if m:
         info["saved"] = m.group(1).strip()
     if name == "demo_analysis":
