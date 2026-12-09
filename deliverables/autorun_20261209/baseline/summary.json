@@ -1,0 +1,73 @@
+{
+ "when": "2026-12-09 11:57",
+ "steps": {
+  "test_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 3.5,
+   "kind": "unit"
+  },
+  "test_explain_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 3.9,
+   "kind": "unit"
+  },
+  "test_design_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 33.8,
+   "kind": "unit"
+  },
+  "test_ml": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 3.9,
+   "kind": "unit"
+  },
+  "demo_reference": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": true,
+   "seconds": 10.7,
+   "kind": "unit"
+  },
+  "pytest_optimization": {
+   "exit": 0,
+   "passed": 154,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 384.4,
+   "kind": "unit"
+  },
+  "demo_analysis": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "max_FI": "0.3405",
+   "ABD11": "7.637e+07",
+   "critical_ply": "4",
+   "safety_factor": "2.937",
+   "explanation_source": "llm",
+   "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)",
+   "seconds": 70.1,
+   "kind": "demo"
+  },
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 20.4,
+   "kind": "demo"
+  }
+ }
+}

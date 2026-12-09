@@ -1,0 +1,83 @@
+$ python benchmark_llm.py --set old28 --versions current --backends ollama
+(free RAM before: 2.44 GB)
+
+[current/ollama] OK      4.1s  D1 en, 4 plies list, mm   (LLM alone: OK)
+[llm.py] note: ignored a list of 4 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.9s  D2 en, [..]s 8 plies (= demo.py case)   (LLM alone: wrong)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.0s  D3 en, [..]2s, kN/m, negative load   (LLM alone: wrong)
+[llm.py] note: total thickness 0.00045 m is not written in the text -> ignored
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 3 plies)
+[current/ollama] OK      3.4s  D4 en, Kevlar, thickness in m, moment   (LLM alone: wrong)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 6 plies)
+[current/ollama] OK      3.6s  D5 vi, [0/±45]s, decimal comma, moment   (LLM alone: wrong)
+[llm.py] note: LLM wrote layup '[0/90/45/-45]', the text has [0/90/45/-45]s -> using the text
+[llm.py] note: ply thickness 0.3 mm is not written in the text -> ignored
+[llm.py] note: ply thickness 0.3 mm is not written in the text -> ignored
+[llm.py] note: ply thickness 0.3 mm is not written in the text -> ignored
+[llm.py] note: ply thickness 0.3 mm is not written in the text -> ignored
+[llm.py] note: ply thickness 0.3 mm is not written in the text -> ignored
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/ollama] OK      3.9s  D6 en, total thickness, N/mm   (LLM alone: wrong)
+[current/ollama] OK      5.0s  D7 en, different ply thickness, µm, pure bending   (LLM alone: OK)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.2s  D8 en, T300/5208, [±30]2s, negative shear   (LLM alone: wrong)
+[current/ollama] OK      4.0s  D9 vi, 5 plies list, kN/m, N·mm/m   (LLM alone: OK)
+[llm.py] note: number written in words 'two' read as 2
+[current/ollama] OK      4.5s  D10 en, aramid 2 plies, all 6 loads   (LLM alone: OK)
+[llm.py] note: ignored a list of 4 ply thicknesses (layup has 16 plies)
+[current/ollama] OK      4.0s  H1 en, IM7/8552 [45/0/-45/90]2s 16 plies, kN/m, Mxy   (LLM alone: wrong)
+[llm.py] note: ply thickness x 4 != total thickness; the text speaks of a total -> using total
+[llm.py] note: ply thickness = total thickness / 4 plies
+[current/ollama] OK      3.7s  H2 vi, Kevlar, total thickness 0,8 mm   (LLM alone: wrong)
+[llm.py] note: LLM read Nx = 0, the text says Nx = 17512.7 (SI) -> using the text
+[current/ollama] OK      3.0s  H3 en, imperial units (in, lbf/in)   (LLM alone: wrong)
+[llm.py] note: total thickness 0.6 mm is not written in the text -> ignored
+[llm.py] note: LLM read Mx = 0, the text says Mx = 0.3 (SI) -> using the text
+[current/ollama] OK      4.5s  H4 en, compact style, compression + moment   (LLM alone: wrong)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 4 plies)
+[current/ollama] OK      2.9s  H5 vi, [0/90]s, only moment in N·mm/mm   (LLM alone: wrong)
+[llm.py] note: LLM wrote layup '0/45/-45/0/45/-45/0', the text lists the plies [45.0, -45.0, 0.0, -45.0, 45.0] -> using the text
+[llm.py] note: total thickness 1.5 mm is not written in the text -> ignored
+[current/ollama] OK      4.2s  H6 en, fiberglass 5 plies different thickness   (LLM alone: wrong)
+[llm.py] note: total thickness 1.0 mm is not written in the text -> ignored
+[current/ollama] OK      3.9s  N1 en, [..]T notation, kN/m   (LLM alone: OK)
+[llm.py] note: ply thickness x 6 != total thickness; the text speaks of a total -> using total
+[llm.py] note: ply thickness = total thickness / 6 plies
+[current/ollama] OK      4.6s  N2 vi, 6 plies listed, total thickness, moment   (LLM alone: wrong)
+[current/ollama] OK      2.9s  N3 en, Kevlar [0/90]s, shear + twisting moment   (LLM alone: OK)
+[current/ollama] OK      3.6s  N4 en, graphite, load in words (no symbol)   (LLM alone: OK)
+[llm.py] note: LLM wrote layup '0/±45/0/90/0/45/0', the text lists the plies [0.0, 90.0, 0.0] -> using the text
+[llm.py] note: total thickness 1.2 mm is not written in the text -> ignored
+[current/ollama] OK      3.7s  N5 vi, 3 plies, thickness per ply   (LLM alone: wrong)
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/ollama] OK      4.3s  N6 en, [0/±45/90]s, total thickness, 4 loads   (LLM alone: OK)
+[llm.py] note: Ny = 2400 kN/m is not written in the text -> ignored
+[llm.py] note: LLM read Ny = 0, the text says Ny = 2400 (SI) -> using the text
+[current/ollama] OK      4.1s  T1 en, S2-glass [90/0/90], kN/m mixed, Mxy   (LLM alone: wrong)
+[llm.py] note: ignored a list of 3 ply thicknesses (layup has 8 plies)
+[llm.py] note: Mx = 3000 N*m/m is not written in the text -> ignored
+[llm.py] note: LLM read Mx = 0, the text says Mx = 3 (SI) -> using the text
+[current/ollama] OK      3.6s  T2 vi, [0/90/±45]s, kN/m + moment   (LLM alone: wrong)
+[current/ollama] OK      3.2s  T3 en, aramid [±60]s, negative shear   (LLM alone: OK)
+[llm.py] note: LLM wrote layup '[0/45/90/-45]', the text has [0/45/90/-45]s -> using the text
+[llm.py] note: ignored a list of 4 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.8s  T4 en, imperial thickness + lbf·in/in moment   (LLM alone: wrong)
+[llm.py] note: LLM wrote layup '0/+30/-30/+30', the text lists the plies [30.0, -30.0, -30.0, 30.0] -> using the text
+[llm.py] note: total thickness 600 um is not written in the text -> ignored
+[current/ollama] OK      3.6s  T5 vi, angles listed, µm   (LLM alone: wrong)
+[current/ollama] OK      3.8s  T6 en, 'Nx = Ny = 1.2 kN/m'   (LLM alone: OK)
+
+# LLM extraction benchmark (old28 set, 28 cases, repeat 1)
+Run: 2026-12-09 11:59. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | ollama | **28/28** | 10/28 | 28/28 | 28/28 | 28/28 | 168/168 | 28/28 | 0/0 | 0 | 3.8 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_old28_20261209_1159.md / .json
