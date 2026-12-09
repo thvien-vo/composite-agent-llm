@@ -1,0 +1,104 @@
+[
+ {
+  "backend": "hf",
+  "id": "Q1",
+  "question": "What is the transverse tensile strength Yt of AS4/MTM45-1?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "AS4/MTM45-1",
+   "HTS40/MTM45-1",
+   "AS4/3501-6"
+  ],
+  "missing": [],
+  "seconds": 1.5,
+  "suspicious": [],
+  "answer": "The transverse tensile strength Yt of AS4/MTM45-1 is 47.7 MPa (source [F]: Database value looked up by Python: Yt (transverse tensile strength) of AS4/MTM45-1 = 47.7 MPa (source: NCAMP NCP‑RP‑2008‑004 Rev B, Table 3‑3 p.35, RTD (75F) mean as‑measured; status: verified_pdf))."
+ },
+ {
+  "backend": "hf",
+  "id": "Q2",
+  "question": "Cho biết mô đun ngang E2 của vật liệu T700GC/TC1225.",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T700GC/TC1225",
+   "IM7G/EP2202",
+   "T1100GC/TC380"
+  ],
+  "missing": [],
+  "seconds": 0.8,
+  "suspicious": [],
+  "answer": "E2 = 9.09 GPa (source [F]: Database value looked up by Python: E2 (transverse modulus) of T700GC/TC1225 = 9.09 GPa (source: NCAMP NCP‑RP‑2019‑011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_pdf))."
+ },
+ {
+  "backend": "hf",
+  "id": "Q3",
+  "question": "Which glass fibre material has the lowest Xc?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "E-glass/LY556",
+   "Scotchply 1002",
+   "E-glass/MY750"
+  ],
+  "missing": [],
+  "seconds": 0.7,
+  "suspicious": [],
+  "answer": "E‑glass/LY556 has the lowest longitudinal compressive strength Xc = 570 MPa (source [R]: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011‑1022 (WWFE‑I))."
+ },
+ {
+  "backend": "hf",
+  "id": "Q4",
+  "question": "What is the in-plane shear strength of IM7/8552 and how is it defined?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "IM7/8552",
+   "IM7/8551-7",
+   "IM7/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 0.9,
+  "suspicious": [],
+  "answer": "The in‑plane shear strength S of IM7/8552 is 91.1 MPa (source [1]: Source: NCAMP NCP‑RP‑2009‑028 Rev B, Table 3‑3 p.37, RTD mean as-measured). It is defined as the value of F12s measured at 5 % strain (source [1]: S definition: F12s at 5% strain)."
+ },
+ {
+  "backend": "hf",
+  "id": "Q5",
+  "question": "Xt của T300/5208 là bao nhiêu và lấy từ nguồn nào?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T300/5208",
+   "T300/BSL914C",
+   "T40-800/5215"
+  ],
+  "missing": [],
+  "seconds": 0.8,
+  "suspicious": [],
+  "answer": "Xt của T300/5208 là 1500 MPa (source [F]: Database value looked up by Python: Xt (longitudinal tensile strength) of T300/5208 = 1500 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: verified_online))."
+ },
+ {
+  "backend": "hf",
+  "id": "Q6",
+  "question": "What is the density of IM7/8552?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "IM7/8552",
+   "IM7/8551-7",
+   "IM7/MTM45-1"
+  ],
+  "missing": [],
+  "seconds": 0.8,
+  "suspicious": [],
+  "answer": "The database does not contain the density of IM7/8552."
+ }
+]

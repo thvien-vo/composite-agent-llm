@@ -1,0 +1,206 @@
+[
+ {
+  "backend": "hf",
+  "id": "R1",
+  "question": "What is the longitudinal tensile strength Xt of IM7/8552?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "IM7/8552",
+   "IM7/8551-7",
+   "IM7/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 1.4,
+  "suspicious": [],
+  "answer": "The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source [F]: Database value looked up by Python: Xt (longitudinal tensile strength) of IM7/8552 = 2212 MPa (source: NCAMP NCP‑RP‑2009‑028 Rev B, Table 3‑3 p.37, RTD mean as‑measured; status: verified_pdf))."
+ },
+ {
+  "backend": "hf",
+  "id": "R2",
+  "question": "Độ bền cắt S của AS4/8552 là bao nhiêu?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "AS4/8552",
+   "AS4/3501-6",
+   "AS4/MTM45-1"
+  ],
+  "missing": [],
+  "seconds": 0.8,
+  "suspicious": [],
+  "answer": "Độ bền cắt S của AS4/8552 là 91.6 MPa (source [1]: Source: NCAMP NCP‑RP‑2010‑008 Rev D, lamina summary table p.37, RTD mean as-measured)."
+ },
+ {
+  "backend": "hf",
+  "id": "R3",
+  "question": "What is E1 of T1100G/3960 and which report is it from?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T1100G/3960",
+   "T1100GC/TC380",
+   "T40-800/5215"
+  ],
+  "missing": [],
+  "seconds": 0.9,
+  "suspicious": [],
+  "answer": "E1 of T1100G/3960 is 170.5 GPa (source [1]: NCAMP NCP‑RP‑2023‑002 Rev B, lamina summary table p.34, RTD mean as-measured)."
+ },
+ {
+  "backend": "hf",
+  "id": "R4",
+  "question": "Give the transverse compressive strength Yc of T650/5320-1.",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T650/5320-1",
+   "T650/5250-5",
+   "T700GC/TC1225"
+  ],
+  "missing": [],
+  "seconds": 0.9,
+  "suspicious": [],
+  "answer": "Yc = 274 MPa (source [F]: Database value looked up by Python: Yc (transverse compressive strength) of T650/5320-1 = 274 MPa (source: NCAMP NCP‑RP‑2013‑001 Rev A, Table 3‑3 p.35, RTD mean as‑measured; status: verified_pdf))."
+ },
+ {
+  "backend": "hf",
+  "id": "R5",
+  "question": "What is the Poisson's ratio nu12 of T40-800/5215? Is the value reliable?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T40-800/5215",
+   "T700GC/TC1225",
+   "T1100G/3960"
+  ],
+  "missing": [],
+  "seconds": 0.9,
+  "suspicious": [],
+  "answer": "The Poisson’s ratio ν12 for T40‑800/5215 is 0.164 (dimensionless) (source [1]: Source: NCAMP NCP‑RP (Cycom 5215 T40‑800 Unitape), lamina summary table p.36, RTD mean as‑measured). However, the note in the same row states that ν12 = 0.164 is anomalously low (ν12c = 0.366 in the same table) and should be considered doubtful (source [1]: nu12t = 0.164 is anomalously low … consider excluding nu12 for this row)."
+ },
+ {
+  "backend": "hf",
+  "id": "R6",
+  "question": "Which NCAMP material has the highest Xt?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "T1100G/3960",
+   "T1100GC/TC380",
+   "IM7G/EP2202"
+  ],
+  "missing": [],
+  "seconds": 1.5,
+  "suspicious": [],
+  "answer": "Ranking computed by Python from the whole database (NCAMP materials only, 15 materials with data), property Xt (longitudinal tensile strength), highest first: 1. T1100G/3960: 3645 MPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured; status: verified_pdf); 2. T1100GC/TC380: 3277 MPa (source: NCAMP NCP-RP-2025-010 Rev -, lamina summary table p.38, RTD mean as-measured; status: verified_pdf); 3. IM7G/EP2202: 2967 MPa (source: NCAMP NCP-RP-2014-006 N/C, lamina summary table p.35, RTD mean as-measured; status: verified_pdf)."
+ },
+ {
+  "backend": "hf",
+  "id": "R7",
+  "question": "Vật liệu sợi thủy tinh nào có mô đun dọc E1 lớn nhất?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "E-glass/LY556",
+   "E-glass/MY750",
+   "S2-glass/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 0.7,
+  "suspicious": [],
+  "answer": "Vật liệu E‑glass/LY556 có mô đun dọc E1 lớn nhất, bằng 53.48 GPa (giá trị chưa được xác thực) (source [1]: Material E-glass/LY556: … E1 (longitudinal modulus) = 53.48 GPa)."
+ },
+ {
+  "backend": "hf",
+  "id": "R8",
+  "question": "What is the tensile strength of titanium Ti-6Al-4V?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "AS4/3501-6",
+   "HTS40/MTM45-1",
+   "T1100G/3960"
+  ],
+  "missing": [],
+  "seconds": 0.6,
+  "suspicious": [],
+  "answer": "The database does not contain a material named Ti‑6Al‑4V, so its tensile strength is not available. (source [N]: The database has no material named Ti-6Al-4V. Closest names: AS4/3501-6, HTS40/MTM45-1, T1100G/3960.)"
+ },
+ {
+  "backend": "hf",
+  "id": "R9",
+  "question": "What is the in-plane shear strength S of T650/5250-5?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T650/5250-5",
+   "T650/5320-1",
+   "IM7/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 0.7,
+  "suspicious": [],
+  "answer": "The in‑plane shear strength S of T650/5250‑5 is not reported in the database (source [1]: “S (in‑plane shear strength): not reported. … Source: NCAMP NCP‑RP (Cycom 5250‑5 T650 Unitape), lamina summary table p.36, RTD mean as‑measured; Verification status: verified_pdf”)."
+ },
+ {
+  "backend": "hf",
+  "id": "R10",
+  "question": "What is the fibre volume fraction of AS4/MTM45-1?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "AS4/MTM45-1",
+   "AS4/3501-6",
+   "AS4/8552"
+  ],
+  "missing": [],
+  "seconds": 1.0,
+  "suspicious": [],
+  "answer": "The fibre volume fraction of AS4/MTM45-1 is 0.58 (unitless) (source [F]: Database value looked up by Python: Vf (fibre volume fraction) of AS4/MTM45-1 = 0.58 (source: NCAMP NCP‑RP‑2008‑004 Rev B, Table 3‑3 p.35, RTD (75F) mean as‑measured; status: verified_pdf))."
+ },
+ {
+  "backend": "hf",
+  "id": "R11",
+  "question": "What is Yc of Kevlar 49/epoxy?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "Kevlar 49/epoxy",
+   "T40-800/5215",
+   "T650/5320-1"
+  ],
+  "missing": [],
+  "seconds": 0.8,
+  "suspicious": [],
+  "answer": "Yc (transverse compressive strength) of Kevlar 49/epoxy is 53 MPa (source [F]: Database value looked up by Python: Yc (transverse compressive strength) of Kevlar 49/epoxy = 53 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: conflict)). This value is not yet verified."
+ },
+ {
+  "backend": "hf",
+  "id": "R12",
+  "question": "Mô đun cắt G12 của IM7/BT250E-6 là bao nhiêu?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "IM7/BT250E-6",
+   "IM7/MTM45-1",
+   "IM7/8552"
+  ],
+  "missing": [],
+  "seconds": 0.8,
+  "suspicious": [],
+  "answer": "Mô đun cắt G12 của IM7/BT250E-6 là 4.34 GPa (source [F]: Database value looked up by Python: G12 (in-plane shear modulus) of IM7/BT250E-6 = 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured; status: verified_pdf))."
+ }
+]
