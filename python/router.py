@@ -4,6 +4,10 @@ router.py - what does the user want? Three kinds of request, decided by Python r
   "design"   : choose the stacking sequence (lightest / strongest for a ply count / stiffest laminate) -> design.py
                (optimiser)
   "question" : a question about the material data -> RAG (rag.py)
+  "plate"    : a GIVEN laminate as a plate under a transverse pressure, with FSDT words (thick plate, transverse shear,
+               FSDT, deflection, tấm dày, độ võng...) -> FSDT finite elements (plate.py); only when the text also gives
+               a pressure with its unit (Pa, kPa, MPa, psi) and a stacking sequence, so analysis texts without them
+               are classified as before
 The LLM is asked only when the rules see weak wording for a design ("I need a laminate that can carry ...") and
 no other cue; its answer is accepted only if it confirms the design. Contradictory or unclear text is refused with
 a hint, never guessed.
@@ -15,7 +19,8 @@ from numwords import convert as numbers_from_words
 
 GUIDE = ("Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, "
          "Nx = 1 kN/m'; (2) a DESIGN request, e.g. 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m'; "
-         "(3) a QUESTION about material data, e.g. 'What is Xt of IM7/8552?'")
+         "(3) a QUESTION about material data, e.g. 'What is Xt of IM7/8552?'; (4) a THICK PLATE (FSDT) under "
+         "pressure, e.g. 'Deflection of a CFRP [0/90]s plate, 2 mm plies, 200 mm x 200 mm, uniform pressure 0.5 MPa'")
 
 # strong cues: the text asks the program to choose the stacking sequence
 DESIGN_CUES = (
@@ -42,6 +47,10 @@ WEAK_DESIGN_CUES = (
     r"\b(?:i|we) (?:need|want|require|am looking for|are looking for)\b|\bsuggest|\brecommend|\bsuitable\b|"
     r"\bwhich laminate\b|\bwhat laminate\b|\bthat can (?:carry|withstand|take|resist)|"
     r"tôi cần|chúng tôi cần|cần một tấm|đề xuất|gợi ý|nên dùng|phù hợp")
+# FSDT plate mode (plate.py): words about a plate that bends under a transverse pressure
+PLATE_CUES = (r"\bthick (?:composite |laminated? |cfrp |gfrp )?(?:plate|panel)s?\b|\btransverse shear\b|\bfsdt\b|"
+              r"\bfirst[- ]order shear|\bmindlin|\breissner|\bdeflect(?:ion|ions|s|ed)?\b|"
+              r"\bdeflection under (?:a |the )?pressure|tấm dày|độ võng|\bvõng\b|(?:biến dạng|ứng suất) cắt ngang")
 QUESTION_CUES = (
     r"\?\s*$|^\s*(?:what|which|give|list|tell me|show me|is there|cho biết|cho tôi biết|liệt kê)\b|"
     r"là bao nhiêu|là gì\b|\bnào\b")
@@ -72,6 +81,7 @@ def signals(text):
         "design": [m.group(0) for m in re.finditer(DESIGN_CUES, low)],
         "weak_design": [m.group(0) for m in re.finditer(WEAK_DESIGN_CUES, low)],
         "question": bool(re.search(QUESTION_CUES, low)),
+        "plate": [m.group(0) for m in re.finditer(PLATE_CUES, low)],
     }
 
 
@@ -105,8 +115,19 @@ class UnclearRequest(ValueError):
 
 
 def classify(text, backend=None, use_llm=True):
-    """-> (kind, reason). kind in {"analysis", "design", "question"}; raises UnclearRequest otherwise."""
+    """-> (kind, reason). kind in {"analysis", "design", "question", "plate"}; raises UnclearRequest otherwise."""
     s = signals(text)
+    if s["plate"] and not s["design"] and (s["layup"] or s["angle_list"]):
+        import plate
+        t = numbers_from_words(text.strip())[0]
+        tv = plate.read_text_values(t)
+        if tv["pressures"]:
+            if plate.has_inplane_loads(t, tv):
+                raise UnclearRequest("the text asks for a plate under a transverse pressure (FSDT) AND gives in-plane "
+                                     "loads: the FSDT mode takes the pressure only, the CLT analysis the in-plane loads"
+                                     " only. " + GUIDE)
+            return "plate", (f"plate words: {', '.join(dict.fromkeys(s['plate']))}; pressure "
+                             f"{tv['pressures'][0][1]}; stacking sequence in the text")
     if s["design"] and s["layup"]:
         raise UnclearRequest(
             f"the text gives a stacking sequence ({s['layup'][0]}) AND asks for a design ('{s['design'][0]}'): "
