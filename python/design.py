@@ -780,8 +780,23 @@ def stiffness_status_text(r, lang="en"):
     if s["proven"] and s["status"] == "optimal":
         if r.get("kind") == "compliance":       # no buckling model involved
             return "tối ưu đã chứng minh (tìm kiếm chính xác)" if vi else "proven optimum (exact search)"
-        return ("tối ưu đã chứng minh trong mô hình Ritz 8x8 (tìm kiếm chính xác)" if vi else
+        ex = s.get("exact") or {}
+        if ex.get("best_differs"):     # the 16x16 value picked another design of the top-k list than the 8x8 optimum
+            if ex.get("k_rule_met"):
+                return ("tối ưu đã chứng minh theo giá trị 16x16 (tìm kiếm chính xác 8x8 + kiểm tra top-k)" if vi else
+                        "proven optimum by the 16x16 value (exact 8x8 search + top-k check)")
+            return ("tốt nhất theo giá trị 16x16 trong nhóm đầu của tìm kiếm chính xác 8x8, chưa chứng minh tối ưu"
+                    if vi else "best by the 16x16 value among the top designs of the exact 8x8 search, not proven "
+                               "optimal")
+        text = ("tối ưu đã chứng minh trong mô hình Ritz 8x8 (tìm kiếm chính xác)" if vi else
                 "proven optimum in the 8x8 Ritz model (exact search)")
+        if ex.get("k_rule_met") is None:        # no 16x16 ranking (no feasible design by the buckling value)
+            return text
+        if ex["k_rule_met"]:
+            return text + ("; cũng tốt nhất theo giá trị 16x16 (kiểm tra top-k)" if vi else
+                           "; also the best by the 16x16 value (top-k check)")
+        return text + ("; chưa chứng minh là tốt nhất theo giá trị 16x16 trong giới hạn thời gian" if vi else
+                       "; not proven best by the 16x16 value within the time limit")
     if s["proven"]:
         return ("đã chứng minh là không khả thi (tìm kiếm chính xác); in ra: phương án tốt nhất khi nới ràng buộc"
                 if vi else "proven infeasible (exact search); shown: the best design with the constraints relaxed")
