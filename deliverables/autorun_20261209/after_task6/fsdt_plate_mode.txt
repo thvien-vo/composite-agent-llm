@@ -1,0 +1,52 @@
+$ python D:\CompositeAgent\tests\fsdt\test_plate_mode.py
+(free RAM before: 6.01 GB)
+
+PASS A router 'Thick plate [0/90]s, 2 mm plies, CFRP, 200 mm x 200 mm, unif...' -> plate (expected plate)
+PASS A router 'Deflection of a [0/45/-45/90]s IM7/8552 plate, 0.125 mm plie...' -> plate (expected plate)
+PASS A router 'FSDT analysis: [0/90/90/0] carbon plate, total thickness 10 ...' -> plate (expected plate)
+PASS A router 'Tấm dày [0/90]s GFRP, mỗi lớp 3 mm, 120 mm x 120 mm, áp suất...' -> plate (expected plate)
+PASS A router 'Transverse shear in a laminate [0/90]s, 1 mm plies, 300 mm x...' -> plate (expected plate)
+PASS A router 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m...' -> analysis (expected analysis)
+PASS A router 'Deflection of [0/90]s CFRP, 0.125 mm plies, Nx = 1 kN/m...' -> analysis (expected analysis)
+PASS A router 'Thick plate [0/90]s with Xt = 1500 MPa, 0.125 mm plies, Nx =...' -> analysis (expected analysis)
+PASS A router 'Thick plate [0/90]s, 1 mm plies, 300 mm x 300 mm, pressure 5...' -> unclear (expected unclear)
+PASS A router 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m...' -> design (expected design)
+PASS A router 'What is the deflection of a plate under 10 kPa?...' -> question (expected question)
+PASS B correct form read as written
+PASS B wrong LLM pressure and plate size -> the text wins (noted)
+PASS B form with strings / bare numbers (gpt-oss through the HF router) is read
+PASS B wrong LLM layup -> the [..] notation of the text wins
+PASS B G13 not written in the text -> not used (assumed value, stated)
+PASS B G13, G23 written in the text -> used
+PASS B 'sinusoidal' in the text -> sine load even if the LLM says uniform
+PASS B edges and load shape not written -> defaults stated
+PASS B refusal: clamped edges
+PASS B refusal: point load
+PASS B refusal: no plate size
+PASS B refusal: no pressure value
+PASS B refusal: two pressures
+PASS B refusal: aspect ratio 5
+PASS C correct explanation 1 passes []
+PASS C correct explanation 2 passes []
+PASS C correct explanation 3 passes []
+PASS C wrong explanation caught (deflection with a stress unit): ["'1.234 MPa': 1.234 is the largest deflection (a deflection), but it is given the unit MPa"]
+PASS C wrong explanation caught (deflection called a thickness): ["'1.234' is the largest deflection (a deflection), but the sentence calls it 'thickness' (a thickness)"]
+PASS C wrong explanation caught (number not in the data): ["'2.1' is not one of the numbers given"]
+PASS C wrong explanation caught (safe plate called unsafe): ["the plate is SAFE (failure index < 1), but the text says 'unsafe'"]
+PASS C wrong explanation caught (false comparison): ["the comparison '2.5 ... below ... 1' is false (2.5 is larger than 1)"]
+PASS C wrong explanation caught (shear stress said checked): ["the transverse shear stress is NOT checked against a strength, but the text says 'transverse shear stress of 0.1875 MPa was checked'"]
+PASS C wrong explanation caught (failure index called a stress): ["'0.4 MPa': 0.4 is the largest failure index (a failure index) or the laminate thickness (a thickness), but it is given the unit MPa"]
+PASS C wrong explanation caught (wrong pressure): ["'50' is not one of the numbers given"]
+PASS C wrong explanation caught (edges called free): ["the plate is simply supported on all edges, but the text says 'tự do'"]
+PASS C wrong explanation caught (edges called clamped): ["the plate is simply supported on all edges, but the text says 'clamped'"]
+PASS C wrong explanation caught (shear part in mm): ["'1.2 mm' is given as the deflection of the shear part ('2.83% of this deflection, or 1.2 mm'), but the data give only the share in %, not that part in mm"]
+PASS C wrong explanation caught (difference in mm): ["'1.2 mm greater than': the data give no deflection difference in mm (the two deflections are the FSDT and the classical plate theory values; their difference is given only in %)"]
+PASS C wrong explanation caught ('most of' for 2.83 %): ["the transverse shear gives 2.75 % of the deflection, but the text says 'Phần lớn độ võng'"]
+PASS C wrong explanation caught (in-plane strength given to the transverse shear): ["'40 MPa' is the in-plane strength Yt, but its sentence is about the transverse shear (no transverse shear strength is in the data)"]
+PASS C wrong explanation caught (increase given as a part of the deflection): ["'2.83 %' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 2.75 %)"]
+PASS C wrong explanation caught (part given as an increase): ["'2.76 %' is the part of the FSDT deflection due to transverse shear, but the sentence gives it as an increase (the increase is 2.83 %)"]
+PASS C wrong explanation caught (stress called a strain): ["'0.1875 MPa' is a stress (MPa), but its sentence calls it a strain / deformation"]
+PASS C wrong explanation caught ('cắt dọc' for transverse shear): ["'cắt dọc' (longitudinal shear) is used for the transverse shear: write 'cắt ngang'"]
+PASS C pre-built explanations (EN, VI) pass their own checks
+47/47 checks passed
+ALL PASS
