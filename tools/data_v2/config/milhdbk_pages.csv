@@ -1,0 +1,16 @@
+material_id,section,name,fibre,fibre_class,matrix,matrix_family,page_T1,page_T2,page_C1,page_C2,page_S12,use,notes
+MH17-HITEX33-E7K8,4.2.2,HITEX 33 6k/E7K8,HITEX 33 6k,carbon,U.S. Polymeric E7K8,epoxy,80,82,83,,85,wide,
+MH17-AS4-E7K8,4.2.3,AS4 12k/E7K8,AS4 12k,carbon,U.S. Polymeric E7K8,epoxy,89,91,92,,94,wide,
+MH17-CELION-E7K8,4.2.4,Celion 12k/E7K8,Celion 12k,carbon,U.S. Polymeric E7K8,epoxy,98,100,101,,103,wide,
+MH17-AS4-938,4.2.5,AS4 12k/938,AS4 12k,carbon,ICI Fiberite 938,epoxy,107,108,109,110,111,wide,
+MH17-CELION-938,4.2.7,Celion 12k/938,Celion 12k,carbon,ICI Fiberite 938,epoxy,127,129,130,,132,wide,
+MH17-AS4-3502,4.2.8,AS4 12k/3502,AS4 12k,carbon,Hercules 3502,epoxy,137,139,140,142,143,wide,first data set of 4.2.8 (the second set on pp. 146-148 is not used)
+MH17-AS4-3501-6-BLEED,4.2.12,AS4/3501-6 (bleed),AS4,carbon,Hercules 3501-6,epoxy,184,185,186,,,comparison:7,5/9 properties; same system as base row 7 (WWFE data)
+MH17-AS4-3501-6-NOBLEED,4.2.13,AS4/3501-6 (no bleed),AS4,carbon,Hercules 3501-6,epoxy,194,195,196,,,comparison:7,5/9 properties; same system as base row 7 (WWFE data)
+MH17-T300-976,4.2.17,T300 15k/976,T300 15k,carbon,Fiberite 976,epoxy,226,228,229,231,232,wide,
+MH17-AS4-997,4.2.28,AS4 12k/997,AS4 12k,carbon,ICI Fiberite 997,epoxy,289,290,291,292,,wide,no shear data (Table 4.2.28(e) is a placeholder)
+MH17-T650-976,4.2.29,T650-35 12k/976,T650-35 12k,carbon,Fiberite 976,epoxy,301,302,,303,304,wide,no 0-deg compression table
+MH17-AS4-5250-3,4.4.4,AS4/5250-3,AS4,carbon,Cytec 5250-3 (BMI),bismaleimide,353,356,357,,360,wide,
+MH17-IM6-APC2,4.9.1,IM6/APC-2,IM6 12k,carbon,ICI APC-2 (PEEK),PAEK,376,379,380,,383,wide,
+MH17-S2-SP381-284,6.2.1,S2-449 43.5k/SP381,S2-449 43.5k,glass,3M SP381,epoxy,397,399,400,,402,wide,
+MH17-S2-SP381-111,6.2.2,S2-449 17k/SP381,S2-449 17k,glass,3M SP381,epoxy,411,413,414,,416,wide,
