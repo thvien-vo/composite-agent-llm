@@ -157,3 +157,24 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
   DS20/21/15/22: 4/4.
 - Câu trạng thái max_stiffness: thêm thông tin quy tắc top-k 16×16 (C5 N=40: chưa đạt trong 30 s, trước đây không
   nói). Đang chạy lại e2e cả hai mô hình cho bản cuối.
+
+## 14:15 — Việc 4 XONG; bắt đầu Việc 5 (benchmark kinh điển, tới 18:15)
+- Commit Việc 4: b303081 (mã), 1cb7034 (router confirm_kind + câu trạng thái top-k), 3302e13 (báo cáo
+  04_max_stiffness.md), afb9f33 (đầu ra). git status sạch, .joblib không đổi; không còn MATLAB/tiến trình nặng.
+- Kết quả: e2e 10/10 (gpt-oss-120b) và 10/10 (gemma3:4b); design benchmark gpt-oss 21/22 → DS20 sửa ở router → đúng.
+  4c: GA+LS không cải thiện được, giữ nguyên. Phát biểu bài toán: ĐANG CHỜ THẦY DUYỆT.
+
+## 15:35 — Việc 5 (benchmark kinh điển): XONG
+- Nguồn: luận án Le Riche 1994 (vtechworks, truy cập mở) tải lại và đọc ảnh trang. Mọi chuỗi trong mã trùng với ảnh
+  trang. Bài AIAA 1993 và Nagendra 1992: CHƯA CÓ NGUỒN (chỉ dùng qua luận án). Composites Eng. 1995: emse.fr từ chối
+  kết nối, nên số lấy từ Chương 4 của luận án (cùng tên). Haftka & Walsh (NASA TM): chỉ có đồ thị. Sách Haftka &
+  Gürdal: CHƯA CÓ NGUỒN.
+- Sửa docstring: số trang; "same content" → "same title"; số trang bài AIAA 951–956 (Scilit/ACNP; luận án in 951–970).
+- `tests/benchmarks/run_benchmarks.py`: 63/63 kiểm tra đạt.
+  - 26 giá trị in khớp ≤ 0,00015 %; riêng một λ_cs lệch +0,032 %, chưa giải thích được.
+  - Tối ưu chính xác: 3/4 bằng công bố; LH-C tốt hơn GA công bố +0,031 %.
+  - Khối lượng nhỏ nhất: 48 lớp ×3; 2/3 trùng chuỗi, LC1 tối ưu khác cùng λ.
+  - 52 lớp LC1 lệch +5,07 %: nguồn gọi đó là thiết kế "obtained", không phải tối ưu.
+  - D16/D26 làm λ_b giảm 0,006–0,094 %; tối ưu không đổi trong dải 1 % (xếp hạng lại, không phải chứng minh).
+- Hồi quy không LLM `after_task5/`: bằng mốc; bước mới benchmarks_classic 60/60.
+- Quyết định tự chọn: GA chỉ báo cáo, không tính đạt/hỏng; không chạy lại benchmark LLM vì mã Agent không đổi.
