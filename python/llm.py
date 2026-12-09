@@ -35,6 +35,7 @@ MODEL = os.environ.get("OLLAMA_MODEL", "gemma3:4b")          # local model (Olla
 HF_MODEL = os.environ.get("HF_MODEL", "openai/gpt-oss-120b")  # cloud model (Hugging Face)
 # Cerebras answered in ~1 s in our tests (27/10/2026); if it fails the retry lets Hugging Face choose.
 HF_PROVIDERS = [os.environ.get("HF_PROVIDER", "cerebras"), "auto"]
+HF_ROUTER = "https://router.huggingface.co/v1"   # OpenAI-compatible route of Hugging Face Inference Providers
 BACKEND = os.environ.get("LLM_BACKEND", "auto").lower()
 AUTO_ORDER = ["hf", "ollama"]  # chosen from benchmark_llm.py results (see PROGRESS.md)
 LAST_BACKEND = None  # which backend answered the last call (printed by main.py / demos)
@@ -153,11 +154,14 @@ def _ask_hf(prompt, json_schema=None):
         kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
     last_err = None
     for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with another provider
-        client = InferenceClient(provider=provider, timeout=HF_TIMEOUT)  # reads HF_TOKEN from the environment
+        if provider == "auto":
+            client, model = InferenceClient(provider="auto", timeout=HF_TIMEOUT), HF_MODEL  # reads HF_TOKEN
+        else:   # a named provider through the router: the old route /<provider> is refused since 12/2026
+            client, model = InferenceClient(base_url=HF_ROUTER, timeout=HF_TIMEOUT), f"{HF_MODEL}:{provider}"
         _count_hf_call(provider)
         try:
             resp = client.chat.completions.create(
-                model=HF_MODEL,
+                model=model,
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=4000,  # gpt-oss "thinks" first; too small a limit returns no content
                 temperature=0,
