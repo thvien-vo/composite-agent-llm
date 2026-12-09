@@ -1,0 +1,32 @@
+{
+ "example": "CFRP [0/90]s, 2 mm plies, 200 mm x 200 mm, simply supported, uniform 0.5 MPa",
+ "material_source": "ML prediction (group CFRP)",
+ "G13_Pa": 4515250000.0,
+ "G23_Pa": 3085434482.7586207,
+ "a_h": 25.0,
+ "mesh": [
+  64,
+  64
+ ],
+ "n_dof": 20349,
+ "w_center_mm": 1.822667061781637,
+ "w_max_mm": 1.822667061781637,
+ "check": {
+  "method": "navier",
+  "w_navier": 0.0018215841811850448,
+  "diff_pct": 0.05944718930790405,
+  "pass": true
+ },
+ "w_clt_mm": 1.7439628687505102,
+ "shear_pct": 4.5129511895809715,
+ "shear_share_pct": 4.318078418238058,
+ "g_sensitivity_pct": 4.406503029799835,
+ "mesh_change_pct": -0.1761399984373302,
+ "fi": 0.2882403569393743,
+ "safe": true,
+ "coarse_mesh_for_drawing": [
+  8,
+  8
+ ],
+ "n_triangles_drawn": 128
+}
