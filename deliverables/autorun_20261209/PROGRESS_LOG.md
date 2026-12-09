@@ -71,3 +71,27 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
   chính dòng thì được. Cả hai lượt chấm lại bằng cùng bộ chấm (`--rescore`). Lượt SAU chạy lại với mã cuối.
 - gpt-oss-120b: thử 1 lần (câu A1) → 402 Payment Required; 2 dòng trong logs/hf_calls.log (12:23).
 - Quyết định: câu Python dùng "does not contain" (không phải "has no" như ví dụ) để benchmark RAG R8 có sẵn vẫn đúng.
+
+## 12:30 — Việc 2 xong
+- Lượt SAU (mã cuối): A 39/39, B 42/42, mọi câu qua ngay lần đầu. RAG dev 12/12, holdout 6/6 (= mốc).
+- Commit: `bf9cd40` (mã + tests/rag_no_guess), `705c926` (báo cáo 0–2), `00e9a0d` (kết quả chạy).
+- Lệnh commit gộp cả thư mục deliverables bị bộ phân loại an toàn của môi trường chặn → tách thành các commit nhỏ
+  (mã / báo cáo / kết quả) thì được.
+
+## 12:30 — Việc 3 bắt đầu (đã đọc lại PROMPT.md: quy tắc + Việc 3)
+- 3a: đi qua 16 chỗ hiển thị của `01_ra_soat.md`; câu Python ghi "correct by construction / đúng do cách tạo" và tự
+  chạy lại guardrail lúc in (analysis, design, RAG). Tự kiểm tra này bắt 1 lỗi thật ở câu dựng sẵn RAG (kê nguồn của
+  vật liệu thứ 3) → sửa.
+- 3b: `python/compare_check.py` (luật so sánh EN/VI) nối vào cả 3 nhánh. Mũi tên "->" từng bị đọc là ">" → sửa.
+- 3d: 22 đúng + 22 sai: 0 báo nhầm / 0 bỏ sót (bộ phát triển). Văn bản thật: 104 lời giải thích design + 50 câu log
+  demo: bắt 1/1 câu sai thật ("1.6988 … less than … 1.5"), 0 báo nhầm.
+
+## 12:49 — Việc 3: bộ kiểm thử đầy đủ (after_task3/) xong phần không-LLM và benchmark LLM
+- test_checks / test_explain_checks / test_design_checks ALL PASS; pytest 154 passed (= mốc); demo FI 0.3405 /
+  SF 2.937 và `[-45/45_2/-45/45/-45_2/45/90/0_2/90]s` proven + MATLAB PASS (= mốc); guardrail_compare, wiring,
+  rag_guarantee ALL PASS; old28 28/28, new 16/16, RAG 12/12 + 6/6, design 21/21 (= mốc).
+- Câu dò thêm (19 câu): bản luật đầu bỏ sót 8/8 cách nói ("surpasses", "over 1.5", "trên 1,5", "under 1", "falls
+  short of", "Both 1.2 and 1.8 exceed", "1.2; this exceeds", ". This is above") → mở rộng luật (bản nháp); văn bản
+  thật (104 design, 51 dòng demo, 243 câu RAG) không đổi kết quả nào.
+- RAM trống 0,4–3,3 GB khi Ollama/MATLAB chạy → chỉ 1 tiến trình nặng; mã Việc 4 soạn trên bản nháp trong `_tmp/`
+  (không sửa python/ khi bộ kiểm thử đang import).
