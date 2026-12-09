@@ -309,6 +309,19 @@ def json_retry():
     spec = design.build_spec(dict(EMPTY, material="CFRP", plate_a=0.6, plate_b="0.4 m"),
                              "Design the lightest carbon/epoxy laminate for Ny = 30 kN/m.")
     check((spec.a, spec.b) == (0.5, 0.5), f"plate size not written in the text is not used: {spec.a}, {spec.b}")
+    # status text: "proven" only for what was proven (8x8 optimum; 16x16 best only when the top-k rule is met)
+    for ex, want in (({"k_rule_met": True, "best_differs": False}, "also the best by the 16x16"),
+                     ({"k_rule_met": False, "best_differs": False}, "not proven best by the 16x16"),
+                     ({"k_rule_met": True, "best_differs": True}, "proven optimum by the 16x16"),
+                     ({"k_rule_met": False, "best_differs": True}, "not proven optimal")):
+        got = design.stiffness_status_text({"search": {"proven": True, "status": "optimal", "exact": ex},
+                                            "kind": "lambda"})
+        check(want in got and (ex["k_rule_met"] or "not proven" in got), f"status {ex}: {got}")
+    # router confirmation answered with another key (provider without schema enforcement)
+    for reply, want in (('{"kind": "design"}', "design"), ('{"type": "design"}', "design"),
+                        ('{"answer": "unclear"}', "unclear"), ('{"a": "design", "b": "analysis"}', None),
+                        ('{"type": "yes"}', None)):
+        check(router.confirm_kind(reply) == want, f"router confirmation {reply} -> {router.confirm_kind(reply)!r}")
     print("JSON retry: checked with a fake LLM; lengths without the schema object read safely")
 
 
