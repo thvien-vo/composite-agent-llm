@@ -547,6 +547,8 @@ def solve(spec, check_matlab=True):
     from optimization.api import design_search, quasi_isotropic
     from optimization.evaluate import analyze_design
     from optimization.rules import ANGLES, check_rules, notation
+    if spec.objective == "max_stiffness":
+        return solve_stiffness(spec, check_matlab=check_matlab)
     t0 = time.time()
     mat = material_of(spec)
     p = problem_of(spec, mat)
@@ -592,6 +594,76 @@ def solve(spec, check_matlab=True):
     out["quasi_isotropic"] = {"n": qi["n"], "margin": qi["margin"], "found": qi["found"],
                               "notation": qi.get("notation")}
     out["reduction_pct"] = (100.0 * (qi["n"] - len(full)) / qi["n"]) if (qi["found"] and feasible) else None
+    out["time_s"] = time.time() - t0
+    return out
+
+
+def solve_stiffness(spec, check_matlab=True):
+    """Objective max_stiffness (optimization/stiffness.py, formulation awaiting the supervisor's approval):
+    ply count fixed (given, from the laminate thickness, or the default rule: smallest quasi-isotropic laminate
+    meeting the constraints, else the fewest plies); exact search within EXACT_TIME_LIMIT (proven in the 8x8 Ritz
+    model), else GA + local search ("best found", not proven, with the gap to the open bound). Reported: the 16 x 16
+    buckling factor (checked with the polynomial Ritz solution p = 16), the strength margin (Python and MATLAB) and
+    the quasi-isotropic laminate with the SAME ply count."""
+    import numpy as np
+    from optimization import stiffness as st
+    from optimization.api import design_search
+    from optimization.evaluate import analyze_design
+    from optimization.rules import check_rules
+    t0 = time.time()
+    mat = material_of(spec)
+    p = problem_of(spec, mat)
+    try:
+        pf, nsrc = st.resolve_ply_count(p, None, fallback_time_limit=EXACT_TIME_LIMIT)
+    except st.NoFeasiblePlyCount as e:
+        raise DesignRefusal(f"no ply count can be fixed for the stiffest laminate: {str(e)[:300]}") from None
+    except ValueError as e:      # e.g. no valid design with the ply count of the text
+        raise DesignRefusal(f"the stiffest laminate cannot be designed: {str(e)[:300]}") from None
+    if nsrc["source"] == "rules":
+        nsrc = {"source": "given", "n": pf.rules.n_min}
+    search = design_search(pf, objective="max_stiffness", time_limit=EXACT_TIME_LIMIT)
+    full = [int(x) for x in search["full"]]
+    half = full[:len(full) // 2]
+    rec = st.stiffness_record(pf, half, search["status"], search["proven"], search["time_s"])
+    det = analyze_design(pf, full, report_lambda=True)   # rf["buckling"] = 16 x 16 value (reported)
+    kind = rec["kind"]
+    lam16, rs, sf = rec["lambda_16x16"], rec["strength_margin"], pf.safety_factor
+    rf = dict(det["rf"])
+    governing = det["governing"]
+    feasible = bool(rec["feasible"])
+    out = {"spec": asdict(spec), "material": mat.to_dict(), "search": search, "full": full,
+           "notation": rec["notation"], "n_plies": len(full), "counts": counts_per_angle(full),
+           "thickness_mm": len(full) * spec.ply_thickness * 1e3, "rf": rf, "margin": rec["margin"],
+           "feasible": feasible, "governing": governing,
+           "critical_ply": det["critical_ply"], "critical_angle": det["critical_angle"],
+           "governing_shear_sign": det.get("governing_shear_sign"), "D16_over_D11": det["D16_over_D11"],
+           "rules_ok": all(check_rules(full, pf.rules).values()), "search_time_s": search["time_s"],
+           "objective": "max_stiffness", "kind": kind, "n_source": nsrc, "record": rec,
+           "lambda_16x16": lam16, "lambda_poly16": rec["lambda_poly16"], "lambda_8x8": rec["lambda_8x8"],
+           "strength_margin": rs, "compliance": rec["c_N_per_m"], "qi_same_n": rec["qi"],
+           "vs_qi_pct": rec["improvement_vs_qi_pct"], "gap": search.get("gap"),
+           "quasi_isotropic": {"n": None, "margin": None, "found": False, "notation": None}, "reduction_pct": None}
+    if not feasible:
+        out["failing"] = [c for c, v in rf.items() if v < sf]
+    bk = []
+    if kind == "lambda" and np.isfinite(lam16):
+        lp = rec["lambda_poly16"]
+        bk.append({"Nxy": None, "lambda_sine": lam16, "lambda_polynomial": lp,
+                   "difference_pct": 100.0 * (lam16 - lp) / lp if (lp and np.isfinite(lp)) else None,
+                   "converged_terms": tuple(rec["report_terms"])})
+    out["buckling_check"] = bk
+    out["matlab"] = None
+    if check_matlab:
+        try:
+            _share_matlab_engine()
+            from optimization.matlab_check import verify_design
+            v = verify_design(pf, full, analyze_design(pf, full))   # same model as the MATLAB check (8 x 8)
+            rfm = v["rf_matlab"]
+            out["matlab"] = {"pass": v["pass"], "e_rf": v["e_rf"], "rf_matlab": rfm,
+                             "e_clt": max(v["clt"]["e_ABD"], v["clt"]["e_stress"], v["clt"]["e_FI"]),
+                             "strength_margin": min(rfm[k] for k in ("max_stress", "tsai_wu") if k in rfm)}
+        except Exception as e:
+            out["matlab"] = {"pass": None, "error": f"{type(e).__name__}: {str(e)[:200]}"}
     out["time_s"] = time.time() - t0
     return out
 
