@@ -599,11 +599,13 @@ def quantity_objects(raw, text, keys, list_keys=(), notes=None):
     return raw
 
 
-def build_problem(raw, text=None):
+def build_problem(raw, text=None, plate=False):
     """Deterministic part of step 1: raw LLM JSON (values as written) -> CLTInput in SI units.
     If the original text is given, every LLM value is checked against it (grounding):
     numbers that are not written in the text are dropped, a [..] layup written in the text wins,
-    the fibre class named in the text wins. Returns (CLTInput, warnings)."""
+    the fibre class named in the text wins. Returns (CLTInput, warnings).
+    plate=True (FSDT plate mode, plate.py): only the laminate is read here (material, plies, thicknesses); the
+    in-plane loads stay 0 and the numbers of the text are accounted for by plate.py."""
     warnings = []
     if text:
         text = numbers_from_words(text)[0]  # "two kN/m" -> "2 kN/m" so every number can be checked
@@ -723,9 +725,12 @@ def build_problem(raw, text=None):
         thick = [t / 1000.0 if t > 0.005 else t for t in thick]
         warnings.append("ply thickness > 5 mm looked like millimetres -> divided by 1000")
 
-    loads, qs = read_loads(raw.get("loads"), text, nums, units, warnings)
+    if plate:
+        loads, qs = {k: 0.0 for k in LOAD_KEYS}, []
+    else:
+        loads, qs = read_loads(raw.get("loads"), text, nums, units, warnings)
 
-    if text:
+    if text and not plate:
         unused = _unused_numbers(text, angles, thick, n, qs,
                                  f"{raw.get('material_name', '')} {material_name}")
         if unused:
@@ -1121,13 +1126,15 @@ def keyword_vocabulary(kind_words, kind_symbols, compatible, kind_names):
     return rx, lookup, compatible, kind_names
 
 
-def check_meaning(text, problem, result, material, table=None, vocab=None, report_unknown=False, noun_after=False):
+def check_meaning(text, problem, result, material, table=None, vocab=None, report_unknown=False, noun_after=False,
+                  unit_kinds=None):
     """For each number in the explanation: find what it is in the CLT data (failure index, stress, ABD(1,1)...)
     and check that the words next to it (same clause, English or Vietnamese) name that kind of quantity.
     ABD(1,1) must be called a stiffness and its sentence must not speak of a load or a load capacity.
     table / vocab: another value table (value, kind, label) and vocabulary (keyword_vocabulary) - used by the
     design explanation; report_unknown: also report numbers that are not in the table; noun_after: a matching
-    kind word right after the number names it even without a unit ("... is 32 plies").
+    kind word right after the number names it even without a unit ("... is 32 plies"); unit_kinds: another
+    function unit -> kinds of quantity (the FSDT plate: "mm" can be a thickness, a plate side or a deflection).
     Returns a list of problems (empty = every number is described correctly)."""
     t = _normalize(text)
     kw_re, kw_lookup, compatible, kind_names = vocab or (_KW_RE, _KW_LOOKUP, _COMPATIBLE, KIND_NAMES)
@@ -1166,7 +1173,7 @@ def check_meaning(text, problem, result, material, table=None, vocab=None, repor
             kinds = set(cand)
             what = " or ".join(f"{cand[k]} ({kind_names.get(k, k)})" for k in sorted(kinds))
             ok = lambda kind: kind in kinds or bool(compatible.get(kind, set()) & kinds)
-            uk = _unit_kinds(unit) if unit else None
+            uk = (unit_kinds or _unit_kinds)(unit) if unit else None
             if uk is not None and not (uk & kinds):
                 issues.append(f"'{tok} {unit.strip()}': {tok} is {what}, but it is given the unit {unit.strip()}")
                 continue
