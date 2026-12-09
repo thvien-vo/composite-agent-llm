@@ -95,3 +95,65 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
   thật (104 design, 51 dòng demo, 243 câu RAG) không đổi kết quả nào.
 - RAM trống 0,4–3,3 GB khi Ollama/MATLAB chạy → chỉ 1 tiến trình nặng; mã Việc 4 soạn trên bản nháp trong `_tmp/`
   (không sửa python/ khi bộ kiểm thử đang import).
+
+## 12:55 — Việc 3 xong
+- Luật so sánh mở rộng (câu dò) đã cài; nhóm dò 0/0, bộ cũ 0/0; test_checks, test_explain_checks,
+  test_design_checks, test_wiring, test_guarantee ALL PASS; 2 demo chạy lại giống mốc (after_task3_demos/).
+- Commit `3854907` (mã), `054f5a1` (báo cáo), `3b2b171` (kết quả chạy). Sửa kiểu xuống dòng (rag.py CRLF,
+  run_checks.py LF) cho khớp bản commit trước khi commit.
+
+## 12:56 — Việc 4 bắt đầu (đã đọc lại PROMPT.md: quy tắc + Việc 4; giới hạn 5 giờ → tới ~17:55)
+- Tự chọn: "stiffest/cứng nhất" chỉ là yêu cầu thiết kế khi đi kèm từ laminate/tấm ("Which material is the
+  stiffest?" vẫn là câu hỏi vật liệu). Số lớp cố định mà không có từ mục tiêu → giữ mặc định hiện tại (biên an toàn
+  lớn nhất) và in "mode: …". Có cả "lightest" và "stiffest" → giữ mặc định (lightest) và in ghi chú.
+- Tự chọn: "stiffest" + khoảng số lớp ("between 16 and 32 plies") → từ chối (bài toán cố định 1 giá trị N).
+
+## 13:14 — CẬP NHẬT của người dùng: HF lên gói Pro (đã chép nguyên văn vào cuối PROMPT.md)
+- Gọi thử gpt-oss-120b 1 lần (`llm.ask_llm(..., backend="hf")`, câu "chemical symbol of carbon"): **THÀNH CÔNG**,
+  trả lời "C", 3,8 s. Nhà cung cấp mặc định `cerebras` trả BadRequestError (không phải 402) → llm.py tự thử lại với
+  `auto` → được. logs/hf_calls.log: 2 dòng 13:13:44 (cerebras) và 13:13:46 (auto).
+- Quyết định: các lượt chạy gpt-oss từ giờ đặt biến môi trường `HF_PROVIDER=auto` (không sửa mã) để không mất 1 lượt
+  gọi hỏng cho mỗi câu. Token không ghi vào file (chỉ đọc từ biến môi trường HF_TOKEN).
+- Từ giờ: kiểm thử có LLM của Việc 4, 6, 7 chạy cả gpt-oss-120b (mô hình chính, 1 lần/câu) và gemma3:4b (dự phòng
+  offline, như cũ); báo cáo tách riêng. Gặp 402/429 → dừng phần gpt-oss, ghi số câu đã chạy, tiếp bằng gemma3.
+  Việc 2, 3 (đã xong trước tin nhắn): bổ sung phần gpt-oss ở cuối đợt nếu còn thời gian.
+
+## 13:21 — Việc 4: 4a/4b xong mã, 4c đo xong
+- Mã: router.py (từ "stiffest/cứng nhất" + từ tấm), design.py (`solve_stiffness`, chọn chế độ, đọc độ dày tấm và
+  "plies of X mm", dữ liệu/kiểm tra/câu dựng sẵn riêng cho max_stiffness), llm.py (N/m hợp lệ cho "compliance"),
+  design_cases.py (DS15 → ca thiết kế max_stiffness; thêm DS22 "natural frequency" → từ chối), benchmark_design.py
+  (lời gọi trực tiếp cho max_stiffness), test_design_checks.py (`stiffness()`): test_design_checks,
+  test_explain_checks, test_checks ALL PASS.
+- 4c: trước 3/20 (N40) + 5/20 (N56) = đúng số của stiffness_step2; ILS 10/40, 10/40, 5/40; 4 lần khởi động 2/40.
+  Không biến thể nào tốt hơn ở cả hai bài → GIỮ NGUYÊN GA của Agent (ILS = tùy chọn tắt trong ga.py).
+- Ollama được `ollama stop` khi rảnh để RAM trống ≥ 4 GB trước các lượt chạy nặng.
+
+## 13:31 — Việc 4: e2e (4e) và sự cố HF
+- gemma3:4b: 10/10 (max_stiffness_e2e). Chuỗi + λ trùng results.csv ở 8/8 ca có đích (chênh ≤ 5e-15).
+- gpt-oss-120b lượt 1 (HF_PROVIDER=auto): 7/10 — 3 ca hỏng JSONDecodeError: nhà cung cấp do "auto" chọn kẹt khi
+  sinh JSON theo schema (in khoảng trắng tới hết token ở trường plate_a). Gọi chẩn đoán: cerebras trả "Direct requests
+  to /cerebras are no longer supported. Use /v1/chat/completions" (huggingface_hub 2.1.1 trong venv dùng đường cũ).
+- Sửa llm.py: nhà cung cấp có tên đi qua router `https://router.huggingface.co/v1` với model `openai/gpt-oss-120b:
+  cerebras`; "auto" giữ như cũ. Không sửa venv. Thử: 1 lượt gọi, cerebras trả lời đúng.
+- Sửa nhỏ: trạng thái ca độ mềm (chỉ kéo) không nhắc "Ritz 8x8". Chạy lại e2e cả hai mô hình.
+- Lượt gọi HF chẩn đoán trong 13:28–13:30: 4 (2 auto, 1 cerebras, 1 router:cerebras), ghi trong logs/hf_calls.log.
+
+## 13:40 — Việc 4: gpt-oss lượt 2 (cerebras qua router) 7/10 → sửa thêm 2 chỗ chịu lỗi
+- Lượt 2: S0–S5 + S9 đúng (6/6 ca có đích trùng chuỗi + λ); S6–S8 hỏng AttributeError: router không ép JSON schema
+  (thử cả `"strict": true`, vẫn không) → gpt-oss trả `"ply_thickness": 0.18288` (số trần) hoặc "0.18288 mm" thay vì
+  {value, unit}.
+- Sửa (llm.py `quantity_objects`, dùng ở cả analysis `build_problem` và design `build_spec`): chuỗi "x mm" → tách;
+  số trần → lấy đơn vị viết ngay sau số đó trong đề, không có thì bỏ (giá trị của đề thắng như cũ).
+- Sửa design.parse_design: JSON hỏng (lượt 1, nhà cung cấp "auto") nay được hỏi lại 1 lần như lỗi đọc khác; hỏng
+  2 lần → từ chối rõ ràng (trước đây: JSONDecodeError văng ra, không thử lại).
+- Kiểm thử thêm: test_checks có 2 chế độ mới (độ dài là chuỗi / số trần: 0 sai âm thầm), test_design_checks
+  `json_retry` (LLM giả) — ALL PASS. Lưu 2 lượt gpt-oss hỏng: `max_stiffness/e2e/e2e_hf_attempt1_*`, `attempt2_*`.
+
+## 14:20 — Việc 4: lượt gpt-oss thứ 3 10/10; hồi quy đầy đủ; thêm 2 sửa nhỏ
+- e2e gpt-oss (cerebras qua router, sau khi sửa): 10/10. e2e gemma3 chạy lại: 10/10.
+- Hồi quy `after_task4/` (gemma3): mọi bước bằng mốc; design 22/22 (DS15 đổi chủ ý, DS22 mới); max_stiffness_e2e 10/10.
+- bench_design với gpt-oss (1 lần/câu): 21/22 — DS20 hỏng do router: gpt-oss trả `{"type": "design"}` thay vì
+  `{"kind": ...}`. Sửa `router.confirm_kind` (giá trị duy nhất thuộc tập cho phép) → chạy lại riêng DS20: đúng; gemma3
+  DS20/21/15/22: 4/4.
+- Câu trạng thái max_stiffness: thêm thông tin quy tắc top-k 16×16 (C5 N=40: chưa đạt trong 30 s, trước đây không
+  nói). Đang chạy lại e2e cả hai mô hình cho bản cuối.
