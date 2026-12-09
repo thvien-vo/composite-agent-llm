@@ -199,11 +199,38 @@ def detect_ranking(question):
     return (col, direction) if col and col != "Vf" else None
 
 
+def _strict_name_rx(material):
+    """The FULL material name: its parts in order, '/', '-' and spaces optional between them, and not part of a
+    longer name ('T300/5208' does not match 'T3000/5208'; 'AS4/8552' does not match 'AS4/8552-1')."""
+    parts = [re.escape(p) for p in re.split(r"[\s/\-]+", material) if p]
+    return re.compile(r"(?<![A-Za-z0-9])(?<![A-Za-z0-9][/\-])" + r"[\s/\-]*".join(parts)
+                      + r"(?![A-Za-z0-9])(?![/\-][A-Za-z0-9])", re.IGNORECASE)
+
+
+def exact_materials(question):
+    """Materials of the database whose full name is written in the question (see _strict_name_rx)."""
+    q = _ascii(question)
+    return [m for m in load_table()["material"] if _strict_name_rx(m).search(q)]
+
+
+_ASKED_SLASH = re.compile(r"(?:(?<![\w])[A-Z][a-z]+\s+)?(?<![\w-])[A-Za-z0-9][\w\-]*\s*/\s*[A-Za-z0-9][\w\-]*")
+_ASKED_DASH = re.compile(r"(?<![\w-])(?=[\w-]*\d)[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+")
+
+
+def asked_name(question):
+    """The material name written in the question ('T3000/5208', 'Kevlar 29/epoxy', 'Ti-6Al-4V'), or None."""
+    q = _ascii(question)
+    m = _ASKED_SLASH.search(q) or _ASKED_DASH.search(q)
+    return m.group().strip(" .,;:?!") if m else None
+
+
 def fact_line(question, hits):
     """If the question names one material exactly and one property, look the value up directly in the table
-    (no LLM) -> (text for the prompt, value or None if not reported, unit). Else None."""
+    (no LLM) -> (text for the prompt, value or None if not reported, unit). Else None.
+    'Exactly' = the full name is written in the question (exact_materials)."""
     col = detect_property(question)
-    exact = [h for h in hits if h["boost"] >= 1.0]
+    names = set(exact_materials(question))
+    exact = [h for h in hits if h["material"] in names]
     if col is None or len(exact) != 1:
         return None
     m = exact[0]["material"]
@@ -250,6 +277,8 @@ You are an assistant for composite material data. Answer the question using ONLY
 - If a Note says a value is anomalous, conflicting or should be excluded, say that the value is doubtful.
 - If the verification status is "needs_check" or "conflict", say that this value is not yet verified.
 - If the answer is not in the context, say that the database does not contain it. Do not invent numbers.
+- A row whose values are "not given" is NOT the material asked about: never give a number for it, and never give
+  the values of one material for another one with a similar name.
 - Answer in the same language as the question, in 1-4 sentences of plain text (no markdown, no LaTeX).
 
 Context:
@@ -327,10 +356,26 @@ def _is_vietnamese(text):
     return bool(re.search(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", text.lower()))
 
 
-def prebuilt_answer(question, hits, ranking, fact):
-    """Answer written by Python from the database rows only (used when the LLM answer fails the citation check)."""
+def no_exact_name_answer(question, hits):
+    """Answer written by Python when no material of the database is named exactly in the question (no number)."""
+    vi = _is_vietnamese(question)
+    name = asked_name(question)
+    close = ", ".join(h["material"] for h in hits)
+    if name:
+        return (f"Cơ sở dữ liệu không có vật liệu tên {name}. Các tên gần nhất: {close}." if vi else
+                f"The database does not contain a material named {name}. Closest names: {close}.")
+    return (f"Câu hỏi không nêu đúng tên một vật liệu có trong cơ sở dữ liệu (cần đúng tên đầy đủ để đưa giá trị). "
+            f"Các vật liệu gần nhất: {close}." if vi else
+            f"The question does not name a material of the database (the full name is needed to give values). "
+            f"Closest materials: {close}.")
+
+
+def prebuilt_answer(question, hits, ranking, fact, exact=None):
+    """Answer written by Python from the database rows only (used when the LLM answer fails the checks twice)."""
     vi = _is_vietnamese(question)
     df = load_table().set_index("material")
+    if not ranking and not fact and not exact:
+        return no_exact_name_answer(question, hits)
     if fact:
         _, v, unit, m, col = fact
         r = df.loc[m]
@@ -370,13 +415,31 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
     """Returns dict: answer, hits, ranking, context, suspicious_numbers, backend, source ("llm" | "llm-retry" |
     "prebuilt"), citation_issues (problems of the first LLM answer)."""
     ranking, top = ranking_block(question)
+    df = load_table().set_index("material")
+    exact = [] if ranking else exact_materials(question)
+    name = None if (ranking or exact) else asked_name(question)
     if ranking:  # "highest / lowest" question: the rows to show are the top of the ranking
-        df = load_table().set_index("material")
         hits = [{"score": 0.0, "cosine": 0.0, "boost": 0.0, "material": m, "text": row_to_text(df.loc[m].to_dict()
                  | {"material": m}), "mode": "ranking"} for m in top[:k]]
+        value_rows = list(top)          # the ranking (top 5) is computed by Python over the whole database
     else:
         hits = search(question, k)
-    blocks = [f"[{i}] {h['text']}" for i, h in enumerate(hits, 1)]
+        for m in exact:                 # a material named exactly is always in the context
+            if m not in [h["material"] for h in hits]:
+                hits.append({"score": 0.0, "cosine": 0.0, "boost": 1.0, "material": m, "mode": "exact name",
+                             "text": row_to_text(df.loc[m].to_dict() | {"material": m})})
+        value_rows = list(exact)
+    blocks = []
+    for i, h in enumerate(hits, 1):
+        if ranking or h["material"] in exact:
+            blocks.append(f"[{i}] {h['text']}")
+        else:   # "no exact name, no number": the values of a row whose name is not in the question are not given
+            blocks.append(f"[{i}] Material {h['material']}: a similar name, but NOT the material named in the "
+                          "question; its values are not given.")
+    if not ranking and not exact:
+        close = ", ".join(h["material"] for h in hits)
+        blocks.append(f"[N] The database has no material named {name}. Closest names: {close}." if name else
+                      f"[N] The question does not name a material of the database exactly. Closest names: {close}.")
     if ranking:
         blocks.append(f"[R] {ranking}")
     fact = None if ranking else fact_line(question, hits)
@@ -387,7 +450,12 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         print(f"\n--- Retrieved from database ({hits[0]['mode']} search, top {k}) ---")
         for i, h in enumerate(hits, 1):
             print(f"[{i}] {h['material']:18} " + ("(top of the ranking below)" if h["mode"] == "ranking" else
-                  f"score {h['score']:.3f} (similarity {h['cosine']:.3f} + name match {h['boost']:.2f})"))
+                  f"score {h['score']:.3f} (similarity {h['cosine']:.3f} + name match {h['boost']:.2f})")
+                  + ("" if (ranking or h["material"] in exact) else "   [name not in the question: values withheld]"))
+        if not ranking and not exact:
+            print("[N] " + (f"no material named {name} in the database" if name else
+                            "the question names no material of the database exactly")
+                  + ": no property value is given to the LLM")
         if ranking:
             print("[R] " + ranking.replace("\n", "\n    "))
         if fact:
@@ -412,11 +480,13 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
                 print(f"        - {x}")
         text = ask_llm(prompt + "\nYour previous answer was:\n" + text.strip() + "\n\nThe program found these "
                        "problems in it:\n" + "\n".join(f"- {x}" for x in first)
-                       + "\nAnswer again without these problems: cite for each material the source of ITS OWN row.\n",
+                       + "\nAnswer again without these problems: cite for each material the source of ITS OWN row"
+                       + ("" if value_rows else "; the database has no material with the name asked: say so, name the "
+                          "closest materials and give NO number") + ".\n",
                        backend=backend)
         source, backend_used = "llm-retry", llm.LAST_BACKEND
         if problems(text):
-            text, source = prebuilt_answer(question, hits, ranking, fact), "prebuilt"
+            text, source = prebuilt_answer(question, hits, ranking, fact, exact), "prebuilt"
     return {"answer": text.strip(), "hits": hits, "ranking": ranking, "fact": fact,
             "fact_consistent": _fact_consistent(text, fact) if fact else None,
             "context": context, "suspicious_numbers": check_numbers(text, context), "backend": backend_used,
