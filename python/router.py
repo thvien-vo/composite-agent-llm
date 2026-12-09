@@ -88,6 +88,18 @@ CONFIRM_SCHEMA = {"type": "object", "properties": {"kind": {"type": "string",
                   "required": ["kind"]}
 
 
+def confirm_kind(reply):
+    """The "kind" of the LLM answer. Providers that do not enforce the JSON schema may use another key (gpt-oss through
+    the Hugging Face router, 09/12/2026: {"type": "design"}): then the one allowed value in the answer is used."""
+    import llm
+    obj = llm._extract_json(reply)
+    allowed = CONFIRM_SCHEMA["properties"]["kind"]["enum"]
+    if obj.get("kind") in allowed:
+        return obj["kind"]
+    found = {v for v in obj.values() if isinstance(v, str) and v in allowed}
+    return found.pop() if len(found) == 1 else obj.get("kind")
+
+
 class UnclearRequest(ValueError):
     """The request cannot be classified safely: the message says why and how to write it."""
 
@@ -109,8 +121,8 @@ def classify(text, backend=None, use_llm=True):
         return "question", "a question without loads or stacking sequence"
     if s["weak_design"] and s["loads"] and use_llm:
         import llm
-        ans = llm._extract_json(llm.ask_llm(CONFIRM_PROMPT.format(text=text.strip()), json_schema=CONFIRM_SCHEMA,
-                                            backend=backend)).get("kind")
+        ans = confirm_kind(llm.ask_llm(CONFIRM_PROMPT.format(text=text.strip()), json_schema=CONFIRM_SCHEMA,
+                                       backend=backend))
         if ans == "design":
             return "design", (f"wording '{s['weak_design'][0]}' + loads, design confirmed by the LLM "
                               f"({llm.LAST_BACKEND})")
