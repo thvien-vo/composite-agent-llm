@@ -1,0 +1,240 @@
+"""checks.py - the six checks of the v2 lamina data.
+
+  1. every value has a source, page and table                   (pandera, hard fail)
+  2. the two extractors agree, or the page image settled it      (pandera, hard fail)
+  3. units: fixed per property; SI value re-derived from the raw value with pint     (hard fail)
+  4. soft physical bounds                                         (warnings; engineering judgement, not a source)
+  5. nu21 = nu12*E2/E1 reciprocity; density / CPT / Vf consistency                    (warnings)
+  6. comparison with the 25 base rows (differences reported, base rows never edited)
+
+Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 1 on a hard failure.
+
+  venv_data\\Scripts\\python.exe -I tools\\data_v2\\checks.py
+"""
+import numbers
+import os
+import sys
+
+import pandas as pd
+import pandera.pandas as pa
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schema import LONG_SCHEMA, TARGET_UNIT, convert  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+LONG = os.path.join(ROOT, "data", "materials_v2_long.csv")
+WIDE = os.path.join(ROOT, "data", "materials_v2.csv")
+BASE_CSV = os.path.join(ROOT, "python", "composite_lamina_dataset_v4.csv")
+INPUTS = os.path.join(HERE, "config", "consistency_inputs.csv")
+OUT_DIR = os.path.join(ROOT, "deliverables", "data_v2")
+COL = {"E1": "E1_GPa", "E2": "E2_GPa", "G12": "G12_GPa", "nu12": "nu12", "Xt": "Xt_MPa", "Xc": "Xc_MPa",
+       "Yt": "Yt_MPa", "Yc": "Yc_MPa", "S": "S_MPa", "density": "density_gcm3", "CPT": "CPT_mm", "Vf": "Vf"}
+LAMINA = ["E1", "E2", "G12", "nu12", "Xt", "Xc", "Yt", "Yc", "S"]
+
+# Check 4 bounds: engineering judgement for RT dry UD prepreg laminae (not taken from a source). Outside = warning.
+BOUNDS = {
+    "carbon": {"E1": (90, 350), "E2": (5, 13), "G12": (2.5, 8), "nu12": (0.2, 0.42), "Xt": (900, 4000),
+               "Xc": (700, 2500), "Yt": (20, 120), "Yc": (100, 350), "S": (40, 200), "density": (1.45, 1.70),
+               "CPT": (0.05, 0.40), "Vf": (0.45, 0.70)},
+    "glass": {"E1": (30, 65), "E2": (7, 20), "G12": (2.5, 8), "nu12": (0.2, 0.35), "Xt": (700, 2200),
+              "Xc": (500, 1600), "Yt": (20, 100), "Yc": (80, 250), "S": (40, 150), "density": (1.8, 2.2),
+              "CPT": (0.05, 0.40), "Vf": (0.40, 0.70)},
+}
+TOL_PCT = 3.0  # the +-3 % of the rule of mixtures (prompt)
+
+
+class Report:
+    def __init__(self):
+        self.lines, self.warn, self.hard = [], [], []
+
+    def h(self, t):
+        self.lines += ["", f"## {t}", ""]
+
+    def p(self, t=""):
+        self.lines.append(t)
+
+    def w(self, check, material, prop, msg):
+        self.warn.append(dict(check=check, material_id=material, property=prop, message=msg))
+
+    def fail(self, msg):
+        self.hard.append(msg)
+        self.p(f"**HARD FAIL:** {msg}")
+
+
+def check_1_2_3(long, rep):
+    rep.h("Checks 1-3: source, page, table / extractor agreement / units (pandera, hard)")
+    try:
+        LONG_SCHEMA.validate(long, lazy=True)
+        rep.p(f"- pandera LONG_SCHEMA: pass on {len(long)} values (source, page, table and SHA-256 non-empty; "
+              "unit fixed by property; disagreement settled on the page image; derived values carry a formula).")
+    except pa.errors.SchemaErrors as e:
+        rep.fail(f"pandera LONG_SCHEMA: {len(e.failure_cases)} failure cases")
+        rep.p("```\n" + e.failure_cases.head(30).to_string() + "\n```")
+    agree = long["extractors_agree"].astype(bool)
+    img = long["verified_by_image"].astype(bool)
+    rep.p(f"- extractor agreement: {agree.sum()} values agree (of which {(agree & img).sum()} also in the 10 % "
+          f"image sample); {(~agree).sum()} disagree or one extractor had no reading, all {(~agree & img).sum()} "
+          "settled on the page image.")
+    # units: re-derive every SI value from the raw value
+    bad = []
+    for _, r in long.iterrows():
+        if pd.isna(r["value_raw"]) or r["derived"]:
+            continue
+        v, u = convert(float(r["value_raw"]), r["unit_raw"], r["property"])
+        if u != TARGET_UNIT[r["property"]]:
+            bad.append((r["record_id"], "unit"))
+        elif r["unit_raw"] in ("ksi", "Msi", "in", "lb/in^3"):  # converted values are stored at 4 significant digits
+            if abs(v - r["value"]) > 0.0005 * abs(v) + 1e-12:
+                bad.append((r["record_id"], f"{r['value']} vs pint {v:.6g}"))
+        elif abs(v - r["value"]) > 1e-9 * max(1.0, abs(v)):
+            bad.append((r["record_id"], f"{r['value']} vs {v}"))
+    if bad:
+        rep.fail(f"{len(bad)} values do not re-derive from value_raw/unit_raw: {bad[:5]}")
+    else:
+        rep.p("- units: every stored value re-derives from value_raw/unit_raw with pint (1 ksi = 6.894757 MPa, "
+              "1 Msi = 6.894757 GPa; imperial conversions kept at 4 significant digits).")
+    raw = long.groupby(["property", "unit_raw"]).size().reset_index(name="n")
+    rep.p("- raw units by property: " + "; ".join(f"{a} [{b}] {n}" for a, b, n in raw.itertuples(index=False)))
+
+
+def check_4(wide, rep):
+    rep.h("Check 4: soft physical bounds (engineering judgement, warnings only)")
+    rep.p("Bounds are my engineering judgement for RT dry UD prepreg laminae, not values from a source:")
+    for fc, b in BOUNDS.items():
+        rep.p(f"- {fc}: " + ", ".join(f"{k} {lo}-{hi}" for k, (lo, hi) in b.items()))
+    n = 0
+    for _, r in wide.iterrows():
+        b = BOUNDS.get(r["fiber_class"])
+        if b is None:
+            continue
+        for p, (lo, hi) in b.items():
+            v = r[COL[p]]
+            if pd.notna(v) and not lo <= v <= hi:
+                n += 1
+                rep.w(4, r["material_id"], p, f"{v:g} outside {lo}-{hi} ({r['fiber_class']}; {r['origin']})")
+    rep.p(f"\n{n} values outside the bounds (listed below; base rows are reported, not edited). "
+          "Rows of other fibre classes (boron, aramid) are not bounded.")
+    rep.p("")
+    for x in [w for w in rep.warn if w["check"] == 4]:
+        rep.p(f"- {x['material_id']} {x['property']}: {x['message']}")
+
+
+def check_5(wide, inputs, rep):
+    rep.h("Check 5: reciprocity and density / CPT / Vf consistency (warnings)")
+    rep.p("**5a. nu21 = nu12 * E2 / E1.** No source used here prints a measured nu21 (the MIL-HDBK-17 nu21 rows of "
+          "the transverse tables are empty, and the data sheets give none), so nu21 is computed for each row "
+          "and two physical conditions are checked: 0 < nu21 < nu12, and nu12^2 < E1/E2 (positive definite "
+          "compliance).")
+    k = 0
+    for _, r in wide.iterrows():
+        if pd.isna(r["nu12"]):
+            continue
+        nu21 = r["nu12"] * r["E2_GPa"] / r["E1_GPa"]
+        k += 1
+        if not 0 < nu21 < r["nu12"] or r["nu12"] ** 2 >= r["E1_GPa"] / r["E2_GPa"]:
+            rep.w(5, r["material_id"], "nu21", f"nu21 = {nu21:.4f} fails a reciprocity condition")
+    rep.p(f"Computed for {k} rows with nu12; failures: {sum(1 for w in rep.warn if w['property'] == 'nu21')}.")
+    rep.p("")
+    rep.p("**5b. Density, CPT and Vf.** Inputs (FAW, fibre and resin density) are read from the cited pages of "
+          "`tools/data_v2/config/consistency_inputs.csv`. With FAW in g/m^2 and CPT in mm, FAW/CPT/1000 is the fibre "
+          "mass per volume of composite (= Vf * rho_f, in g/cm^3). Tolerance +-3 % (rule of mixtures, prompt). Data "
+          "sheet values may mix statistics (typical CPT with mean Vf), so a difference is a flag, not an error.")
+    rep.p("")
+    rep.p("| material | test | value | from | diff % | status |")
+    rep.p("|---|---|---|---|---|---|")
+    inp = {(r.material_id, r.quantity): r.value for r in inputs.itertuples()}
+    for _, r in wide.iterrows():
+        mid = r["material_id"]
+        faw, rf, rm = (inp.get((mid, q)) for q in ("faw", "rho_fibre", "rho_resin"))
+        rc, cpt, vf = r["density_gcm3"], r["CPT_mm"], r["Vf"]
+        tests = []
+        if all(pd.notna(x) for x in (faw, cpt, vf, rf)):
+            vcalc = faw / (rf * cpt * 1000)
+            tests.append(("Vf = FAW/(rho_f*CPT)", f"{vcalc:.3f}", f"Vf {vf:.3f}", 100 * (vcalc - vf) / vf))
+        if all(pd.notna(x) for x in (rc, vf, rf, rm)):
+            rcalc = vf * rf + (1 - vf) * rm
+            tests.append(("rho_c = Vf*rho_f + (1-Vf)*rho_m", f"{rcalc:.3f}", f"rho_c {rc:.3f}", 100 * (rcalc - rc) / rc))
+        if all(pd.notna(x) for x in (rc, faw, cpt, vf, rm)) and pd.isna(rf):
+            rmi = (rc - faw / cpt / 1000) / (1 - vf)
+            tests.append(("rho_m implied = (rho_c - FAW/CPT)/(1-Vf)", f"{rmi:.3f}", f"rho_m {rm:.3f} (data sheet)",
+                          100 * (rmi - rm) / rm))
+        if pd.isna(rc) and all(pd.notna(x) for x in (faw, cpt, vf)) and mid.startswith("MH17"):
+            rfi = faw / (cpt * 1000 * vf)
+            lo, hi = (1.70, 1.95) if r["fiber_class"] == "carbon" else (2.40, 2.60)
+            d = 0.0 if lo <= rfi <= hi else 100 * ((rfi - lo) / lo if rfi < lo else (rfi - hi) / hi)
+            tests.append((f"rho_f implied = FAW/(CPT*Vf), nominal set; band {lo}-{hi} (judgement)", f"{rfi:.3f}",
+                          "FAW, CPT and Vf of the normalization; diff = distance to the band", d, d == 0.0))
+        for t in tests:
+            name, val, frm, d = t[:4]
+            ok = t[4] if len(t) > 4 else abs(d) <= TOL_PCT
+            if not ok:
+                rep.w(5, mid, "density/CPT/Vf", f"{name}: {val} vs {frm} ({d:+.1f} %)")
+            rep.p(f"| {mid} | {name} | {val} | {frm} | {d:+.1f} | {'ok' if ok else 'FLAG'} |")
+
+
+def check_6(long, base, rep):
+    rep.h("Check 6: comparison with the base rows (differences reported; base rows unchanged)")
+    rep.p("| base id | base material | v2 material | property | base value | v2 value | diff % | v2 source, page |")
+    rep.p("|---|---|---|---|---|---|---|---|")
+    b = base.set_index("id")
+    cmp = long[long["use"].str.match(r"^(comparison|base):")].copy()
+    cmp["bid"] = cmp["use"].str.split(":").str[1].astype(int)
+    for _, r in cmp.sort_values(["bid", "material_id", "property"]).iterrows():
+        col = COL.get(r["property"])
+        if col not in b.columns:
+            continue
+        bv = b.loc[r["bid"], col]
+        if pd.isna(bv):
+            continue
+        d = 100 * (r["value"] - bv) / bv
+        rep.p(f"| {r['bid']} | {b.loc[r['bid'], 'material']} | {r['material_id']} | {r['property']} | {bv:g} | "
+              f"{r['value']:g} | {d:+.1f} | {r['source_id_revision']} p.{r['page']} |")
+    rep.p("")
+    rep.p("Values of a data sheet (typical, lot averages) or of another data set of the same system are expected to "
+          "differ from the base values by several percent; the base rows are kept as they are.")
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    long = pd.read_csv(LONG, dtype={"page": str}, keep_default_na=False, na_values=[""])
+    wide = pd.read_csv(WIDE)
+    base = pd.read_csv(BASE_CSV)
+    inputs = pd.read_csv(INPUTS)
+    rep = Report()
+    rep.p("# Checks of the v2 lamina data")
+    rep.p(f"\nlong file: {len(long)} values; wide file: {len(wide)} rows "
+          f"({(wide['origin'] == 'new_v2').sum()} new, {(wide['origin'] != 'new_v2').sum()} base).")
+    # wide file: base values must be identical to the v4 file
+    w = wide[wide["origin"] != "new_v2"].set_index("id")
+    bb = base.set_index("id")
+    def same(a, b):
+        if pd.isna(a) and pd.isna(b):
+            return True
+        if isinstance(a, numbers.Number) and isinstance(b, numbers.Number):
+            return float(a) == float(b)
+        return str(a) == str(b)
+    diff = [(i, c) for i in bb.index for c in bb.columns if not same(bb.loc[i, c], w.loc[i, c])]
+    if diff:
+        rep.fail(f"base rows differ from composite_lamina_dataset_v4.csv: {diff[:5]}")
+    else:
+        rep.p("\nBase rows of the wide file are identical to python/composite_lamina_dataset_v4.csv (all "
+              f"{len(bb.columns)} columns).")
+    check_1_2_3(long, rep)
+    check_4(wide, rep)
+    check_5(wide, inputs, rep)
+    check_6(long, base, rep)
+    rep.h("Summary")
+    rep.p(f"- hard failures: {len(rep.hard)}")
+    for c in (4, 5):
+        rep.p(f"- check {c} warnings: {sum(1 for x in rep.warn if x['check'] == c)}")
+    with open(os.path.join(OUT_DIR, "checks_report.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(rep.lines) + "\n")
+    pd.DataFrame(rep.warn, columns=["check", "material_id", "property", "message"]).to_csv(
+        os.path.join(OUT_DIR, "checks_warnings.csv"), index=False, encoding="utf-8")
+    print(f"hard failures {len(rep.hard)}, warnings {len(rep.warn)}")
+    sys.exit(1 if rep.hard else 0)
+
+
+if __name__ == "__main__":
+    main()

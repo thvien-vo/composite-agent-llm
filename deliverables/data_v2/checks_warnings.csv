@@ -1,0 +1,6 @@
+check,material_id,property,message
+4,BASE-21,nu12,0.164 outside 0.2-0.42 (carbon; base_v4 (values unchanged))
+5,TCMA-2510-T700G,density/CPT/Vf,rho_m implied = (rho_c - FAW/CPT)/(1-Vf): 1.163 vs rho_m 1.267 (data sheet) (-8.2 %)
+5,TCMA-2511-T800S,density/CPT/Vf,rho_m implied = (rho_c - FAW/CPT)/(1-Vf): 1.208 vs rho_m 1.267 (data sheet) (-4.6 %)
+5,TCMA-2511-M46J,density/CPT/Vf,rho_m implied = (rho_c - FAW/CPT)/(1-Vf): 1.186 vs rho_m 1.267 (data sheet) (-6.4 %)
+5,MH17-AS4-997,density/CPT/Vf,"rho_f implied = FAW/(CPT*Vf), nominal set; band 1.7-1.95 (judgement): 1.699 vs FAW, CPT and Vf of the normalization; diff = distance to the band (-0.0 %)"
