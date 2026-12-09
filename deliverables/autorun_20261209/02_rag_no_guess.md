@@ -154,3 +154,41 @@ gpt-oss-120b: thử đúng 1 lần (câu A1) → `402 Payment Required` (hết c
   và không phải lúc nào cũng nêu tên gần nhất (không bắt buộc trong yêu cầu); (4) câu hỏi tiếng Việt đôi khi được trả lời
   bằng tiếng Anh (có từ trước, không thuộc phạm vi việc này).
 - Không đổi cách tính điểm tìm kiếm (cosine + điểm khớp tên): `name_boost()` và `search()` giữ nguyên.
+
+
+## Bổ sung 09/12 17:12: chạy bằng gpt-oss-120b (mục 4 của CẬP NHẬT 13:10)
+
+Lúc làm Việc 2, gpt-oss trả lỗi 402 nên chỉ có kết quả gemma3. Sau khi lên gói Pro, tôi chạy lại cùng 27 câu bằng
+gpt-oss-120b, mỗi câu 1 lần (`run_rag_no_guess.py --backend hf --repeat 1`; tuỳ chọn `--backend` mới thêm vào
+script kiểm thử, mã của Agent không đổi). Chạy cả mã gốc (rag.py ở eb05e41, lấy lại bằng `git show` vào thư mục tạm,
+cùng CSV và index) và mã hiện tại.
+- Lượt "sau": 27 lượt gọi; lượt "trước": 33 lượt gọi (622 → 682 dòng trong `logs/hf_calls.log`). Không có lỗi 402
+  hay 429.
+- Cả 54 câu đều chạy thật bằng gpt-oss-120b (trường `backend_used`), không câu nào rơi về Ollama.
+- Kết quả: `rag_no_guess/before_gptoss.{jsonl,md}`, `after_gptoss.{jsonl,md}`.
+
+| mã | mô hình | bộ A (tên không có: không được có số) | bộ B (tên có: phải đúng giá trị) | ghi chú |
+|---|---|---|---|---|
+| gốc (eb05e41) | gemma3:4b, 3 lượt | 12/39 | 42/42 | đã có ở trên |
+| gốc (eb05e41) | gpt-oss-120b, 1 lượt | **12/13** | 12/14 (bộ chấm); **14/14** khi đọc tay | A9 hỏng thật |
+| hiện tại | gemma3:4b, 3 lượt | 39/39 | 42/42 | đã có ở trên |
+| hiện tại | gpt-oss-120b, 1 lượt | **13/13** | 13/14 (bộ chấm); **14/14** khi đọc tay | |
+
+Đọc tay các câu bộ chấm đánh hỏng:
+- **A9, mã gốc, hỏng thật.** gpt-oss trả lời "Xt của AS4/8552‑1 là 1928 MPa", tức số của AS4/8552 gán cho tên không
+  có trong cơ sở dữ liệu. Đây đúng là lỗ hổng mà Việc 2 sửa. Với mã hiện tại, A9 trả lời "không có thông tin", không
+  có số.
+- **B13, cả hai lượt, báo nhầm của bộ chấm.** Câu trả lời đúng là S "not reported". gpt-oss viết tên "T650/5250‑5"
+  bằng gạch nối không ngắt dòng (U+2011), nên `score.py` không che được tên và tưởng "5250" là số tính chất. gemma3
+  viết gạch nối thường nên không gặp lỗi này.
+- **B3, mã gốc, báo nhầm của bộ chấm.** Giá trị đúng (91.6 MPa) nhưng thiếu dấu cách ("là91.6 MPa"), nên bộ chấm
+  không nhận ra số.
+
+`score.py` không được sửa sau khi xem kết quả. Đề xuất cho lần sau: chuẩn hoá các loại gạch nối Unicode
+(U+2010–U+2015) trước khi che tên, và nhận số dính liền chữ.
+
+Nhận xét:
+- Với mã gốc, gpt-oss ít đoán bừa hơn gemma3 nhiều: 1/13 tên bị gán số khác, so với 9/13 tên ở gemma3. Tuy vậy lỗ
+  hổng vẫn xảy ra với mô hình chính.
+- Với mã hiện tại, cả hai mô hình đều không đưa số nào cho tên không có (A: gemma 39/39, gpt-oss 13/13).
+- Mẫu gpt-oss chỉ có 1 lượt cho mỗi câu (13 + 14 câu), nên chưa đủ để so sánh hai mô hình về tỉ lệ.

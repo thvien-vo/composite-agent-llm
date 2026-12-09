@@ -376,3 +376,12 @@ c10fe87cef6567dc0442aa6c823edf17a3de07d3c7787394234bee0c4b695dac *pilot_cases_ex
 - venv_fig: thêm markdown-it-py 4.3.0 + mdurl 0.1.2 (markdown 3.11.4 cài rồi gỡ).
 - Phát hiện và sửa một câu sai trong 05 (14/26 giá trị không bằng số in sau làm tròn 0,01; vẫn ≤ 0,00015 %).
 - Cần anh quyết định: LICENSE (chưa có), tên tác giả (đã bỏ khỏi README), mã CS-DSG3 không giấy phép. Chi tiết: 09_readme.md 9c.
+
+## 17:17 — Bổ sung gpt-oss-120b cho Việc 2 và 3 (mục 4 của CẬP NHẬT)
+- rag_no_guess (27 câu, 1 lần): mã gốc A 12/13 (A9 gán số của AS4/8552 cho AS4/8552-1), B 14/14 khi đọc tay (bộ chấm
+  12/14: gạch nối U+2011, số dính chữ); mã hiện tại A 13/13, B 14/14 khi đọc tay (bộ chấm 13/14). 60 lượt gọi.
+  Script kiểm thử có thêm `--backend` (mặc định ollama, mã Agent không đổi).
+- Benchmark LLM của mốc: old28 27/28 (T5 "150 µm" bị từ chối: HF không ép schema, đường số trần không nhận µm),
+  new 16/16, RAG dev 12/12, holdout 6/6. 64 lượt gọi. Không có 402/429. logs/hf_calls.log: 622 → 746.
+- Báo cáo: phần bổ sung ở cuối 02_rag_no_guess.md và 03_guardrail.md. Kết quả: rag_no_guess/*_gptoss.*, gptoss_supplement/.
+- Việc 10a phần 1 (kiểm thử không LLM + 2 demo) đang chạy nền → final/.

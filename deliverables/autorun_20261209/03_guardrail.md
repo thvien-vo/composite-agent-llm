@@ -144,3 +144,34 @@ lần thử 1 lần/việc lớn đã làm ở Việc 2 (402 Payment Required).
 Giới hạn của "kiểm tra mọi con số" (A4): guardrail kiểm tra GIÁ TRỊ, TÊN ĐẠI LƯỢNG và CÁC PHÉP SO SÁNH/KẾT LUẬN có
 trong danh sách; nó không hiểu mọi câu chữ. Câu định tính không có số ("significantly higher", "a low margin") và các
 cách so sánh ngoài danh sách (mục trên) không được kiểm tra đầy đủ.
+
+
+## Bổ sung 09/12 17:14: benchmark LLM của mốc kiểm thử, chạy bằng gpt-oss-120b (mục 4 của CẬP NHẬT 13:10)
+
+Kiểm thử riêng của Việc 3 là kiểm thử Python, dùng LLM giả hoặc văn bản đã lưu, nên không có phần gpt-oss. Các
+benchmark LLM trong mốc kiểm thử trước đây chỉ chạy bằng gemma3. Nay tôi chạy chúng bằng gpt-oss-120b trên mã hiện
+tại, mỗi câu 1 lần (`--versions current --backends hf`).
+- Benchmark thiết kế đã chạy bằng gpt-oss ở Việc 4: 21/22, rồi DS20 đúng sau khi sửa router.
+- 64 lượt gọi (682 → 746 dòng trong `logs/hf_calls.log`), không có lỗi 402 hay 429.
+- Tệp kết quả: `gptoss_supplement/`.
+
+| benchmark | gemma3:4b (mốc, sau Việc 3) | gpt-oss-120b (1 lượt) |
+|---|---|---|
+| benchmark_llm old28 (đọc đề Analysis, có Python kiểm tra) | 28/28 | **27/28** |
+| benchmark_llm new | 16/16 | **16/16** |
+| benchmark_rag dev | 12/12 | **12/12** |
+| benchmark_rag holdout | 6/6 | **6/6** |
+
+**Câu hỏng duy nhất: T5** ("… mỗi lớp dày 150 µm …"). Agent từ chối rõ ràng: "no ply thickness or total thickness
+found in the text". Đây là từ chối, không phải đáp số sai âm thầm.
+- Nguyên nhân: router HF không ép JSON schema (đã ghi ở Việc 4, 13:40), nên gpt-oss trả `"ply_thickness": 150`, tức
+  số trần không có đơn vị.
+- `quantity_objects` tìm đơn vị viết ngay sau số đó trong đề nhưng không nhận "µm", nên bỏ giá trị, và đề bị coi là
+  thiếu độ dày.
+- gemma3 qua Ollama có ép schema ({value, unit}) nên không gặp lỗi này.
+- Đề xuất: ép schema ở đường HF (đề xuất 5 trong Việc 7), hoặc thêm µm/μm/um vào bảng đơn vị của đường số trần.
+  Chưa sửa trong đợt này.
+
+Cột "LLM alone" của gpt-oss là 0/28 và 0/16. Nghĩa là câu trả lời đầu của gpt-oss không bao giờ đúng dạng schema
+(số trần thay vì {value, unit}), do cùng nguyên nhân trên. Mọi kết quả đúng đều nhờ bước Python chuyển dạng và đối
+chiếu với văn bản. Không nên dùng con số này để so độ chính xác của hai mô hình.
