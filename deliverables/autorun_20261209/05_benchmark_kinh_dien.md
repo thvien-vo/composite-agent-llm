@@ -4,8 +4,14 @@
 cố định) được tái tạo bằng bộ tối ưu của dự án, với ĐÚNG mô hình của nguồn: công thức kín, bỏ qua D16 và D26,
 m, n ≤ 5. Dữ liệu tham chiếu lấy từ luận án Le Riche (1994), đã đọc lại hôm nay từ PDF (ảnh trang).
 - Bài báo AIAA 1993 không đọc được. Chương 3 của luận án có cùng tên bài, nhưng luận án không nói rõ là tái bản bài đó.
-- 26 giá trị in trong bảng / hình đều tái tạo được trong 0,032 %. Mọi giá trị trừ một đều trong 0,00015 %, tức
-  bằng nhau sau khi làm tròn tới 0,01 của bảng.
+- 26 giá trị in trong bảng / hình đều tái tạo được trong 0,032 %. Mọi giá trị trừ một đều trong 0,00015 %.
+- **Sửa lúc 17:05 (Việc 9):** câu cũ ghi thêm "tức bằng nhau sau khi làm tròn tới 0,01 của bảng". Câu đó SAI.
+  - Kiểm lại trên `benchmarks.json`: 14/26 giá trị KHÔNG bằng số in sau khi làm tròn tới 0,01.
+  - 14 = λ_cs lệch 0,032 % nói dưới đây + 13 giá trị khác. Ở 13 giá trị này, giá trị dự án cao hơn số in từ 0,0065
+    đến 0,0204, tức tối đa 2 đơn vị của chữ số cuối (ví dụ 9998,1988 so với 9998,19; 14168,1318 so với 14168,12).
+  - Có thể nguồn cắt bớt chữ số thay vì làm tròn, hoặc khác một chi tiết nhỏ của mô hình. Không đủ thông tin để kết
+    luận.
+  - Mọi chênh lệch vẫn ≤ 0,00015 %, trong dung sai benchmark 1 %. Riêng λ_cs của LH-B Bảng 3.1 dòng 1 lệch 0,032 %.
 - Tối ưu chính xác (vét cạn toàn bộ không gian):
   - 3/4 bài bằng giá trị công bố.
   - Bài thứ tư (Ny/Nx = 0,25): dự án tìm được thiết kế TỐT HƠN thiết kế GA công bố, +0,031 %, chuỗi khác.
