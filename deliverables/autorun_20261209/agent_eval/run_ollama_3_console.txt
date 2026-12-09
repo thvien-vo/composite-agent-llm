@@ -1,0 +1,110 @@
+A01 analysis  expected analysis  got analysis    10.2 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:38:37 free RAM 3.4 GB < 4.0 GB: unloading gemma3:4b
+16:38:44 free RAM 7.4 GB -> continue
+A02 analysis  expected analysis  got analysis    11.8 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A03 analysis  expected analysis  got analysis     7.5 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A04 analysis  expected analysis  got analysis     7.3 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A05 analysis  expected analysis  got analysis    11.1 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+A06 analysis  expected analysis  got analysis     6.8 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:39:29 free RAM 3.6 GB < 4.0 GB: unloading gemma3:4b
+16:39:36 free RAM 7.5 GB -> continue
+A07 analysis  expected analysis  got analysis    12.1 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A08 analysis  expected analysis  got analysis     8.2 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A09 analysis  expected analysis  got analysis     7.8 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A10 analysis  expected analysis  got analysis     8.0 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A11 analysis  expected analysis  got analysis     8.6 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:40:21 free RAM 3.5 GB < 4.0 GB: unloading gemma3:4b
+16:40:28 free RAM 7.4 GB -> continue
+A12 analysis  expected analysis  got analysis    16.1 s explanation=llm-retry calls=3 backends=['Ollama (gemma3:4b)']
+A13 analysis  expected analysis  got analysis    11.3 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+A14 analysis  expected analysis  got analysis     8.5 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+A15 analysis  expected analysis  got analysis     8.6 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:41:12 free RAM 3.9 GB < 4.0 GB: unloading gemma3:4b
+16:41:19 free RAM 7.2 GB -> continue
+A16 analysis  expected analysis  got analysis    11.2 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+Q01 question  expected question  got question     3.1 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q02 question  expected question  got question     1.5 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q03 question  expected question  got question     1.7 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q04 question  expected question  got question     1.7 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q05 question  expected question  got question     1.4 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q06 question  expected question  got question     2.1 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q07 question  expected question  got question     2.4 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+16:41:44 free RAM 3.9 GB < 4.0 GB: unloading gemma3:4b
+16:41:51 free RAM 6.7 GB -> continue
+Q08 question  expected question  got question     9.3 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q09 question  expected question  got question     2.3 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q10 question  expected question  got question     2.4 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q11 question  expected question  got question     0.6 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q12 question  expected question  got question     1.0 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q13 question  expected question  got question     3.5 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q14 question  expected question  got question     1.5 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q15 question  expected question  got question     1.1 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+Q16 question  expected question  got question     1.7 s explanation=llm calls=1 backends=['Ollama (gemma3:4b)']
+D01 design    expected design    got design       7.1 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:42:22 free RAM 4.0 GB < 4.0 GB: unloading gemma3:4b
+16:42:29 free RAM 6.7 GB -> continue
+D02 design    expected design    got design      24.9 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D03 design    expected design    got design       5.9 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D04 design    expected design    got design       7.0 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D05 design    expected design    got design      14.5 s explanation=llm-retry calls=3 backends=['Ollama (gemma3:4b)']
+D06 design    expected design    got design       6.8 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D07 design    expected design    got design      11.0 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+16:43:39 free RAM 4.0 GB < 4.0 GB: unloading gemma3:4b
+16:43:46 free RAM 7.6 GB -> continue
+D08 design    expected design    got design      11.8 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D09 design    expected design    got design      11.3 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D10 design    expected design    got design      16.9 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D11 design    expected design    got design       7.5 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D12 design    expected design    got design      13.1 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+D13 design    expected design    got design       9.1 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:44:56 free RAM 3.7 GB < 4.0 GB: unloading gemma3:4b
+16:45:03 free RAM 7.4 GB -> continue
+D14 design    expected design    got design      12.3 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+D15 design    expected design    got design      15.1 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+D16 design    expected design    got design      11.9 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+F01 plate     expected plate     got plate       14.8 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+F02 plate     expected plate     got plate       14.7 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+F03 plate     expected plate     got plate       14.9 s explanation=llm-retry calls=3 backends=['Ollama (gemma3:4b)']
+F04 plate     expected plate     got plate        9.2 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:46:36 free RAM 3.8 GB < 4.0 GB: unloading gemma3:4b
+16:46:43 free RAM 7.3 GB -> continue
+F05 plate     expected plate     got plate       16.7 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+F06 plate     expected plate     got plate        9.7 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+F07 plate     expected plate     got plate       14.4 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+F08 plate     expected plate     got plate       13.8 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+F09 plate     expected plate     got plate       16.5 s explanation=prebuilt calls=3 backends=['Ollama (gemma3:4b)']
+F10 plate     expected plate     got plate       14.7 s explanation=llm-retry calls=3 backends=['Ollama (gemma3:4b)']
+E01 unclear   expected refuse    got refused      0.0 s explanation=None calls=0 backends=[]
+E02 unclear   expected refuse    got refused      0.0 s explanation=None calls=0 backends=[]
+E03 unclear   expected refuse    got refused      0.0 s explanation=None calls=0 backends=[]
+E04 unclear   expected refuse    got refused      0.0 s explanation=None calls=0 backends=[]
+E05 unclear   expected refuse    got refused      4.1 s explanation=None calls=1 backends=['Ollama (gemma3:4b)']
+E06 unclear   expected refuse    got refused      3.9 s explanation=None calls=1 backends=['Ollama (gemma3:4b)']
+E07 unclear   expected refuse    got refused      4.0 s explanation=None calls=1 backends=['Ollama (gemma3:4b)']
+E08 unclear   expected refuse    got refused      3.9 s explanation=None calls=1 backends=['Ollama (gemma3:4b)']
+E09 unclear   expected refuse    got refused      0.0 s explanation=None calls=0 backends=[]
+E10 unclear   expected refuse    got refused      4.0 s explanation=None calls=1 backends=['Ollama (gemma3:4b)']
+E11 unclear   expected refuse    got refused      4.1 s explanation=None calls=1 backends=['Ollama (gemma3:4b)']
+E12 unclear   expected refuse    got refused      4.6 s explanation=None calls=2 backends=['Ollama (gemma3:4b)']
+16:48:38 free RAM 3.7 GB < 4.0 GB: unloading gemma3:4b
+16:48:45 free RAM 7.5 GB -> continue
+E13 unclear   expected design    got design      11.8 s explanation=llm calls=3 backends=['Ollama (gemma3:4b)']
+E14 unclear   expected design    got design       7.4 s explanation=llm calls=3 backends=['Ollama (gemma3:4b)']
+E15 unclear   expected design    got design      13.6 s explanation=llm calls=3 backends=['Ollama (gemma3:4b)']
+H01 hard      expected analysis  got refused      8.0 s explanation=None calls=2 backends=['Ollama (gemma3:4b)']
+H02 hard      expected analysis  got analysis     7.2 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+H03 hard      expected plate     got plate       14.3 s explanation=llm-retry calls=3 backends=['Ollama (gemma3:4b)']
+H04 hard      expected design    got design       7.3 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:49:54 free RAM 3.5 GB < 4.0 GB: unloading gemma3:4b
+16:50:02 free RAM 7.5 GB -> continue
+H05 hard      expected design    got design      11.3 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+H06 hard      expected refuse    got refused      4.7 s explanation=None calls=2 backends=['Ollama (gemma3:4b)']
+H07 hard      expected refuse    got analysis     5.8 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+H08 hard      expected analysis  got analysis     6.5 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+H09 hard      expected analysis  got analysis     7.3 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+H10 hard      expected analysis  got analysis     7.5 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+16:50:45 free RAM 3.6 GB < 4.0 GB: unloading gemma3:4b
+16:50:52 free RAM 7.5 GB -> continue
+H11 hard      expected analysis  got analysis    11.7 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+H12 hard      expected design    got refused      6.4 s explanation=None calls=2 backends=['Ollama (gemma3:4b)']
+saved deliverables/autorun_20261209/agent_eval\run_ollama_3.json; 85 requests; 156 LLM calls
