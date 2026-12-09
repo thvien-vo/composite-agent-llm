@@ -149,7 +149,7 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
 - Kiểm thử thêm: test_checks có 2 chế độ mới (độ dài là chuỗi / số trần: 0 sai âm thầm), test_design_checks
   `json_retry` (LLM giả) — ALL PASS. Lưu 2 lượt gpt-oss hỏng: `max_stiffness/e2e/e2e_hf_attempt1_*`, `attempt2_*`.
 
-## 14:20 — Việc 4: lượt gpt-oss thứ 3 10/10; hồi quy đầy đủ; thêm 2 sửa nhỏ
+## 14:05 — Việc 4: lượt gpt-oss thứ 3 10/10; hồi quy đầy đủ; thêm 2 sửa nhỏ
 - e2e gpt-oss (cerebras qua router, sau khi sửa): 10/10. e2e gemma3 chạy lại: 10/10.
 - Hồi quy `after_task4/` (gemma3): mọi bước bằng mốc; design 22/22 (DS15 đổi chủ ý, DS22 mới); max_stiffness_e2e 10/10.
 - bench_design với gpt-oss (1 lần/câu): 21/22 — DS20 hỏng do router: gpt-oss trả `{"type": "design"}` thay vì
@@ -158,13 +158,13 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
 - Câu trạng thái max_stiffness: thêm thông tin quy tắc top-k 16×16 (C5 N=40: chưa đạt trong 30 s, trước đây không
   nói). Đang chạy lại e2e cả hai mô hình cho bản cuối.
 
-## 14:15 — Việc 4 XONG; bắt đầu Việc 5 (benchmark kinh điển, tới 18:15)
+## 14:13 — Việc 4 XONG; bắt đầu Việc 5 (benchmark kinh điển, tới 18:15)
 - Commit Việc 4: b303081 (mã), 1cb7034 (router confirm_kind + câu trạng thái top-k), 3302e13 (báo cáo
   04_max_stiffness.md), afb9f33 (đầu ra). git status sạch, .joblib không đổi; không còn MATLAB/tiến trình nặng.
 - Kết quả: e2e 10/10 (gpt-oss-120b) và 10/10 (gemma3:4b); design benchmark gpt-oss 21/22 → DS20 sửa ở router → đúng.
   4c: GA+LS không cải thiện được, giữ nguyên. Phát biểu bài toán: ĐANG CHỜ THẦY DUYỆT.
 
-## 15:35 — Việc 5 (benchmark kinh điển): XONG
+## 14:43 — Việc 5 (benchmark kinh điển): XONG
 - Nguồn: luận án Le Riche 1994 (vtechworks, truy cập mở) tải lại và đọc ảnh trang. Mọi chuỗi trong mã trùng với ảnh
   trang. Bài AIAA 1993 và Nagendra 1992: CHƯA CÓ NGUỒN (chỉ dùng qua luận án). Composites Eng. 1995: emse.fr từ chối
   kết nối, nên số lấy từ Chương 4 của luận án (cùng tên). Haftka & Walsh (NASA TM): chỉ có đồ thị. Sách Haftka &
@@ -178,3 +178,99 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
   - D16/D26 làm λ_b giảm 0,006–0,094 %; tối ưu không đổi trong dải 1 % (xếp hạng lại, không phải chứng minh).
 - Hồi quy không LLM `after_task5/`: bằng mốc; bước mới benchmarks_classic 60/60.
 - Quyết định tự chọn: GA chỉ báo cáo, không tính đạt/hỏng; không chạy lại benchmark LLM vì mã Agent không đổi.
+
+## 14:45 — Việc 6 bắt đầu (đã đọc lại PROMPT.md: quy tắc + Việc 6 + CẬP NHẬT; giới hạn 8 giờ → tới 22:45)
+- Ghi chú giờ: ba tiêu đề trước (14:05, 14:13, 14:43) đã được sửa lại theo giờ commit. Bản trước ghi 14:20, 14:15 và
+  15:35, là giờ ước lượng sai; đồng hồ máy là chuẩn.
+- 6a, chọn đường: DÙNG LẠI mã CS-DSG3 của Project A (`PinchedCylinderAgent/matlab/run_pinched_cylinder.m`, bản tái cấu
+  trúc của gói gốc "Pinched cylinder CSDSG3", Phung Van Phuc, FOSAT 2011). Mã tìm được và chạy được nên không tự viết
+  phần tử mới.
+  - Đã chép nguyên văn 6 tệp vào `matlab/fsdt/csdsg3_source/`; 5 tệp trợ giúp giống hệt bản gốc (đã so cmp), SHA-256
+    ghi trong README. Không chép tệp main gốc vì đầu tệp có email cá nhân.
+  - Gói gốc KHÔNG có giấy phép: cần xin phép tác giả trước khi công khai kho (nhánh này không push).
+- Chuyển thể `matlab/fsdt/csdsg3_laminate_plate.m`:
+  - giữ nguyên các ma trận B làm trơn (dòng 64–103 của bản gốc);
+  - thay vật liệu đẳng hướng bằng A, B, D, As của laminate; thêm ghép màng–uốn;
+  - bỏ biến đổi vỏ và bậc tự do xoay khoan; lắp ráp ma trận thưa; SS-1; tải đều hoặc hình sin.
+- `python/fsdt.py`: laminate (dùng `optimization/clt.py`), Navier FSDT viết riêng, CLT tấm, gọi FEM qua MATLAB Engine,
+  ứng suất từng lớp.
+- Nguồn đối chiếu đọc được: Natarajan, Nguyen-Xuan, Ferreira, Carrera, arXiv:1312.4032v1 (2013), Bảng 2, dòng "FSDT
+  [29]" = Reddy & Chao (1981), Nucl. Eng. Des. 64:153–167. Bài gốc Reddy & Chao và sách Reddy: CHƯA CÓ NGUỒN.
+- Lần chạy kiểm tra đầu: 25/27.
+  - Hỏng 1: σyy tại z = h/4 (mặt tiếp giáp) chọn lớp theo sai số dấu phẩy động. Bài báo dùng lớp 90° phía trong.
+  - Hỏng 2: QI, lưới 32→64 còn đổi 0,561 % (> 0,5 %), dù hội tụ bậc 2. Sửa bằng cách thêm lưới 128, không nới tiêu
+    chí.
+  - Thêm: τxz ở tấm mỏng lệch +52 % vì khôi phục ứng suất chưa nhân hệ số ổn định DSG3 h²/(h²+α·he²) như trong ma
+    trận độ cứng. Đang sửa.
+
+## 15:07 — Việc 6: mã và kiểm chứng xong phần không LLM; tạm chờ vì RAM trống 3,7 GB (< 4 GB)
+- `tests/fsdt/run_validation.py`: 60/60.
+  - Navier khớp bảng FSDT công bố 8/8 giá trị (≤ 0,061 %).
+  - FEM lưới 64 so với Navier, ở a/h = 4, 10, 20, 100 với tải sin và tải đều: w, σxx, σyy, τxz đều ≤ 0,5 %.
+  - Không khoá cắt tới a/h = 10000. Tấm không cắt ngang lệch ≤ 0,18 % so với CLT. QI hội tụ, lưới 64→128 đổi
+    0,141 %.
+- Sửa trong lúc làm:
+  - Khôi phục ứng suất: τ dùng hệ số ổn định DSG3 và khôi phục kiểu SPR (nút biên trung bình cũ lệch tới 2,7 %).
+  - Tham chiếu Navier tải đều dùng 3199 số hạng.
+  - Tấm "không cắt ngang" phải coi là tấm mỏng (As·s và h/√s). Nếu chỉ nhân As thì phần tử bị khoá cắt: −0,92 %.
+- Agent:
+  - `python/plate.py`: chế độ FSDT gồm phiếu LLM, Python kiểm tra theo văn bản, MATLAB, guardrail giải thích.
+  - router có nhánh "plate".
+  - `llm.build_problem(plate=True)` và `check_meaning(unit_kinds=...)` là tham số tuỳ chọn; mặc định giữ hành vi cũ.
+  - run_demo phần 5 có lựa chọn 4.
+- Router: 1440 câu trong các bộ kiểm thử, router cũ và mới phân loại giống hệt (0 khác). `tests/fsdt/test_plate_mode.py`:
+  35/35.
+- RAM trống 3,7 GB. Các tiến trình lớn là của người dùng (trình duyệt, eda-agent), không phải của đợt này, nên không
+  đụng tới. Chờ RAM ≥ 4 GB rồi mới chạy e2e (MATLAB + LLM).
+
+## 15:38 — Việc 6: e2e xong cả hai mô hình; đang chạy hồi quy đầy đủ (có LLM)
+- RAM lên 6,6 GB lúc 15:20 nên chạy tiếp.
+- e2e (`tests/fsdt/run_e2e.py`, 8 câu: 5 tấm, 2 phải từ chối, 1 Analysis cũ), lượt cuối trên mã cuối:
+  - gpt-oss-120b: **8/8**. Lời giải thích: 3 LLM, 1 LLM sau 1 lần sửa, 1 bản dựng sẵn.
+  - gemma3:4b: **8/8**. Lời giải thích: 1 LLM sau 1 lần sửa, 4 bản dựng sẵn.
+- Lịch sử gpt-oss qua 4 lượt trước: 3/8 (phiếu dạng chuỗi), 5/8 (lỗi bộ chạy thử numpy.bool_, guardrail báo nhầm),
+  8/8, 8/8.
+- Đọc tay, thấy lời giải thích đã qua guardrail mà vẫn sai quan hệ giữa các số (gemma: "20.1% …, or 0.07224 mm"),
+  nên thêm `relation_issues`.
+- Phát hiện lỗi ở chính dữ liệu tôi đưa cho LLM: w/w_CLT − 1 bị gắn nhãn "share", thực ra là phần tăng. Đã sửa, đưa cả
+  tỉ phần (w − w_CLT)/w vào dữ liệu, kèm luật kiểm tra.
+- Mọi lượt đều lưu trong `fsdt/*_attempt*`.
+- HF: 65 lần gọi trong Việc 6 (64 cho e2e, 1 lần gọi thử), không có 402/429. logs/hf_calls.log: 381 → 446.
+- `tests/fsdt/test_plate_mode.py`: 47/47.
+
+## 15:50 — RAM thấp trong lượt hồi quy sau Việc 6
+- RAM trống còn 1,2–2,8 GB / 15,7 GB.
+- Nguyên nhân: llama-server của Ollama (gemma3:4b, num_ctx 8192) giữ 8 GB working set và 13 GB bộ nhớ riêng, con số
+  này tăng dần qua các benchmark LLM (6 GB lúc 15:41).
+- `run_checks.py` tự chờ khi RAM < 1,5 GB.
+- Tôi không mở thêm tiến trình nặng nào. Chờ lượt hồi quy xong và Ollama giải phóng mô hình (giữ 5 phút) rồi mới chạy
+  tiếp.
+- Bước `fsdt_validation --quick` hỏng 21/37. Đây là lỗi của chế độ nhanh: lưới chỉ tới 32 mà vẫn áp tiêu chí 0,5 %
+  vốn dành cho lưới 64. Đã sửa cho chế độ nhanh dùng lưới 16, 32, 64; sẽ chạy lại khi RAM đủ.
+- Đang soạn Việc 7 (tests/agent_eval/), chưa chạy gì.
+- 15:52: giải phóng gemma3:4b khỏi Ollama (`keep_alive: 0`), RAM trống từ 1,2 GB lên 9,7 GB.
+  - Yêu cầu kế tiếp tự nạp lại mô hình (temperature 0, seed 42 nên kết quả không đổi).
+  - Bộ chạy Việc 7 có chốt RAM: trước mỗi câu, nếu RAM trống < 4 GB thì giải phóng mô hình, chờ, và ghi lại trong
+    meta.ram_log.
+
+## 15:55 — Lượt hồi quy sau Việc 6 bị dừng vì máy thiếu bộ nhớ
+- Bị dừng ở bước `bench_design`, khi gemma3:4b đã được nạp lại và llama-server lại lên 9,6 GB bộ nhớ riêng.
+- 18 bước đã xong và khớp mốc: test_checks, test_explain_checks, test_design_checks, test_ml, demo_reference,
+  pytest_optimization 154 passed, demo_analysis (FI 0,3405, ABD11 7,637e7), demo_design (24 lớp, proven, MATLAB PASS),
+  guardrail_compare, guardrail_wiring, rag_guarantee, benchmarks_classic 60/60, fsdt_plate_mode 47/47, bench_llm_old28
+  28/28, bench_llm_new 16/16, bench_rag_dev 12/12, bench_rag_holdout 6/6.
+- fsdt_validation --quick hỏng 21/37 vì lỗi của chế độ nhanh (đã sửa, xem 15:50).
+- Còn lại chưa chạy: bench_design, rag_no_guess, max_stiffness_e2e, fsdt_e2e.
+- Không có tiến trình mồ côi; các python còn lại là eda-agent của người dùng, không đụng tới.
+- Quyết định, theo quy tắc của PROMPT ("RAM trống < 4 GB thì dừng an toàn, ghi nhật ký, chờ rồi chạy tiếp"):
+  - không chạy lại cả lệnh nền;
+  - giải phóng mô hình, chờ RAM ≥ 4 GB;
+  - chạy từng bước còn lại ở tiền cảnh (`--only`), giải phóng gemma3 giữa các bước và kiểm tra RAM trước mỗi bước.
+
+## 16:12 — Việc 6 XONG (14:45–16:12, trong giới hạn 8 giờ)
+- Kiểm chứng FSDT: 60/60 (chạy đủ) và 37/37 (chế độ nhanh trong hồi quy).
+- Chế độ tấm: 47/47. e2e: gpt-oss-120b 8/8, gemma3:4b 8/8.
+- Hồi quy đầy đủ, chạy thành 2 phần vì bị dừng do thiếu bộ nhớ: không hỏng gì mới; mọi bước cũ cho số giống sau Việc 5.
+- Commit mã: 7472e8e.
+- Báo cáo `06_fsdt_fem.md`. Vấn đề giấy phép của mã CS-DSG3 chép từ Project A cần người dùng quyết định trước khi
+  công khai repo.
