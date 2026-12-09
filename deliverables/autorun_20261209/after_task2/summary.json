@@ -1,0 +1,41 @@
+{
+ "when": "2026-12-09 12:25",
+ "steps": {
+  "test_explain_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 4.0,
+   "kind": "unit"
+  },
+  "guardrail_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 0.1,
+   "kind": "unit"
+  },
+  "bench_rag_dev": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "12/12"
+   ],
+   "saved": "rag_benchmark_dev_20261209_1225",
+   "seconds": 27.8,
+   "kind": "llm"
+  },
+  "bench_rag_holdout": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "6/6"
+   ],
+   "saved": "rag_benchmark_holdout_20261209_1225",
+   "seconds": 14.4,
+   "kind": "llm"
+  }
+ }
+}
