@@ -1,0 +1,51 @@
+ok   logs\demo_20261027_185413.log:43: max failure index = 0.002381   (Max Stress; >= 1 means failure)
+ok   logs\demo_20261027_185413.log:54: Since the index is far below 1, the laminate is safe, and the calculated safety factor 1/FI is 420.0.
+ok   logs\demo_20261027_185413.log:75: max failure index = 1.096   (Max Stress; >= 1 means failure)
+ok   logs\demo_20261027_185413.log:86: Because the failure index exceeds 1, the laminate is not safe for the applied loading.
+ok   logs\demo_20261027_185413.log:133: [1] T1100G/3960        (top of the ranking below)
+ok   logs\demo_20261027_185413.log:134: [2] T1100GC/TC380      (top of the ranking below)
+ok   logs\demo_20261027_185413.log:135: [3] IM7G/EP2202        (top of the ranking below)
+ok   logs\demo_20261027_185449.log:89: Ply number 4, at an angle of -45.0 degrees, is the critical ply due to its failure index exceeding 1.0.
+ok   logs\demo_20261027_185449.log:89: The program calculated a nominal ABD11 N/m load of 28660000.0 N/m, which is significantly higher than the laminate’s capacity.
+ok   logs\demo_20261027_190719.log:49: max failure index = 0.0743   (Max Stress; >= 1 means failure)
+ok   logs\demo_20261027_190719.log:60: Because the failure index is well below 1, the laminate is considered safe.
+ok   logs\demo_20261027_215835.log:107: max failure index = 0.03969   (Max Stress; >= 1 means failure)
+ok   logs\demo_20261027_215949.log:121: Because the failure index is well below 1, the laminate is safe.
+ok   logs\demo_20261028_121100.log:55: Because the index is well below 1, the laminate is considered safe.
+ok   logs\demo_20261028_121100.log:88: This stress is compared with the transverse tensile strength Yt of 45.17 MPa, giving a ratio (49.49/45.17) of 1.096, which drives the failure index above the allowable limit.
+ok   logs\demo_20261028_152532.log:58: This high safety factor suggests the laminate is currently safe, as the failure index is significantly less than 1.
+ok   logs\demo_20261028_152532.log:95: The laminate is not safe: the critical ply fails (index >= 1); the safety factor 1/FI is 0.9127 < 1.
+ok   logs\demo_20261028_152532.log:130: The laminate is safe (index < 1); the safety factor 1/FI is 25.19, so all loads could be multiplied by 25.19 before the first ply fails.
+ok   logs\demo_20261028_154641.log:58: The Classical Laminate Theory calculation for this 8-ply CFRP laminate, subjected to the given loads, indicates a maximum failure index of 0.002381, which signifies that the laminate is currently SAFE as this value is less than 1.
+ok   logs\demo_20261028_154641.log:93: The Classical Laminate Theory calculation indicates that the laminate is not safe, as the maximum failure index is 1.096, exceeding the critical value of 1.
+ok   logs\demo_20261028_154641.log:127: The laminate is therefore considered SAFE as the max_failure_index is less than 1.
+ok   logs\demo_20261028_154903.log:55: The CLT analysis gives a maximum failure index of 0.002381, which is far below the failure limit of 1, so the laminate is safe.
+ok   logs\demo_20261028_154903.log:85: - the laminate is NOT SAFE (max failure index >= 1), but the text says 'be safe'
+ok   logs\demo_20261028_154903.log:91: The safety_factor is 0.9127, which is less than 1, meaning the current loads already exceed the safe limit.
+ok   logs\demo_20261028_154903.log:124: Since max_failure_index < 1 the laminate is safe under the applied loads.
+ok   logs\demo_20261028_155648.log:58: Based on the Classical Laminate Theory calculation, the maximum failure index is 0.002381, indicating that the laminate is currently SAFE as this value is less than 1.
+ok   logs\demo_20261028_155648.log:93: Consequently, the safety factor is 0.9127, which is less than 1, confirming that the laminate is already failing.
+ok   logs\demo_20261028_155648.log:127: Because the maximum failure index is less than 1, the laminate is considered safe under these applied loads.
+ok   logs\demo_20261028_164225.log:56: The CLT result gives maximum failure index = 0.002381, which is well below the failure threshold, so the laminate is safe.
+ok   logs\demo_20261028_164225.log:89: - the laminate is NOT SAFE (max failure index >= 1), but the text says that the failure index is 'below 1'
+ok   logs\demo_20261028_164225.log:127: Since the maximum failure index = 0.03969 is less than 1, the laminate is safe and the safety factor = 25.19 indicates loads could be multiplied by this factor before the first ply fails.
+ok   logs\demo_20261030_093043.log:55: Because the maximum failure index is far below 1, the laminate is safe, and the safety factor = 420 indicates that the applied loads could be multiplied by about 420 before any ply would fail.
+ok   logs\demo_20261030_093043.log:55: Ply 1 has failure index = 0.001201, ply 2 has failure index = 0.001555, ply 3 has failure index = 0.002027, and ply 5 also has failure index = 0.002381, all of which are below 1.
+ok   logs\demo_20261030_093043.log:88: The governing stress = 49.49 MPa is the transverse tensile stress (sigma2) in that ply and it is compared with the transverse tensile strength Yt = 45.17 MPa, giving a ratio greater than one.
+ok   logs\demo_20261030_093043.log:88: Because the maximum failure index >= 1 the laminate is not safe; the safety factor = 0.9127 indicates that the applied loads would have to be reduced to about 91 % of their current value to avoid failure.
+ok   logs\demo_20261030_093043.log:121: Since the maximum failure index is less than 1 the laminate is safe.
+ok   logs\demo_20261030_140503.log:233: rules    : symmetric, balanced, >= 10 % per direction, <= 4 identical plies in a row; angles 0, +45, -45, 90
+ok   logs\demo_20261030_140503.log:234: defaults used (not given in the text): ply angles 0, +45, -45, 90; ply count 8-64; safety factor 1.5; ply thickness 0.125 mm; plate length a 0.5 m; plate width b 0.5 m; design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row; shear checked in both dir
+ok   logs\demo_20261030_140709.log:271: defaults used (not given in the text): ply angles 0, +45, -45, 90; ply count 8-64; safety factor 1.5; ply thickness 0.125 mm; design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row
+FLAG logs\demo_20261030_143623.log:256: The governing criterion for this design is buckling, and the safety margin is 1.6988, which is less than the required safety factor of 1.5. => ["the comparison '1.6988 ... less than ... 1.5' is false (1.6988 is larger than 1.5)"]
+ok   logs\demo_20261030_143731.log:249: The safety margin = 1.6988 exceeds the required safety factor = 1.5, and the governing criterion = buckling.
+ok   logs\demo_20261030_143731.log:286: The safety margin is 1.6585, which exceeds the required safety factor of 1.5, and the governing criterion is buckling.
+ok   logs\demo_20261101_105719.log:40: max failure index = 0.3405   (Max Stress; >= 1 means failure)
+ok   logs\demo_20261101_105719.log:53: This resulted in a failure index of 0.3405, which is |13.62 / 40| = 0.3405, and is less than 1.
+ok   logs\demo_20261101_105719.log:75: max failure index = 1.136   (Max Stress; >= 1 means failure)
+ok   logs\demo_20261101_105719.log:86: The Classical Laminate Theory calculation for this CFRP laminate indicates that the laminate is not safe, as the maximum failure index is 1.136, exceeding the critical value of 1.
+ok   logs\demo_20261101_115242.log:47: The safety margin is 1.6988, which exceeds the required safety factor of 1.5, and the governing criterion is buckling.
+ok   logs\demo_20261101_115242.log:131: Since the failure index is less than 1, the laminate does not fail under the applied load.
+ok   logs\demo_20261101_133645.log:140: Because the governing stress = 45.44 MPa in the transverse direction (sigma2) exceeds the transverse tensile strength Yt = 40 MPa, the failure index = |45.44 MPa| / 40 MPa = 1.136, which is greater than one.
+ok   logs\demo_20261101_133645.log:142: The other plies have lower stresses, for example ply 1 sigma1 = 754.6 MPa, sigma2 = 21.46 MPa, and failure_index = 0.5365, which are below their respective strength limits.
+sentences 50
