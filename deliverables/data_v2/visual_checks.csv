@@ -1,0 +1,117 @@
+key,value_seen,image,checked_at,note
+MH17-HITEX33-E7K8|Xt|norm|MILHDBK17_2F|p80,313,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|Xt|meas|MILHDBK17_2F|p80,304,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|E1|norm|MILHDBK17_2F|p80,18.2,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|E1|meas|MILHDBK17_2F|p80,17.7,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|nu12|only|MILHDBK17_2F|p80,0.310,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|E2|only|MILHDBK17_2F|p82,1.25,work/img/checks/MIL-HDBK-17-2F_p82.png,2026-12-10T01:46:42,
+MH17-HITEX33-E7K8|S|only|MILHDBK17_2F|p85,15.0,work/img/checks/MIL-HDBK-17-2F_p85.png,2026-12-10T01:46:42,
+MH17-AS4-E7K8|E1|norm|MILHDBK17_2F|p89,19.3,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|E1|meas|MILHDBK17_2F|p89,18.7,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|CPT|first|MILHDBK17_2F|p89,0.0054,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|CPT|first|MILHDBK17_2F|p89,0.0054,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|S|only|MILHDBK17_2F|p94,16.5,work/img/checks/MIL-HDBK-17-2F_p94.png,2026-12-10T01:46:49,
+MH17-CELION-E7K8|E1|norm|MILHDBK17_2F|p98,20.0,work/img/checks/MIL-HDBK-17-2F_p98.png,2026-12-10T01:46:55,
+MH17-CELION-E7K8|E1|meas|MILHDBK17_2F|p98,21.1,work/img/checks/MIL-HDBK-17-2F_p98.png,2026-12-10T01:46:55,
+MH17-CELION-E7K8|Vf|first|MILHDBK17_2F|p98,60,work/img/checks/MIL-HDBK-17-2F_p98.png,2026-12-10T01:46:55,
+MH17-CELION-E7K8|Yt|only|MILHDBK17_2F|p100,6.00,work/img/checks/MIL-HDBK-17-2F_p100.png,2026-12-10T01:46:55,docling read 20 (No. Specimens) for E2
+MH17-CELION-E7K8|E2|only|MILHDBK17_2F|p100,1.28,work/img/checks/MIL-HDBK-17-2F_p100.png,2026-12-10T01:46:55,docling read 20 (No. Specimens) for E2
+MH17-CELION-E7K8|S|only|MILHDBK17_2F|p103,9.9,work/img/checks/MIL-HDBK-17-2F_p103.png,2026-12-10T01:46:55,
+MH17-AS4-938|Xt|norm|MILHDBK17_2F|p107,314,work/img/checks/MIL-HDBK-17-2F_p107.png,2026-12-10T01:47:03,"normalized E1 (22.4 Msi) well above measured (19.4 Msi), as printed"
+MH17-AS4-938|E1|norm|MILHDBK17_2F|p107,22.4,work/img/checks/MIL-HDBK-17-2F_p107.png,2026-12-10T01:47:03,"normalized E1 (22.4 Msi) well above measured (19.4 Msi), as printed"
+MH17-AS4-938|E1|meas|MILHDBK17_2F|p107,19.4,work/img/checks/MIL-HDBK-17-2F_p107.png,2026-12-10T01:47:03,"normalized E1 (22.4 Msi) well above measured (19.4 Msi), as printed"
+MH17-AS4-938|Yt|only|MILHDBK17_2F|p108,8.96,work/img/checks/MIL-HDBK-17-2F_p108.png,2026-12-10T01:47:03,
+MH17-AS4-938|E2|only|MILHDBK17_2F|p108,1.29,work/img/checks/MIL-HDBK-17-2F_p108.png,2026-12-10T01:47:03,
+MH17-AS4-938|Xc|norm|MILHDBK17_2F|p109,228,work/img/checks/MIL-HDBK-17-2F_p109.png,2026-12-10T01:47:03,
+MH17-AS4-938|Xc|meas|MILHDBK17_2F|p109,211,work/img/checks/MIL-HDBK-17-2F_p109.png,2026-12-10T01:47:03,
+MH17-AS4-938|Yc|only|MILHDBK17_2F|p110,30.4,work/img/checks/MIL-HDBK-17-2F_p110.png,2026-12-10T01:47:10,docling read 26.2 (Minimum)
+MH17-AS4-938|S|only|MILHDBK17_2F|p111,13.0,work/img/checks/MIL-HDBK-17-2F_p111.png,2026-12-10T01:47:10,
+MH17-CELION-938|Xt|norm|MILHDBK17_2F|p127,273,work/img/checks/MIL-HDBK-17-2F_p127.png,2026-12-10T01:47:10,
+MH17-CELION-938|E1|norm|MILHDBK17_2F|p127,19.7,work/img/checks/MIL-HDBK-17-2F_p127.png,2026-12-10T01:47:10,
+MH17-CELION-938|E1|meas|MILHDBK17_2F|p127,19.5,work/img/checks/MIL-HDBK-17-2F_p127.png,2026-12-10T01:47:10,
+MH17-CELION-938|Xc|meas|MILHDBK17_2F|p130,198,work/img/checks/MIL-HDBK-17-2F_p130.png,2026-12-10T01:47:15,
+MH17-CELION-938|S|only|MILHDBK17_2F|p132,14,work/img/checks/MIL-HDBK-17-2F_p132.png,2026-12-10T01:47:16,
+MH17-AS4-3502|E2|only|MILHDBK17_2F|p139,1.35,work/img/checks/MIL-HDBK-17-2F_p139.png,2026-12-10T01:47:16,
+MH17-AS4-3502|Yc|only|MILHDBK17_2F|p142,34.6,work/img/checks/MIL-HDBK-17-2F_p142.png,2026-12-10T01:47:16,
+MH17-AS4-3501-6-BLEED|Xt|meas|MILHDBK17_2F|p184,295,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|CPT|first|MILHDBK17_2F|p184,0.0053,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|Vf|first|MILHDBK17_2F|p184,60,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|density|first|MILHDBK17_2F|p184,1.56,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|Yt|only|MILHDBK17_2F|p185,7.78,work/img/checks/MIL-HDBK-17-2F_p185.png,2026-12-10T01:47:22,docling read 9.50 (Maximum) for Yt
+MH17-AS4-3501-6-BLEED|E2|only|MILHDBK17_2F|p185,1.48,work/img/checks/MIL-HDBK-17-2F_p185.png,2026-12-10T01:47:22,docling read 9.50 (Maximum) for Yt
+MH17-AS4-3501-6-NOBLEED|Xt|meas|MILHDBK17_2F|p194,262,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|E1|norm|MILHDBK17_2F|p194,18.9,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|E1|meas|MILHDBK17_2F|p194,17.1,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|Vf|first|MILHDBK17_2F|p194,60,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|E2|only|MILHDBK17_2F|p195,1.2,work/img/checks/MIL-HDBK-17-2F_p195.png,2026-12-10T01:47:28,docling read 9 (No. Specimens)
+MH17-AS4-3501-6-NOBLEED|Xc|norm|MILHDBK17_2F|p196,233,work/img/checks/MIL-HDBK-17-2F_p196.png,2026-12-10T01:47:28,
+MH17-AS4-3501-6-NOBLEED|Xc|meas|MILHDBK17_2F|p196,211,work/img/checks/MIL-HDBK-17-2F_p196.png,2026-12-10T01:47:28,
+MH17-T300-976|Xt|norm|MILHDBK17_2F|p226,211,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|Xt|meas|MILHDBK17_2F|p226,207,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|E1|norm|MILHDBK17_2F|p226,19.6,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|E1|meas|MILHDBK17_2F|p226,19.3,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|nu12|only|MILHDBK17_2F|p226,0.318,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|E2|only|MILHDBK17_2F|p228,1.34,work/img/checks/MIL-HDBK-17-2F_p228.png,2026-12-10T01:47:33,
+MH17-T300-976|Yc|only|MILHDBK17_2F|p231,30.0,work/img/checks/MIL-HDBK-17-2F_p231.png,2026-12-10T01:47:33,
+MH17-T300-976|S|only|MILHDBK17_2F|p232,11.1,work/img/checks/MIL-HDBK-17-2F_p232.png,2026-12-10T01:47:34,
+MH17-T300-976|G12|only|MILHDBK17_2F|p232,0.91,work/img/checks/MIL-HDBK-17-2F_p232.png,2026-12-10T01:47:34,
+MH17-AS4-997|Xt|norm|MILHDBK17_2F|p289,327,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|Xt|meas|MILHDBK17_2F|p289,325,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|E1|norm|MILHDBK17_2F|p289,19.9,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|E1|meas|MILHDBK17_2F|p289,19.8,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|Yt|only|MILHDBK17_2F|p290,11.3,work/img/checks/MIL-HDBK-17-2F_p290.png,2026-12-10T01:47:39,
+MH17-AS4-997|Xc|norm|MILHDBK17_2F|p291,229,work/img/checks/MIL-HDBK-17-2F_p291.png,2026-12-10T01:47:39,
+MH17-AS4-997|Xc|meas|MILHDBK17_2F|p291,221,work/img/checks/MIL-HDBK-17-2F_p291.png,2026-12-10T01:47:39,
+MH17-AS4-997|Yc|only|MILHDBK17_2F|p292,37.0,work/img/checks/MIL-HDBK-17-2F_p292.png,2026-12-10T01:47:39,
+MH17-T650-976|Yt|only|MILHDBK17_2F|p302,5.71,work/img/checks/MIL-HDBK-17-2F_p302.png,2026-12-10T01:47:44,
+MH17-T650-976|E2|only|MILHDBK17_2F|p302,1.30,work/img/checks/MIL-HDBK-17-2F_p302.png,2026-12-10T01:47:44,
+MH17-T650-976|Yc|only|MILHDBK17_2F|p303,33.6,work/img/checks/MIL-HDBK-17-2F_p303.png,2026-12-10T01:47:44,
+MH17-T650-976|S|only|MILHDBK17_2F|p304,14.9,work/img/checks/MIL-HDBK-17-2F_p304.png,2026-12-10T01:47:44,docling read 80 (source code)
+MH17-AS4-5250-3|Xt|norm|MILHDBK17_2F|p353,252,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|Xt|meas|MILHDBK17_2F|p353,291,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|E1|norm|MILHDBK17_2F|p353,15.9,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|E1|meas|MILHDBK17_2F|p353,18.3,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|nu12|only|MILHDBK17_2F|p353,0.300,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|Vf|first|MILHDBK17_2F|p353,60,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|Yt|only|MILHDBK17_2F|p356,4.61,work/img/checks/MIL-HDBK-17-2F_p356.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|E2|only|MILHDBK17_2F|p356,1.24,work/img/checks/MIL-HDBK-17-2F_p356.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|S|only|MILHDBK17_2F|p360,9.61,work/img/checks/MIL-HDBK-17-2F_p360.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|G12|only|MILHDBK17_2F|p360,0.77,work/img/checks/MIL-HDBK-17-2F_p360.png,2026-12-10T01:47:50,
+MH17-IM6-APC2|E1|norm|MILHDBK17_2F|p376,21.6,work/img/checks/MIL-HDBK-17-2F_p376.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|E1|meas|MILHDBK17_2F|p376,22.9,work/img/checks/MIL-HDBK-17-2F_p376.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|nu12|only|MILHDBK17_2F|p376,0.342,work/img/checks/MIL-HDBK-17-2F_p376.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|Yt|only|MILHDBK17_2F|p379,9.41,work/img/checks/MIL-HDBK-17-2F_p379.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|S|only|MILHDBK17_2F|p383,23.9,work/img/checks/MIL-HDBK-17-2F_p383.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|G12|only|MILHDBK17_2F|p383,0.78,work/img/checks/MIL-HDBK-17-2F_p383.png,2026-12-10T01:47:55,
+MH17-S2-SP381-284|Xt|norm|MILHDBK17_2F|p397,246,work/img/checks/MIL-HDBK-17-2F_p397.png,2026-12-10T01:48:01,
+MH17-S2-SP381-284|E1|norm|MILHDBK17_2F|p397,6.91,work/img/checks/MIL-HDBK-17-2F_p397.png,2026-12-10T01:48:01,
+MH17-S2-SP381-284|E1|meas|MILHDBK17_2F|p397,6.83,work/img/checks/MIL-HDBK-17-2F_p397.png,2026-12-10T01:48:01,
+MH17-S2-SP381-111|Xt|norm|MILHDBK17_2F|p411,255,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|Xt|meas|MILHDBK17_2F|p411,248,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|E1|norm|MILHDBK17_2F|p411,6.93,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|E1|meas|MILHDBK17_2F|p411,6.75,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|S|only|MILHDBK17_2F|p416,19.7,work/img/checks/MIL-HDBK-17-2F_p416.png,2026-12-10T01:48:02,docling read 70 (source code)
+BASE-20|CPT|first|NCAMP_2014_006|p35,0.0072,work/img/checks/NCAMP_IM7G-EP2202_NCP-RP-2014-006_p35.png,2026-12-10T01:48:07,
+BASE-19|CPT|first|NCAMP_2010_074|p35,0.0126,work/img/checks/NCAMP_MR60H-NB4708_NCP-RP-2010-074_p35.png,2026-12-10T01:48:07,
+BASE-14|CPT|first|NCAMP_2013_001|p35,0.0055,work/img/checks/NCAMP_T650-5320-1_NCP-RP-2013-001_p35.png,2026-12-10T01:48:07,docling not run on this page (low memory)
+BASE-25|CPT|first|NCAMP_2019_011|p33,0.0054,work/img/checks/NCAMP_T700GC-TC1225_NCP-RP-2019-011_p33.png,2026-12-10T01:48:07,docling not run on this page (low memory)
+TCMA-2511-T800S|E2|paren|TORAY_2511|p3,9.0,work/img/checks/TorayCMA_2511-Prepreg-System_p3.png,2026-12-10T01:48:11,
+TCMA-2511-T800S|Xc|paren|TORAY_2511|p3,1241,work/img/checks/TorayCMA_2511-Prepreg-System_p3.png,2026-12-10T01:48:11,
+TCMA-3900-T800S|G12|paren|TORAY_3900|p2,3.94,work/img/checks/TorayCMA_3900-Prepreg-System_p2.png,2026-12-10T01:48:16,
+TCMA-3960-T1100G-GR192|E2|paren|TORAY_3960|p3,9.24,work/img/checks/TorayCMA_3960-Prepreg-System_p3.png,2026-12-10T01:48:26,autoclave cure RTA column; CPT row method ASTM D3171
+TCMA-3960-T1100G-GR192|density|first|TORAY_3960|p3,1.573,work/img/checks/TorayCMA_3960-Prepreg-System_p3.png,2026-12-10T01:48:26,autoclave cure RTA column; CPT row method ASTM D3171
+TCMA-3960-T1100G-GR192|Vf|first|TORAY_3960|p3,57.9,work/img/checks/TorayCMA_3960-Prepreg-System_p3.png,2026-12-10T01:48:26,autoclave cure RTA column; CPT row method ASTM D3171
+TCMA-4000-T1100G|CPT|paren|TORAY_4000|p2,0.147,work/img/checks/TorayCMA_4000-Prepreg-System-1_p2.png,2026-12-10T01:48:26,CPT row method ASTM D3171
+HEX-8552-AS4-134|CPT|first|HEXCEL_8552_EU|p2,0.130,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|Xt|first|HEXCEL_8552_EU|p2,2207,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|Yt|first|HEXCEL_8552_EU|p2,81,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|E1|first|HEXCEL_8552_EU|p2,141,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|E2|first|HEXCEL_8552_EU|p2,10,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|Xc|first|HEXCEL_8552_EU|p2,1531,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|S|first|HEXCEL_8552_EU|p2,114,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|Xt|first|HEXCEL_8552_EU|p2,2724,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|Yt|first|HEXCEL_8552_EU|p2,64,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|E1|first|HEXCEL_8552_EU|p2,164,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|E2|first|HEXCEL_8552_EU|p2,12,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|Xc|first|HEXCEL_8552_EU|p2,1690,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|S|first|HEXCEL_8552_EU|p2,120,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
