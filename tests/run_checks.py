@@ -51,6 +51,8 @@ EXTRA = [  # suites added by the autorun of 2026-12-09 (absolute paths; run from
 LLM_STEPS.append(  # RAG "no exact name, no number": 27 questions, 1 run each (the full 3-run test is run by hand)
     ("rag_no_guess", [os.path.join(ROOT, "tests", "rag_no_guess", "run_rag_no_guess.py"), "--label", "regression",
                       "--repeat", "1"], "llm"))
+LLM_STEPS.append(  # stiffest-laminate mode end to end (task 4 of the autorun): 10 requests, gemma3:4b
+    ("max_stiffness_e2e", [os.path.join(ROOT, "tests", "max_stiffness", "run_e2e.py"), "--backend", "ollama"], "llm"))
 
 
 def free_ram_gb():
@@ -91,6 +93,7 @@ def summarize(name, text, code):
     scores = re.findall(r"\|\s*\*\*(\d+/\d+)\*\*", text)
     scores += re.findall(r"\|\s*fully correct\s*\|\s*(\d+/\d+)", text)         # benchmark_design.py
     scores += re.findall(r"\*\*Set [AB] [^*]*?(\d+/\d+) answers correct", text)   # rag_no_guess
+    scores += re.findall(r"^(\d+/\d+) cases correct", text, flags=re.MULTILINE)   # max_stiffness e2e
     if scores:
         info["scores"] = scores
     m = re.search(r"Saved (.+?)\.json\s*/\s*\.md", text) or re.search(r"Saved (.+?)\.md", text)
