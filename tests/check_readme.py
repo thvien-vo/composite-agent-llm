@@ -53,7 +53,10 @@ def git_names():
             v = ""
         if v:
             out.append(v)
-            out += [w for w in re.split(r"\s+", v) if len(w) >= 4]  # single words of the name too
+            # pairs of consecutive words of the name too ("Thanh Vien"); not single words: a common family name such
+            # as "Nguyen" is also part of other people's names (the supervisors listed in the README)
+            words = re.split(r"\s+", v)
+            out += [" ".join(p) for p in zip(words, words[1:])]
     return out
 
 
