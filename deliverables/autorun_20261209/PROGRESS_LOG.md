@@ -385,3 +385,11 @@ c10fe87cef6567dc0442aa6c823edf17a3de07d3c7787394234bee0c4b695dac *pilot_cases_ex
   new 16/16, RAG dev 12/12, holdout 6/6. 64 lượt gọi. Không có 402/429. logs/hf_calls.log: 622 → 746.
 - Báo cáo: phần bổ sung ở cuối 02_rag_no_guess.md và 03_guardrail.md. Kết quả: rag_no_guess/*_gptoss.*, gptoss_supplement/.
 - Việc 10a phần 1 (kiểm thử không LLM + 2 demo) đang chạy nền → final/.
+
+## 17:36 — Việc 10: XONG; kết thúc đợt
+- Hồi quy cuối: phần 1 (final/, 17:16–17:21) và phần 2 LLM (final_llm/, 17:22–17:35, từng bước, giải phóng mô hình
+  sau mỗi bước, RAM trống ≥ 5,2 GB). Mọi bước bằng mốc; 2 demo cho cùng con số. rag_no_guess/regression.* được ghi
+  lại: 27/27 câu trả lời giống hệt, chỉ khác thời gian.
+- Báo cáo tổng: 00_TONG_KET.md (bảng việc, đối chiếu A1–A7, commit, số chính, quyết định, rủi ro).
+- Trạng thái cuối: nhánh autorun-20261209, .joblib không đổi, MATLAB đã đóng, Ollama đã giải phóng mô hình, không còn
+  tiến trình của đợt này. HF: 746 dòng trong logs/hf_calls.log. Không merge, không push.
