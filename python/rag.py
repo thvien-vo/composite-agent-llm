@@ -38,6 +38,7 @@ import sys
 import pandas as pd
 
 import llm
+from compare_check import comparison_issues
 from llm import _post, ask_llm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -570,6 +571,7 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         if fact and not _fact_consistent(txt, fact):
             out.append(f"the answer does not give the database value of line [F] ({fact[0]})")
         out += property_number_issues(txt, question, value_rows, name)
+        out += comparison_issues(txt)        # "IM7/8552 has a higher Xt (2212 MPa) than ...": must be true
         return out
 
     text = ask_llm(prompt, backend=backend)
