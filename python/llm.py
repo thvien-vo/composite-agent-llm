@@ -1035,7 +1035,7 @@ def _unit_kinds(u):
     if u.endswith("pa"):
         return {"stress", "strength", "modulus"}
     if u in ("kn/m", "n/mm", "n/m"):
-        return {"load", "stiffness"}
+        return {"load", "stiffness", "compliance"}   # compliance N^T A^-1 N of the stiffest-laminate design (N/m)
     if u.startswith("n") and u.endswith("m/m"):
         return {"load"}
     if u == "mm":
