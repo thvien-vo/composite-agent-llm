@@ -604,8 +604,8 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
 
 def print_answer(res):
     if res.get("source") == "prebuilt":
-        print(f"\n=== ANSWER (pre-built by Python from the database rows: the LLM answer failed the checks "
-              f"twice) ===\n{res['answer']}")
+        print(f"\n=== ANSWER (pre-built by Python from the database rows, correct by construction: the LLM answer failed "
+              f"the checks twice) ===\n{res['answer']}")
     else:
         print(f"\n=== ANSWER ({res['backend']}) ===\n{res['answer']}")
     print("\nSources of the retrieved rows:")

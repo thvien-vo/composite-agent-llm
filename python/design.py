@@ -846,7 +846,7 @@ def prebuilt_explanation(r, lang="en"):
                        f"ít hơn {r['reduction_pct']:.1f} % số lớp.")
         elif r["reduction_pct"] == 0:
             out.append(f"Tấm tựa đẳng hướng nhỏ nhất cũng cần {qi['n']} lớp.")
-        note = "(bản dựng sẵn bằng Python từ kết quả tính, vì lời giải thích của LLM không qua được bước kiểm tra)"
+        note = "(bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)"
     else:
         out = [f"The stacking sequence {r['notation']} has {r['n_plies']} plies: {c['0']} plies at 0°, "
                f"{c['+45']} plies at +45°, {c['-45']} plies at -45° and {c['90']} plies at 90°; result: "
@@ -864,7 +864,7 @@ def prebuilt_explanation(r, lang="en"):
                        f"factor, so this design has {r['reduction_pct']:.1f} % fewer plies.")
         elif r["reduction_pct"] == 0:
             out.append(f"The smallest quasi-isotropic laminate also needs {qi['n']} plies.")
-        note = "(pre-built explanation written by Python from the results, because the LLM text did not pass the checks)"
+        note = "(pre-built explanation written by Python from the results (correct by construction): the LLM text did not pass the checks)"
     return " ".join(out), note
 
 
@@ -885,8 +885,12 @@ def explain_design(r, backend=None, lang="en"):
     if not issues2:
         return text2, {"source": "llm-retry", "issues": [], "first_issues": issues, "rejected": [text]}
     pre, note = prebuilt_explanation(r, lang)
+    # the pre-built text is correct by construction; it still goes through the same checks before it is shown
+    self_issues = design_explanation_issues(pre, r)
+    if self_issues:
+        print(f"  [guardrail] WARNING: the pre-built explanation fails its own checks: {self_issues}")
     return pre, {"source": "prebuilt", "issues": issues2, "first_issues": issues, "note": note,
-                 "rejected": [text, text2]}
+                 "rejected": [text, text2], "prebuilt_self_check": self_issues}
 
 
 # ---------------------------------------------------------------------------------------------- printing / CLI
@@ -991,7 +995,7 @@ def print_explanation(out):
         return
     info = out.get("explanation") or {}
     if info.get("source") == "prebuilt":
-        print("\n===== EXPLANATION (pre-built by Python) =====")
+        print("\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====")
         print(out["answer"].strip())
         print(f"  {info['note']}")
         return

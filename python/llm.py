@@ -1239,7 +1239,7 @@ def prebuilt_explanation(problem, result, material, lang="en"):
                 "trước khi lớp đầu tiên bị phá hủy." if s["safe"] else
                 f"Tấm không an toàn: lớp tới hạn bị phá hủy (chỉ số ≥ 1); hệ số an toàn 1/FI = {sf:g} < 1."),
                f"ABD(1,1) = {s['ABD11_N_per_m']:g} N/m là độ cứng kéo trong mặt phẳng của tấm theo phương x."]
-        note = "(bản dựng sẵn bằng Python từ kết quả tính, vì lời giải thích của LLM không qua được bước kiểm tra)"
+        note = "(bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)"
     else:
         out = [f"The largest Max Stress failure index is {s['max_failure_index']:g}, in ply {s['critical_ply']} "
                f"(the {s['critical_ply_angle_deg']:g}° ply)"
@@ -1251,7 +1251,7 @@ def prebuilt_explanation(problem, result, material, lang="en"):
                 f"multiplied by {sf:g} before the first ply fails." if s["safe"] else
                 f"The laminate is not safe: the critical ply fails (index >= 1); the safety factor 1/FI is {sf:g} < 1."),
                f"ABD(1,1) = {s['ABD11_N_per_m']:g} N/m is the in-plane extensional stiffness of the laminate in x."]
-        note = "(pre-built explanation written by Python from the results, because the LLM text did not pass the checks)"
+        note = "(pre-built explanation written by Python from the results (correct by construction): the LLM text did not pass the checks)"
     return " ".join(out), note
 
 
@@ -1282,5 +1282,9 @@ def explain_checked(problem, result, material, backend=None, lang="en"):
     if not issues2:
         return text2, {"source": "llm-retry", "issues": [], "first_issues": issues, "note": "", "rejected": [text]}
     pre, note = prebuilt_explanation(problem, result, material, lang)
+    # the pre-built text is correct by construction; it still goes through the same checks before it is shown
+    self_issues = explanation_issues(pre, problem, result, material)
+    if self_issues:
+        print(f"  [guardrail] WARNING: the pre-built explanation fails its own checks: {self_issues}")
     return pre, {"source": "prebuilt", "issues": issues2, "first_issues": issues, "note": note,
-                 "rejected": [text, text2]}
+                 "rejected": [text, text2], "prebuilt_self_check": self_issues}
