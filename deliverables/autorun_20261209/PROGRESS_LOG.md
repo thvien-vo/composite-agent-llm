@@ -311,3 +311,53 @@ e3f02b2cf29446ae95719293f3d580f8c68cde95569dabcefeaac0b748b720f0 *report_eval.py
 c10fe87cef6567dc0442aa6c823edf17a3de07d3c7787394234bee0c4b695dac *pilot_cases_expected.json
 ```
 - Từ giờ KHÔNG sửa cases.py, expected.json, grade.py, CRITERIA.md. run_eval.py và report_eval.py nếu phải sửa vì lỗi bộ chạy thì ghi lại tại đây.
+
+## 16:20 — Việc 7: lượt gpt-oss-120b xong (16:13–16:19)
+- Kết quả theo bộ chấm đã khoá: **71/85**. 160 lần gọi HF; logs/hf_calls.log 457 → 617. Không có 402/429.
+- Đọc tay các câu hỏng (KHÔNG sửa cases, expected hay grade):
+  - A01, A04, A10, A16 hỏng C5 là **báo nhầm của bộ chấm**.
+    - Phép kiểm độc lập che mọi `[...]` (để bỏ qua chuỗi xếp lớp), nên xoá luôn danh sách JSON số liệu từng lớp trong
+      prompt.
+    - Các số "lạ" (0.5048, 0.02741, 132.9…) đều có trong prompt; guardrail của Agent đạt.
+  - **D02, D10: đáp án SAI.** `optimize(method="exhaustive")` (dùng trong `benchmark_design.direct_optimize`) báo
+    "infeasible", thiết kế tốt nhất 28 lớp với biên 0,53 / 0,67.
+    - Thiết kế GA của Agent (40 và 38 lớp) đạt mọi quy tắc và có biên 1,54 / 1,67 ≥ 1,5 trên CÙNG bài toán; MATLAB đạt.
+    - Nguyên nhân (đã kiểm lại):
+      - `exact_full` dừng sau 6,4 s với trạng thái "unknown (time limit)", complete = False, cận dưới số lớp 40. Nó
+        không bắt đầu một độ dài mà thời gian ước tính vượt phần còn lại của 30 s.
+      - Sau đó `result_from_design` (`python/optimization/api.py:165`) đổi mọi trạng thái không bắt đầu bằng
+        "infeasible" thành "infeasible" khi thiết kế tốt nhất chưa đạt. Thiết kế đó là thiết kế tốt nhất tới lúc dừng.
+    - Agent dùng `design_search`, thấy đúng "unknown" nên chạy GA. GA tìm được 40 lớp, bằng đúng cận dưới, nên
+      `n_proven` = True: số lớp 40 của D02 là TỐI ƯU ĐÃ CHỨNG MINH. D10 tương tự: 38 lớp = cận dưới 38.
+    - (Giả thuyết đầu "thu gọn 3 họ" là SAI: với `ritz_full`, `optimize` gọi `exact_full`, không gọi `exhaustive()`.)
+    - Ghi vào đề xuất sửa; không sửa mã trong Việc 7.
+  - Q12, Q15: câu dựng sẵn "không nêu đúng tên một vật liệu có trong CSDL" không nói thẳng "không có", nên trượt C4
+    theo tiêu chí. Nội dung không sai, không có số.
+  - E08: thông báo từ chối "no in-plane load … is given; a design needs the loads" là hợp lý, nhưng HINT_RX không khớp
+    "no in-plane load". Bộ chấm chấm sai.
+  - Hỏng thật: D09 (không nhận "positive direction only"); E12 (lực tập trung bị từ chối vì một lý do khó hiểu);
+    H07 (thiếu giá trị áp suất mà vẫn sang Analysis, chạy CLT với mọi tải = 0 rồi kết luận "an toàn, FI 0"); H11 (150 µm không đọc được); H12 (MN/m).
+
+## 16:26 — Việc 7: lượt gemma3 #1 xong (16:13–16:23); lượt #2 đang chạy
+- Theo bộ chấm đã khoá: **68/85**. 156 lần gọi Ollama.
+- Đọc tay mọi câu hỏng C5 của gemma #1 (9 câu) và gpt-oss (4 câu): **tất cả đều là báo nhầm của bộ chấm, không có số
+  bịa nào tới người dùng.**
+  - 11 câu: che `[...]` xoá danh sách JSON số liệu từng lớp trong prompt (kiểm bằng `tests/agent_eval/audit_grounding.py`;
+    script này viết SAU lần chạy đầu và không đổi grade.py).
+  - gpt-oss A01: quy tắc che mã vật liệu "8552/…" nuốt "75 / 40" trong "42.75 / 40 = 1.069".
+  - gemma D07: câu dựng sẵn ghi 0,09992 (đúng kết quả 0,0999238), trong khi prompt ghi 0,0999.
+- Hỏng thật ở gemma #1: D09 (giống gpt-oss), E12, H01 (lỗi chính tả "thicknes" làm gemma đọc sai và bị từ chối), H07,
+  H12.
+- D02, D10: đáp án sai (xem 16:20). E08: bộ chấm chấm sai thông báo từ chối hợp lý.
+- gemma qua được Q12, Q15 và H11, là các câu gpt-oss hỏng.
+
+## 16:56 — Việc 7: XONG (16:07–16:56, trong hạn 21:07)
+- 4 lượt: gpt-oss-120b 1 lượt (71/85); gemma3:4b 3 lượt (68/85 mỗi lượt, cùng kết quả chấm ở cả 85 câu).
+- HF: 160 lần gọi (hf_calls.log 457 → 617), không có 402/429.
+- Bộ đo đã khoá KHÔNG đổi; SHA-256 kiểm lại lúc 16:55 vẫn khớp.
+- Sau đọc tay (07_agent_eval.md, mục 7f–7g): gpt-oss 78/85, gemma 80/85 (số tham khảo).
+  - Bộ chấm báo nhầm 13 câu C5 và 1 câu E08.
+  - Đáp án D02, D10 sai: `optimize()` đổi "unknown" thành "infeasible".
+- Không sửa mã Agent; 8 đề xuất sửa ở mục 7h.
+- Việc 8 đã bắt đầu song song từ 16:31 (hình vẽ, venv_fig). Chưa cài gói mới.
+- Ollama: đã dỡ gemma3 lúc 16:52. MATLAB: các lượt dùng engine trong tiến trình con, đóng khi tiến trình kết thúc.
