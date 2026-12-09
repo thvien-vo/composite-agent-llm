@@ -1,7 +1,7 @@
 # Việc 6: FSDT + phần tử hữu hạn cho tấm nhiều lớp [A2]
 
 **Kết luận ngắn.** Dự án nay có thêm một nhánh tấm FSDT: tấm chữ nhật nhiều lớp chịu áp suất ngang, tính bằng phần tử
-CS-DSG3. Phần tử lấy lại từ mã CS-DSG3 của Project A, không tự viết phần tử mới.
+CS-DSG3. Phần tử lấy lại từ mã CS-DSG3 của Project A (tác giả mã: TS. Nguyễn Sỹ Ngọc), không tự viết phần tử mới.
 - **Kiểm chứng (không LLM): 60/60 kiểm tra đạt** (`tests/fsdt/run_validation.py`).
   - Nghiệm Navier FSDT tự viết khớp bảng FSDT công bố ở 8/8 giá trị, lệch ≤ 0,061 %.
   - FEM lưới 64 × 64 khớp Navier ≤ 0,5 % về w, σxx, σyy, τxz ở a/h = 4, 10, 20, 100, với cả tải hình sin và tải đều.
@@ -32,7 +32,7 @@ Quy ước sai số của đợt:
 |---|---|
 | Tìm thấy mã gốc? | Có. `PinchedCylinderAgent/matlab/run_pinched_cylinder.m` (Project A) là bản tái cấu trúc của gói "Pinched cylinder CSDSG3". Đầu tệp main gốc ghi "Coded by Phung Van Phuc, FOSAT Group, HCMC, Vietnam, August 2011". |
 | Chạy được? | Có. Phần ma trận làm trơn (dòng 64–103) dùng nguyên văn, và kết quả FEM khớp nghiệm giải tích (mục 6c). |
-| Chép vào dự án | `matlab/fsdt/csdsg3_source/`: 6 tệp chép nguyên văn. 5 tệp trợ giúp giống hệt gói gốc từng byte (đã so `cmp`); SHA-256 ghi trong `matlab/fsdt/README.md`. Bản gốc không bị sửa. Tệp main gốc KHÔNG chép, vì đầu tệp có email cá nhân. |
+| Chép vào dự án | `matlab/fsdt/csdsg3_source/`: 6 tệp chép nguyên văn (sau đó chỉ thêm một dòng ghi công ở đầu mỗi tệp). 5 tệp trợ giúp giống hệt gói gốc từng byte (đã so `cmp`); SHA-256 ghi trong `matlab/fsdt/README.md`. Bản gốc không bị sửa. Tệp main gốc KHÔNG chép, vì đầu tệp có email cá nhân. |
 | Đóng gói | `matlab/fsdt/csdsg3_laminate_plate.m` (MATLAB) và `python/fsdt.py` (gọi qua MATLAB Engine; laminate A, B, D, As; Navier; khôi phục ứng suất) |
 | Vì sao không viết DSG3/MITC4 mới | Đề bài ưu tiên dùng lại; mã tìm được và chạy được. |
 
@@ -42,9 +42,11 @@ Quy ước sai số của đợt:
 3. Ổn định hoá DSG3 giữ đúng dạng gốc, As·h²/(h² + α·he²) với α = 0,1. Lắp ráp ma trận thưa. Lưới chữ nhật có
    đường chéo đối xứng qua hai trục giữa. Biên SS-1. Tải nút nhất quán.
 
-**Vấn đề giấy phép (cần người dùng quyết định):** gói CS-DSG3 gốc KHÔNG có giấy phép. Bản chép được giữ để ghi công.
-Trước khi công khai kho, cần xin phép tác giả, hoặc viết lại phần tử từ phương pháp đã công bố. Nhánh
-autorun-20261209 không push.
+**Giấy phép:** đã được tác giả cho phép, đã ghi công.
+- Tác giả mã CS-DSG3: TS. Nguyễn Sỹ Ngọc (HCMUT, ĐHQG-HCM). Mã được dùng trong dự án với sự cho phép của tác giả.
+- Ghi công ở `matlab/fsdt/csdsg3_source/NOTICE.md`, ở dòng đầu mỗi tệp trong `csdsg3_source/`, ở đầu
+  `csdsg3_laminate_plate.m` và `python/fsdt.py`, và trong README.
+- Phần mã này không thuộc giấy phép chung của repo; dùng lại nơi khác phải xin phép tác giả.
 
 ## 6b. Tính được gì
 

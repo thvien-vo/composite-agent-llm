@@ -5,7 +5,11 @@
 
 ## Origin of the element code
 
-The element routine is adapted from existing CS-DSG3 shell code, copied unchanged into `csdsg3_source/`:
+The CS-DSG3 element code is by **Dr. Nguyễn Sỹ Ngọc** (Ho Chi Minh City University of Technology (HCMUT),
+VNU-HCM) and is used in this project with the author's permission; see [`csdsg3_source/NOTICE.md`](csdsg3_source/NOTICE.md).
+
+The element routine is adapted from this CS-DSG3 shell code, copied into `csdsg3_source/` (a one-line credit
+comment added at the top of each file, nothing else changed):
 
 | file | origin |
 |---|---|
@@ -16,11 +20,12 @@ The element routine is adapted from existing CS-DSG3 shell code, copied unchange
 - Its main file `main_Pinched_cylinder_CSDSG3.m` (SHA-256
   `e1cf21cc418c9feea402d0f4a34fa0e658893602f2aad04bf8bfe4ed357b5e2a`) is not copied here, because its header
   contains a personal e-mail address.
-- The package has **no licence statement**. The copies are kept for credit and comparison. Before this repository is
-  made public, the author's permission should be obtained, or the adapted routine re-derived from the published
-  method.
+- The package has no licence statement. The author has given permission to use the code in this project, and it is
+  credited in `csdsg3_source/NOTICE.md` and at the top of each file. The code is not covered by the licence of this
+  repository; reusing it elsewhere needs the author's permission.
 
-SHA-256 of the copies (identical to the files they were copied from on 09/12/2026):
+SHA-256 of the copies without the credit line added at the top (identical to the files they were copied from on
+09/12/2026):
 
 ```
 b79dd279c7a69b8fe23d3f7c9c671510b8c3216633718232ad8163e1781bba04  run_pinched_cylinder.m

@@ -175,9 +175,11 @@ Các mục này nằm trong `.git/info/exclude`.
 ## 7. Rủi ro còn lại và việc cần anh hoặc thầy quyết định
 
 **Cần quyết định**
-1. **Giấy phép mã CS-DSG3** (`matlab/fsdt/csdsg3_source/`):
-   - gói gốc (Phung Van Phuc, FOSAT 2011) không có giấy phép;
-   - trước khi công khai repo cần xin phép tác giả hoặc viết lại phần tử từ phương pháp đã công bố.
+1. **Giấy phép mã CS-DSG3** (`matlab/fsdt/csdsg3_source/`): đã được tác giả cho phép, đã ghi công.
+   - Tác giả: TS. Nguyễn Sỹ Ngọc (HCMUT, ĐHQG-HCM). Mã được dùng trong dự án với sự cho phép của tác giả.
+   - Ghi công ở `matlab/fsdt/csdsg3_source/NOTICE.md`, ở dòng đầu mỗi tệp CS-DSG3 và tệp chuyển thể
+     (`csdsg3_laminate_plate.m`, `python/fsdt.py`), và trong README.
+   - Phần mã này không thuộc giấy phép chung của repo; dùng lại nơi khác phải xin phép tác giả.
 2. **LICENSE:** repo chưa có tệp LICENSE. README không có mục License.
 3. **Phát biểu bài toán "tấm cứng nhất"** (cách chọn N, hàm mục tiêu, ràng buộc, thứ tự phá hòa): chờ thầy duyệt.
    Nếu thầy đổi thì phải chạy lại Việc 4, R4 và bảng trong README.

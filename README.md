@@ -112,6 +112,8 @@ better than the mean).
 `python/plate.py` and `matlab/fsdt/`:
 - **Problem:** a simply supported rectangular laminated plate under uniform or sinusoidal pressure.
 - **Solver:** FSDT with the CS-DSG3 triangle, 64 × 64 mesh in MATLAB.
+- **Origin of the element code:** adapted from the CS-DSG3 code by Dr. Nguyễn Sỹ Ngọc, used with permission
+  ([`NOTICE.md`](matlab/fsdt/csdsg3_source/NOTICE.md)).
 - **Checks by Python before the answer:**
   - the closed-form Navier solution;
   - the change from a 32 × 32 mesh;
@@ -365,13 +367,17 @@ deliverables/                 reports and result files (several reports are in V
   - the Random Forest reaches R² ≥ 0.3 only for E1, G12 and Xt (0.13 or less, or negative, for the other six
     properties), so designs with predicted properties are for reference only;
   - retrieval needs the material name written in the order of the database.
-- **Code of others:** the CS-DSG3 element routines in `matlab/fsdt/csdsg3_source/` come from an existing package
-  with no licence statement; see `matlab/fsdt/README.md`.
+- **Code of others:** the CS-DSG3 element routines in `matlab/fsdt/csdsg3_source/` are by Dr. Nguyễn Sỹ Ngọc and
+  are used with the author's permission. They are not covered by the licence of this repository; reusing them needs
+  the author's permission (see `matlab/fsdt/csdsg3_source/NOTICE.md`).
 
 ## Supervisors
 
 - Dr. Nguyễn Sỹ Ngọc — Ho Chi Minh City University of Technology (HCMUT), VNU-HCM
 - Prof. Masaaki Nishikawa — Kyoto University
+
+Dr. Nguyễn Sỹ Ngọc is also the author of the CS-DSG3 code (FSDT plate elements) that the plate mode is built on; it
+is used with the author's permission, see [`NOTICE.md`](matlab/fsdt/csdsg3_source/NOTICE.md).
 
 ## Citation
 

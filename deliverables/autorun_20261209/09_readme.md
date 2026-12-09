@@ -57,8 +57,8 @@ Các số trong README được đối chiếu lại với tệp nguồn khi vi�
 
 1. **LICENSE:** repo chưa có tệp LICENSE nên README không có mục License, và tôi không tự thêm.
    - Nếu repo sẽ công khai thì cần chọn giấy phép.
-   - Riêng các tệp trong `matlab/fsdt/csdsg3_source/` là mã của người khác, không có giấy phép (Việc 6). Cần xin phép
-     tác giả hoặc viết lại trước khi công khai.
+   - Riêng các tệp trong `matlab/fsdt/csdsg3_source/` là mã CS-DSG3 của TS. Nguyễn Sỹ Ngọc: đã được tác giả cho
+     phép, đã ghi công (`NOTICE.md`, dòng đầu mỗi tệp, README). Phần mã này không thuộc giấy phép chung của repo.
 2. **Tên tác giả và hai người hướng dẫn:** README cũ có 3 dòng này; README mới bỏ đi theo quy tắc 9b của PROMPT.
    - README cũ ghi GS. Masaaki Nishikawa là "Partner"; đúng ra thầy là người hướng dẫn (supervisor).
    - Đã thêm lại mục "Supervisors" theo yêu cầu: TS. Nguyễn Sỹ Ngọc (HCMUT, ĐHQG-HCM) và GS. Masaaki Nishikawa (Đại học

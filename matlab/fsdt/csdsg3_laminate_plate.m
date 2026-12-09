@@ -1,3 +1,4 @@
+% Adapted from the CS-DSG3 code by Dr. Nguyễn Sỹ Ngọc (HCMUT, VNU-HCM), used with permission.
 function out = csdsg3_laminate_plate(a, b, nx, ny, Am, Bm_lam, Dm, As, h, load_type, q0, bc, alstab)
 % CSDSG3_LAMINATE_PLATE  Static FSDT analysis of a flat rectangular laminated plate with CS-DSG3 triangles.
 %   Adapted from run_pinched_cylinder.m (CS-DSG3 shell, csdsg3_source/, see README.md): the cell-based smoothed

@@ -1,3 +1,4 @@
+% Adapted from the CS-DSG3 code by Dr. Nguyễn Sỹ Ngọc (HCMUT, VNU-HCM), used with permission.
 function [wA, energy, gcoord, U, n_side] = run_pinched_cylinder(R, L, t, E, nu, nx, ny, P)
 % RUN_PINCHED_CYLINDER  Static analysis of the pinched cylinder with CS-DSG3 shell elements.
 %   Refactored from main_Pinched_cylinder_CSDSG3.m (Phung Van Phuc, 2011) into a function

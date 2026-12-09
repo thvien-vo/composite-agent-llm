@@ -1,3 +1,4 @@
+# Adapted from the CS-DSG3 code by Dr. Nguyễn Sỹ Ngọc (HCMUT, VNU-HCM), used with permission.
 """
 fsdt.py - laminated plate under transverse pressure, first-order shear deformation theory (FSDT).
 
