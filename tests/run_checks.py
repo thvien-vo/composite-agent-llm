@@ -47,6 +47,8 @@ EXTRA = [  # suites added by the autorun of 2026-12-09 (absolute paths; run from
     ("guardrail_compare", [os.path.join(ROOT, "tests", "guardrail", "run_compare_cases.py")], "unit"),
     ("guardrail_wiring", [os.path.join(ROOT, "tests", "guardrail", "test_wiring.py")], "unit"),       # fake LLM
     ("rag_guarantee", [os.path.join(ROOT, "tests", "rag_no_guess", "test_guarantee.py")], "unit"),    # fake LLM
+    # classical benchmarks of Le Riche & Haftka (task 5), without the 64-ply enumeration and the Ritz re-ranking
+    ("benchmarks_classic", [os.path.join(ROOT, "tests", "benchmarks", "run_benchmarks.py"), "--quick"], "unit"),
 ]
 LLM_STEPS.append(  # RAG "no exact name, no number": 27 questions, 1 run each (the full 3-run test is run by hand)
     ("rag_no_guess", [os.path.join(ROOT, "tests", "rag_no_guess", "run_rag_no_guess.py"), "--label", "regression",
@@ -94,6 +96,7 @@ def summarize(name, text, code):
     scores += re.findall(r"\|\s*fully correct\s*\|\s*(\d+/\d+)", text)         # benchmark_design.py
     scores += re.findall(r"\*\*Set [AB] [^*]*?(\d+/\d+) answers correct", text)   # rag_no_guess
     scores += re.findall(r"^(\d+/\d+) cases correct", text, flags=re.MULTILINE)   # max_stiffness e2e
+    scores += re.findall(r"^(\d+/\d+) checks passed", text, flags=re.MULTILINE)   # classical benchmarks
     if scores:
         info["scores"] = scores
     m = re.search(r"Saved (.+?)\.json\s*/\s*\.md", text) or re.search(r"Saved (.+?)\.md", text)
