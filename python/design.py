@@ -285,6 +285,7 @@ def build_spec(raw, text):
     nums, units = llm._text_numbers(text), llm._text_units(text)
     notes, defaults = [], []
     tv = read_text_values(text)
+    raw = llm.quantity_objects(raw, text, ("ply_thickness", "plate_a", "plate_b"), notes=notes)
 
     # --- material: a named CSV material (measured values) or the fibre group (ML prediction)
     row, note = materials.resolve(raw.get("material_name", ""), text)
@@ -471,7 +472,18 @@ def parse_design(user_text, backend=None):
     base = DESIGN_PROMPT.format(text=text)
     prompt, attempts = base, []
     for attempt in (1, 2):
-        raw = llm._extract_json(llm.ask_llm(prompt, json_schema=DESIGN_SCHEMA, backend=backend))
+        reply = llm.ask_llm(prompt, json_schema=DESIGN_SCHEMA, backend=backend)
+        try:
+            raw = llm._extract_json(reply)
+        except ValueError as e:      # not valid JSON (e.g. a provider that broke off): ask again once
+            attempts.append({"invalid_json": reply[:2000]})
+            if attempt == 2:
+                LAST_DESIGN = {"raw": None, "attempts": attempts, "backend": llm.LAST_BACKEND, "error": str(e)}
+                raise DesignRefusal(f"the LLM did not answer with valid JSON twice: {str(e)[:200]}") from None
+            print(f"[design.py] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
+            prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
+                             "JSON object.")
+            continue
         attempts.append(raw)
         try:
             spec = build_spec(raw, text)
