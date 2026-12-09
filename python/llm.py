@@ -39,6 +39,7 @@ AUTO_ORDER = ["hf", "ollama"]  # chosen from benchmark_llm.py results (see PROGR
 LAST_BACKEND = None  # which backend answered the last call (printed by main.py / demos)
 LAST_PARSE = {}      # details of the last parse_input() call: raw LLM JSON, warnings, time
 TIMEOUT = 600        # Ollama: the first call loads the model into GPU memory
+SEED = int(os.environ.get("LLM_SEED", "42"))  # Ollama sampling seed (with temperature 0)
 HF_TIMEOUT = 45      # Hugging Face: fail fast so "auto" can switch to Ollama when offline
 
 LOAD_KEYS = ["Nx", "Ny", "Nxy", "Mx", "My", "Mxy"]
@@ -121,7 +122,8 @@ def _ask_ollama(prompt, json_schema=None):
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "stream": False,
-        "options": {"temperature": 0, "num_ctx": 8192},  # 0 = same input gives the same answer
+        # temperature 0 = same input gives the same answer; the seed is fixed too, for repeatable test runs
+        "options": {"temperature": 0, "seed": SEED, "num_ctx": 8192},
     }
     if json_schema is not None:
         payload["format"] = json_schema
