@@ -1,101 +1,113 @@
 # Sources of every number in the figures
 
-The PNG files in this folder are 200 dpi previews. Vector PDFs and 600 dpi PNGs are made by the same scripts but are
-not committed. The sources are in `src/`.
+The PNG files in this folder are 200 dpi previews (< 1 MB). The vector PDFs and the 600 dpi PNGs are made by the
+same scripts and are not committed. The figure sources are in `src/`.
 
 ## How the figures are made
 
-- **Style:** `src/figstyle.tex` for the TikZ diagrams, `src/figstyle.py` for the matplotlib plots.
-- **Fonts and colours:**
-  - Latin Modern;
-  - LLM #0047AB, data/ML #009E73, mechanics #D55E00, Python checks #6A1B9A, error/retry #C2185B;
-  - ply colours 0° #0047AB, +45° #D55E00, −45° #009E73, 90° #6A1B9A.
-- **Size:** each figure is drawn at its print size:
-  - single column: 8.5 cm wide, text ≥ 8 pt;
-  - double column (F1): 17.5 cm wide, text ≥ 9 pt.
-- **Size check:** `src/build_tikz.py` reads the PDF and checks both the width and the smallest font. Math sub- and
-  superscripts are listed apart; they are at LaTeX script size.
-- **Rebuild everything from the stored data** (environment `venv_fig`: matplotlib 3.11, PyMuPDF 2.0, MiKTeX
-  pdflatex; no package was added for these figures):
+**Schematics F1–F7 (figures_v3).**
+- **Style:** [`FIGURE_STYLE.md`](FIGURE_STYLE.md): 17.5 cm wide, 2–4 numbered stage regions, palette of five meaning
+  colours (LLM #0047AB, data/ML #009E73, mechanics #D55E00, Python checks #6A1B9A, error/retry #C2185B), one arrow
+  style per meaning, Arial for the schematics, KaTeX for the math, Latin Modern in the data insets, text ≥ 6 pt.
+- **Pipeline:** each `src/f*_*.py` draws an SVG in millimetres with the builder `src/schem.py` (blocks, regions,
+  arrows, icons, code and quote boxes; KaTeX rendered with node). The data insets are matplotlib SVGs made by the same
+  script (`src/insets_v3.py`, figures_v2 style). `src/render_v3.py` prints the page to PDF with Playwright Chromium
+  (fonts embedded, no Type 3) and makes the PNGs from the PDF with PyMuPDF (600 dpi for the deliverables, 200 dpi
+  here).
+- **Checks:** `src/qa_v3.py` (10 automatic checks per figure: size, smallest text, fonts, palette, blocks, regions,
+  arrows, real content and its sources, logos and credit line, 600 dpi PNG). Each script also asserts, before
+  drawing, that the values it shows are the ones in its source files.
+- **Icons:** [`assets/ATTRIBUTION.md`](assets/ATTRIBUTION.md) (Microsoft Fluent Emoji, MIT; SVG Logos, CC0; Skill
+  Icons, MIT), written by `src/write_assets_v3.py`.
+- **Environment:** `venv_fig` (matplotlib, PyMuPDF, Playwright) and `tools/figures/` (node: KaTeX and the Iconify
+  icon sets, `npm install` there). Rebuild one figure:
 
   ```
-  venv_fig\Scripts\python.exe docs\figures\src\build_all.py
+  cd docs\figures\src
+  ..\..\..\venv_fig\Scripts\python.exe f2_router.py
+  ..\..\..\venv_fig\Scripts\python.exe render_v3.py F2
+  ..\..\..\venv_fig\Scripts\python.exe qa_v3.py F2
   ```
 
-- **Data scripts:** `src/data_*.py` run with the project environment `venv`. They only read the project code and
-  data. Two of them need extra services:
-  - `data_rag_scores.py` needs Ollama with nomic-embed-text;
-  - `data_fsdt.py` needs MATLAB, and closes it at the end.
+**Data plots R1–R4 (figures_v2 style).** `src/figstyle.py`: Latin Modern through LaTeX, 8.5 cm wide, text ≥ 7 pt,
+legend above the plot, no title. `src/qa_r_v3.py` checks them and renders the 600 dpi PNGs from the PDFs.
 
-  Their output is in `src/data/`.
+**Data scripts.** `src/data_*.py` and `src/poster_scripts/*.py` run with the project environment `venv` and only
+read the project code and data; their output is in `src/data/`. `data_rag_scores.py` and `poster_scripts/
+data_rag_embedding.py` need Ollama with nomic-embed-text; `data_fsdt.py` needs MATLAB; `data_f1_read.py` calls
+Ollama gemma3:4b once.
 
-## F1 overview (`src/f1_overview.tex`, double column)
-
-| on the figure | value | source |
-|---|---|---|
-| request | "Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m" | demo design problem; `src/data_buckling.py` (copy of the poster data script) rebuilds it as `design.py` does |
-| answer | 24 plies, proven optimum, buckling governs, λ = 1.70 ≥ 1.5 | `src/data/laminate_buckling.json`: `optimum.n_plies` = 24, `design_search_status` = "optimal", `governing` = buckling, `lambda_16x16` = 1.69798; safety factor 1.5 (`problem.safety_factor`) |
-| inset | first buckling mode of that optimum (16 × 16 Ritz terms) | `src/data/buckling_modes.npz` (`W_opt`), `src/f1_inset.py` |
-| blocks | branch descriptions | `python/router.py`, `llm.py`, `design.py`, `plate.py`, `rag.py`, `ml.py` (module docstrings) |
-
-## F2 router (`src/f2_router.tex`)
-
-| on the figure | source |
-|---|---|
-| example request | `router.GUIDE`, example (2) |
-| rules and LLM confirmation | `router.classify`: Python cues first; the LLM is asked only for weak design wording + loads (`CONFIRM_PROMPT`, JSON schema), and any answer other than "design" is refused |
-
-## F3 RAG (`src/f3_rag.tex`, inset `src/f3_inset.py`)
+## F1 overview (`src/f1_overview.py`)
 
 | on the figure | value | source |
 |---|---|---|
-| question | "What is the Young's modulus E1 of T3000/5208?" | Task 2 report, set A, A1 (`deliverables/autorun_20261209/rag_no_guess/after.jsonl`) |
-| scores (top 5) | T300/5208 1.21 (cosine 0.707 + name match 0.5), T300/BSL914C 0.91 (0.656 + 0.25), T40-800/5215 0.66, T1100GC/TC380 0.66, T1100G/3960 0.65 | `src/data/rag_scores.json`, written by `src/data_rag_scores.py` with `rag.search` (nomic-embed-text, `python/rag_index.json`). The same top 3 and scores appear in `logs/demo_20261101_103216.log` |
-| exact-name gate | `rag.exact_materials(question)` = [] | `src/data/rag_scores.json` |
-| answer | "The database does not contain it. The database has no material named T3000/5208." | `after.jsonl`, A1, gemma3:4b, all 3 runs |
+| request | "Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m." | `src/data/f1_read.json` (`src/data_f1_read.py`: `design.parse_design` with Ollama gemma3:4b) |
+| JSON read by the LLM | material, loads, objective as returned (keys with 0 or empty values left out) | `src/data/f1_read.json` (`raw`) |
+| ABD relation | N = A ε⁰ + B κ, M = B ε⁰ + D κ | `python/optimization/clt.py` |
+| answer | 24 plies, proven optimum, λ = 1.70 | `src/data/laminate_buckling.json` (`optimum`) |
+| strip | unknown material names, gemma3:4b, 13 names × 3 runs: no number in 12/39 answers (LLM alone), 39/39 (with the Python checks) | `deliverables/autorun_20261209/02_rag_no_guess.md`, `rag_no_guess/before.jsonl`, `after.jsonl` |
 
-## F4 guardrail (`src/f4_guardrail.tex`, inset `src/f4_inset.py`)
-
-| on the figure | value | source |
-|---|---|---|
-| wrong sentence | "… the safety margin is 1.6988, which is less than the required safety factor of 1.5." | real gemma3:4b output, `logs/demo_20261030_143623.log` line 256; flagged by `compare_check` (Task 3 report, 3d, `deliverables/autorun_20261209/guardrail/demo_log_sentences.txt` line 40) |
-| inset: shown text | gpt-oss-120b: 50 LLM first try, 4 LLM after the retry, 15 Python text; gemma3:4b: 54 / 5 / 10 | `deliverables/autorun_20261209/agent_eval/run_hf_1_graded.json`, `run_ollama_1_graded.json` (field `explanation_source`); gemma runs 2 and 3 give the same counts (`agent_eval/tables.md`) |
-
-## F5 optimisation (`src/f5_optimisation.tex`, inset `src/f5_inset.py`)
+## F2 router (`src/f2_router.py`)
 
 | on the figure | value | source |
 |---|---|---|
-| exact search limit | ≤ 30 s | `design.EXACT_TIME_LIMIT` = 30.0 |
-| GA | GA + local search when the exact search cannot finish | `optimization/api.py`, `design_search` (seed 0, budget 10 000) |
-| rules | symmetric, balanced, ≥ 10 % per direction, ≤ 4 identical plies in a row, SF 1.5 | `design.DesignSpec` defaults (`safety_factor` 1.5, `max_contiguous` 4, `min_fraction` 0.10) |
-| inset: optimum (24) | [−45/45₂/−45/45/−45₂/45/90/0₂/90]s, λ = 1.70 | `src/data/laminate_buckling.json`, `optimum` (`lambda_16x16` = 1.69798) |
-| inset: QI (24) | [0/45/−45/90]₃s, λ = 1.32 | `quasi_isotropic_24_same_thickness.lambda_16x16` = 1.31536 |
-| inset: QI (32) | [0/45/−45/90]₄s, λ = 3.17 | `quasi_isotropic.lambda_16x16` = 3.17268; it is the smallest QI laminate that meets the constraints (`api.quasi_isotropic`) |
+| rules and their order | plate + pressure, stacking sequence, question without loads, design words, weak wording + loads → LLM | `python/router.py`, `classify()` |
+| code | 6 lines of `classify()` (long strings shown as "…") | `python/router.py` |
+| cue on each arrow | the reason the router gave for H03, H10, Q06, H04, E13 | `deliverables/autorun_20261209/agent_eval/run_ollama_1.json` (`route_reason`) |
+| route table | expected route × route taken, 85 requests, 82 on the diagonal; same for gpt-oss-120b | `run_ollama_1.json`, `run_hf_1.json` |
 
-## F6 random forest (`src/f6_random_forest.tex`, inset `src/f6_inset.py`)
+## F3 RAG (`src/f3_rag.py`)
 
 | on the figure | value | source |
 |---|---|---|
-| features, trees | fibre class, matrix family, Vf; 300 trees, depth ≤ 4 | `ml.FEATURES`, `ml.RF_PARAMS` (in `src/data/rf_data.json`) |
-| training data | 25 materials: 19 carbon, 4 glass, 1 aramid, 1 boron | `python/composite_lamina_dataset_v4.csv` through `ml.load_training_data` (`rf_data.json`: `n_rows`, `fiber_class_counts`) |
-| Vf of CFRP | 0.589 | `python/model/meta.json`, `default_vf.CFRP` |
-| prediction | E1 = 140.5 GPa, E2 = 8.95 GPa, G12 = 4.52 GPa, ν12 = 0.320, Xt = 2194 MPa | `ml.predict_material("CFRP")` (`rf_data.json`: 1.40526e11, 8.94776e9, 4.51525e9, 0.32019, 2.19445e9 Pa) |
-| label | "ML prediction (group CFRP)" | `materials.ply_properties` (source string) |
-| inset | leave-one-out MAE / MAE of the mean: E1 0.64, E2 0.82, G12 0.66, ν12 1.16, Xt 0.77, Xc 0.92, Yt 0.93, Yc 1.02, S 1.15 | `python/model/loocv_results.json` (MAE, MAE_baseline_mean), copied in `rf_data.json` |
+| question | "What is the Young's modulus E1 of T3000/5208?" (a name not in the database) | `src/data/rag_scores.json`; `rag_no_guess/after.jsonl` (A1) |
+| PCA map | 25 rows of `python/rag_index.json`, nomic-embed-text 768-d, PC1 16.8 %, PC2 12.4 % | `src/data/rag_embedding.json` (`src/poster_scripts/data_rag_embedding.py`) |
+| scores | T300/5208 1.207 = 0.707 + 0.50, T300/BSL914C 0.906 = 0.656 + 0.25, T40-800/5215 0.657 | `src/data/rag_scores.json`; name bonus `python/rag.py` (`name_boost`) |
+| gate note | "[N] The database has no material named … Closest names: …" | `python/rag.py` |
+| answer | "The database does not contain it." (3 of 3 runs, no property number) | `deliverables/autorun_20261209/rag_no_guess/after.jsonl` |
+| strip | no number for names not in the database: gemma3:4b 12/39 → 39/39, gpt-oss-120b 12/13 → 13/13 | `02_rag_no_guess.md`; `before*.jsonl`, `after*.jsonl` |
 
-## F7 thick plate (`src/f7_fsdt_fem.tex`, inset `src/f7_inset.py`)
+## F4 guardrail (`src/f4_guardrail.py`)
 
-| on the figure | value | source (`src/data/fsdt_plate.json`, written by `src/data_fsdt.py` with `plate.solve`) |
+| on the figure | value | source |
 |---|---|---|
-| request | CFRP [0/90]s, 2 mm plies, 200 mm × 200 mm, uniform 0.5 MPa | `router.GUIDE`, example (4); the specification is built by hand as `tests/agent_eval/make_expected.py` does |
-| a/h, mesh, unknowns | 25; 64 × 64 cells; 20 349 | `a_h`, `mesh`, `n_dof` |
-| w | 1.82 mm (1.8227) | `w_center_mm` |
-| FEM vs Navier | +0.06 % (0.0594) | `check.diff_pct`, method "navier" |
-| mesh 32 → 64 | 0.18 % change (−0.176) | `mesh_change_pct` |
-| transverse shear | +4.5 % over the plate without it (4.513) | `shear_pct` |
-| G13, G23 halved | +4.4 % (4.407) | `g_sensitivity_pct` |
-| failure index | 0.29 (0.2882) | `fi` |
-| inset | 8 × 8 triangles of `csdsg3_laminate_plate.m` (drawing only); w of the 64 × 64 solution | `src/data/fsdt_plate.npz` |
+| wrong sentence | "…the safety margin is 1.6988, which is less than the required safety factor of 1.5." (design demo, 30/10/2026, shown before the comparison rule existed) | `deliverables/autorun_20261209/guardrail/demo_log_sentences.txt` |
+| four checks | numbers ↔ data, quantity names, safe / not safe, comparisons | `python/llm.py`, `python/compare_check.py`; `03_guardrail.md` (3f) |
+| log | request A13: comparison '38.04 … less than … 1' false → retry → Python text | `agent_eval/run_ollama_1.json` (`log`) |
+| explanation shown | gemma3:4b 54 / 5 / 10, gpt-oss-120b 50 / 4 / 15 (first try / after retry / Python text, 69 requests) | `agent_eval/tables.md` |
+| comparison rule | hand-written 22/22 wrong caught, 0/22 false alarms; demo logs 1/1, 0; design texts 0 wrong, 0 false alarms | `03_guardrail.md` (3d) |
+
+## F5 optimisation (`src/f5_optimisation.py`)
+
+| on the figure | value | source |
+|---|---|---|
+| goals, constraints | min N or max λ (N fixed), RF ≥ 1.5, λ ≥ 1.5; layup rules | `python/design.py`; `04_max_stiffness.md` (statement still awaiting approval); `final/demo_design.txt` |
+| search | exact search (branch and bound) ≤ 30 s, else GA + local search "not proven" | `python/design.py` (`EXACT_TIME_LIMIT`), `python/optimization/exhaustive.py` |
+| GA plot | case C7, seed 0: best λ (8 × 8 Ritz) per evaluation, exact optimum 2.880 reached after 3383 designs | `src/data/ga_C7_t0125_N24_seed0.json` (`src/poster_scripts/run_ga_c7_seed0.py`) |
+| checks | MATLAB strength PASS; Ritz 1.699 vs polynomial Ritz 1.698; QI needs 32 plies, 25 % more | `deliverables/autorun_20261209/final/demo_design.txt` |
+| modes, λ | optimum λ = 1.70, quasi-isotropic 24 plies λ = 1.32 (16 × 16 Ritz) | `src/data/buckling_modes.npz`, `src/data/laminate_buckling.json` |
+| stack | [−45/45₂/−45/45/−45₂/45/90/0₂/90]s, 24 plies, exact search 1.6 s | `laminate_buckling.json`; `final/demo_design.txt` |
+
+## F6 random forest (`src/f6_random_forest.py`)
+
+| on the figure | value | source |
+|---|---|---|
+| inputs | fibre class, matrix family, Vf; CFRP = carbon / epoxy, Vf 0.589 | `python/ml.py`; `src/data/rf_data.json` |
+| training rows | T300/5208, Scotchply 1002, Kevlar 49/epoxy, AS4/3501-6 | `python/composite_lamina_dataset_v4.csv` |
+| forest and tree | 300 trees, depth 4; first tree of the E1 forest with its splits and leaf values | `src/data/rf_E1_tree0.json` |
+| log | request A07: "ML prediction (group CFRP)", E1 = 140.5 GPa … | `agent_eval/run_ollama_1.json` (`log`) |
+| warning | "the result is for reference only" | `python/design.py` (`ML_WARNING`) |
+| strip | LOOCV E1: R² 0.44, MAE 21.3 GPa (33.3 GPa for the mean); R² of the 9 properties | `python/model/loocv_results.json`; `src/data/rf_E1_loocv.json` |
+
+## F7 thick plate (`src/f7_fsdt_fem.py`)
+
+| on the figure | value | source |
+|---|---|---|
+| kinematics | u = u₀ + z φx, κ = 5/6 | `python/fsdt.py` (docstring, `K_SHEAR`) |
+| element | CS-DSG3, 5 DOF per node; code by Dr. Nguyễn Sỹ Ngọc | `matlab/fsdt/csdsg3_laminate_plate.m`, `matlab/fsdt/csdsg3_source/NOTICE.md` |
+| example | CFRP [0/90]s, 200 × 200 mm, 0.5 MPa, a/h = 25; 64 × 64 mesh, 20,349 unknowns; w field | `src/data/fsdt_plate.json`, `src/data/fsdt_plate.npz` (`src/data_fsdt.py`) |
+| validation | 60/60 checks; error of w vs Navier per mesh at a/h = 10 (≤ 0.12 % at 64 × 64) | `deliverables/autorun_20261209/fsdt/fsdt_validation.json` |
+| strip | w/w_CLT − 1: +54 % at a/h = 10, +0.56 % at 100; example +4.5 %; FEM/CLT − 1 = 0.18 % at a/h = 10 000; a/h < 20 = thick | `fsdt_validation.json`, `fsdt_plate.json`, `python/plate.py` |
 
 ## R1 classic benchmarks (`src/r1_benchmarks.py`)
 

@@ -8,7 +8,8 @@ checked by Python before it is shown.**
 
 *Figure 1. A request in English or Vietnamese is classified by Python rules, read into a fixed form by the LLM and
 checked by Python, computed by one of four branches, and explained by the LLM under a numeric guardrail. Example:
-the design request of the demo; the inset is the first buckling mode of the 24-ply optimum.*
+the design request of the demo (24 plies, proven optimum, λ = 1.70). Bottom strip: answers about material names that
+are not in the database, without a guessed number, by `gemma3:4b` alone (12/39) and with the Python checks (39/39).*
 
 ## Highlights
 
@@ -34,7 +35,7 @@ the design request of the demo; the inset is the first buckling mode of the 24-p
 
 ### Request type: Python rules first
 
-<p align="center"><img src="docs/figures/F2_router.png" alt="Router" width="440"></p>
+<p align="center"><img src="docs/figures/F2_router.png" alt="Router" width="100%"></p>
 
 `python/router.py` decides from cues in the text:
 - analysis of a given laminate;
@@ -47,7 +48,7 @@ than "design" is refused, and unclear text is refused with a hint of what to wri
 
 ### Reading the request and the guardrail
 
-<p align="center"><img src="docs/figures/F4_guardrail.png" alt="Guardrail" width="440"></p>
+<p align="center"><img src="docs/figures/F4_guardrail.png" alt="Guardrail" width="100%"></p>
 
 **Reading.** The LLM copies the values and units of the request into a fixed JSON form (`python/schemas.py`,
 `python/llm.py`). Python then:
@@ -65,12 +66,13 @@ A load without a clear direction is refused, not guessed.
 - the verdict matches the computed one.
 
 If the first explanation fails, the LLM gets one retry with the list of problems. If that also fails, a text written
-by Python is shown. Figure 4 uses a real sentence of `gemma3:4b` that the comparison check rejects. Its inset shows
-which text was shown in the 85-request evaluation.
+by Python is shown. Figure 4 uses a real sentence of `gemma3:4b` that an older guardrail let through and the
+comparison check now rejects, and the log of a request that fails twice. Its strip shows which text was shown in the
+85-request evaluation (69 requests with an explanation) and the counts of the comparison check.
 
 ### Stacking-sequence design: exact search, else GA
 
-<p align="center"><img src="docs/figures/F5_optimisation.png" alt="Optimisation" width="440"></p>
+<p align="center"><img src="docs/figures/F5_optimisation.png" alt="Optimisation" width="100%"></p>
 
 `python/design.py` and `python/optimization/`:
 - **Objectives:** the fewest plies, or the stiffest laminate with a fixed ply count.
@@ -89,7 +91,7 @@ which text was shown in the 85-request evaluation.
 
 ### Material data: retrieval with an exact-name gate
 
-<p align="center"><img src="docs/figures/F3_rag.png" alt="RAG" width="440"></p>
+<p align="center"><img src="docs/figures/F3_rag.png" alt="RAG" width="100%"></p>
 
 `python/rag.py` ranks the database rows by embedding similarity (`nomic-embed-text`) plus a name-match score. Values
 are passed to the LLM only for a material whose name is written in the question. For a near name, such as T3000/5208 for
@@ -98,16 +100,16 @@ must be a value of the matched material, and every report id must be the source 
 
 ### Generic material names: Random Forest
 
-<p align="center"><img src="docs/figures/F6_random_forest.png" alt="Random forest" width="440"></p>
+<p align="center"><img src="docs/figures/F6_random_forest.png" alt="Random forest" width="100%"></p>
 
 When the text names only a material group (CFRP, GFRP, Kevlar), `python/ml.py` predicts the nine ply properties with
 Random Forest models trained on the 25 lamina systems (`python/model/`). The result is labelled "ML prediction" and is
-for reference only. The inset shows the leave-one-out error relative to predicting the training mean (below 1 is
-better than the mean).
+for reference only. The strip of Figure 6 shows the leave-one-out test: E1 predicted with a mean error of 21.3 GPa
+(33.3 GPa when the mean of the data is used), and R² of the nine properties.
 
 ### Thick plates: FSDT finite elements
 
-<p align="center"><img src="docs/figures/F7_fsdt_fem.png" alt="FSDT" width="440"></p>
+<p align="center"><img src="docs/figures/F7_fsdt_fem.png" alt="FSDT" width="100%"></p>
 
 `python/plate.py` and `matlab/fsdt/`:
 - **Problem:** a simply supported rectangular laminated plate under uniform or sinusoidal pressure.
@@ -390,3 +392,9 @@ Coming soon.
 - P.D. Soden, M.J. Hinton, A.S. Kaddour, *Composites Science and Technology* 58 (1998) 1011–1022 (World-Wide Failure
   Exercise): 5 material systems.
 - R. Le Riche, PhD dissertation, Virginia Polytechnic Institute and State University, 1994: optimisation benchmarks.
+
+## Figure credits
+
+Icons: Microsoft Fluent Emoji (MIT), SVG Logos by Gil Barbara (CC0 1.0), Skill Icons by tandpfun (MIT). Product logos
+are trademarks of their respective owners and are used for identification only. The icon files, their sources and
+the licence texts are in [`docs/figures/assets/`](docs/figures/assets/ATTRIBUTION.md).
