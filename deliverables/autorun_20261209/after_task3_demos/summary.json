@@ -1,0 +1,30 @@
+{
+ "when": "2026-12-09 12:59",
+ "steps": {
+  "demo_analysis": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "max_FI": "0.3405",
+   "ABD11": "7.637e+07",
+   "critical_ply": "4",
+   "safety_factor": "2.937",
+   "explanation_source": "llm",
+   "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)",
+   "seconds": 27.3,
+   "kind": "demo"
+  },
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 24.0,
+   "kind": "demo"
+  }
+ }
+}
