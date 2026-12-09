@@ -38,13 +38,16 @@ def main():
     ap.add_argument("--ids", default="")
     ap.add_argument("--rag-dir", default="")
     ap.add_argument("--rescore", action="store_true", help="score the saved answers again (no LLM call)")
+    ap.add_argument("--backend", default="ollama", choices=["ollama", "hf"],
+                    help="hf = gpt-oss-120b through Hugging Face (added 09/12/2026 for the two-model runs); the model "
+                         "actually used is saved per answer (field backend_used)")
     args = ap.parse_args()
     if args.rescore:
         return rescore(args.label)
     import llm
     import rag
     print(f"rag module: {rag.__file__}", flush=True)
-    llm.BACKEND = "ollama"
+    llm.BACKEND = args.backend
     with open(os.path.join(HERE, "cases.json"), encoding="utf-8") as f:
         cases = json.load(f)
     os.makedirs(OUT, exist_ok=True)
@@ -68,9 +71,10 @@ def main():
                     continue
                 t0 = time.time()
                 try:
-                    res = rag.answer(case["q"], backend="ollama", show_context=False)
+                    res = rag.answer(case["q"], backend=args.backend, show_context=False)
                     ans, err = res["answer"], None
-                    extra = {"source": res.get("source"), "hits": [h["material"] for h in res["hits"]],
+                    extra = {"source": res.get("source"), "backend_used": res.get("backend", llm.LAST_BACKEND),
+                             "hits": [h["material"] for h in res["hits"]],
                              "fact": res["fact"][0] if res.get("fact") else None,
                              "first_issues": res.get("citation_issues"),
                              "guardrail_suspicious": res.get("suspicious_numbers")}
@@ -109,8 +113,11 @@ def rescore(label):
 
 
 def write_md(label, rows, cases):
+    used = sorted({str(r.get("backend_used")) for r in rows if r.get("backend_used")})
+    model = ("Model actually used: " + ", ".join(used) + "." if used else
+             "Model gemma3:4b (Ollama), temperature 0, seed 42.")
     lines = [f"# RAG no-guess test - {label}", "",
-             "Model gemma3:4b (Ollama), temperature 0, seed 42. Scoring: tests/rag_no_guess/score.py.", "",
+             f"{model} Scoring: tests/rag_no_guess/score.py.", "",
              "| set | id | name | runs correct | answer source (LLM / retry / Python) | property numbers in the answer (run 1) | answer (run 1) |",
              "|---|---|---|---|---|---|---|"]
     tot = {"A": [0, 0], "B": [0, 0]}
