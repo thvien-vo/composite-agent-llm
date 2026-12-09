@@ -1,0 +1,1270 @@
+{
+ "quick": false,
+ "tolerances": {
+  "numerical": 0.005,
+  "benchmark": 0.01,
+  "band_E": 0.01
+ },
+ "published_designs": [
+  {
+   "label": "LH-A [T] Table 3.2 row 1",
+   "stacks": "90 90 90 90 90 ± ± 90 ± ± ± 90 ± ± ± ±",
+   "notation": "[90_10/(±45)_2/90_2/(±45)_3/90_2/(±45)_4]s",
+   "lambda_b": 3973.0137266645916,
+   "lambda_cs": 14205.187092926602,
+   "lambda_cr": 3973.0137266645916,
+   "D16_over_D11": 0.023883728122734704,
+   "D26_over_D22": 0.004701355821347636,
+   "printed_lambda_b": 3973.01,
+   "printed_lambda_cs": 14205.18,
+   "rel_diff_lambda_b": 9.379952709257018e-07,
+   "rel_diff_lambda_cs": 4.993197271788658e-07,
+   "lambda_b_ritz8": 3972.463011427204,
+   "lambda_b_ritz16": 3972.433253426409,
+   "lambda_b_ritz16_D16_0": 3973.013726664591,
+   "lambda_cr_ritz16": 3972.433253426409,
+   "ritz_vs_closed_form_pct": -0.014610401023453432,
+   "ritz_D16_0_vs_closed_form_rel": -1.1445904347988038e-16,
+   "case": "LH-A"
+  },
+  {
+   "label": "LH-A [T] Table 3.2 row 2",
+   "stacks": "± 90 90 90 90 90 ± 90 90 90 90 ± 90 90 90 90",
+   "notation": "[±45/90_10/±45/90_8/±45/90_8]s",
+   "lambda_b": 3973.013726664594,
+   "lambda_cs": 8935.739956087165,
+   "lambda_cr": 3973.013726664594,
+   "D16_over_D11": 0.014833052202540485,
+   "D26_over_D22": 0.0029197894048369473,
+   "printed_lambda_b": 3973.01,
+   "printed_lambda_cs": 8935.74,
+   "rel_diff_lambda_b": 9.379952714979975e-07,
+   "rel_diff_lambda_cs": -4.9142918629503676e-09,
+   "lambda_b_ritz8": 3972.8013190816064,
+   "lambda_b_ritz16": 3972.7898418454392,
+   "lambda_b_ritz16_D16_0": 3973.013726664593,
+   "lambda_cr_ritz16": 3972.7898418454392,
+   "ritz_vs_closed_form_pct": -0.005635138324642688,
+   "ritz_D16_0_vs_closed_form_rel": -2.2891808695976067e-16,
+   "case": "LH-A"
+  },
+  {
+   "label": "LH-A [T] Table 3.2 row 3",
+   "stacks": "90 90 ± ± 90 90 90 90 90 90 90 90 ± 90 90 90",
+   "notation": "[90_4/(±45)_2/90_16/±45/90_6]s",
+   "lambda_b": 3973.013726664594,
+   "lambda_cs": 8935.739956087165,
+   "lambda_cr": 3973.013726664594,
+   "D16_over_D11": 0.014833052202540496,
+   "D26_over_D22": 0.00291978940483695,
+   "printed_lambda_b": 3973.01,
+   "printed_lambda_cs": 8935.74,
+   "rel_diff_lambda_b": 9.379952714979975e-07,
+   "rel_diff_lambda_cs": -4.9142918629503676e-09,
+   "lambda_b_ritz8": 3972.80131908161,
+   "lambda_b_ritz16": 3972.7898418454406,
+   "lambda_b_ritz16_D16_0": 3973.013726664593,
+   "lambda_cr_ritz16": 3972.7898418454406,
+   "ritz_vs_closed_form_pct": -0.005635138324608351,
+   "ritz_D16_0_vs_closed_form_rel": -2.2891808695976067e-16,
+   "case": "LH-A"
+  },
+  {
+   "label": "LH-A [T] Table 3.2 row 4",
+   "stacks": "90 ± 90 90 90 ± 90 90 90 90 ± 90 90 90 90 90",
+   "notation": "[90_2/±45/90_6/±45/90_8/±45/90_10]s",
+   "lambda_b": 3973.0137266645925,
+   "lambda_cs": 8935.739956087165,
+   "lambda_cr": 3973.0137266645925,
+   "D16_over_D11": 0.015335867531440171,
+   "D26_over_D22": 0.003018765316865321,
+   "printed_lambda_b": 3973.01,
+   "printed_lambda_cs": 8935.74,
+   "rel_diff_lambda_b": 9.379952711546201e-07,
+   "rel_diff_lambda_cs": -4.9142918629503676e-09,
+   "lambda_b_ritz8": 3972.7866741766898,
+   "lambda_b_ritz16": 3972.774405605982,
+   "lambda_b_ritz16_D16_0": 3973.013726664591,
+   "lambda_cr_ritz16": 3972.774405605982,
+   "ritz_vs_closed_form_pct": -0.006023665536426398,
+   "ritz_D16_0_vs_closed_form_rel": -3.433771304396411e-16,
+   "case": "LH-A"
+  },
+  {
+   "label": "LH-A [T] Table 3.2 row 5",
+   "stacks": "90 90 90 90 ± 90 ± 90 ± 90 ± ± ± ± ± ±",
+   "notation": "[90_8/±45/90_2/±45/90_2/±45/90_2/(±45)_6]s",
+   "lambda_b": 3973.0137266645916,
+   "lambda_cs": 14205.187092926602,
+   "lambda_cr": 3973.0137266645916,
+   "D16_over_D11": 0.023380912793835036,
+   "D26_over_D22": 0.004602379909319267,
+   "printed_lambda_b": 3973.01,
+   "printed_lambda_cs": 14205.18,
+   "rel_diff_lambda_b": 9.379952709257018e-07,
+   "rel_diff_lambda_cs": 4.993197271788658e-07,
+   "lambda_b_ritz8": 3972.485956497653,
+   "lambda_b_ritz16": 3972.4574383797813,
+   "lambda_b_ritz16_D16_0": 3973.013726664591,
+   "lambda_cr_ritz16": 3972.4574383797813,
+   "ritz_vs_closed_form_pct": -0.01400167034603528,
+   "ritz_D16_0_vs_closed_form_rel": -1.1445904347988038e-16,
+   "case": "LH-A"
+  },
+  {
+   "label": "LH-B [T] Table 3.1 row 1",
+   "stacks": "90 ± ± 90 ± 90 ± ± ± ± ± ±",
+   "notation": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+   "lambda_b": 9998.198781684523,
+   "lambda_cs": 10398.136175257141,
+   "lambda_cr": 9998.198781684523,
+   "D16_over_D11": 0.03718775195277841,
+   "D26_over_D22": 0.01422087814479988,
+   "printed_lambda_b": 9998.19,
+   "printed_lambda_cs": 10394.81,
+   "rel_diff_lambda_b": 8.783274295193559e-07,
+   "rel_diff_lambda_cs": 0.0003199842283929755,
+   "lambda_b_ritz8": 9993.640877653752,
+   "lambda_b_ritz16": 9993.478679597429,
+   "lambda_b_ritz16_D16_0": 9998.198781684521,
+   "lambda_cr_ritz16": 9993.478679597429,
+   "ritz_vs_closed_form_pct": -0.04720952433693353,
+   "ritz_D16_0_vs_closed_form_rel": -1.819317102274484e-16,
+   "case": "LH-B"
+  },
+  {
+   "label": "LH-B [T] Table 3.1 row 2",
+   "stacks": "90 ± ± 90 ± ± 90 ± 90 ± ± ±",
+   "notation": "[90_2/(±45)_2/90_2/(±45)_2/90_2/±45/90_2/(±45)_3]s",
+   "lambda_b": 9997.61478292103,
+   "lambda_cs": 10187.936526035883,
+   "lambda_cr": 9997.61478292103,
+   "D16_over_D11": 0.035164828787672936,
+   "D26_over_D22": 0.013431290595052674,
+   "printed_lambda_b": 9997.6,
+   "printed_lambda_cs": 10187.93,
+   "rel_diff_lambda_b": 1.478646978185692e-06,
+   "rel_diff_lambda_cs": 6.405654418921391e-07,
+   "lambda_b_ritz8": 9993.545260723111,
+   "lambda_b_ritz16": 9993.400416545837,
+   "lambda_b_ritz16_D16_0": 9997.614782921026,
+   "lambda_cr_ritz16": 9993.400416545837,
+   "ritz_vs_closed_form_pct": -0.042153718328811846,
+   "ritz_D16_0_vs_closed_form_rel": -3.638846751033545e-16,
+   "case": "LH-B"
+  },
+  {
+   "label": "LH-B [T] Table 3.1 row 3",
+   "stacks": "± 90 90 ± 90 ± ± ± ± ± 90 ±",
+   "notation": "[±45/90_4/±45/90_2/(±45)_5/90_2/±45]s",
+   "lambda_b": 9976.590827435282,
+   "lambda_cs": 10187.936526035883,
+   "lambda_cr": 9976.590827435282,
+   "D16_over_D11": 0.03591383097859342,
+   "D26_over_D22": 0.013141901775002369,
+   "printed_lambda_b": 9976.58,
+   "printed_lambda_cs": 10187.93,
+   "rel_diff_lambda_b": 1.0852852663345815e-06,
+   "rel_diff_lambda_cs": 6.405654418921391e-07,
+   "lambda_b_ritz8": 9972.564756744921,
+   "lambda_b_ritz16": 9972.420435882479,
+   "lambda_b_ritz16_D16_0": 9976.590827435277,
+   "lambda_cr_ritz16": 9972.420435882479,
+   "ritz_vs_closed_form_pct": -0.04180177001280671,
+   "ritz_D16_0_vs_closed_form_rel": -5.469772495461169e-16,
+   "case": "LH-B"
+  },
+  {
+   "label": "LH-C [T] Fig. 3.12 row 1",
+   "stacks": "90 ± ± ± ± ± 0 ± 0 0 ± 0",
+   "notation": "[90_2/(±45)_5/0_2/±45/0_4/±45/0_2]s",
+   "lambda_b": 12674.854154177643,
+   "lambda_cs": 12678.777289083157,
+   "lambda_cr": 12674.854154177643,
+   "D16_over_D11": 0.027603331860794646,
+   "D26_over_D22": 0.02003276064039065,
+   "printed_lambda_cr": 12674.84,
+   "rel_diff_lambda_cr": 1.1167145023465503e-06,
+   "lambda_b_ritz8": 12667.202478075227,
+   "lambda_b_ritz16": 12666.942893173205,
+   "lambda_b_ritz16_D16_0": 12674.85415417764,
+   "lambda_cr_ritz16": 12666.942893173205,
+   "ritz_vs_closed_form_pct": -0.06241697859560823,
+   "ritz_D16_0_vs_closed_form_rel": -2.870233268832235e-16,
+   "case": "LH-C"
+  },
+  {
+   "label": "LH-D [T] Table 3.3 row 1",
+   "stacks": "90 ± ± ± ± 0 0 ± 0 0 ± 0",
+   "notation": "[90_2/(±45)_4/0_4/±45/0_4/±45/0_2]s",
+   "lambda_b": 14168.13181945265,
+   "lambda_cs": 13518.660615450995,
+   "lambda_cr": 13518.660615450995,
+   "D16_over_D11": 0.020939964248357444,
+   "D26_over_D22": 0.01801749691874171,
+   "printed_lambda_b": 14168.12,
+   "printed_lambda_cs": 13518.66,
+   "rel_diff_lambda_b": 8.342287226134106e-07,
+   "rel_diff_lambda_cs": 4.552603553979794e-08,
+   "lambda_b_ritz8": 14160.013377669104,
+   "lambda_b_ritz16": 14159.757848465473,
+   "lambda_b_ritz16_D16_0": 14168.13181945265,
+   "lambda_cr_ritz16": 13518.660615450995,
+   "ritz_vs_closed_form_pct": -0.059104270724526085,
+   "ritz_D16_0_vs_closed_form_rel": 0.0,
+   "case": "LH-D"
+  },
+  {
+   "label": "LH-D [T] Table 3.3 row 2",
+   "stacks": "± ± ± 0 ± ± 0 90 0 0 ± 0",
+   "notation": "[(±45)_3/0_2/(±45)_2/0_2/90_2/0_4/±45/0_2]s",
+   "lambda_b": 14134.780356125642,
+   "lambda_cs": 13518.660615450995,
+   "lambda_cr": 13518.660615450995,
+   "D16_over_D11": 0.019421482922138796,
+   "D26_over_D22": 0.029204629017272585,
+   "printed_lambda_b": 14134.76,
+   "printed_lambda_cs": 13518.66,
+   "rel_diff_lambda_b": 1.4401465353595014e-06,
+   "rel_diff_lambda_cs": 4.552603553979794e-08,
+   "lambda_b_ritz8": 14124.31843636322,
+   "lambda_b_ritz16": 14123.948671196016,
+   "lambda_b_ritz16_D16_0": 14134.780356125633,
+   "lambda_cr_ritz16": 13518.660615450995,
+   "ritz_vs_closed_form_pct": -0.07663143435357288,
+   "ritz_D16_0_vs_closed_form_rel": -6.434445239743518e-16,
+   "case": "LH-D"
+  },
+  {
+   "label": "LH-D [T] Table 3.3 row 3",
+   "stacks": "90 ± ± ± 0 ± 0 ± 0 0 ± 0",
+   "notation": "[90_2/(±45)_3/0_2/±45/0_2/±45/0_4/±45/0_2]s",
+   "lambda_b": 14013.723328689091,
+   "lambda_cs": 13518.660615450995,
+   "lambda_cr": 13518.660615450995,
+   "D16_over_D11": 0.019636191501704807,
+   "D26_over_D22": 0.017815904007146995,
+   "printed_lambda_b": 14013.71,
+   "printed_lambda_cs": 13518.66,
+   "rel_diff_lambda_b": 9.511178048000535e-07,
+   "rel_diff_lambda_cs": 4.552603553979794e-08,
+   "lambda_b_ritz8": 14005.861691066513,
+   "lambda_b_ritz16": 14005.617573007998,
+   "lambda_b_ritz16_D16_0": 14013.72332868909,
+   "lambda_cr_ritz16": 13518.660615450995,
+   "ritz_vs_closed_form_pct": -0.057841556387085075,
+   "ritz_D16_0_vs_closed_form_rel": -1.2980057910962148e-16,
+   "case": "LH-D"
+  },
+  {
+   "label": "LH-D [T] Table 3.3 row 4",
+   "stacks": "± ± 0 ± ± 90 0 0 ± 0 ± 0",
+   "notation": "[(±45)_2/0_2/(±45)_2/90_2/0_4/±45/0_2/±45/0_2]s",
+   "lambda_b": 13662.622184858525,
+   "lambda_cs": 13518.660615450995,
+   "lambda_cr": 13518.660615450995,
+   "D16_over_D11": 0.017023022361878325,
+   "D26_over_D22": 0.025544692171097703,
+   "printed_lambda_b": 13662.61,
+   "printed_lambda_cs": 13518.66,
+   "rel_diff_lambda_b": 8.91839738091871e-07,
+   "rel_diff_lambda_cs": 4.552603553979794e-08,
+   "lambda_b_ritz8": 13653.905803208416,
+   "lambda_b_ritz16": 13653.607674017436,
+   "lambda_b_ritz16_D16_0": 13662.622184858521,
+   "lambda_cr_ritz16": 13518.660615450995,
+   "ritz_vs_closed_form_pct": -0.06597936120255962,
+   "ritz_D16_0_vs_closed_form_rel": -2.662723712819542e-16,
+   "case": "LH-D"
+  },
+  {
+   "label": "LH-D [T] Fig. 3.12 GA [T]",
+   "stacks": "90 ± ± 0 ± 0 ± 0 ± 0 ± 0",
+   "notation": "[90_2/(±45)_2/0_2/±45/0_2/±45/0_2/±45/0_2/±45/0_2]s",
+   "lambda_b": 13514.14857364365,
+   "lambda_cs": 13518.660615450995,
+   "lambda_cr": 13514.14857364365,
+   "D16_over_D11": 0.016525518281984602,
+   "D26_over_D22": 0.0170801305102051,
+   "printed_lambda_cr": 13514.13,
+   "rel_diff_lambda_cr": 1.3743869306124524e-06,
+   "lambda_b_ritz8": 13508.251004668226,
+   "lambda_b_ritz16": 13508.059580658028,
+   "lambda_b_ritz16_D16_0": 13514.148573643648,
+   "lambda_cr_ritz16": 13508.059580658028,
+   "ritz_vs_closed_form_pct": -0.04505643069144089,
+   "ritz_D16_0_vs_closed_form_rel": -1.345988904616153e-16,
+   "case": "LH-D"
+  }
+ ],
+ "exact_optima": [
+  {
+   "case": "LH-A",
+   "title": "buckling only, 64 plies, a/b = 2, Ny/Nx = 1",
+   "valid_designs": 43046721,
+   "design_space": 43046721,
+   "lambda_opt": 3973.0137266645943,
+   "n_optima": 7,
+   "design_opt": "[±45/90_8/±45/90_18/±45]s",
+   "full_opt": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2,
+    2,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1
+   ],
+   "published_best": 3973.01,
+   "published_ref": "[T] Table 3.2 (5 optima listed)",
+   "rel_diff_vs_published": 9.379952716124568e-07,
+   "time_s": 177.5606420999993,
+   "complete": true,
+   "opt_ritz": {
+    "label": "LH-A optimum",
+    "stacks": "± 90 90 90 90 ± 90 90 90 90 90 90 90 90 90 ±",
+    "notation": "[±45/90_8/±45/90_18/±45]s",
+    "lambda_b": 3973.0137266645943,
+    "lambda_cs": 8935.739956087165,
+    "lambda_cr": 3973.0137266645943,
+    "D16_over_D11": 0.013324606215841453,
+    "D26_over_D22": 0.0026228616687518345,
+    "lambda_b_ritz8": 3972.8423245996546,
+    "lambda_b_ritz16": 3972.833063080709,
+    "lambda_b_ritz16_D16_0": 3973.013726664593,
+    "lambda_cr_ritz16": 3972.833063080709,
+    "ritz_vs_closed_form_pct": -0.004547268051774496,
+    "ritz_D16_0_vs_closed_form_rel": -3.4337713043964095e-16
+   }
+  },
+  {
+   "case": "LH-B",
+   "title": "buckling + strain + contiguity, 48 plies, Ny/Nx = 0.5",
+   "valid_designs": 243569,
+   "design_space": 531441,
+   "lambda_opt": 9998.198781684523,
+   "n_optima": 1,
+   "design_opt": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+   "full_opt": [
+    3,
+    3,
+    1,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1,
+    2,
+    3,
+    3,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    3,
+    3,
+    2,
+    1,
+    3,
+    3,
+    2,
+    1,
+    2,
+    1,
+    3,
+    3
+   ],
+   "published_best": 9998.19,
+   "published_ref": "[T] Table 3.1 (global optimum and next best)",
+   "rel_diff_vs_published": 8.783274295193559e-07,
+   "time_s": 1.14165039999898,
+   "complete": true,
+   "opt_ritz": {
+    "label": "LH-B optimum",
+    "stacks": "90 ± ± 90 ± 90 ± ± ± ± ± ±",
+    "notation": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+    "lambda_b": 9998.198781684523,
+    "lambda_cs": 10398.136175257141,
+    "lambda_cr": 9998.198781684523,
+    "D16_over_D11": 0.03718775195277841,
+    "D26_over_D22": 0.01422087814479988,
+    "lambda_b_ritz8": 9993.640877653752,
+    "lambda_b_ritz16": 9993.478679597429,
+    "lambda_b_ritz16_D16_0": 9998.198781684521,
+    "lambda_cr_ritz16": 9993.478679597429,
+    "ritz_vs_closed_form_pct": -0.04720952433693353,
+    "ritz_D16_0_vs_closed_form_rel": -1.819317102274484e-16
+   }
+  },
+  {
+   "case": "LH-C",
+   "title": "buckling + strain + contiguity, 48 plies, Ny/Nx = 0.25",
+   "valid_designs": 243569,
+   "design_space": 531441,
+   "lambda_opt": 12678.777289083157,
+   "n_optima": 2,
+   "design_opt": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+   "full_opt": [
+    1,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    3,
+    3,
+    2,
+    1,
+    2,
+    1
+   ],
+   "published_best": 12674.84,
+   "published_ref": "[T] Fig. 3.12 (GA design; no table for this ratio)",
+   "rel_diff_vs_published": 0.0003106381684625943,
+   "time_s": 1.1147598999996262,
+   "complete": true,
+   "opt_ritz": {
+    "label": "LH-C optimum",
+    "stacks": "± ± 90 ± ± ± 0 ± 0 0 ± 0",
+    "notation": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+    "lambda_b": 12743.45185672627,
+    "lambda_cs": 12678.777289083157,
+    "lambda_cr": 12678.777289083157,
+    "D16_over_D11": 0.02735210915774296,
+    "D26_over_D22": 0.023225943566782387,
+    "lambda_b_ritz8": 12737.432672413348,
+    "lambda_b_ritz16": 12737.215006793658,
+    "lambda_b_ritz16_D16_0": 12743.451856726266,
+    "lambda_cr_ritz16": 12678.777289083157,
+    "ritz_vs_closed_form_pct": -0.04894160548281334,
+    "ritz_D16_0_vs_closed_form_rel": -2.854782870444564e-16
+   }
+  },
+  {
+   "case": "LH-D",
+   "title": "buckling + strain + contiguity, 48 plies, Ny/Nx = 0.125",
+   "valid_designs": 243569,
+   "design_space": 531441,
+   "lambda_opt": 13518.660615450995,
+   "n_optima": 169,
+   "design_opt": "[±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s",
+   "full_opt": [
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "published_best": 13518.66,
+   "published_ref": "[T] Table 3.3 (multiple optima, strain critical)",
+   "rel_diff_vs_published": 4.552603553979794e-08,
+   "time_s": 1.1419893999991473,
+   "complete": true,
+   "opt_ritz": {
+    "label": "LH-D optimum",
+    "stacks": "± 0 ± ± ± ± 0 ± 0 0 90 0",
+    "notation": "[±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s",
+    "lambda_b": 13580.50111898467,
+    "lambda_cs": 13518.660615450995,
+    "lambda_cr": 13518.660615450995,
+    "D16_over_D11": 0.01790045183528902,
+    "D26_over_D22": 0.033735585863274506,
+    "lambda_b_ritz8": 13568.574953999821,
+    "lambda_b_ritz16": 13568.1529227494,
+    "lambda_b_ritz16_D16_0": 13580.501118984666,
+    "lambda_cr_ritz16": 13518.660615450995,
+    "ritz_vs_closed_form_pct": -0.09092592480264773,
+    "ritz_D16_0_vs_closed_form_rel": -2.67882515911438e-16
+   }
+  }
+ ],
+ "min_thickness": [
+  {
+   "case": "LC1",
+   "Nx_lbin": 13000.0,
+   "Ny_lbin": 1625.0,
+   "n_opt": 48,
+   "lambda_opt": 1.0398969704193075,
+   "n_optima_at_n_opt": 169,
+   "design_opt": "[±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s",
+   "best_per_n": {
+    "44": 0.8789884140126557,
+    "48": 1.0398969704193075,
+    "52": 1.2619094065036827
+   },
+   "table_4_2_design": "[±45_5/0_4/±45/0_4/90_2/0_2]s",
+   "table_4_2_failure_mode": "strain",
+   "table_4_2_practical_optima": ">13",
+   "table_4_2_lambda_cr_ours": 1.0398969704193075,
+   "table_4_2_rows": {
+    "label": "LC1 [T] Table 4.2",
+    "stacks": "± ± ± ± ± 0 0 ± 0 0 90 0",
+    "notation": "[(±45)_5/0_4/±45/0_4/90_2/0_2]s",
+    "lambda_b": 1.1276602642490479,
+    "lambda_cs": 1.0398969704193075,
+    "lambda_cr": 1.0398969704193075,
+    "D16_over_D11": 0.022786926653284828,
+    "D26_over_D22": 0.033177154535758355,
+    "lambda_b_ritz8": 1.1266820196101346,
+    "lambda_b_ritz16": 1.1266463382850616,
+    "lambda_b_ritz16_D16_0": 1.1276602642490474,
+    "lambda_cr_ritz16": 1.0398969704193075,
+    "ritz_vs_closed_form_pct": -0.08991413425935678,
+    "ritz_D16_0_vs_closed_form_rel": -3.938147187848271e-16
+   },
+   "optimum_rows": {
+    "label": "LC1 optimum",
+    "stacks": "± 0 ± ± ± ± 0 ± 0 0 90 0",
+    "notation": "[±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s",
+    "lambda_b": 1.04465393222959,
+    "lambda_cs": 1.0398969704193075,
+    "lambda_cr": 1.0398969704193075,
+    "D16_over_D11": 0.01790045183528902,
+    "D26_over_D22": 0.033735585863274506,
+    "lambda_b_ritz8": 1.0437365349230623,
+    "lambda_b_ritz16": 1.043704070980725,
+    "lambda_b_ritz16_D16_0": 1.0446539322295898,
+    "lambda_cr_ritz16": 1.0398969704193075,
+    "ritz_vs_closed_form_pct": -0.09092592480245636,
+    "ritz_D16_0_vs_closed_form_rel": -2.1255326579887052e-16
+   },
+   "same_sequence": false,
+   "table_design_is_optimum": true,
+   "time_s": 7.258924300000217,
+   "printed_lc1": {
+    "44": 0.879,
+    "48": 1.04,
+    "52": 1.201
+   }
+  },
+  {
+   "case": "LC2",
+   "Nx_lbin": 12500.0,
+   "Ny_lbin": 3125.0,
+   "n_opt": 48,
+   "lambda_opt": 1.0143021831266525,
+   "n_optima_at_n_opt": 2,
+   "design_opt": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+   "best_per_n": {
+    "44": 0.806862884922814,
+    "48": 1.0143021831266525,
+    "52": 1.192933096193431
+   },
+   "table_4_2_design": "[±45_2/90_2/±45_3/0_2/±45/0_4/±45/0_2]s",
+   "table_4_2_failure_mode": "strain",
+   "table_4_2_practical_optima": "3",
+   "table_4_2_lambda_cr_ours": 1.0143021831266525,
+   "table_4_2_rows": {
+    "label": "LC2 [T] Table 4.2",
+    "stacks": "± ± 90 ± ± ± 0 ± 0 0 ± 0",
+    "notation": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+    "lambda_b": 1.0194761485381016,
+    "lambda_cs": 1.0143021831266525,
+    "lambda_cr": 1.0143021831266525,
+    "D16_over_D11": 0.02735210915774296,
+    "D26_over_D22": 0.023225943566782387,
+    "lambda_b_ritz8": 1.0189946137930683,
+    "lambda_b_ritz16": 1.0189772005434923,
+    "lambda_b_ritz16_D16_0": 1.0194761485381012,
+    "lambda_cr_ritz16": 1.0143021831266525,
+    "ritz_vs_closed_form_pct": -0.04894160548285933,
+    "ritz_D16_0_vs_closed_form_rel": -4.3560529639351865e-16
+   },
+   "optimum_rows": {
+    "label": "LC2 optimum",
+    "stacks": "± ± 90 ± ± ± 0 ± 0 0 ± 0",
+    "notation": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+    "lambda_b": 1.0194761485381016,
+    "lambda_cs": 1.0143021831266525,
+    "lambda_cr": 1.0143021831266525,
+    "D16_over_D11": 0.02735210915774296,
+    "D26_over_D22": 0.023225943566782387,
+    "lambda_b_ritz8": 1.0189946137930683,
+    "lambda_b_ritz16": 1.0189772005434923,
+    "lambda_b_ritz16_D16_0": 1.0194761485381012,
+    "lambda_cr_ritz16": 1.0143021831266525,
+    "ritz_vs_closed_form_pct": -0.04894160548285933,
+    "ritz_D16_0_vs_closed_form_rel": -4.3560529639351865e-16
+   },
+   "same_sequence": true,
+   "table_design_is_optimum": true,
+   "time_s": 7.768122499999663
+  },
+  {
+   "case": "LC3",
+   "Nx_lbin": 9800.0,
+   "Ny_lbin": 4900.0,
+   "n_opt": 48,
+   "lambda_opt": 1.0202243654780125,
+   "n_optima_at_n_opt": 1,
+   "design_opt": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+   "best_per_n": {
+    "44": 0.7859373435530255,
+    "48": 1.0202243654780125,
+    "52": 1.2618062226946063
+   },
+   "table_4_2_design": "[90_2/±45_2/(90_2/±45)_2/±45_5]s",
+   "table_4_2_failure_mode": "buckling",
+   "table_4_2_practical_optima": "13",
+   "table_4_2_lambda_cr_ours": 1.0202243654780125,
+   "table_4_2_rows": {
+    "label": "LC3 [T] Table 4.2",
+    "stacks": "90 ± ± 90 ± 90 ± ± ± ± ± ±",
+    "notation": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+    "lambda_b": 1.0202243654780125,
+    "lambda_cs": 1.061034303597667,
+    "lambda_cr": 1.0202243654780125,
+    "D16_over_D11": 0.03718775195277841,
+    "D26_over_D22": 0.01422087814479988,
+    "lambda_b_ritz8": 1.0197592732299723,
+    "lambda_b_ritz16": 1.0197427224078979,
+    "lambda_b_ritz16_D16_0": 1.0202243654780123,
+    "lambda_cr_ritz16": 1.0197427224078979,
+    "ritz_vs_closed_form_pct": -0.04720952433722757,
+    "ritz_D16_0_vs_closed_form_rel": -2.1764291506701594e-16
+   },
+   "optimum_rows": {
+    "label": "LC3 optimum",
+    "stacks": "90 ± ± 90 ± 90 ± ± ± ± ± ±",
+    "notation": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+    "lambda_b": 1.0202243654780125,
+    "lambda_cs": 1.061034303597667,
+    "lambda_cr": 1.0202243654780125,
+    "D16_over_D11": 0.03718775195277841,
+    "D26_over_D22": 0.01422087814479988,
+    "lambda_b_ritz8": 1.0197592732299723,
+    "lambda_b_ritz16": 1.0197427224078979,
+    "lambda_b_ritz16_D16_0": 1.0202243654780123,
+    "lambda_cr_ritz16": 1.0197427224078979,
+    "ritz_vs_closed_form_pct": -0.04720952433722757,
+    "ritz_D16_0_vs_closed_form_rel": -2.1764291506701594e-16
+   },
+   "same_sequence": true,
+   "table_design_is_optimum": true,
+   "time_s": 7.313061000000744
+  }
+ ],
+ "ritz_rerank": [
+  {
+   "case": "LH-B",
+   "valid_designs": 243569,
+   "max_closed_form": 9998.198781684523,
+   "band": 0.01,
+   "designs_in_band": 128,
+   "best_ritz8_lambda_cr": 9993.640877653752,
+   "best_ritz16_lambda_cr": 9993.478679597429,
+   "best_ritz_design": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+   "best_ritz_closed_form_lambda_cr": 9998.198781684523,
+   "closed_form_optimum_design": "[90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s",
+   "closed_form_optimum_ritz8_lambda_cr": 9993.640877653752,
+   "same_design": true,
+   "min_ritz_minus_closed_form_pct": -0.04961039848247398,
+   "max_ritz_minus_closed_form_pct": -0.022375636396844558,
+   "time_s": 5.295120099999622
+  },
+  {
+   "case": "LH-C",
+   "valid_designs": 243569,
+   "max_closed_form": 12678.777289083157,
+   "band": 0.01,
+   "designs_in_band": 11,
+   "best_ritz8_lambda_cr": 12678.777289083157,
+   "best_ritz16_lambda_cr": 12678.777289083157,
+   "best_ritz_design": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+   "best_ritz_closed_form_lambda_cr": 12678.777289083157,
+   "closed_form_optimum_design": "[(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s",
+   "closed_form_optimum_ritz8_lambda_cr": 12678.777289083157,
+   "same_design": true,
+   "min_ritz_minus_closed_form_pct": -0.0644281832246178,
+   "max_ritz_minus_closed_form_pct": -0.044535765454995435,
+   "time_s": 3.022841199999675
+  },
+  {
+   "case": "LH-D",
+   "valid_designs": 243569,
+   "max_closed_form": 13518.660615450995,
+   "band": 0.01,
+   "designs_in_band": 274,
+   "best_ritz8_lambda_cr": 13518.660615450995,
+   "best_ritz16_lambda_cr": 13518.660615450995,
+   "best_ritz_design": "[±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s",
+   "best_ritz_closed_form_lambda_cr": 13518.660615450995,
+   "closed_form_optimum_design": "[±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s",
+   "closed_form_optimum_ritz8_lambda_cr": 13518.660615450995,
+   "same_design": true,
+   "min_ritz_minus_closed_form_pct": -0.09380953137469898,
+   "max_ritz_minus_closed_form_pct": -0.03989441745339839,
+   "time_s": 7.835812199999054
+  }
+ ],
+ "ga": [
+  {
+   "case": "LH-A",
+   "objective": "max_margin",
+   "target": [
+    64,
+    3973.0137266645943
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 14,
+   "ga_practical_hits": 20,
+   "ga_evals_to_exact_mean": 2502.3571428571427,
+   "ga_evals_to_practical_mean": 479.8,
+   "ga_time_mean_s": 0.8915653350001775,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 15,
+   "ga_ls_practical_hits": 20,
+   "ga_ls_evals_to_exact_mean": 2663.133333333333,
+   "ga_ls_evals_to_practical_mean": 570.2,
+   "ga_ls_time_mean_s": 0.8387433750000127
+  },
+  {
+   "case": "LH-B",
+   "objective": "max_margin",
+   "target": [
+    48,
+    9998.198781684523
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 18,
+   "ga_practical_hits": 20,
+   "ga_evals_to_exact_mean": 2528.6666666666665,
+   "ga_evals_to_practical_mean": 891.85,
+   "ga_time_mean_s": 1.183537460000116,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 17,
+   "ga_ls_practical_hits": 20,
+   "ga_ls_evals_to_exact_mean": 2679.470588235294,
+   "ga_ls_evals_to_practical_mean": 865.8,
+   "ga_ls_time_mean_s": 1.1481529350000528
+  },
+  {
+   "case": "LH-C",
+   "objective": "max_margin",
+   "target": [
+    48,
+    12678.777289083157
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 17,
+   "ga_practical_hits": 19,
+   "ga_evals_to_exact_mean": 2518.8823529411766,
+   "ga_evals_to_practical_mean": 2475.0526315789475,
+   "ga_time_mean_s": 1.0405672000000776,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 20,
+   "ga_ls_practical_hits": 20,
+   "ga_ls_evals_to_exact_mean": 716.8,
+   "ga_ls_evals_to_practical_mean": 716.8,
+   "ga_ls_time_mean_s": 1.016932424999777
+  },
+  {
+   "case": "LH-D",
+   "objective": "max_margin",
+   "target": [
+    48,
+    13518.660615450995
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 20,
+   "ga_practical_hits": 20,
+   "ga_evals_to_exact_mean": 328.15,
+   "ga_evals_to_practical_mean": 328.15,
+   "ga_time_mean_s": 1.1122248650002802,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 20,
+   "ga_ls_practical_hits": 20,
+   "ga_ls_evals_to_exact_mean": 269.9,
+   "ga_ls_evals_to_practical_mean": 269.9,
+   "ga_ls_time_mean_s": 1.1002195949999076
+  },
+  {
+   "case": "LC1",
+   "objective": "min_plies",
+   "target": [
+    48,
+    1.0398969704193075
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 20,
+   "ga_practical_hits": 20,
+   "ga_evals_to_exact_mean": 789.0,
+   "ga_evals_to_practical_mean": 780.75,
+   "ga_time_mean_s": 1.070563955000398,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 20,
+   "ga_ls_practical_hits": 20,
+   "ga_ls_evals_to_exact_mean": 729.9,
+   "ga_ls_evals_to_practical_mean": 729.9,
+   "ga_ls_time_mean_s": 1.029951395000171
+  },
+  {
+   "case": "LC2",
+   "objective": "min_plies",
+   "target": [
+    48,
+    1.0143021831266525
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 6,
+   "ga_practical_hits": 7,
+   "ga_evals_to_exact_mean": 2987.5,
+   "ga_evals_to_practical_mean": 3420.8571428571427,
+   "ga_time_mean_s": 1.048036774999673,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 20,
+   "ga_ls_practical_hits": 20,
+   "ga_ls_evals_to_exact_mean": 1056.95,
+   "ga_ls_evals_to_practical_mean": 1056.95,
+   "ga_ls_time_mean_s": 0.9986062400000264
+  },
+  {
+   "case": "LC3",
+   "objective": "min_plies",
+   "target": [
+    48,
+    1.0202243654780125
+   ],
+   "budget": 6000,
+   "seeds": 20,
+   "ga_runs": 20,
+   "ga_exact_hits": 2,
+   "ga_practical_hits": 8,
+   "ga_evals_to_exact_mean": 3665.5,
+   "ga_evals_to_practical_mean": 3920.875,
+   "ga_time_mean_s": 1.0478180799998882,
+   "ga_ls_runs": 20,
+   "ga_ls_exact_hits": 3,
+   "ga_ls_practical_hits": 10,
+   "ga_ls_evals_to_exact_mean": 3826.0,
+   "ga_ls_evals_to_practical_mean": 3470.1,
+   "ga_ls_time_mean_s": 0.9741680499998437
+  }
+ ],
+ "checks": [
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 1: lambda_b 3973.01 vs printed 3973.01 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 1: lambda_cs 14205.19 vs printed 14205.18 (+0.00005 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-A [T] Table 3.2 row 1: Ritz 16 with D16 = D26 = 0 equals the closed form (-1.1e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 2: lambda_b 3973.01 vs printed 3973.01 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 2: lambda_cs 8935.74 vs printed 8935.74 (-0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-A [T] Table 3.2 row 2: Ritz 16 with D16 = D26 = 0 equals the closed form (-2.3e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 3: lambda_b 3973.01 vs printed 3973.01 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 3: lambda_cs 8935.74 vs printed 8935.74 (-0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-A [T] Table 3.2 row 3: Ritz 16 with D16 = D26 = 0 equals the closed form (-2.3e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 4: lambda_b 3973.01 vs printed 3973.01 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 4: lambda_cs 8935.74 vs printed 8935.74 (-0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-A [T] Table 3.2 row 4: Ritz 16 with D16 = D26 = 0 equals the closed form (-3.4e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 5: lambda_b 3973.01 vs printed 3973.01 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-A [T] Table 3.2 row 5: lambda_cs 14205.19 vs printed 14205.18 (+0.00005 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-A [T] Table 3.2 row 5: Ritz 16 with D16 = D26 = 0 equals the closed form (-1.1e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-B [T] Table 3.1 row 1: lambda_b 9998.20 vs printed 9998.19 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-B [T] Table 3.1 row 1: lambda_cs 10398.14 vs printed 10394.81 (+0.03200 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-B [T] Table 3.1 row 1: Ritz 16 with D16 = D26 = 0 equals the closed form (-1.8e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-B [T] Table 3.1 row 2: lambda_b 9997.61 vs printed 9997.6 (+0.00015 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-B [T] Table 3.1 row 2: lambda_cs 10187.94 vs printed 10187.93 (+0.00006 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-B [T] Table 3.1 row 2: Ritz 16 with D16 = D26 = 0 equals the closed form (-3.6e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-B [T] Table 3.1 row 3: lambda_b 9976.59 vs printed 9976.58 (+0.00011 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-B [T] Table 3.1 row 3: lambda_cs 10187.94 vs printed 10187.93 (+0.00006 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-B [T] Table 3.1 row 3: Ritz 16 with D16 = D26 = 0 equals the closed form (-5.5e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-C [T] Fig. 3.12 row 1: lambda_cr 12674.85 vs printed 12674.84 (+0.00011 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-C [T] Fig. 3.12 row 1: Ritz 16 with D16 = D26 = 0 equals the closed form (-2.9e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 1: lambda_b 14168.13 vs printed 14168.12 (+0.00008 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 1: lambda_cs 13518.66 vs printed 13518.66 (+0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-D [T] Table 3.3 row 1: Ritz 16 with D16 = D26 = 0 equals the closed form (+0.0e+00)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 2: lambda_b 14134.78 vs printed 14134.76 (+0.00014 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 2: lambda_cs 13518.66 vs printed 13518.66 (+0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-D [T] Table 3.3 row 2: Ritz 16 with D16 = D26 = 0 equals the closed form (-6.4e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 3: lambda_b 14013.72 vs printed 14013.71 (+0.00010 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 3: lambda_cs 13518.66 vs printed 13518.66 (+0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-D [T] Table 3.3 row 3: Ritz 16 with D16 = D26 = 0 equals the closed form (-1.3e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 4: lambda_b 13662.62 vs printed 13662.61 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Table 3.3 row 4: lambda_cs 13518.66 vs printed 13518.66 (+0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-D [T] Table 3.3 row 4: Ritz 16 with D16 = D26 = 0 equals the closed form (-2.7e-16)"
+  },
+  {
+   "ok": true,
+   "what": "A LH-D [T] Fig. 3.12 GA [T]: lambda_cr 13514.15 vs printed 13514.13 (+0.00014 %)"
+  },
+  {
+   "ok": true,
+   "what": "D LH-D [T] Fig. 3.12 GA [T]: Ritz 16 with D16 = D26 = 0 equals the closed form (-1.3e-16)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-A: exact optimum 3973.01 vs published 3973.01 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-A: optimum re-evaluated from its sequence [±45/90_8/±45/90_18/±45]s gives the same lambda_cr (3973.013727)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-A: no published design above the exact optimum"
+  },
+  {
+   "ok": true,
+   "what": "B LH-B: exact optimum 9998.20 vs published 9998.19 (+0.00009 %)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-B: optimum re-evaluated from its sequence [90_2/(±45)_2/90_2/±45/90_2/(±45)_6]s gives the same lambda_cr (9998.198782)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-B: no published design above the exact optimum"
+  },
+  {
+   "ok": true,
+   "what": "B LH-C: exact optimum 12678.78 vs published 12674.84 (+0.03106 %)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-C: optimum re-evaluated from its sequence [(±45)_2/90_2/(±45)_3/0_2/±45/0_4/±45/0_2]s gives the same lambda_cr (12678.777289)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-C: no published design above the exact optimum"
+  },
+  {
+   "ok": true,
+   "what": "B LH-D: exact optimum 13518.66 vs published 13518.66 (+0.00000 %)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-D: optimum re-evaluated from its sequence [±45/0_2/(±45)_4/0_2/±45/0_4/90_2/0_2]s gives the same lambda_cr (13518.660615)"
+  },
+  {
+   "ok": true,
+   "what": "B LH-D: no published design above the exact optimum"
+  },
+  {
+   "ok": true,
+   "what": "C LC1: fewest plies 48 (Table 4.2 designs have 48)"
+  },
+  {
+   "ok": true,
+   "what": "C LC1: Table 4.2 design feasible in our model (lambda_cr 1.039897)"
+  },
+  {
+   "ok": true,
+   "what": "C LC1: Table 4.2 design equals the exact 48-ply optimum (1.039897 vs 1.039897)"
+  },
+  {
+   "ok": true,
+   "what": "C LC1: best 44-ply lambda_cr 0.8790 vs printed 0.879"
+  },
+  {
+   "ok": true,
+   "what": "C LC1: best 48-ply lambda_cr 1.0399 vs printed 1.04"
+  },
+  {
+   "ok": true,
+   "what": "C LC2: fewest plies 48 (Table 4.2 designs have 48)"
+  },
+  {
+   "ok": true,
+   "what": "C LC2: Table 4.2 design feasible in our model (lambda_cr 1.014302)"
+  },
+  {
+   "ok": true,
+   "what": "C LC2: Table 4.2 design equals the exact 48-ply optimum (1.014302 vs 1.014302)"
+  },
+  {
+   "ok": true,
+   "what": "C LC3: fewest plies 48 (Table 4.2 designs have 48)"
+  },
+  {
+   "ok": true,
+   "what": "C LC3: Table 4.2 design feasible in our model (lambda_cr 1.020224)"
+  },
+  {
+   "ok": true,
+   "what": "C LC3: Table 4.2 design equals the exact 48-ply optimum (1.020224 vs 1.020224)"
+  }
+ ],
+ "n_checks": 63,
+ "n_failed": 0,
+ "time_s": 379.58387089999997
+}
