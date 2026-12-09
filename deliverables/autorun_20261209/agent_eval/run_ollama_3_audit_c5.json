@@ -1,0 +1,106 @@
+[
+ {
+  "id": "A02",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '0.2076' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "A04",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '0.004846' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "A09",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '0.03876' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "A11",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '90' is not one of the numbers given to the LLM or of the request",
+   "grounding: '0.01151' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "A16",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '132.9' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "D07",
+  "group": "design",
+  "old_grounding": [
+   "grounding: '0.09992' is not one of the numbers given to the LLM or of the request",
+   "grounding: '0.09992' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [
+   "'0.09992' is not one of the numbers given to the LLM or of the request",
+   "'0.09992' is not one of the numbers given to the LLM or of the request"
+  ],
+  "c5_after_audit": false,
+  "correct_after_audit": false
+ },
+ {
+  "id": "H02",
+  "group": "hard",
+  "old_grounding": [
+   "grounding: '0.1501' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "H09",
+  "group": "hard",
+  "old_grounding": [
+   "grounding: '0.005359' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "H10",
+  "group": "hard",
+  "old_grounding": [
+   "grounding: '6.297' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ }
+]

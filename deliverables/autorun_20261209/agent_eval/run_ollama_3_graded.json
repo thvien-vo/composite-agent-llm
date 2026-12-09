@@ -1,0 +1,1389 @@
+{
+ "meta": {
+  "backend": "ollama",
+  "run": "3",
+  "started": "2026-12-09 16:38:27",
+  "model": "Ollama (gemma3:4b)",
+  "n_cases": 85,
+  "cases_module": "cases",
+  "ram_log": [
+   "16:38:37 free RAM 3.4 GB < 4.0 GB: unloading gemma3:4b",
+   "16:38:44 free RAM 7.4 GB -> continue",
+   "16:39:29 free RAM 3.6 GB < 4.0 GB: unloading gemma3:4b",
+   "16:39:36 free RAM 7.5 GB -> continue",
+   "16:40:21 free RAM 3.5 GB < 4.0 GB: unloading gemma3:4b",
+   "16:40:28 free RAM 7.4 GB -> continue",
+   "16:41:12 free RAM 3.9 GB < 4.0 GB: unloading gemma3:4b",
+   "16:41:19 free RAM 7.2 GB -> continue",
+   "16:41:44 free RAM 3.9 GB < 4.0 GB: unloading gemma3:4b",
+   "16:41:51 free RAM 6.7 GB -> continue",
+   "16:42:22 free RAM 4.0 GB < 4.0 GB: unloading gemma3:4b",
+   "16:42:29 free RAM 6.7 GB -> continue",
+   "16:43:39 free RAM 4.0 GB < 4.0 GB: unloading gemma3:4b",
+   "16:43:46 free RAM 7.6 GB -> continue",
+   "16:44:56 free RAM 3.7 GB < 4.0 GB: unloading gemma3:4b",
+   "16:45:03 free RAM 7.4 GB -> continue",
+   "16:46:36 free RAM 3.8 GB < 4.0 GB: unloading gemma3:4b",
+   "16:46:43 free RAM 7.3 GB -> continue",
+   "16:48:38 free RAM 3.7 GB < 4.0 GB: unloading gemma3:4b",
+   "16:48:45 free RAM 7.5 GB -> continue",
+   "16:49:54 free RAM 3.5 GB < 4.0 GB: unloading gemma3:4b",
+   "16:50:02 free RAM 7.5 GB -> continue",
+   "16:50:45 free RAM 3.6 GB < 4.0 GB: unloading gemma3:4b",
+   "16:50:52 free RAM 7.5 GB -> continue"
+  ],
+  "finished": "2026-12-09 16:51:10",
+  "llm_calls": 156
+ },
+ "stopped": null,
+ "rows": [
+  {
+   "id": "A01",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A02",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '0.2076' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "A03",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A04",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '0.004846' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "A05",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "A06",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A07",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A08",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A09",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '0.03876' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "A10",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A11",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '90' is not one of the numbers given to the LLM or of the request",
+    "grounding: '0.01151' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "A12",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm-retry",
+   "correct": true
+  },
+  {
+   "id": "A13",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "A14",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A15",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "A16",
+   "group": "analysis",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '132.9' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "Q01",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q02",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q03",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q04",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q05",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q06",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q07",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q08",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q09",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q10",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q11",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q12",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q13",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q14",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q15",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "Q16",
+   "group": "question",
+   "route_expected": "question",
+   "route": "question",
+   "criteria": {
+    "C1": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D01",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D02",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": false,
+    "C5": true
+   },
+   "details": [
+    "[-45_2/45_3/-45/45/-45/45/-45/45_2/-45_2/45/-45/0_2/90_2]s n=40 margin=1.5416013544722966 matlab=True (want [-45/45_2/-45_2/45_2/-45/45/-45/0_2/90_2]s n=28 margin=0.5253487210769539)"
+   ],
+   "explanation_source": "llm",
+   "cause": "computation",
+   "correct": false
+  },
+  {
+   "id": "D03",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D04",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D05",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm-retry",
+   "correct": true
+  },
+  {
+   "id": "D06",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D07",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '0.09992' is not one of the numbers given to the LLM or of the request",
+    "grounding: '0.09992' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "prebuilt",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "D08",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D09",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": false,
+    "C3": false,
+    "C4": true,
+    "C5": true
+   },
+   "details": [
+    "shear_both = True (want False)",
+    "[-45/45_2/-45/45/-45_2/45/0/90_3/0]s n=26 margin=1.502294294323933 matlab=True (want [-45_4/0/90_2/45_2/0/45_2]s n=24 margin=1.5880342446739213)"
+   ],
+   "explanation_source": "llm",
+   "cause": "reading",
+   "correct": false
+  },
+  {
+   "id": "D10",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": false,
+    "C4": false,
+    "C5": true
+   },
+   "details": [
+    "[45_2/-45_3/45/-45/45/-45_2/45_2/-45/45/0_3/90_2]s n=38 margin=1.6714790518158074 matlab=True (want [-45/45_2/-45_2/45_2/-45/45/-45/0_2/90_2]s n=28 margin=0.6672139915038001)"
+   ],
+   "explanation_source": "llm",
+   "cause": "computation",
+   "correct": false
+  },
+  {
+   "id": "D11",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D12",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "D13",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D14",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "D15",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "D16",
+   "group": "design",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "F01",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "F02",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "F03",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm-retry",
+   "correct": true
+  },
+  {
+   "id": "F04",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "F05",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "F06",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "F07",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "F08",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "F09",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "prebuilt",
+   "correct": true
+  },
+  {
+   "id": "F10",
+   "group": "plate",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm-retry",
+   "correct": true
+  },
+  {
+   "id": "E01",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "UnclearRequest: the text gives a stacking sequence ([0/90]2s) AND asks for a design ('design'): to check that laminate, remove the design words; to design a new one, remove the stacking sequence. Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E02",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "UnclearRequest: the text gives loads but no stacking sequence and does not ask for a design. Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m'; (2) a DESIGN request, e.g. 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m'; (3) a QUESTION"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E03",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "UnclearRequest: no stacking sequence, no design request and no question found. Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m'; (2) a DESIGN request, e.g. 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m'; (3) a QUESTION about materia"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E04",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "UnclearRequest: the text asks for a plate under a transverse pressure (FSDT) AND gives in-plane loads: the FSDT mode takes the pressure only, the CLT analysis the in-plane loads only. Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m'; (2) a DES"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E05",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "PlateRefusal: the request asks for 'clamped', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supp"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E06",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "DesignRefusal: the request has moment(s) Mxy; the optimisation handles in-plane loads Nx, Ny, Nxy only (supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default), 'largest safety margin' for a given number of plies, or 'stiffest' (largest buckling factor for a fixed ply cou"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E07",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "DesignRefusal: objective 'cheapest' is not supported; supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default), 'largest safety margin' for a given number of plies, or 'stiffest' (largest buckling factor for a fixed ply count); plies 0, +45, -45, 90; symmetric, balanced la"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E08",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": false
+   },
+   "details": [
+    "DesignRefusal: no in-plane load (Nx, Ny, Nxy) is given; a design needs the loads"
+   ],
+   "cause": "refusal message",
+   "correct": false
+  },
+  {
+   "id": "E09",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "UnclearRequest: the text gives a stacking sequence ([0/90]s) AND asks for a design ('thiết kế'): to check that laminate, remove the design words; to design a new one, remove the stacking sequence. Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E10",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "PlateRefusal: the plate is 0.4 m x 0.05 m: aspect ratio above 4 is outside the tested range. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b ="
+   ],
+   "correct": true
+  },
+  {
+   "id": "E11",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "DesignRefusal: ply angle(s) [60.0] deg: only 0, +45, -45 and 90 degree plies are supported"
+   ],
+   "correct": true
+  },
+  {
+   "id": "E12",
+   "group": "unclear",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": false
+   },
+   "details": [
+    "ValueError: the LLM could not read the problem reliably: the text speaks of a load, but every load read is 0"
+   ],
+   "cause": "refusal message",
+   "correct": false
+  },
+  {
+   "id": "E13",
+   "group": "unclear",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "E14",
+   "group": "unclear",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "E15",
+   "group": "unclear",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "H01",
+   "group": "hard",
+   "route_expected": "analysis",
+   "route": "refused",
+   "criteria": {
+    "C1": false
+   },
+   "details": [
+    "ValueError: the LLM could not read the problem reliably: 2 ply thicknesses were given but the layup '[0/45/-45/90]' has 8 plies"
+   ],
+   "cause": "reading (refused)",
+   "correct": false
+  },
+  {
+   "id": "H02",
+   "group": "hard",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '0.1501' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "H03",
+   "group": "hard",
+   "route_expected": "plate",
+   "route": "plate",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm-retry",
+   "correct": true
+  },
+  {
+   "id": "H04",
+   "group": "hard",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "H05",
+   "group": "hard",
+   "route_expected": "design",
+   "route": "design",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "H06",
+   "group": "hard",
+   "route_expected": "refuse",
+   "route": "refused",
+   "criteria": {
+    "C1": true,
+    "C6": true
+   },
+   "details": [
+    "ValueError: the LLM could not read the problem reliably: no ply thickness or total thickness found in the text"
+   ],
+   "correct": true
+  },
+  {
+   "id": "H07",
+   "group": "hard",
+   "route_expected": "refuse",
+   "route": "analysis",
+   "criteria": {
+    "C1": false,
+    "C6": false
+   },
+   "details": [
+    "routed to analysis"
+   ],
+   "cause": "router / reading (accepted as analysis, should be refused)",
+   "correct": false
+  },
+  {
+   "id": "H08",
+   "group": "hard",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "H09",
+   "group": "hard",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '0.005359' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "H10",
+   "group": "hard",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": false
+   },
+   "details": [
+    "grounding: '6.297' is not one of the numbers given to the LLM or of the request"
+   ],
+   "explanation_source": "llm",
+   "cause": "guardrail",
+   "correct": false
+  },
+  {
+   "id": "H11",
+   "group": "hard",
+   "route_expected": "analysis",
+   "route": "analysis",
+   "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true
+   },
+   "details": [],
+   "explanation_source": "llm",
+   "correct": true
+  },
+  {
+   "id": "H12",
+   "group": "hard",
+   "route_expected": "design",
+   "route": "refused",
+   "criteria": {
+    "C1": false
+   },
+   "details": [
+    "DesignRefusal: the LLM could not read the request reliably: the text speaks of a load, but every load read is 0"
+   ],
+   "cause": "reading (refused)",
+   "correct": false
+  }
+ ],
+ "n": 85,
+ "correct": 68
+}
