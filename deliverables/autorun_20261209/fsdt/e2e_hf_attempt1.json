@@ -1,0 +1,102 @@
+{
+ "backend": "hf",
+ "model": "openai/gpt-oss-120b",
+ "n": 8,
+ "n_pass": 3,
+ "hf_calls": 7,
+ "rows": [
+  {
+   "id": "P1",
+   "lang": "en",
+   "expected_kind": "plate",
+   "text": "Thick plate: T300/5208 laminate [0/90]s with 2 mm plies, 200 mm x 200 mm, simply supported on all edges, uniform pressure 0.5 MPa. Find the deflection and the ply stresses (FSDT).",
+   "kind": "plate",
+   "why": "plate words: thick plate, deflection, fsdt; pressure 0.5 MPa; stacking sequence in the text",
+   "error": "AttributeError: 'str' object has no attribute 'get'",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 1.6791043281555176,
+   "pass": false
+  },
+  {
+   "id": "P2",
+   "lang": "en",
+   "expected_kind": "plate",
+   "text": "What is the deflection under pressure of an IM7/8552 [0/45/-45/90]s plate, ply thickness 0.125 mm, a = 150 mm, b = 100 mm, uniform pressure of 20 kPa?",
+   "kind": "plate",
+   "why": "plate words: deflection; pressure 20 kPa; stacking sequence in the text",
+   "error": "AttributeError: 'str' object has no attribute 'get'",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 0.7641870975494385,
+   "pass": false
+  },
+  {
+   "id": "P3",
+   "lang": "vi",
+   "expected_kind": "plate",
+   "text": "Tấm dày Scotchply 1002 xếp lớp [0/90/0], mỗi lớp dày 3 mm, tấm vuông 120 mm x 120 mm, tựa đơn bốn cạnh, chịu áp suất phân bố đều 2 MPa. Tính độ võng và ứng suất trong các lớp.",
+   "kind": "plate",
+   "why": "plate words: tấm dày, độ võng; pressure 2 MPa; stacking sequence in the text",
+   "error": "AttributeError: 'str' object has no attribute 'get'",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 0.8046433925628662,
+   "pass": false
+  },
+  {
+   "id": "P4",
+   "lang": "en",
+   "expected_kind": "plate",
+   "text": "Does transverse shear matter here? AS4/3501-6 plate [0/90/90/0], total thickness 10 mm, 100 mm x 100 mm, sinusoidal pressure with peak q0 = 1 MPa, all edges simply supported.",
+   "kind": "plate",
+   "why": "plate words: transverse shear; pressure 1 MPa; stacking sequence in the text",
+   "error": "AttributeError: 'str' object has no attribute 'get'",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 0.7237255573272705,
+   "pass": false
+  },
+  {
+   "id": "P5",
+   "lang": "vi",
+   "expected_kind": "plate",
+   "text": "Độ võng của tấm CFRP [45/-45]s, mỗi lớp 1 mm, kích thước 300 mm x 200 mm, áp suất đều 5 kPa, tựa đơn.",
+   "kind": "plate",
+   "why": "plate words: độ võng; pressure 5 kPa; stacking sequence in the text",
+   "error": "AttributeError: 'str' object has no attribute 'get'",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 0.8316364288330078,
+   "pass": false
+  },
+  {
+   "id": "R1",
+   "lang": "en",
+   "expected_kind": "refused",
+   "text": "Thick plate [0/90]s T300/5208, 1 mm plies, 200 mm x 200 mm with clamped edges, uniform pressure 0.2 MPa: deflection?",
+   "kind": "refused",
+   "why": "the request asks for 'clamped', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supported: clamped or free edges, point loads, in-plane loads with the pressure, buckling, vibration, holes",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 0.9272503852844238,
+   "pass": true
+  },
+  {
+   "id": "R2",
+   "lang": "en",
+   "expected_kind": "refused",
+   "text": "Deflection of a T300/5208 [0/90]s plate, 1 mm plies, 200 mm x 200 mm, under a point load at the centre and a pressure of 10 kPa.",
+   "kind": "refused",
+   "why": "the request asks for 'point load', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supported: clamped or free edges, point loads, in-plane loads with the pressure, buckling, vibration, holes",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 0.8697845935821533,
+   "pass": true
+  },
+  {
+   "id": "A1",
+   "lang": "en",
+   "expected_kind": "analysis",
+   "text": "CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m",
+   "kind": "analysis",
+   "why": "stacking sequence in the text: [0/90]s",
+   "log": "",
+   "time_s": 0.0011186599731445312,
+   "pass": true
+  }
+ ]
+}

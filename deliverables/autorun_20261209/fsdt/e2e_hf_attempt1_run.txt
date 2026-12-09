@@ -1,0 +1,9 @@
+P1 en expected plate    got plate    FAIL  2 s  ERROR AttributeError: 'str' object has no attribute 'get'
+P2 en expected plate    got plate    FAIL  1 s  ERROR AttributeError: 'str' object has no attribute 'get'
+P3 vi expected plate    got plate    FAIL  1 s  ERROR AttributeError: 'str' object has no attribute 'get'
+P4 en expected plate    got plate    FAIL  1 s  ERROR AttributeError: 'str' object has no attribute 'get'
+P5 vi expected plate    got plate    FAIL  1 s  ERROR AttributeError: 'str' object has no attribute 'get'
+R1 en expected refused  got refused  PASS  1 s
+R2 en expected refused  got refused  PASS  1 s
+A1 en expected analysis got analysis PASS  0 s
+3/8 requests passed (hf, openai/gpt-oss-120b); HF calls 7

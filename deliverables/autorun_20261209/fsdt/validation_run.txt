@@ -1,0 +1,117 @@
+PASS 1 a/h=10 w: Navier 0.6627 vs published 0.6628 (-0.013 %)
+PASS 1 a/h=10 sxx: Navier 0.4989 vs published 0.4989 (-0.004 %)
+PASS 1 a/h=10 syy: Navier 0.3614 vs published 0.3615 (-0.022 %)
+PASS 1 a/h=10 txz: Navier 0.1666 vs published 0.1667 (-0.061 %)
+PASS 1 a/h=100 w: Navier 0.4337 vs published 0.4337 (-0.006 %)
+PASS 1 a/h=100 sxx: Navier 0.5382 vs published 0.5382 (+0.004 %)
+PASS 1 a/h=100 syy: Navier 0.2705 vs published 0.2705 (-0.018 %)
+PASS 1 a/h=100 txz: Navier 0.1779 vs published 0.178 (-0.036 %)
+Starting MATLAB engine (this takes 10-30 seconds)...
+MATLAB engine is ready.
+  sine    a/h=  4 mesh  4: w  +7.981%  sxx -35.604%  syy -26.949%  txz -22.661%
+  sine    a/h=  4 mesh  8: w  +2.648%  sxx  -9.788%  syy  -6.117%  txz  -6.568%
+  sine    a/h=  4 mesh 16: w  +0.846%  sxx  -2.196%  syy  -1.015%  txz  -1.904%
+  sine    a/h=  4 mesh 32: w  +0.257%  sxx  -0.405%  syy  -0.090%  txz  -0.536%
+  sine    a/h=  4 mesh 64: w  +0.076%  sxx  -0.052%  syy  +0.020%  txz  -0.147%
+PASS 2 sine a/h=4: FEM 64x64 w within 0.5 % of Navier (+0.076 %)
+PASS 2 sine a/h=4: FEM 64x64 sxx within 0.5 % of Navier (-0.052 %)
+PASS 2 sine a/h=4: FEM 64x64 syy within 0.5 % of Navier (+0.020 %)
+PASS 2 sine a/h=4: FEM 64x64 txz within 0.5 % of Navier (-0.147 %)
+PASS 2 sine a/h=4: w error decreases with every mesh refinement
+  sine    a/h= 10 mesh  4: w +24.307%  sxx -38.556%  syy -13.374%  txz -26.083%
+  sine    a/h= 10 mesh  8: w  +6.580%  sxx -10.759%  syy  -1.041%  txz  -7.825%
+  sine    a/h= 10 mesh 16: w  +1.736%  sxx  -2.399%  syy  +0.417%  txz  -2.215%
+  sine    a/h= 10 mesh 32: w  +0.454%  sxx  -0.444%  syy  +0.291%  txz  -0.564%
+  sine    a/h= 10 mesh 64: w  +0.118%  sxx  -0.058%  syy  +0.121%  txz  -0.125%
+PASS 2 sine a/h=10: FEM 64x64 w within 0.5 % of Navier (+0.118 %)
+PASS 2 sine a/h=10: FEM 64x64 sxx within 0.5 % of Navier (-0.058 %)
+PASS 2 sine a/h=10: FEM 64x64 syy within 0.5 % of Navier (+0.121 %)
+PASS 2 sine a/h=10: FEM 64x64 txz within 0.5 % of Navier (-0.125 %)
+PASS 2 sine a/h=10: w error decreases with every mesh refinement
+  sine    a/h= 20 mesh  4: w +35.575%  sxx -39.352%  syy  -4.907%  txz -27.104%
+  sine    a/h= 20 mesh  8: w  +9.446%  sxx -10.938%  syy  +2.054%  txz  -8.302%
+  sine    a/h= 20 mesh 16: w  +2.416%  sxx  -2.404%  syy  +1.257%  txz  -2.419%
+  sine    a/h= 20 mesh 32: w  +0.612%  sxx  -0.451%  syy  +0.510%  txz  -0.575%
+  sine    a/h= 20 mesh 64: w  +0.155%  sxx  -0.063%  syy  +0.178%  txz  -0.066%
+PASS 2 sine a/h=20: FEM 64x64 w within 0.5 % of Navier (+0.155 %)
+PASS 2 sine a/h=20: FEM 64x64 sxx within 0.5 % of Navier (-0.063 %)
+PASS 2 sine a/h=20: FEM 64x64 syy within 0.5 % of Navier (+0.178 %)
+PASS 2 sine a/h=20: FEM 64x64 txz within 0.5 % of Navier (-0.066 %)
+PASS 2 sine a/h=20: w error decreases with every mesh refinement
+  sine    a/h=100 mesh  4: w +41.580%  sxx -39.649%  syy  -0.524%  txz -27.504%
+  sine    a/h=100 mesh  8: w +10.986%  sxx -10.977%  syy  +3.640%  txz  -8.585%
+  sine    a/h=100 mesh 16: w  +2.783%  sxx  -2.416%  syy  +1.702%  txz  -2.812%
+  sine    a/h=100 mesh 32: w  +0.698%  sxx  -0.502%  syy  +0.633%  txz  -0.993%
+  sine    a/h=100 mesh 64: w  +0.175%  sxx  -0.097%  syy  +0.209%  txz  -0.269%
+PASS 2 sine a/h=100: FEM 64x64 w within 0.5 % of Navier (+0.175 %)
+PASS 2 sine a/h=100: FEM 64x64 sxx within 0.5 % of Navier (-0.097 %)
+PASS 2 sine a/h=100: FEM 64x64 syy within 0.5 % of Navier (+0.209 %)
+PASS 2 sine a/h=100: FEM 64x64 txz within 0.5 % of Navier (-0.269 %)
+PASS 2 sine a/h=100: w error decreases with every mesh refinement
+  uniform a/h=  4 mesh  4: w +10.245%  sxx -29.128%  syy -17.220%  txz -28.987%
+  uniform a/h=  4 mesh  8: w  +2.968%  sxx  -7.474%  syy  -3.080%  txz  -9.046%
+  uniform a/h=  4 mesh 16: w  +0.858%  sxx  -1.643%  syy  -0.386%  txz  -2.917%
+  uniform a/h=  4 mesh 32: w  +0.244%  sxx  -0.297%  syy  +0.008%  txz  -1.037%
+  uniform a/h=  4 mesh 64: w  +0.069%  sxx  -0.036%  syy  +0.027%  txz  -0.404%
+PASS 2 uniform a/h=4: FEM 64x64 w within 0.5 % of Navier (+0.069 %)
+PASS 2 uniform a/h=4: FEM 64x64 sxx within 0.5 % of Navier (-0.036 %)
+PASS 2 uniform a/h=4: FEM 64x64 syy within 0.5 % of Navier (+0.027 %)
+PASS 2 uniform a/h=4: FEM 64x64 txz within 0.5 % of Navier (-0.404 %)
+PASS 2 uniform a/h=4: w error decreases with every mesh refinement
+  uniform a/h= 10 mesh  4: w +26.484%  sxx -33.203%  syy  +2.352%  txz -30.797%
+  uniform a/h= 10 mesh  8: w  +7.007%  sxx  -8.841%  syy  +3.584%  txz  -9.323%
+  uniform a/h= 10 mesh 16: w  +1.813%  sxx  -1.962%  syy  +1.382%  txz  -2.855%
+  uniform a/h= 10 mesh 32: w  +0.466%  sxx  -0.364%  syy  +0.444%  txz  -0.938%
+  uniform a/h= 10 mesh 64: w  +0.120%  sxx  -0.049%  syy  +0.132%  txz  -0.336%
+PASS 2 uniform a/h=10: FEM 64x64 w within 0.5 % of Navier (+0.120 %)
+PASS 2 uniform a/h=10: FEM 64x64 sxx within 0.5 % of Navier (-0.049 %)
+PASS 2 uniform a/h=10: FEM 64x64 syy within 0.5 % of Navier (+0.132 %)
+PASS 2 uniform a/h=10: FEM 64x64 txz within 0.5 % of Navier (-0.336 %)
+PASS 2 uniform a/h=10: w error decreases with every mesh refinement
+  uniform a/h= 20 mesh  4: w +37.481%  sxx -34.322%  syy +15.811%  txz -31.251%
+  uniform a/h= 20 mesh  8: w  +9.865%  sxx  -9.191%  syy  +8.395%  txz  -9.262%
+  uniform a/h= 20 mesh 16: w  +2.513%  sxx  -2.040%  syy  +2.728%  txz  -2.809%
+  uniform a/h= 20 mesh 32: w  +0.634%  sxx  -0.394%  syy  +0.794%  txz  -0.862%
+  uniform a/h= 20 mesh 64: w  +0.160%  sxx  -0.059%  syy  +0.219%  txz  -0.252%
+PASS 2 uniform a/h=20: FEM 64x64 w within 0.5 % of Navier (+0.160 %)
+PASS 2 uniform a/h=20: FEM 64x64 sxx within 0.5 % of Navier (-0.059 %)
+PASS 2 uniform a/h=20: FEM 64x64 syy within 0.5 % of Navier (+0.219 %)
+PASS 2 uniform a/h=20: FEM 64x64 txz within 0.5 % of Navier (-0.252 %)
+PASS 2 uniform a/h=20: w error decreases with every mesh refinement
+  uniform a/h=100 mesh  4: w +43.284%  sxx -34.762%  syy +23.507%  txz -31.390%
+  uniform a/h=100 mesh  8: w +11.391%  sxx  -9.330%  syy +11.339%  txz  -9.208%
+  uniform a/h=100 mesh 16: w  +2.892%  sxx  -2.108%  syy  +3.685%  txz  -2.905%
+  uniform a/h=100 mesh 32: w  +0.726%  sxx  -0.462%  syy  +1.096%  txz  -1.010%
+  uniform a/h=100 mesh 64: w  +0.182%  sxx  -0.097%  syy  +0.309%  txz  -0.272%
+PASS 2 uniform a/h=100: FEM 64x64 w within 0.5 % of Navier (+0.182 %)
+PASS 2 uniform a/h=100: FEM 64x64 sxx within 0.5 % of Navier (-0.097 %)
+PASS 2 uniform a/h=100: FEM 64x64 syy within 0.5 % of Navier (+0.309 %)
+PASS 2 uniform a/h=100: FEM 64x64 txz within 0.5 % of Navier (-0.272 %)
+PASS 2 uniform a/h=100: w error decreases with every mesh refinement
+  CLT limit a/h=4: FSDT/CLT - 1 = +296.410 %
+  CLT limit a/h=10: FSDT/CLT - 1 = +53.673 %
+  CLT limit a/h=20: FSDT/CLT - 1 = +13.896 %
+  CLT limit a/h=50: FSDT/CLT - 1 = +2.249 %
+PASS 3 a/h=100: FEM 64x64 w within 0.5 % of Navier FSDT, no shear locking (+0.175 %)
+  CLT limit a/h=100: FSDT/CLT - 1 = +0.563 %, FEM/CLT - 1 = +0.739 %
+PASS 3 a/h=1000: FEM 64x64 w within 0.5 % of Navier FSDT, no shear locking (+0.176 %)
+  CLT limit a/h=1000: FSDT/CLT - 1 = +0.006 %, FEM/CLT - 1 = +0.181 %
+PASS 3 a/h=10000: FEM 64x64 w within 0.5 % of Navier FSDT, no shear locking (+0.176 %)
+  CLT limit a/h=10000: FSDT/CLT - 1 = +0.000 %, FEM/CLT - 1 = +0.176 %
+PASS 3 a/h=10 sine: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.176 %)
+PASS 3 a/h=10 uniform: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.183 %)
+PASS 3 a/h=25 sine: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.176 %)
+PASS 3 a/h=25 uniform: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.183 %)
+PASS 3 a/h=100 sine: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.176 %)
+PASS 3 a/h=100 uniform: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.183 %)
+PASS 3 FSDT tends to CLT as a/h grows (a/h = 10000: +0.00006 %)
+  [0/90] a/h=10 uniform mesh 4: w err -0.661 %
+  [0/90] a/h=10 uniform mesh 8: w err -0.289 %
+  [0/90] a/h=10 uniform mesh 16: w err -0.057 %
+  [0/90] a/h=10 uniform mesh 32: w err -0.008 %
+  [0/90] a/h=10 uniform mesh 64: w err -0.001 %
+PASS 4 [0/90] (B != 0): FEM w within 0.5 % of Navier (-0.001 %)
+  [0/45/-45/90]s a/h=20 uniform: w per mesh ['7.045984e-05', '5.308187e-05', '4.876457e-05', '4.769121e-05', '4.742348e-05', '4.735666e-05'], changes ['24.664%', '8.133%', '2.201%', '0.561%', '0.141%']
+PASS 4 [0/45/-45/90]s (no Navier): mesh convergence, last change 0.141 %
+60/60 checks passed (46 s)
+ALL PASS
