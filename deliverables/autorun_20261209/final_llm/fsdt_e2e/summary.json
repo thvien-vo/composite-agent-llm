@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-09 17:35",
+ "steps": {
+  "fsdt_e2e": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "8/8"
+   ],
+   "seconds": 98.5,
+   "kind": "llm"
+  }
+ }
+}

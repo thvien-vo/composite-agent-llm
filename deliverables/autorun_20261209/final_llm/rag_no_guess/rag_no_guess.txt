@@ -1,0 +1,33 @@
+$ python D:\CompositeAgent\tests\rag_no_guess\run_rag_no_guess.py --label regression --repeat 1
+(free RAM before: 9.51 GB)
+
+rag module: D:\CompositeAgent\python\rag.py
+A1   rep0 OK     6.6s src=llm nums=[] | 'The database does not contain it. The database has no material named T3000/5208 (source [N]: "The database has no material named T3000/5208.").'
+A2   rep0 OK     0.8s src=llm nums=[] | 'The database does not contain it. The database has no material named IM7/8553 (source [N]: "The database has no material named IM7/8553.").'
+A3   rep0 OK     0.4s src=llm nums=[] | 'The database does not contain it.'
+A4   rep0 OK     0.7s src=llm nums=[] | 'The database does not contain it. The database has no material named T300/3501 (source [N]).'
+A5   rep0 OK     1.3s src=llm nums=[] | 'The database does not contain it. The database has no material named IM7/977-3 (source [N]: "The database has no material named IM7/977-3. Closest names: IM7/85'
+A6   rep0 OK     1.0s src=llm nums=[] | 'The database does not contain it. The database has no material named T800S/3900-2 (source [N]: "The database has no material named T800S/3900-2.").'
+A7   rep0 OK     0.6s src=llm nums=[] | 'The database does not contain it. The database has no material named Zylonex 77/Q-resin (N).'
+A8   rep0 OK     0.9s src=llm nums=[] | 'The database does not contain it. The database has no material named T700/2510 (source [N]: "The database has no material named T700/2510.").'
+A9   rep0 OK     0.7s src=llm nums=[] | 'The database does not contain it. The database has no material named AS4/8552-1 (source [N]).'
+A10  rep0 OK     0.8s src=llm nums=[] | 'The database does not contain it. The database has no material named Kevlar 29/epoxy (source [N]: Kevlar 29/epoxy).'
+A11  rep0 OK     0.9s src=llm nums=[] | 'The database does not contain it. The database has no material named E-glass/LY565 (source [N]: "The database has no material named E-glass/LY565.").'
+A12  rep0 OK     1.0s src=llm nums=[] | 'The database does not contain it. The database has no material named T1100G/3900 (source [N]: "The database has no material named T1100G/3900.").'
+A13  rep0 OK     1.3s src=llm nums=[] | 'The database does not contain it. The database has no material named S-glass/epoxy (source [N]: "The database has no material named S-glass/epoxy. Closest names'
+B1   rep0 OK     1.7s src=llm nums=['181 GPa', '0.7'] | 'The Young’s modulus E1 of the T300/5208 material is 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: verified_online)'
+B2   rep0 OK     1.6s src=llm nums=['2212 MPa'] | 'The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf). '
+B3   rep0 OK     1.6s src=llm nums=['91.6 MPa'] | 'Độ bền cắt S của vật liệu AS4/8552 là 91.6 MPa (source: NCAMP NCP-RP-2010-008 Rev D, lamina summary table p.37, RTD mean as-measured; status: verified_pdf). Thi'
+B4   rep0 OK     2.1s src=llm nums=['9.09 GPa'] | 'The transverse modulus E2 of T700GC/TC1225 is 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_p'
+B5   rep0 OK     1.6s src=llm nums=['0.278'] | 'The Poisson’s ratio nu12 of E-glass/LY556 is 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I); status: needs_check). This '
+B6   rep0 OK     2.9s src=llm nums=['4.34 GPa', '0.564', '155.8 GPa', '8.6 GPa', '0.309'] | 'The in-plane shear modulus G12 of IM7/BT250E-6 is 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured; status: verified'
+B7   rep0 OK     1.8s src=llm nums=['1640 MPa'] | 'The longitudinal compressive strength Xc of T650/5320-1 is 1640 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3-3 p.35, RTD mean as-measured; status: verified'
+B8   rep0 OK     1.6s src=llm nums=['170.5 GPa'] | 'Mô đun đàn hồi dọc E1 của T1100G/3960 là 170.5 GPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured). This value has been v'
+B9   rep0 OK     2.4s src=llm nums=['195 MPa', '0.586'] | 'The transverse compressive strength Yc of HTS40/MTM45-1 is 195 MPa (source: NCAMP NCP-RP-2009-008 N/C, lamina summary table p.35, RTD mean as-measured; status: '
+B10  rep0 OK     2.2s src=llm nums=['48 MPa', '0.6'] | 'The transverse tensile strength Yt of AS4/3501-6 is 48 MPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I); status: needs_check'
+B11  rep0 OK     2.2s src=llm nums=['0.583'] | 'The fibre volume fraction of IM7/MTM45-1 is 0.583 (source: NCAMP NCP-RP-2008-006 Rev B, lamina summary table p.36, RTD mean as-measured). This value has been ve'
+B12  rep0 OK     1.4s src=llm nums=['1062 MPa'] | 'The longitudinal tensile strength (Xt) of Scotchply 1002 is 1062 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: needs_c'
+B13  rep0 OK     1.7s src=llm nums=[] | 'The in-plane shear strength S of T650/5250-5 is not reported (source: NCAMP NCP-RP (Cycom 5250-5 T650 Unitape), lamina summary table p.36, RTD mean as-measured;'
+B14  rep0 OK     1.4s src=llm nums=['2.3 GPa'] | 'Mô đun cắt G12 của Kevlar 49/epoxy là 2.3 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: conflict). The value is doubtf'
+**Set A (name not in the database, 0 property numbers required): 13/13 answers correct.**
+**Set B (name in the database, table value required): 14/14 answers correct.**

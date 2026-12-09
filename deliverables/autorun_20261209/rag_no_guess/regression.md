@@ -1,6 +1,6 @@
 # RAG no-guess test - regression
 
-Model gemma3:4b (Ollama), temperature 0, seed 42. Scoring: tests/rag_no_guess/score.py.
+Model actually used: Ollama (gemma3:4b). Scoring: tests/rag_no_guess/score.py.
 
 | set | id | name | runs correct | answer source (LLM / retry / Python) | property numbers in the answer (run 1) | answer (run 1) |
 |---|---|---|---|---|---|---|

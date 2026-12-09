@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-09 17:33",
+ "steps": {
+  "max_stiffness_e2e": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "10/10"
+   ],
+   "seconds": 145.0,
+   "kind": "llm"
+  }
+ }
+}
