@@ -1,0 +1,73 @@
+{
+ "request": "Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m.",
+ "backend": "Ollama (gemma3:4b)",
+ "raw": {
+  "fibre_words": "IM7/8552",
+  "material_name": "IM7/8552",
+  "material": "CFRP",
+  "loads": [
+   {
+    "name": "Nxy",
+    "value": 40,
+    "unit": "kN/m"
+   }
+  ],
+  "safety_factor": 0,
+  "ply_thickness": {
+   "value": 0,
+   "unit": "mm"
+  },
+  "plate_a": {
+   "value": 0,
+   "unit": "m"
+  },
+  "plate_b": {
+   "value": 0,
+   "unit": "m"
+  },
+  "ply_count": 0,
+  "ply_count_min": 0,
+  "ply_count_max": 0,
+  "objective_words": "lightest",
+  "shear_direction": "both",
+  "angles": []
+ },
+ "attempts": 1,
+ "spec": {
+  "group": "CFRP",
+  "row": "IM7/8552",
+  "loads": {
+   "Nx": 0.0,
+   "Ny": 0.0,
+   "Nxy": 40000.0
+  },
+  "safety_factor": 1.5,
+  "ply_thickness": 0.000125,
+  "a": 0.5,
+  "b": 0.5,
+  "n_min": 8,
+  "n_max": 64,
+  "objective": "min_plies",
+  "shear_both": true,
+  "max_contiguous": 4,
+  "min_fraction": 0.1,
+  "material_note": "",
+  "defaults": [
+   "ply angles 0, +45, -45, 90",
+   "ply count 8-64",
+   "safety factor 1.5",
+   "ply thickness 0.125 mm",
+   "plate length a 0.5 m",
+   "plate width b 0.5 m",
+   "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row",
+   "shear checked in both directions (+Nxy and -Nxy): the text does not say that the shear acts in one direction only"
+  ],
+  "notes": []
+ },
+ "spec_loads": {
+  "Nx": 0.0,
+  "Ny": 0.0,
+  "Nxy": 40000.0
+ },
+ "spec_objective": "min_plies"
+}
