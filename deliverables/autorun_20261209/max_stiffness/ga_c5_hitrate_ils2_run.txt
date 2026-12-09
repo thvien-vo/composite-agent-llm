@@ -1,0 +1,5 @@
+       problem    variant hits  mean time (s)
+  C5 N40 t0183 ils_k2_p80  6/20  10.5
+  C5 N56 t0125 ils_k2_p80  4/20  10.2
+  C5 N40 t0183 ils_k5_p40  3/20  8.7
+  C5 N56 t0125 ils_k5_p40  2/20  7.2

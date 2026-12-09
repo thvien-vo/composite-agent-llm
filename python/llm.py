@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 
 import materials
+from compare_check import comparison_issues
 from schemas import CLTInput
 from ml import MATERIAL_DB
 from layup import LayupError, expand_layup
@@ -34,11 +35,13 @@ MODEL = os.environ.get("OLLAMA_MODEL", "gemma3:4b")          # local model (Olla
 HF_MODEL = os.environ.get("HF_MODEL", "openai/gpt-oss-120b")  # cloud model (Hugging Face)
 # Cerebras answered in ~1 s in our tests (27/10/2026); if it fails the retry lets Hugging Face choose.
 HF_PROVIDERS = [os.environ.get("HF_PROVIDER", "cerebras"), "auto"]
+HF_ROUTER = "https://router.huggingface.co/v1"   # OpenAI-compatible route of Hugging Face Inference Providers
 BACKEND = os.environ.get("LLM_BACKEND", "auto").lower()
 AUTO_ORDER = ["hf", "ollama"]  # chosen from benchmark_llm.py results (see PROGRESS.md)
 LAST_BACKEND = None  # which backend answered the last call (printed by main.py / demos)
 LAST_PARSE = {}      # details of the last parse_input() call: raw LLM JSON, warnings, time
 TIMEOUT = 600        # Ollama: the first call loads the model into GPU memory
+SEED = int(os.environ.get("LLM_SEED", "42"))  # Ollama sampling seed (with temperature 0)
 HF_TIMEOUT = 45      # Hugging Face: fail fast so "auto" can switch to Ollama when offline
 
 LOAD_KEYS = ["Nx", "Ny", "Nxy", "Mx", "My", "Mxy"]
@@ -121,7 +124,8 @@ def _ask_ollama(prompt, json_schema=None):
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "stream": False,
-        "options": {"temperature": 0, "num_ctx": 8192},  # 0 = same input gives the same answer
+        # temperature 0 = same input gives the same answer; the seed is fixed too, for repeatable test runs
+        "options": {"temperature": 0, "seed": SEED, "num_ctx": 8192},
     }
     if json_schema is not None:
         payload["format"] = json_schema
@@ -150,11 +154,14 @@ def _ask_hf(prompt, json_schema=None):
         kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
     last_err = None
     for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with another provider
-        client = InferenceClient(provider=provider, timeout=HF_TIMEOUT)  # reads HF_TOKEN from the environment
+        if provider == "auto":
+            client, model = InferenceClient(provider="auto", timeout=HF_TIMEOUT), HF_MODEL  # reads HF_TOKEN
+        else:   # a named provider through the router: the old route /<provider> is refused since 12/2026
+            client, model = InferenceClient(base_url=HF_ROUTER, timeout=HF_TIMEOUT), f"{HF_MODEL}:{provider}"
         _count_hf_call(provider)
         try:
             resp = client.chat.completions.create(
-                model=HF_MODEL,
+                model=model,
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=4000,  # gpt-oss "thinks" first; too small a limit returns no content
                 temperature=0,
@@ -562,16 +569,49 @@ def read_loads(raw_loads, text, nums, units, warnings):
     return loads, qs
 
 
-def build_problem(raw, text=None):
+def quantity_objects(raw, text, keys, list_keys=(), notes=None):
+    """Lengths must be {"value", "unit"} objects. Some providers do not enforce the JSON schema (gpt-oss through the
+    Hugging Face router, 09/12/2026: "ply_thickness": 0.18288 or "0.18288 mm"): a string "<number> <unit>" is split;
+    a bare number takes the unit written right after that number in the text, else it is not used (value 0)."""
+    def one(key, v):
+        if isinstance(v, dict) or v is None:
+            return v
+        q = {"value": 0, "unit": "m"}
+        if isinstance(v, str):
+            m = re.fullmatch(r"\s*([-+]?\d+(?:[.,]\d+)?)\s*([a-zA-Zµμ]+)\s*", v)
+            if m:
+                q = {"value": float(m.group(1).replace(",", ".")), "unit": m.group(2)}
+        elif isinstance(v, (int, float)) and not isinstance(v, bool) and v and text:
+            m = re.search(r"(?<![\d.,])" + re.escape(f"{v:g}").replace(r"\.", r"[.,]") +
+                          r"\s*(mm|cm|m|µm|μm|um|in)\b", text)
+            if m:
+                q = {"value": float(v), "unit": m.group(1)}
+            elif notes is not None:
+                notes.append(f"LLM gave {key} = {v:g} without a unit -> not used")
+        return q
+    raw = dict(raw)
+    for k in keys:
+        if k in raw:
+            raw[k] = one(k, raw[k])
+    for k in list_keys:
+        if isinstance(raw.get(k), list):
+            raw[k] = [one(k, v) for v in raw[k]]
+    return raw
+
+
+def build_problem(raw, text=None, plate=False):
     """Deterministic part of step 1: raw LLM JSON (values as written) -> CLTInput in SI units.
     If the original text is given, every LLM value is checked against it (grounding):
     numbers that are not written in the text are dropped, a [..] layup written in the text wins,
-    the fibre class named in the text wins. Returns (CLTInput, warnings)."""
+    the fibre class named in the text wins. Returns (CLTInput, warnings).
+    plate=True (FSDT plate mode, plate.py): only the laminate is read here (material, plies, thicknesses); the
+    in-plane loads stay 0 and the numbers of the text are accounted for by plate.py."""
     warnings = []
     if text:
         text = numbers_from_words(text)[0]  # "two kN/m" -> "2 kN/m" so every number can be checked
     nums = _text_numbers(text) if text else None
     units = _text_units(text) if text else None
+    raw = quantity_objects(raw, text, ("ply_thickness", "total_thickness"), ("ply_thickness_list",), warnings)
 
     # material group (CFRP / GFRP / KEVLAR) and, if named, the specific material system of the CSV
     material = raw.get("material")
@@ -685,9 +725,12 @@ def build_problem(raw, text=None):
         thick = [t / 1000.0 if t > 0.005 else t for t in thick]
         warnings.append("ply thickness > 5 mm looked like millimetres -> divided by 1000")
 
-    loads, qs = read_loads(raw.get("loads"), text, nums, units, warnings)
+    if plate:
+        loads, qs = {k: 0.0 for k in LOAD_KEYS}, []
+    else:
+        loads, qs = read_loads(raw.get("loads"), text, nums, units, warnings)
 
-    if text:
+    if text and not plate:
         unused = _unused_numbers(text, angles, thick, n, qs,
                                  f"{raw.get('material_name', '')} {material_name}")
         if unused:
@@ -997,7 +1040,7 @@ def _unit_kinds(u):
     if u.endswith("pa"):
         return {"stress", "strength", "modulus"}
     if u in ("kn/m", "n/mm", "n/m"):
-        return {"load", "stiffness"}
+        return {"load", "stiffness", "compliance"}   # compliance N^T A^-1 N of the stiffest-laminate design (N/m)
     if u.startswith("n") and u.endswith("m/m"):
         return {"load"}
     if u == "mm":
@@ -1083,13 +1126,15 @@ def keyword_vocabulary(kind_words, kind_symbols, compatible, kind_names):
     return rx, lookup, compatible, kind_names
 
 
-def check_meaning(text, problem, result, material, table=None, vocab=None, report_unknown=False, noun_after=False):
+def check_meaning(text, problem, result, material, table=None, vocab=None, report_unknown=False, noun_after=False,
+                  unit_kinds=None):
     """For each number in the explanation: find what it is in the CLT data (failure index, stress, ABD(1,1)...)
     and check that the words next to it (same clause, English or Vietnamese) name that kind of quantity.
     ABD(1,1) must be called a stiffness and its sentence must not speak of a load or a load capacity.
     table / vocab: another value table (value, kind, label) and vocabulary (keyword_vocabulary) - used by the
     design explanation; report_unknown: also report numbers that are not in the table; noun_after: a matching
-    kind word right after the number names it even without a unit ("... is 32 plies").
+    kind word right after the number names it even without a unit ("... is 32 plies"); unit_kinds: another
+    function unit -> kinds of quantity (the FSDT plate: "mm" can be a thickness, a plate side or a deflection).
     Returns a list of problems (empty = every number is described correctly)."""
     t = _normalize(text)
     kw_re, kw_lookup, compatible, kind_names = vocab or (_KW_RE, _KW_LOOKUP, _COMPATIBLE, KIND_NAMES)
@@ -1128,7 +1173,7 @@ def check_meaning(text, problem, result, material, table=None, vocab=None, repor
             kinds = set(cand)
             what = " or ".join(f"{cand[k]} ({kind_names.get(k, k)})" for k in sorted(kinds))
             ok = lambda kind: kind in kinds or bool(compatible.get(kind, set()) & kinds)
-            uk = _unit_kinds(unit) if unit else None
+            uk = (unit_kinds or _unit_kinds)(unit) if unit else None
             if uk is not None and not (uk & kinds):
                 issues.append(f"'{tok} {unit.strip()}': {tok} is {what}, but it is given the unit {unit.strip()}")
                 continue
@@ -1174,7 +1219,8 @@ def check_meaning(text, problem, result, material, table=None, vocab=None, repor
 
 
 def explanation_issues(text, problem, result, material):
-    """Meaning check + safe / not safe verdict + numbers that are not in the data (check_explanation)."""
+    """Meaning check + safe / not safe verdict + numbers that are not in the data (check_explanation) + every
+    comparison of two numbers is true (compare_check)."""
     issues = check_meaning(text, problem, result, material)
     t = _normalize(text)
     safe = summarize(problem, result, material)["safe"]
@@ -1203,6 +1249,7 @@ def explanation_issues(text, problem, result, material):
                               f"{'failure index' if kind == 'failure_index' else 'safety factor'} is "
                               f"'{cm.group().strip()}'")
     issues += [f"'{x}' is not one of the numbers given" for x in check_explanation(text, problem, result, material)]
+    issues += comparison_issues(text)      # "1.6988 ... less than ... 1.5": every comparison must be true
     return issues
 
 
@@ -1234,7 +1281,7 @@ def prebuilt_explanation(problem, result, material, lang="en"):
                 "trước khi lớp đầu tiên bị phá hủy." if s["safe"] else
                 f"Tấm không an toàn: lớp tới hạn bị phá hủy (chỉ số ≥ 1); hệ số an toàn 1/FI = {sf:g} < 1."),
                f"ABD(1,1) = {s['ABD11_N_per_m']:g} N/m là độ cứng kéo trong mặt phẳng của tấm theo phương x."]
-        note = "(bản dựng sẵn bằng Python từ kết quả tính, vì lời giải thích của LLM không qua được bước kiểm tra)"
+        note = "(bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)"
     else:
         out = [f"The largest Max Stress failure index is {s['max_failure_index']:g}, in ply {s['critical_ply']} "
                f"(the {s['critical_ply_angle_deg']:g}° ply)"
@@ -1246,7 +1293,7 @@ def prebuilt_explanation(problem, result, material, lang="en"):
                 f"multiplied by {sf:g} before the first ply fails." if s["safe"] else
                 f"The laminate is not safe: the critical ply fails (index >= 1); the safety factor 1/FI is {sf:g} < 1."),
                f"ABD(1,1) = {s['ABD11_N_per_m']:g} N/m is the in-plane extensional stiffness of the laminate in x."]
-        note = "(pre-built explanation written by Python from the results, because the LLM text did not pass the checks)"
+        note = "(pre-built explanation written by Python from the results (correct by construction): the LLM text did not pass the checks)"
     return " ".join(out), note
 
 
@@ -1277,5 +1324,9 @@ def explain_checked(problem, result, material, backend=None, lang="en"):
     if not issues2:
         return text2, {"source": "llm-retry", "issues": [], "first_issues": issues, "note": "", "rejected": [text]}
     pre, note = prebuilt_explanation(problem, result, material, lang)
+    # the pre-built text is correct by construction; it still goes through the same checks before it is shown
+    self_issues = explanation_issues(pre, problem, result, material)
+    if self_issues:
+        print(f"  [guardrail] WARNING: the pre-built explanation fails its own checks: {self_issues}")
     return pre, {"source": "prebuilt", "issues": issues2, "first_issues": issues, "note": note,
-                 "rejected": [text, text2]}
+                 "rejected": [text, text2], "prebuilt_self_check": self_issues}

@@ -1,0 +1,29 @@
+bench_llm_old28          exit=0 109.8 s  ALL_PASS=False PASS_marker=False scores=['28/28'] saved=llm_benchmark_old28_20261209_1159
+  free RAM 0.66 GB < 1.5 GB: waiting 30 s
+  free RAM 0.71 GB < 1.5 GB: waiting 30 s
+  free RAM 0.91 GB < 1.5 GB: waiting 30 s
+  free RAM 0.79 GB < 1.5 GB: waiting 30 s
+  free RAM 0.64 GB < 1.5 GB: waiting 30 s
+  free RAM 0.55 GB < 1.5 GB: waiting 30 s
+bench_llm_new            exit=0 48.5 s  ALL_PASS=False PASS_marker=False scores=['16/16'] saved=llm_benchmark_new_20261209_1203
+  free RAM 0.88 GB < 1.5 GB: waiting 30 s
+  free RAM 0.84 GB < 1.5 GB: waiting 30 s
+  free RAM 0.84 GB < 1.5 GB: waiting 30 s
+  free RAM 0.78 GB < 1.5 GB: waiting 30 s
+  free RAM 0.67 GB < 1.5 GB: waiting 30 s
+  free RAM 0.52 GB < 1.5 GB: waiting 30 s
+  free RAM 0.56 GB < 1.5 GB: waiting 30 s
+  free RAM 0.59 GB < 1.5 GB: waiting 30 s
+bench_rag_dev            exit=0 41.8 s  ALL_PASS=False PASS_marker=False scores=['12/12'] saved=rag_benchmark_dev_20261209_1208
+  free RAM 0.14 GB < 1.5 GB: waiting 30 s
+bench_rag_holdout        exit=0 37.5 s  ALL_PASS=False PASS_marker=False scores=['6/6'] saved=rag_benchmark_holdout_20261209_1209
+bench_design             exit=0 296.7 s  ALL_PASS=False PASS_marker=False saved=
+# Checks run 2026-12-09 12:14
+
+| step | exit | result | s |
+|---|---|---|---|
+| bench_llm_old28 | 0 | ALL_PASS=False, PASS_marker=False, scores=['28/28'], saved=llm_benchmark_old28_20261209_1159 | 109.8 |
+| bench_llm_new | 0 | ALL_PASS=False, PASS_marker=False, scores=['16/16'], saved=llm_benchmark_new_20261209_1203 | 48.5 |
+| bench_rag_dev | 0 | ALL_PASS=False, PASS_marker=False, scores=['12/12'], saved=rag_benchmark_dev_20261209_1208 | 41.8 |
+| bench_rag_holdout | 0 | ALL_PASS=False, PASS_marker=False, scores=['6/6'], saved=rag_benchmark_holdout_20261209_1209 | 37.5 |
+| bench_design | 0 | ALL_PASS=False, PASS_marker=False, saved= | 296.7 |

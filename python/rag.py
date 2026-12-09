@@ -8,6 +8,15 @@ Flow (the one GS. Nishikawa / MathWorks proposed; vector store is a JSON file fo
            -> LLM (gpt-oss-120b on Hugging Face, or gemma3:4b on Ollama) answers and cites report + page
            -> guardrail: every number in the answer must appear in the retrieved context
 
+"No exact name, no number" (2026-12-09): the property values of a row are put in the prompt only if the FULL name
+of that material is written in the question (exact_materials: '/', '-' and spaces optional, not part of a longer
+name, so T3000/5208 is not T300/5208 and AS4/8552-1 is not AS4/8552). Other retrieved rows are given by name only.
+Python then checks every property number of the answer against the rows named exactly (property_number_issues;
+rounding and GPa/MPa/% conversions allowed): with no such row, no property number is allowed. One retry with the
+list of problems, then a sentence written by Python ("The database does not contain a material named T3000/5208.
+Closest names: ..."). The search score (cosine + name match) is unchanged; ranking questions ("highest Xt") keep
+the ranking computed by Python over the whole database.
+
 Database = composite_lamina_dataset_v4.csv (25 lamina systems: 15 NCAMP reports checked against the PDF,
 10 textbook rows). Vectors are cached in rag_index.json (rebuilt automatically when the CSV changes).
 Later this store can be replaced by PostgreSQL + pgvector without changing the idea.
@@ -29,6 +38,7 @@ import sys
 import pandas as pd
 
 import llm
+from compare_check import comparison_issues
 from llm import _post, ask_llm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -199,11 +209,130 @@ def detect_ranking(question):
     return (col, direction) if col and col != "Vf" else None
 
 
+def _strict_name_rx(material):
+    """The FULL material name: its parts in order, '/', '-' and spaces optional between them, and not part of a
+    longer name ('T300/5208' does not match 'T3000/5208'; 'AS4/8552' does not match 'AS4/8552-1')."""
+    parts = [re.escape(p) for p in re.split(r"[\s/\-]+", material) if p]
+    return re.compile(r"(?<![A-Za-z0-9])(?<![A-Za-z0-9][/\-])" + r"[\s/\-]*".join(parts)
+                      + r"(?![A-Za-z0-9])(?![/\-][A-Za-z0-9])", re.IGNORECASE)
+
+
+def exact_materials(question):
+    """Materials of the database whose full name is written in the question (see _strict_name_rx)."""
+    q = _ascii(question)
+    return [m for m in load_table()["material"] if _strict_name_rx(m).search(q)]
+
+
+_ASKED_SLASH = re.compile(r"(?:(?<![\w])[A-Z][a-z]+\s+)?(?<![\w-])[A-Za-z0-9][\w\-]*\s*/\s*[A-Za-z0-9][\w\-]*")
+_ASKED_DASH = re.compile(r"(?<![\w-])(?=[\w-]*\d)[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+")
+
+
+def asked_name(question):
+    """The material name written in the question ('T3000/5208', 'Kevlar 29/epoxy', 'Ti-6Al-4V'), or None."""
+    q = _ascii(question)
+    m = _ASKED_SLASH.search(q) or _ASKED_DASH.search(q)
+    return m.group().strip(" .,;:?!") if m else None
+
+
+PROPERTY_COLS = ["Vf"] + [c for c, _, _ in PROPS]
+_TO_PA = {"GPa": 1e9, "MPa": 1e6, "kPa": 1e3, "Pa": 1.0}
+
+
+def property_number_tokens(answer_text):
+    """Numbers of an answer that can be property values: material names (of the database and any 'fibre/matrix'
+    or letter+digit name), report ids, source texts, pages, years, table numbers and row markers are removed
+    first. -> list of (value, token, unit or None)."""
+    t = _ascii(answer_text)
+    df = load_table()
+    for src in sorted(df["source"].dropna().astype(str), key=len, reverse=True):
+        t = t.replace(_ascii(src), " ")
+    t = re.sub(r"NCP-RP-[\w-]+(?:\s+Rev\s+[\w/-]+)?", " ", t)
+    # full names only (strict: "AS4/8552" is not removed from "AS4/8552-1", which goes whole with the next rule)
+    for nm in sorted(set(df["material"]) | set(df["fiber"].dropna()) | set(df["matrix"].dropna()), key=len,
+                     reverse=True):
+        t = _strict_name_rx(str(nm)).sub(" ", t)                         # "Narmco 5208", "Kevlar 49", "3M 1002"
+    # other 'fibre/matrix' names (a letter on one side: "181/10.3" is two numbers, not a name)
+    t = re.sub(r"(?=[\w.\-]*[A-Za-z])[\w.\-]+\s*/\s*[\w.\-]+|[\w.\-]+\s*/\s*(?=[\w.\-]*[A-Za-z])[\w.\-]+", " ", t)
+    t = re.sub(r"\b(?=[\w-]*[A-Za-z])(?=[\w-]*\d)[\w\-]+", " ", t)        # E1, nu12, T300, IM7, Ti-6Al-4V
+    t = re.sub(r"\[\s*\w+\s*\]", " ", t)                                  # [1], [F]
+    t = re.sub(r"\b(?:p|pp|page|pages|trang)\.?\s*\d+(?:\s*-\s*\d+)?", " ", t, flags=re.IGNORECASE)
+    t = re.sub(r"\(\s*(?:19|20)\d{2}\s*\)", " ", t)
+    t = re.sub(r"\b(?:Table|Bảng)\s*\d+(?:-\d+)?", " ", t, flags=re.IGNORECASE)
+    out = []
+    for m in re.finditer(r"(?<![\w.])([-+]?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)(?:\s*(GPa|MPa|kPa|Pa|%))?", t):
+        tok = m.group(1)
+        if re.fullmatch(r"[-+]?\d{1,3}(,\d{3})+", tok):
+            tok = tok.replace(",", "")
+        try:
+            out.append((float(tok.replace(",", ".")), m.group(1), m.group(2)))
+        except ValueError:
+            pass
+    return out
+
+
+def _half_unit(tok):
+    """Half a unit of the last digit written: '181' -> 0.5, '2.21' -> 0.005, '1.8e2' -> 5."""
+    mant, _, exp = tok.lower().replace(",", ".").partition("e")
+    dec = len(mant.split(".")[1]) if "." in mant else 0
+    return 0.5 * 10.0 ** ((int(exp) if exp else 0) - dec)
+
+
+def property_number_issues(answer_text, question, value_rows, name=None):
+    """Every property number of the answer must be a value of one of value_rows (materials named exactly in the
+    question, or the rows of a ranking), allowing rounding to the digits written and GPa/MPa/Pa/% conversions.
+    With no value_rows, no property number is allowed. Numbers written in the question and counts 0-10 without a
+    unit are not property values. Returns a list of problems (empty = OK)."""
+    df = load_table().set_index("material")
+    allowed, row_nums = [], set()
+    for m in value_rows:
+        r = df.loc[m]
+        for col in PROPERTY_COLS:
+            if not pd.isna(r[col]):
+                allowed.append((float(r[col]), col))
+        # any number written in the row itself (note, source, page, Vf note) belongs to that material
+        for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", _ascii(row_to_text(r.to_dict() | {"material": m}))):
+            row_nums.add(float(x))
+    q_nums = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", _ascii(question))]
+    issues = []
+    for v, tok, unit in property_number_tokens(answer_text):
+        if unit is None and float(v).is_integer() and 0 <= v <= 10:
+            continue
+        if unit is None and any(abs(v - x) <= 1e-9 * max(1.0, abs(x)) for x in q_nums):
+            continue
+        if v in row_nums:
+            continue
+        half = _half_unit(tok) + 1e-12 * abs(v)
+        ok = False
+        for a, col in allowed:
+            cu = "GPa" if col.endswith("GPa") else "MPa" if col.endswith("MPa") else ""
+            if unit in _TO_PA:
+                scales = [_TO_PA[cu] / _TO_PA[unit]] if cu else []
+            elif unit == "%":
+                scales = [100.0] if col in ("Vf",) else []
+            else:
+                scales = [1.0, 1e3, 1e-3]
+            if any(abs(v - a * s) <= half for s in scales):
+                ok = True
+                break
+        if ok:
+            continue
+        shown = f"{tok} {unit}" if unit else tok
+        if not value_rows:
+            issues.append(f"'{shown}' looks like a property value, but the database has no material named "
+                          f"{name or 'as in the question'}: give no property value, only say that it is not in the "
+                          "database and name the closest materials")
+        else:
+            issues.append(f"'{shown}' is not a value of {', '.join(value_rows)} in the database")
+    return issues
+
+
 def fact_line(question, hits):
     """If the question names one material exactly and one property, look the value up directly in the table
-    (no LLM) -> (text for the prompt, value or None if not reported, unit). Else None."""
+    (no LLM) -> (text for the prompt, value or None if not reported, unit). Else None.
+    'Exactly' = the full name is written in the question (exact_materials)."""
     col = detect_property(question)
-    exact = [h for h in hits if h["boost"] >= 1.0]
+    names = set(exact_materials(question))
+    exact = [h for h in hits if h["material"] in names]
     if col is None or len(exact) != 1:
         return None
     m = exact[0]["material"]
@@ -250,6 +379,8 @@ You are an assistant for composite material data. Answer the question using ONLY
 - If a Note says a value is anomalous, conflicting or should be excluded, say that the value is doubtful.
 - If the verification status is "needs_check" or "conflict", say that this value is not yet verified.
 - If the answer is not in the context, say that the database does not contain it. Do not invent numbers.
+- A row whose values are "not given" is NOT the material asked about: never give a number for it, and never give
+  the values of one material for another one with a similar name.
 - Answer in the same language as the question, in 1-4 sentences of plain text (no markdown, no LaTeX).
 
 Context:
@@ -327,10 +458,26 @@ def _is_vietnamese(text):
     return bool(re.search(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", text.lower()))
 
 
-def prebuilt_answer(question, hits, ranking, fact):
-    """Answer written by Python from the database rows only (used when the LLM answer fails the citation check)."""
+def no_exact_name_answer(question, hits):
+    """Answer written by Python when no material of the database is named exactly in the question (no number)."""
+    vi = _is_vietnamese(question)
+    name = asked_name(question)
+    close = ", ".join(h["material"] for h in hits)
+    if name:
+        return (f"Cơ sở dữ liệu không có vật liệu tên {name}. Các tên gần nhất: {close}." if vi else
+                f"The database does not contain a material named {name}. Closest names: {close}.")
+    return (f"Câu hỏi không nêu đúng tên một vật liệu có trong cơ sở dữ liệu (cần đúng tên đầy đủ để đưa giá trị). "
+            f"Các vật liệu gần nhất: {close}." if vi else
+            f"The question does not name a material of the database (the full name is needed to give values). "
+            f"Closest materials: {close}.")
+
+
+def prebuilt_answer(question, hits, ranking, fact, exact=None):
+    """Answer written by Python from the database rows only (used when the LLM answer fails the checks twice)."""
     vi = _is_vietnamese(question)
     df = load_table().set_index("material")
+    if not ranking and not fact and not exact:
+        return no_exact_name_answer(question, hits)
     if fact:
         _, v, unit, m, col = fact
         r = df.loc[m]
@@ -349,11 +496,23 @@ def prebuilt_answer(question, hits, ranking, fact):
         lines = ranking.split("\n")
         out = [("Xếp hạng do Python tính trên toàn bộ cơ sở dữ liệu: " if vi else "") + lines[0]] \
             + ["; ".join(x.strip() for x in lines[1:4]) + "."]
-    else:
-        out = [("Cơ sở dữ liệu không có giá trị trả lời trực tiếp câu hỏi này. Các dòng gần nhất: "
-                if vi else "The database does not contain a value that answers this question directly. Closest rows: ")
-               + "; ".join(f"{h['material']} ({'nguồn' if vi else 'source'}: {df.loc[h['material'], 'source']})"
-                           for h in hits) + "."]
+    else:   # materials named exactly (e.g. two of them compared): only their own rows, never another material's
+        col = detect_property(question)
+        parts = []
+        for m in exact:
+            r = df.loc[m]
+            src = f"{'nguồn' if vi else 'source'}: {r['source']}"
+            if col:
+                label = "Vf (fibre volume fraction)" if col == "Vf" else next(lab for c, lab, u in PROPS if c == col)
+                unit = "" if col == "Vf" else next(u for c, lab, u in PROPS if c == col)
+                v = r[col]
+                shown = (("không có trong cơ sở dữ liệu" if vi else "not reported in the database") if pd.isna(v)
+                         else f"{float(v):g} {unit}".rstrip())
+                parts.append(f"{label} {'của' if vi else 'of'} {m} = {shown} ({src})")
+            else:
+                parts.append(f"{m} ({src})")
+        out = [("Giá trị trong cơ sở dữ liệu của các vật liệu được nêu đúng tên: " if vi else
+                "Database rows of the materials named in the question: ") + "; ".join(parts) + "."]
     return " ".join(out)
 
 
@@ -370,13 +529,31 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
     """Returns dict: answer, hits, ranking, context, suspicious_numbers, backend, source ("llm" | "llm-retry" |
     "prebuilt"), citation_issues (problems of the first LLM answer)."""
     ranking, top = ranking_block(question)
+    df = load_table().set_index("material")
+    exact = [] if ranking else exact_materials(question)
+    name = None if (ranking or exact) else asked_name(question)
     if ranking:  # "highest / lowest" question: the rows to show are the top of the ranking
-        df = load_table().set_index("material")
         hits = [{"score": 0.0, "cosine": 0.0, "boost": 0.0, "material": m, "text": row_to_text(df.loc[m].to_dict()
                  | {"material": m}), "mode": "ranking"} for m in top[:k]]
+        value_rows = list(top)          # the ranking (top 5) is computed by Python over the whole database
     else:
         hits = search(question, k)
-    blocks = [f"[{i}] {h['text']}" for i, h in enumerate(hits, 1)]
+        for m in exact:                 # a material named exactly is always in the context
+            if m not in [h["material"] for h in hits]:
+                hits.append({"score": 0.0, "cosine": 0.0, "boost": 1.0, "material": m, "mode": "exact name",
+                             "text": row_to_text(df.loc[m].to_dict() | {"material": m})})
+        value_rows = list(exact)
+    blocks = []
+    for i, h in enumerate(hits, 1):
+        if ranking or h["material"] in exact:
+            blocks.append(f"[{i}] {h['text']}")
+        else:   # "no exact name, no number": the values of a row whose name is not in the question are not given
+            blocks.append(f"[{i}] Material {h['material']}: a similar name, but NOT the material named in the "
+                          "question; its values are not given.")
+    if not ranking and not exact:
+        close = ", ".join(h["material"] for h in hits)
+        blocks.append(f"[N] The database has no material named {name}. Closest names: {close}." if name else
+                      f"[N] The question does not name a material of the database exactly. Closest names: {close}.")
     if ranking:
         blocks.append(f"[R] {ranking}")
     fact = None if ranking else fact_line(question, hits)
@@ -387,7 +564,12 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         print(f"\n--- Retrieved from database ({hits[0]['mode']} search, top {k}) ---")
         for i, h in enumerate(hits, 1):
             print(f"[{i}] {h['material']:18} " + ("(top of the ranking below)" if h["mode"] == "ranking" else
-                  f"score {h['score']:.3f} (similarity {h['cosine']:.3f} + name match {h['boost']:.2f})"))
+                  f"score {h['score']:.3f} (similarity {h['cosine']:.3f} + name match {h['boost']:.2f})")
+                  + ("" if (ranking or h["material"] in exact) else "   [name not in the question: values withheld]"))
+        if not ranking and not exact:
+            print("[N] " + (f"no material named {name} in the database" if name else
+                            "the question names no material of the database exactly")
+                  + ": no property value is given to the LLM")
         if ranking:
             print("[R] " + ranking.replace("\n", "\n    "))
         if fact:
@@ -400,6 +582,8 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         out += [f"'{x}' is not in the context" for x in check_numbers(txt, context)]
         if fact and not _fact_consistent(txt, fact):
             out.append(f"the answer does not give the database value of line [F] ({fact[0]})")
+        out += property_number_issues(txt, question, value_rows, name)
+        out += comparison_issues(txt)        # "IM7/8552 has a higher Xt (2212 MPa) than ...": must be true
         return out
 
     text = ask_llm(prompt, backend=backend)
@@ -412,21 +596,28 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
                 print(f"        - {x}")
         text = ask_llm(prompt + "\nYour previous answer was:\n" + text.strip() + "\n\nThe program found these "
                        "problems in it:\n" + "\n".join(f"- {x}" for x in first)
-                       + "\nAnswer again without these problems: cite for each material the source of ITS OWN row.\n",
+                       + "\nAnswer again without these problems: cite for each material the source of ITS OWN row"
+                       + ("" if value_rows else "; the database has no material with the name asked: say so, name the "
+                          "closest materials and give NO number") + ".\n",
                        backend=backend)
         source, backend_used = "llm-retry", llm.LAST_BACKEND
         if problems(text):
-            text, source = prebuilt_answer(question, hits, ranking, fact), "prebuilt"
+            text, source = prebuilt_answer(question, hits, ranking, fact, exact), "prebuilt"
+            # correct by construction; it still goes through the same checks before it is shown
+            self_issues = problems(text)
+            if self_issues:
+                print(f"[guardrail] WARNING: the pre-built answer fails its own checks: {self_issues}")
     return {"answer": text.strip(), "hits": hits, "ranking": ranking, "fact": fact,
             "fact_consistent": _fact_consistent(text, fact) if fact else None,
             "context": context, "suspicious_numbers": check_numbers(text, context), "backend": backend_used,
-            "source": source, "citation_issues": first}
+            "source": source, "citation_issues": first, "exact_materials": exact, "value_rows": value_rows,
+            "asked_name": name, "property_issues": property_number_issues(text, question, value_rows, name)}
 
 
 def print_answer(res):
     if res.get("source") == "prebuilt":
-        print(f"\n=== ANSWER (pre-built by Python from the database rows: the LLM answer failed the citation check "
-              f"twice) ===\n{res['answer']}")
+        print(f"\n=== ANSWER (pre-built by Python from the database rows, correct by construction: the LLM answer failed "
+              f"the checks twice) ===\n{res['answer']}")
     else:
         print(f"\n=== ANSWER ({res['backend']}) ===\n{res['answer']}")
     print("\nSources of the retrieved rows:")
@@ -434,6 +625,15 @@ def print_answer(res):
     for i, h in enumerate(res["hits"], 1):
         r = df.loc[h["material"]]
         print(f"  [{i}] {h['material']}: {r['source']} (status: {r['verify_status']})")
+    if res.get("property_issues"):
+        print(f"[guardrail] property numbers that are not values of the material named in the question: "
+              f"{res['property_issues']} - check them")
+    elif "value_rows" in res and not res["value_rows"]:
+        print("[guardrail] no material of the database is named exactly in the question: the answer gives no "
+              "property value (checked by Python)")
+    elif "value_rows" in res:
+        print(f"[guardrail] every property number in the answer is a value of {', '.join(res['value_rows'][:5])}"
+              " (checked by Python)")
     if res["suspicious_numbers"]:
         print(f"[guardrail] numbers / report ids not found in the retrieved rows: {res['suspicious_numbers']}"
               " - check them")

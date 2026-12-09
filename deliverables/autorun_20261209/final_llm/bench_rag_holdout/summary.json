@@ -1,0 +1,16 @@
+{
+ "when": "2026-12-09 17:26",
+ "steps": {
+  "bench_rag_holdout": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "6/6"
+   ],
+   "saved": "rag_benchmark_holdout_20261209_1726",
+   "seconds": 18.1,
+   "kind": "llm"
+  }
+ }
+}

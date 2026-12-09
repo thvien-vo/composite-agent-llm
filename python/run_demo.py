@@ -238,13 +238,14 @@ def part4(lang, no_wait):
 def part5(lang):
     import design
     import main as agent
+    import plate
     import rag
     import router
     banner("PART 5 - Try your own (Enter on an empty line = quit)")
     while True:
         kind = input("\n  1 = laminate problem (CLT), 2 = material question (RAG), 3 = design request, "
-                     "a = let the program decide, Enter = quit: ").strip().lower()
-        if kind not in ("1", "2", "3", "a"):
+                     "4 = thick plate under pressure (FSDT), a = let the program decide, Enter = quit: ").strip().lower()
+        if kind not in ("1", "2", "3", "4", "a"):
             return
         text = input("  Type it on one line: ").strip()
         if not text:
@@ -253,14 +254,16 @@ def part5(lang):
             if kind == "a":
                 kind, why = router.classify(text)
                 print(f"  [request type] {kind} ({why})")
-                kind = {"analysis": "1", "question": "2", "design": "3"}[kind]
+                kind = {"analysis": "1", "question": "2", "design": "3", "plate": "4"}[kind]
             if kind == "1":
                 agent.print_explanation(agent.main(text, lang=lang))
             elif kind == "2":
                 rag.print_answer(rag.answer(text))
+            elif kind == "4":
+                plate.print_explanation(plate.main(text, lang=lang))
             else:
                 design.print_explanation(design.main(text, lang=lang))
-        except (router.UnclearRequest, design.DesignRefusal) as e:
+        except (router.UnclearRequest, design.DesignRefusal, plate.PlateRefusal) as e:
             print(f"  [REFUSED] {e}")
         except Exception as e:
             print(f"  [FAIL] {type(e).__name__}: {e}")

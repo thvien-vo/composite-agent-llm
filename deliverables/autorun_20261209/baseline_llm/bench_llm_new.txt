@@ -1,0 +1,51 @@
+$ python benchmark_llm.py --set new --versions current --backends ollama
+(free RAM before: 2.58 GB)
+
+[current/ollama] OK      2.8s  M1 IM7/8552 + load in words   (LLM alone: wrong)
+[current/ollama] OK      3.7s  M2 brand name, reversed order 'Hexcel 8552 / IM7'   (LLM alone: wrong)
+[llm.py] note: LLM read Nx = 0, the text says Nx = 1000 (SI) -> using the text
+[current/ollama] OK      2.0s  M3 ambiguous name 'IM7' (4 rows)   (LLM alone: wrong)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.1s  M4 name not in the database   (LLM alone: wrong)
+[llm.py] note: ignored a list of 3 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.3s  M5 T650/5250-5 (S not reported -> ML fill)   (LLM alone: wrong)
+[llm.py] note: T40-800/5215 is CFRP, not GFRP -> using CFRP
+[llm.py] note: LLM wrote layup '0/90', the text has [0/90]s -> using the text
+[current/ollama] OK      2.4s  M6 T40-800/5215 (nu12 anomalous -> ML fill)   (LLM alone: wrong)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.6s  M7 T300/5208 textbook row, moment   (LLM alone: wrong)
+[llm.py] note: LLM read Ny = 0, the text says Ny = 800 (SI) -> using the text
+[current/ollama] OK      2.2s  M8 S2-glass/BT250E-6 (GFRP measured)   (LLM alone: wrong)
+[current/ollama] OK      2.7s  L1 'tensile load of 1000 N/m along x'   (LLM alone: OK)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 6 plies)
+[llm.py] note: Ny = -2000 kN/m is not written in the text -> ignored
+[llm.py] note: LLM read Ny = 0, the text gives '2 kN/m' for Ny -> Ny = -2000 (SI)
+[current/ollama] OK      3.2s  L2 compressive y + shear, in words, kN/m   (LLM alone: wrong)
+[llm.py] note: number written in words 'one thousand five hundred' read as 1500
+[current/ollama] OK      2.8s  L3 English number words + unit words   (LLM alone: OK)
+[llm.py] note: number written in words 'hai' read as 2
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 4 plies)
+[llm.py] note: LLM read Nx = 0, the text gives '2 kN/m' for Nx -> Nx = 2000 (SI)
+[current/ollama] OK      2.6s  L4 Vietnamese number word 'hai kN/m'   (LLM alone: wrong)
+[llm.py] note: Mx = 0.5 N*mm/m is not written in the text -> ignored
+[llm.py] note: LLM read Mx = 0, the text says Mx = 0.5 (SI) -> using the text
+[current/ollama] OK      2.8s  L5 N/mm + 'Mx of 0.5' (no '=')   (LLM alone: wrong)
+[current/ollama] OK      2.6s  L6 twisting moment in words   (LLM alone: OK)
+[current/ollama] OK      2.5s  L7 load without direction -> must refuse   (LLM alone: wrong)
+      refused: ValueError: the problem text is ambiguous: the text gives the load '1000 N/m' (in 'load 1000 N/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 1000 N/m'
+[current/ollama] OK      3.1s  L8 extra load not assigned -> must refuse   (LLM alone: wrong)
+      refused: ValueError: the problem text is ambiguous: the text gives the load '300 N/m' (in 'a second load of 300 N/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 300 N/m'
+
+# LLM extraction benchmark (new set, 16 cases, repeat 1)
+Run: 2026-12-09 12:03. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | ollama | **16/16** | 3/16 | 14/14 | 14/14 | 14/14 | 84/84 | 14/14 | 2/2 | 0 | 2.8 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_new_20261209_1203.md / .json

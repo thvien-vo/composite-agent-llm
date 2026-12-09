@@ -1,0 +1,57 @@
+{
+ "written": "2026-12-09 16:06",
+ "cases": {
+  "PA1": {
+   "max_failure_index": 0.002381,
+   "critical_ply": 4,
+   "critical_plies": [
+    4,
+    5
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 59400000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "PQ1": {
+   "value": 2212.0,
+   "source": "NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured"
+  },
+  "PD1": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0_2]s",
+    "n": 12,
+    "margin": 1.644077489651408,
+    "status": "optimal",
+    "seconds": 0.1
+   },
+   "feasible": true
+  },
+  "PF1": {
+   "w_max_mm": 1.3957540515853775,
+   "w_center_mm": 1.3957540515853775,
+   "fi": 0.3899355543426353,
+   "ply": 4,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.001395060385866289,
+    "diff_pct": 0.04972298877641279,
+    "pass": true
+   },
+   "G13": 7170000000.0,
+   "G23": 3551724137.9310346
+  },
+  "PE1": {},
+  "PE2": {
+   "exhaustive": {
+    "notation": "[90/-45/45/0]s",
+    "n": 8,
+    "margin": 1.760367356111781,
+    "status": "optimal",
+    "seconds": 0.3
+   },
+   "feasible": true
+  },
+  "PQ2": {}
+ }
+}

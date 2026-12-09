@@ -85,13 +85,19 @@ CASES = [
     ("DS21 VI named Kevlar row, shear + tension",
      "Thiết kế tấm Kevlar 49/epoxy nhẹ nhất chịu lực cắt Nxy = 15 kN/m và kéo Nx = 40 kN/m.",
      S("KEVLAR", "Kevlar 49/epoxy", Nx=40e3, Nxy=15e3)),
+    ("DS15 stiffest laminate, default ply count (objective max_stiffness; was a refusal before 09/12/2026)",
+     "Design the stiffest IM7/8552 laminate for Nx = 100 kN/m.",
+     S("CFRP", "IM7/8552", Nx=100e3, objective="max_stiffness")),
     # ---------------------------------------------------------------- requests that must be refused
     ("DS14 moment in a design request",
      "Design the lightest carbon/epoxy laminate for a bending moment Mx = 50 N.m/m.",
      R("moments are not part of the optimisation (in-plane loads only)")),
-    ("DS15 unsupported objective (stiffness)",
-     "Design the stiffest IM7/8552 laminate for Nx = 100 kN/m.",
-     R("only 'fewest plies' and 'largest margin for a given ply count' are supported")),
+    # DS15 was "unsupported objective (stiffness) -> refuse" until 09/12/2026; the stiffest-laminate mode
+    # (objective max_stiffness, formulation awaiting approval) was added in the autorun of 09/12/2026 (task 4):
+    # the request is now a design with the default ply count; DS22 keeps a refusal of an unsupported objective.
+    ("DS22 unsupported objective (natural frequency)",
+     "Design the IM7/8552 laminate with the highest natural frequency for Nx = 100 kN/m.",
+     R("only 'fewest plies', 'largest margin for a given ply count' and 'stiffest' are supported")),
     ("DS16 no material",
      "Design the lightest laminate for Nx = 100 kN/m and Nxy = 20 kN/m.",
      R("no material or fibre type given")),

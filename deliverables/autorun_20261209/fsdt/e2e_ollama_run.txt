@@ -1,0 +1,9 @@
+P1 en expected plate    got plate    PASS  20 s  explanation=prebuilt
+P2 en expected plate    got plate    PASS  11 s  explanation=prebuilt
+P3 vi expected plate    got plate    PASS  13 s  explanation=prebuilt
+P4 en expected plate    got plate    PASS  14 s  explanation=llm-retry
+P5 vi expected plate    got plate    PASS  13 s  explanation=prebuilt
+R1 en expected refused  got refused  PASS  3 s
+R2 en expected refused  got refused  PASS  4 s
+A1 en expected analysis got analysis PASS  0 s
+8/8 requests passed (ollama, gemma3:4b); HF calls 0

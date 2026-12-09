@@ -1,0 +1,33 @@
+=== 17:22:17 bench_llm_old28 start, free RAM 5199 MB
+# Checks run 2026-12-09 17:24
+
+    17:24:15 done, free RAM after unload 7943 MB
+=== 17:24:17 bench_llm_new start, free RAM 9444 MB
+# Checks run 2026-12-09 17:25
+
+    17:25:17 done, free RAM after unload 9079 MB
+=== 17:25:18 bench_rag_dev start, free RAM 9078 MB
+# Checks run 2026-12-09 17:25
+
+    17:25:54 done, free RAM after unload 9205 MB
+=== 17:25:56 bench_rag_holdout start, free RAM 9199 MB
+# Checks run 2026-12-09 17:26
+
+    17:26:15 done, free RAM after unload 9225 MB
+=== 17:26:17 bench_design start, free RAM 9225 MB
+# Checks run 2026-12-09 17:30
+
+    17:30:11 done, free RAM after unload 9415 MB
+=== 17:30:12 rag_no_guess start, free RAM 9755 MB
+# Checks run 2026-12-09 17:31
+
+    17:31:00 done, free RAM after unload 9974 MB
+=== 17:31:02 max_stiffness_e2e start, free RAM 9974 MB
+# Checks run 2026-12-09 17:33
+
+    17:33:29 done, free RAM after unload 9187 MB
+=== 17:33:30 fsdt_e2e start, free RAM 9471 MB
+# Checks run 2026-12-09 17:35
+
+    17:35:10 done, free RAM after unload 6195 MB
+=== all done 17:35:11

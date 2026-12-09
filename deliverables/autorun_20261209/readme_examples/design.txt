@@ -1,0 +1,38 @@
+===== DESIGN REQUEST =====
+Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m.
+
+[1/4] LLM reads the design request ...
+  (Hugging Face (openai/gpt-oss-120b), 1.8 s)
+  material : IM7/8552 -> measured: NCAMP NCP-RP-2009-028 Rev B, p.37
+  loads    : Nx=0  Ny=0  Nxy=40000 N/m   (shear checked for +Nxy and -Nxy)
+  objective: lightest (fewest plies); plies 8-64; safety factor 1.5
+  plate    : 0.5 m x 0.5 m, simply supported; ply thickness 0.125 mm
+  rules    : symmetric, balanced, >= 10 % per direction, <= 4 identical plies in a row; angles 0, +45, -45, 90
+  defaults used (not given in the text): ply angles 0, +45, -45, 90; ply count 8-64; safety factor 1.5; ply thickness 0.125 mm; plate length a 0.5 m; plate width b 0.5 m; design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row; shear checked in both directions (+Nxy and -Nxy): the text does not say that the shear acts in one direction only
+  [note] the LLM said 'one direction', but the text does not say so -> both directions
+
+[2/4] Optimiser (exact search, else GA + local search) ...
+
+[3/4] Checks: MATLAB strength, polynomial Ritz buckling, quasi-isotropic comparison ...
+Starting MATLAB engine (this takes 10-30 seconds)...
+MATLAB engine is ready.
+  (7.9 s, of which search 1.4 s)
+  search   : exact search optimal (1.4 s)
+  RESULT   : [-45/45_2/-45/45/-45_2/45/90/0_2/90]s   24 plies (3 mm)  ->  proven optimum (exact search)
+  plies per angle: 0: 4   +45: 8   -45: 8   90: 4
+  reserve factors: Max Stress 42.66   Tsai-Wu 26.03   buckling 1.699
+  margin   : 1.699 (required 1.5) governed by buckling, shear -Nxy  -> MEETS the safety factor
+  check MATLAB clt_engine.m (strength): PASS  (largest relative difference Python/MATLAB 2.5e-15)
+  check buckling (Nxy=40000): sine-series Ritz 1.699 vs independent polynomial Ritz 1.698 -> difference +0.05 %
+  check buckling (Nxy=-40000): sine-series Ritz 1.699 vs independent polynomial Ritz 1.698 -> difference +0.05 %
+  quasi-isotropic: smallest [0/45/-45/90]ns meeting the same constraints = 32 plies -> this design has 25.0 % fewer plies
+
+[4/4] LLM explains the design ...
+  (Hugging Face (openai/gpt-oss-120b), 1.1 s)
+
+Total time: 10.8 s
+
+===== EXPLANATION (LLM) =====
+The stacking sequence is [-45/45_2/-45/45/-45_2/45/90/0_2/90]s, with a number of plies of 24 plies: 0 deg plies = 4 plies, +45 deg plies = 8 plies, -45 deg plies = 8 plies, and 90 deg plies = 4 plies. The result status is proven optimum (exact search) and the verdict is the design meets the safety factor. The safety margin is 1.6988, which is above the required safety factor of 1.5, and the governing criterion is buckling. The Max Stress reserve factor is 42.6595, the Tsai-Wu reserve factor is 26.0279, and the buckling reserve factor is 1.6988. This design has 25.0 % fewer plies than the smallest quasi-isotropic laminate (32 plies).
+
+[guardrail] every number in the explanation is one of the design data and is named as what it is

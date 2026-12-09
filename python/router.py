@@ -1,8 +1,13 @@
 """
 router.py - what does the user want? Three kinds of request, decided by Python rules first:
   "analysis" : a GIVEN laminate (stacking sequence in the text) under loads -> CLT agent (main.py, unchanged)
-  "design"   : choose the stacking sequence (lightest / strongest for a ply count) -> design.py (optimiser)
+  "design"   : choose the stacking sequence (lightest / strongest for a ply count / stiffest laminate) -> design.py
+               (optimiser)
   "question" : a question about the material data -> RAG (rag.py)
+  "plate"    : a GIVEN laminate as a plate under a transverse pressure, with FSDT words (thick plate, transverse shear,
+               FSDT, deflection, tấm dày, độ võng...) -> FSDT finite elements (plate.py); only when the text also gives
+               a pressure with its unit (Pa, kPa, MPa, psi) and a stacking sequence, so analysis texts without them
+               are classified as before
 The LLM is asked only when the rules see weak wording for a design ("I need a laminate that can carry ...") and
 no other cue; its answer is accepted only if it confirms the design. Contradictory or unclear text is refused with
 a hint, never guessed.
@@ -14,13 +19,25 @@ from numwords import convert as numbers_from_words
 
 GUIDE = ("Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, "
          "Nx = 1 kN/m'; (2) a DESIGN request, e.g. 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m'; "
-         "(3) a QUESTION about material data, e.g. 'What is Xt of IM7/8552?'")
+         "(3) a QUESTION about material data, e.g. 'What is Xt of IM7/8552?'; (4) a THICK PLATE (FSDT) under "
+         "pressure, e.g. 'Deflection of a CFRP [0/90]s plate, 2 mm plies, 200 mm x 200 mm, uniform pressure 0.5 MPa'")
 
 # strong cues: the text asks the program to choose the stacking sequence
 DESIGN_CUES = (
     r"\bdesign(?:ing)?\b|\boptimi[sz]|\boptimum\b|\boptimal\b|\blightest\b|\bfewest\b|\bthinnest\b|"
     r"\bminimum (?:number of )?plies\b|\bminimi[sz]e (?:the )?(?:weight|mass|thickness|number of plies)|"
     r"\bstrongest\b|\b(?:largest|highest|maximum|max) (?:safety )?margin|\bmaximi[sz]e (?:the )?(?:safety )?margin|"
+    # stiffest laminate (objective max_stiffness): only with a laminate word ("which material is the stiffest?"
+    # stays a material question)
+    r"\bstiffest (?:[\w/\-]+ ){0,3}(?:laminate|layup|lay-up|stacking|plate|panel)s?\b|"
+    r"\b(?:largest|highest|maximum|max|greatest) (?:bending |buckling )?stiffness (?:[\w/\-]+ ){0,2}"
+    r"(?:laminate|layup|lay-up|stacking|plate|panel)s?\b|"
+    r"\b(?:laminate|layup|lay-up|stacking|plate|panel)s? (?:[\w/\-]+ ){0,3}(?:with|of|for) (?:the )?"
+    r"(?:largest|highest|maximum|max|greatest) (?:bending |buckling )?stiffness\b|"
+    r"\bmaximi[sz]e (?:the )?(?:bending |buckling )?stiffness of (?:the |a |an )?(?:[\w/\-]+ ){0,2}"
+    r"(?:laminate|layup|lay-up|plate|panel)\b|"
+    r"\b(?:fixed|given|constant) (?:laminate |total )?thickness\b|"
+    r"tấm(?: [\w/\-]+){0,3} cứng nhất|cứng nhất(?: [\w/\-]+){0,3} (?:lớp|tấm)\b|độ dày (?:tấm )?cố định|"
     r"\bbest (?:stacking|layup|lay-up|laminate)|\b(?:which|what) (?:stacking|layup|lay-up)|\bhow many plies|"
     r"\bfind (?:the |a )?(?:best |optimum |lightest )?(?:stacking|layup|lay-up|laminate)|"
     r"thiết kế|tối ưu|nhẹ nhất|ít lớp nhất|mỏng nhất|bền nhất|bao nhiêu lớp|"
@@ -30,6 +47,10 @@ WEAK_DESIGN_CUES = (
     r"\b(?:i|we) (?:need|want|require|am looking for|are looking for)\b|\bsuggest|\brecommend|\bsuitable\b|"
     r"\bwhich laminate\b|\bwhat laminate\b|\bthat can (?:carry|withstand|take|resist)|"
     r"tôi cần|chúng tôi cần|cần một tấm|đề xuất|gợi ý|nên dùng|phù hợp")
+# FSDT plate mode (plate.py): words about a plate that bends under a transverse pressure
+PLATE_CUES = (r"\bthick (?:composite |laminated? |cfrp |gfrp )?(?:plate|panel)s?\b|\btransverse shear\b|\bfsdt\b|"
+              r"\bfirst[- ]order shear|\bmindlin|\breissner|\bdeflect(?:ion|ions|s|ed)?\b|"
+              r"\bdeflection under (?:a |the )?pressure|tấm dày|độ võng|\bvõng\b|(?:biến dạng|ứng suất) cắt ngang")
 QUESTION_CUES = (
     r"\?\s*$|^\s*(?:what|which|give|list|tell me|show me|is there|cho biết|cho tôi biết|liệt kê)\b|"
     r"là bao nhiêu|là gì\b|\bnào\b")
@@ -60,6 +81,7 @@ def signals(text):
         "design": [m.group(0) for m in re.finditer(DESIGN_CUES, low)],
         "weak_design": [m.group(0) for m in re.finditer(WEAK_DESIGN_CUES, low)],
         "question": bool(re.search(QUESTION_CUES, low)),
+        "plate": [m.group(0) for m in re.finditer(PLATE_CUES, low)],
     }
 
 
@@ -76,13 +98,36 @@ CONFIRM_SCHEMA = {"type": "object", "properties": {"kind": {"type": "string",
                   "required": ["kind"]}
 
 
+def confirm_kind(reply):
+    """The "kind" of the LLM answer. Providers that do not enforce the JSON schema may use another key (gpt-oss through
+    the Hugging Face router, 09/12/2026: {"type": "design"}): then the one allowed value in the answer is used."""
+    import llm
+    obj = llm._extract_json(reply)
+    allowed = CONFIRM_SCHEMA["properties"]["kind"]["enum"]
+    if obj.get("kind") in allowed:
+        return obj["kind"]
+    found = {v for v in obj.values() if isinstance(v, str) and v in allowed}
+    return found.pop() if len(found) == 1 else obj.get("kind")
+
+
 class UnclearRequest(ValueError):
     """The request cannot be classified safely: the message says why and how to write it."""
 
 
 def classify(text, backend=None, use_llm=True):
-    """-> (kind, reason). kind in {"analysis", "design", "question"}; raises UnclearRequest otherwise."""
+    """-> (kind, reason). kind in {"analysis", "design", "question", "plate"}; raises UnclearRequest otherwise."""
     s = signals(text)
+    if s["plate"] and not s["design"] and (s["layup"] or s["angle_list"]):
+        import plate
+        t = numbers_from_words(text.strip())[0]
+        tv = plate.read_text_values(t)
+        if tv["pressures"]:
+            if plate.has_inplane_loads(t, tv):
+                raise UnclearRequest("the text asks for a plate under a transverse pressure (FSDT) AND gives in-plane "
+                                     "loads: the FSDT mode takes the pressure only, the CLT analysis the in-plane loads"
+                                     " only. " + GUIDE)
+            return "plate", (f"plate words: {', '.join(dict.fromkeys(s['plate']))}; pressure "
+                             f"{tv['pressures'][0][1]}; stacking sequence in the text")
     if s["design"] and s["layup"]:
         raise UnclearRequest(
             f"the text gives a stacking sequence ({s['layup'][0]}) AND asks for a design ('{s['design'][0]}'): "
@@ -97,8 +142,8 @@ def classify(text, backend=None, use_llm=True):
         return "question", "a question without loads or stacking sequence"
     if s["weak_design"] and s["loads"] and use_llm:
         import llm
-        ans = llm._extract_json(llm.ask_llm(CONFIRM_PROMPT.format(text=text.strip()), json_schema=CONFIRM_SCHEMA,
-                                            backend=backend)).get("kind")
+        ans = confirm_kind(llm.ask_llm(CONFIRM_PROMPT.format(text=text.strip()), json_schema=CONFIRM_SCHEMA,
+                                       backend=backend))
         if ans == "design":
             return "design", (f"wording '{s['weak_design'][0]}' + loads, design confirmed by the LLM "
                               f"({llm.LAST_BACKEND})")

@@ -1,0 +1,5 @@
+$ python test_explain_checks.py
+(free RAM before: 5.1 GB)
+
+73/73 checks as expected
+ALL PASS

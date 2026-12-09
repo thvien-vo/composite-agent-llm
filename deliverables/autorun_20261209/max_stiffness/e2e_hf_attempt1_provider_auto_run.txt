@@ -1,0 +1,13 @@
+S0: FAIL  mode=None N=None (None)  None  status=None same_seq=None rel=None matlab=None expl=None  24.9 s  [JSONDecodeError: Expecting ',' delimiter: line 10 column 6 (char 164)]
+S1: PASS  mode=max_stiffness N=24 (given)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=3.0072529 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  16.9 s
+S2: PASS  mode=max_stiffness N=24 (QI_ks)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=3.0072529 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  23.1 s
+S3: PASS  mode=max_stiffness N=40 (given)  [45_2/-45_2/45/-45_2/45/-45/45/-45_3/45_3/0/90_2/0]s  lambda16=3.3169706 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  45.0 s
+S4: PASS  mode=max_stiffness N=32 (given)  [90_4/45/90_3/-45_3/45/0/45/0_2]s  lambda16=10.038938 status=optimal same_seq=True rel=4.954507531925084e-15 matlab=True expl=llm  53.6 s
+S5: FAIL  mode=None N=None (None)  None  status=None same_seq=None rel=None matlab=None expl=None  15.1 s  [JSONDecodeError: Expecting ',' delimiter: line 14 column 6 (char 202)]
+S6: PASS  mode=max_stiffness N=24 (given)  [45/-45_2/45/-45/45_2/-45/0_2/90_2]s  lambda16=6.2783755 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  12.5 s
+S7: FAIL  mode=None N=None (None)  None  status=None same_seq=None rel=None matlab=None expl=None  14.6 s  [JSONDecodeError: Expecting ',' delimiter: line 14 column 6 (char 204)]
+S8: PASS  mode=max_stiffness N=16 (given)  [45/-45_2/45/-45/45/0/90]s  lambda16=2.6900459 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  14.8 s
+S9: PASS  mode=min_plies N=20 (None)  [45/-45/45/-45_3/45_2/0/90]s  status=None same_seq=None rel=None matlab=None expl=None  3.8 s  [mode min_plies]
+
+7/10 cases correct
+FAILED: 3 case(s)

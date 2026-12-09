@@ -1,0 +1,16 @@
+{
+ "when": "2026-12-09 17:24",
+ "steps": {
+  "bench_llm_old28": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "28/28"
+   ],
+   "saved": "llm_benchmark_old28_20261209_1724",
+   "seconds": 115.6,
+   "kind": "llm"
+  }
+ }
+}

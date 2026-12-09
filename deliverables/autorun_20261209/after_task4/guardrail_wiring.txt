@@ -1,0 +1,23 @@
+$ python D:\CompositeAgent\tests\guardrail\test_wiring.py
+(free RAM before: 3.17 GB)
+
+PASS analysis: false comparison flagged: ["the comparison '0.1518 ... exceeds ... 63.76' is false (0.1518 is smaller than 63.76)"]
+PASS analysis: true comparison passes: []
+  [check] the explanation has 1 problem(s) -> asking the LLM again (once):
+          - the comparison '0.1518 ... exceeds ... 63.76' is false (0.1518 is smaller than 63.76)
+PASS analysis: wrong twice -> pre-built Python text (prebuilt)
+  [check] the explanation has 1 problem(s) -> asking the LLM again (once):
+          - the comparison '0.1518 ... exceeds ... 63.76' is false (0.1518 is smaller than 63.76)
+PASS analysis: wrong then right -> retry text (llm-retry)
+PASS design: flagged 'The safety margin is 1.762, which is less than the required safety factor of 1.5.': ["the comparison '1.762 ... less than ... 1.5' is false (1.762 is larger than 1.5)"]
+PASS design: flagged 'The safety margin 1.762 is below the required safety factor.': ["the comparison '1.762 ... below ... 1.5 (required)' is false (1.762 is larger than 1.5)"]
+PASS design: true comparison passes: []
+  [check] the explanation has 1 problem(s) -> asking the LLM again (once):
+          - the comparison '1.762 ... less than ... 1.5' is false (1.762 is larger than 1.5)
+PASS design: wrong twice -> pre-built Python text (prebuilt)
+  [check] the explanation has 1 problem(s) -> asking the LLM again (once):
+          - the comparison '1.762 ... less than ... 1.5' is false (1.762 is larger than 1.5)
+PASS design: wrong then right -> retry text (llm-retry)
+PASS question: false comparison flagged, then Python answer (prebuilt, ["the comparison '2212 ... lower ... than ... 1928' is false (2212 is larger than 1928)"])
+PASS question: true comparison passes (llm, [])
+ALL PASS

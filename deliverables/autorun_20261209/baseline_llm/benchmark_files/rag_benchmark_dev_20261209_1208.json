@@ -1,0 +1,206 @@
+[
+ {
+  "backend": "ollama",
+  "id": "R1",
+  "question": "What is the longitudinal tensile strength Xt of IM7/8552?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "IM7/8552",
+   "IM7/8551-7",
+   "IM7/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 16.3,
+  "suspicious": [],
+  "answer": "Xt (longitudinal tensile strength) of IM7/8552 = 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf). Note: Checked visually on PDF page 37. nu12 = tension"
+ },
+ {
+  "backend": "ollama",
+  "id": "R2",
+  "question": "Độ bền cắt S của AS4/8552 là bao nhiêu?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "AS4/8552",
+   "AS4/3501-6",
+   "AS4/MTM45-1"
+  ],
+  "missing": [],
+  "seconds": 1.5,
+  "suspicious": [],
+  "answer": "Độ bền cắt S của AS4/8552 là 91.6 MPa (source [F]: NCAMP NCP-RP-2010-008 Rev D, lamina summary table p.37, RTD mean as-measured; verification status: verified_pdf). This value was obtained from a database lookup."
+ },
+ {
+  "backend": "ollama",
+  "id": "R3",
+  "question": "What is E1 of T1100G/3960 and which report is it from?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T1100G/3960",
+   "T1100GC/TC380",
+   "T40-800/5215"
+  ],
+  "missing": [],
+  "seconds": 1.6,
+  "suspicious": [],
+  "answer": "The longitudinal modulus (E1) of the T1100G/3960 material is 170.5 GPa (source: [1]: lamina summary table p.34, RTD mean as-measured). This value was obtained from the NCAMP NCP-RP-2023-002 Rev B report."
+ },
+ {
+  "backend": "ollama",
+  "id": "R4",
+  "question": "Give the transverse compressive strength Yc of T650/5320-1.",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T650/5320-1",
+   "T650/5250-5",
+   "T700GC/TC1225"
+  ],
+  "missing": [],
+  "seconds": 1.6,
+  "suspicious": [],
+  "answer": "The transverse compressive strength Yc of T650/5320-1 is 274 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3-3 p.35, RTD mean as-measured; status: verified_pdf). This value was obtained from the database lookup."
+ },
+ {
+  "backend": "ollama",
+  "id": "R5",
+  "question": "What is the Poisson's ratio nu12 of T40-800/5215? Is the value reliable?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T40-800/5215",
+   "T700GC/TC1225",
+   "T1100G/3960"
+  ],
+  "missing": [],
+  "seconds": 2.1,
+  "suspicious": [],
+  "answer": "The Poisson’s ratio nu12 of T40-800/5215 is 0.164 (source: NCAMP NCP-RP (Cycom 5215 T40-800 Unitape), lamina summary table p.36, RTD mean as-measured; status: verified_pdf). The value is doubtful because it is anomalously low compared to the value for the transverse Poisson’s ratio (nu12c = 0.366 in same table)."
+ },
+ {
+  "backend": "ollama",
+  "id": "R6",
+  "question": "Which NCAMP material has the highest Xt?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "T1100G/3960",
+   "T1100GC/TC380",
+   "IM7G/EP2202"
+  ],
+  "missing": [],
+  "seconds": 3.8,
+  "suspicious": [],
+  "answer": "Ranking computed by Python from the whole database (NCAMP materials only, 15 materials with data), property Xt (longitudinal tensile strength), highest first: 1. T1100G/3960: 3645 MPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured; status: verified_pdf); 2. T1100GC/TC380: 3277 MPa (source: NCAMP NCP-RP-2025-010 Rev -, lamina summary table p.38, RTD mean as-measured; status: verified_pdf); 3. IM7G/EP2202: 2967 MPa (source: NCAMP NCP-RP-2014-006 N/C, lamina summary table p.35, RTD mean as-measured; status: verified_pdf)."
+ },
+ {
+  "backend": "ollama",
+  "id": "R7",
+  "question": "Vật liệu sợi thủy tinh nào có mô đun dọc E1 lớn nhất?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "E-glass/LY556",
+   "E-glass/MY750",
+   "S2-glass/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 3.5,
+  "suspicious": [],
+  "answer": "The E-glass/LY556 material has a longitudinal modulus E1 of 53.48 GPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I); status: needs_check). The E-glass/MY750 material has a longitudinal modulus E1 of 45.6 GPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I); status: needs_check). The S2-glass/BT250E-6 material has a longitudinal modulus E1 of 44.7 GPa (source: NCAMP NCP-RP-2015-021 N/C, lamina summary table p.31, RTD mean as-measured; status: verified_pdf).  Therefore, E-glass/LY556 has the highest longitudinal modulus among the listed materials."
+ },
+ {
+  "backend": "ollama",
+  "id": "R8",
+  "question": "What is the tensile strength of titanium Ti-6Al-4V?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "AS4/3501-6",
+   "HTS40/MTM45-1",
+   "T1100G/3960"
+  ],
+  "missing": [],
+  "seconds": 0.7,
+  "suspicious": [],
+  "answer": "The database does not contain it."
+ },
+ {
+  "backend": "ollama",
+  "id": "R9",
+  "question": "What is the in-plane shear strength S of T650/5250-5?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T650/5250-5",
+   "T650/5320-1",
+   "IM7/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 1.8,
+  "suspicious": [],
+  "answer": "The in-plane shear strength S of T650/5250-5 is not reported in the database (source [F]: NCAMP NCP-RP (Cycom 5250-5 T650 Unitape), lamina summary table p.36, RTD mean as-measured; status: verified_pdf).  The database does not contain this value."
+ },
+ {
+  "backend": "ollama",
+  "id": "R10",
+  "question": "What is the fibre volume fraction of AS4/MTM45-1?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "AS4/MTM45-1",
+   "AS4/3501-6",
+   "AS4/8552"
+  ],
+  "missing": [],
+  "seconds": 2.0,
+  "suspicious": [],
+  "answer": "The fibre volume fraction of AS4/MTM45-1 is 0.58 (source: NCAMP NCP-RP-2008-004 Rev B, Table 3-3 p.35, RTD (75F) mean as-measured; status: verified_pdf). This value was obtained from a database lookup."
+ },
+ {
+  "backend": "ollama",
+  "id": "R11",
+  "question": "What is Yc of Kevlar 49/epoxy?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "Kevlar 49/epoxy",
+   "T40-800/5215",
+   "T650/5320-1"
+  ],
+  "missing": [],
+  "seconds": 1.8,
+  "suspicious": [],
+  "answer": "The transverse compressive strength (Yc) of Kevlar 49/epoxy is 53 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: conflict). This value is doubtful due to a discrepancy with other sources. The database value was looked up by Python."
+ },
+ {
+  "backend": "ollama",
+  "id": "R12",
+  "question": "Mô đun cắt G12 của IM7/BT250E-6 là bao nhiêu?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "IM7/BT250E-6",
+   "IM7/MTM45-1",
+   "IM7/8552"
+  ],
+  "missing": [],
+  "seconds": 1.6,
+  "suspicious": [],
+  "answer": "Mô đun cắt G12 của IM7/BT250E-6 là 4.34 GPa (source [F]: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured)."
+ }
+]

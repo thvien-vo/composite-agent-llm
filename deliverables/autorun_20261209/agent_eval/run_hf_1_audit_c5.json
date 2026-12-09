@@ -1,0 +1,51 @@
+[
+ {
+  "id": "A01",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '42' is not one of the numbers given to the LLM or of the request",
+   "grounding: '0.5048' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [
+   "'42' is not one of the numbers given to the LLM or of the request"
+  ],
+  "c5_after_audit": false,
+  "correct_after_audit": false
+ },
+ {
+  "id": "A04",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '0.004846' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "A10",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '0.02741' is not one of the numbers given to the LLM or of the request",
+   "grounding: '0.02991' is not one of the numbers given to the LLM or of the request",
+   "grounding: '0.04499' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ },
+ {
+  "id": "A16",
+  "group": "analysis",
+  "old_grounding": [
+   "grounding: '132.9' is not one of the numbers given to the LLM or of the request"
+  ],
+  "own_guardrail": [],
+  "new_grounding": [],
+  "c5_after_audit": true,
+  "correct_after_audit": true
+ }
+]

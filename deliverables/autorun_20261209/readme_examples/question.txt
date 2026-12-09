@@ -1,0 +1,17 @@
+
+--- Retrieved from database (embedding search, top 3) ---
+[1] IM7/8552           score 1.558 (similarity 0.558 + name match 1.00)
+[2] IM7/8551-7         score 0.783 (similarity 0.533 + name match 0.25)   [name not in the question: values withheld]
+[3] IM7/BT250E-6       score 0.775 (similarity 0.525 + name match 0.25)   [name not in the question: values withheld]
+[F] Database value looked up by Python: Xt (longitudinal tensile strength) of IM7/8552 = 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf)
+
+=== ANSWER (Hugging Face (openai/gpt-oss-120b)) ===
+Xt of IM7/8552 is 2212 MPa (source [1]: Source: NCAMP NCP‑RP‑2009‑028 Rev B, Table 3‑3 p.37, RTD mean as‑measured).
+
+Sources of the retrieved rows:
+  [1] IM7/8552: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured (status: verified_pdf)
+  [2] IM7/8551-7: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I) (status: needs_check)
+  [3] IM7/BT250E-6: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured (status: verified_pdf)
+[guardrail] every property number in the answer is a value of IM7/8552 (checked by Python)
+[guardrail] every number and report id in the answer appears in the retrieved database rows and each report id is the source of its material
+[fact-check] the answer AGREES with the database value looked up by Python

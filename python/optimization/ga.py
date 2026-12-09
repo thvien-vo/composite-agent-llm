@@ -60,6 +60,11 @@ class GAConfig:
     ls_max_neighbors: int = 0            # 0 = whole neighbourhood, else a random subset of this size per step
     ls_thinning: bool = True             # fewest plies: at a local optimum, try removing a ply + re-optimising
     ls_thinning_starts: int = 3          # thinner designs (best margins) from which the fixed-thickness climb starts
+    # max_stiffness only: iterated local search. When the best design has not improved for ils_patience generations,
+    # the GA stops and the rest of the budget is spent on kicks: the best design perturbed by ils_kicks random swaps
+    # (and, with probability 1/2, one single-ply change), re-climbed, kept if better. 0 = off (default).
+    ils_kicks: int = 0
+    ils_patience: int = 40
 
 
 def _rank(res: Dict[str, np.ndarray], sf: float, objective: str) -> np.ndarray:
@@ -241,6 +246,54 @@ class GeneticAlgorithm:
                 return g2, key2
         return None
 
+    def _ils_phase(self, pop: np.ndarray, res: Dict[str, np.ndarray], history: list, target, hit_at):
+        """max_stiffness, iterated local search with the rest of the budget: kick the best design (ils_kicks random
+        swaps, and with probability 1/2 one single-ply change, then repair), climb (_local_search_stiff), keep the
+        result if it is better. Stops at the budget or after 200 kicks that analyse no new design. The best design
+        replaces the worst member of the population, so that the final selection sees it."""
+        cfg = self.cfg
+        order = self._order(res)
+        b = order[0]
+        g_best, k_best = pop[b].copy(), self._key(res, b, pop[b])
+        idle = 0
+        while self.ev.n_unique < cfg.budget and idle < 200:
+            n_before = self.ev.n_unique
+            s = [int(x) for x in g_best if x >= 0]
+            for _ in range(cfg.ils_kicks):
+                self._swap(s)
+            if self.rng.random() < 0.5:
+                i = int(self.rng.integers(len(s)))
+                s[i] = int((s[i] + self.rng.integers(1, self.nsym)) % self.nsym)
+            g = np.full(self.n_genes, EMPTY, dtype=np.int8)
+            g[self.n_genes - len(s):] = s
+            g = self.repairer.repair(g, self.rng)
+            if int(np.sum(g >= 0)) != int(np.sum(g_best >= 0)):
+                idle += 1
+                continue
+            r = self.ev.evaluate(g[None])
+            key = self._key(r, 0, g)
+            g2, k2 = self._local_search_stiff(g, key)
+            if self._improves(k2, k_best):
+                g_best, k_best = g2.copy(), k2
+                rb = self.ev.evaluate(g_best[None])          # cached: no new analysis
+                history.append({"gen": None, "evals": self.ev.n_unique, "n_plies": int(rb["n_plies"][0]),
+                                "margin": float(rb["margin"][0]), "feasible": k_best.feasible, "tier": k_best.tier,
+                                "objective": k_best.primary, "strength_margin": float(rb["rf_strength"][0]),
+                                "half": list(k_best.lex)})
+                if target is not None and hit_at is None:
+                    from .stiffness import reaches
+                    if reaches(k_best, target):
+                        hit_at = self.ev.n_unique
+            idle = idle + 1 if self.ev.n_unique == n_before else 0
+        w = order[-1]
+        pop = pop.copy()
+        pop[w] = g_best
+        r2 = self.ev.evaluate(g_best[None])
+        res = {k: v.copy() for k, v in res.items()}
+        for k in res:
+            res[k][w] = r2[k][0]
+        return pop, res, hit_at
+
     def _tournament(self, rank_pos: np.ndarray) -> int:
         cand = self.rng.choice(len(rank_pos), self.cfg.tournament, replace=False)
         return int(cand[np.argmin(rank_pos[cand])])
@@ -254,6 +307,8 @@ class GeneticAlgorithm:
         res = self.ev.evaluate(pop)
         history, hit_at, gen, stall, last_unique = [], None, 0, 0, self.ev.n_unique
         best_seen = None
+        ils = self.stiff and cfg.local_search and cfg.ils_kicks > 0
+        since_better, best_ever = 0, None
         while True:
             order = self._order(res)
             b = order[0]
@@ -289,7 +344,14 @@ class GeneticAlgorithm:
                       + (f"{best[:3]}" if self.stiff else f"n={best[0]} margin={best[1]:.5g}"))
             stall = stall + 1 if self.ev.n_unique == last_unique else 0
             last_unique = self.ev.n_unique
+            if ils:
+                if best_ever is None or self._improves(best, best_ever):
+                    best_ever, since_better = best, 0
+                else:
+                    since_better += 1
             if self.ev.n_unique >= cfg.budget or gen >= cfg.max_generations or stall >= cfg.stall_generations:
+                break
+            if ils and since_better >= cfg.ils_patience:
                 break
             gen += 1
             rank_pos = np.empty(len(order), int)
@@ -315,6 +377,8 @@ class GeneticAlgorithm:
                 children.append(child)
             pop = np.array(children, dtype=np.int8)
             res = self.ev.evaluate(pop)
+        if ils and self.ev.n_unique < cfg.budget:
+            pop, res, hit_at = self._ils_phase(pop, res, history, target, hit_at)
         if self.stiff:      # final answer: the order of stiffness.py with the 1e-9 tie rule
             from .stiffness import select
             b = select(res["rf_strength"], res["lam"], res["c"], pop, self.kind, sf, ddir=res["ddir"])

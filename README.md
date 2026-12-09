@@ -1,338 +1,400 @@
 # CompositeAgent
 
-An AI agent for the analysis of composite laminates. An engineer writes a laminate problem in plain English or
-Vietnamese; the agent reads it with a large language model (LLM), obtains the ply properties (measured data or a
-machine-learning prediction), computes the laminate with Classical Laminate Theory (CLT) in MATLAB and explains the
-result. A retrieval-augmented generation (RAG) module answers questions about the material database and cites the
-source report and page. An optimisation module chooses the stacking sequence of a laminate (Layer 1, no LLM), and the
-agent can use it to **design a laminate from a request in words** ("Design the lightest IM7/8552 laminate for
-Nx = -20 kN/m"): the optimum is checked again and explained.
+**An LLM agent for composite laminates in which the language model only reads the request and explains the result;
+every number comes from deterministic code (CLT, FSDT finite elements, exact search and genetic algorithms) and is
+checked by Python before it is shown.**
 
-Author: **Vo Nguyen Thanh Vien**, Ho Chi Minh City University of Technology (HCMUT).
-Supervisor: **Dr. Sy-Ngoc Nguyen**, Faculty of Mechanical Engineering, HCMUT.
-Partner: **Prof. Masaaki Nishikawa**, Kyoto University.
+![Overview of CompositeAgent](docs/figures/F1_overview.png)
 
-## Design principle
+*Figure 1. A request in English or Vietnamese is classified by Python rules, read into a fixed form by the LLM and
+checked by Python, computed by one of four branches, and explained by the LLM under a numeric guardrail. Example:
+the design request of the demo (24 plies, proven optimum, λ = 1.70). Bottom strip: answers about material names that
+are not in the database, without a guessed number, by `gemma3:4b` alone (12/39) and with the Python checks (39/39).*
 
-The LLM only reads and explains. Every number is computed and checked by deterministic code:
+## Highlights
 
-- the LLM copies values and units from the text into a fixed JSON schema;
-- Python expands the stacking sequence, converts the units and checks every value against the original text
-  (a value must be written there with its unit; a load without a clear direction is refused, not guessed);
-- MATLAB computes the laminate; the explanation is accepted only if every number in it matches the CLT data.
+- **Four branches:**
+  - laminate analysis with Classical Laminate Theory (CLT, MATLAB);
+  - design of the lightest or the stiffest stacking sequence (exact search with proven bounds, else GA + local
+    search);
+  - thick plates with first-order shear deformation theory (FSDT, CS-DSG3 finite elements, checked against Navier);
+  - questions on a database of 25 lamina systems (retrieval + exact-name gate).
+- **The LLM never produces a number that is shown without a check:**
+  - the values it copies from the request are matched against the text;
+  - every number, quantity name and comparison in its explanations is matched against the computed data;
+  - one retry, then a text written by Python.
+  - 15 of the 15 places in the answers that show numbers are covered
+    ([guardrail report](deliverables/autorun_20261209/03_guardrail.md)).
+- **Classic benchmarks reproduced:** Le Riche & Haftka laminate buckling problems, 26 printed values within 0.032 %,
+  minimum-mass designs of 48 plies as published ([benchmark report](deliverables/autorun_20261209/05_benchmark_kinh_dien.md)).
+- **Measured end to end on 85 new requests** written before the first run (grader locked by SHA-256): 71/85 correct
+  with `gpt-oss-120b`, 68/85 with the offline `gemma3:4b`
+  ([evaluation report](deliverables/autorun_20261209/07_agent_eval.md)).
 
-## Architecture
+## How it works
 
-```
- problem text ──► 1 LLM reads ──► Python checks ──► 2 ply properties ──► 3 MATLAB CLT ──► 4 LLM explains
- (EN / VI)        fixed JSON      layup, units,      measured CSV values   ABD, ply stresses,  + guardrail:
-                  schema          values vs text     or ML prediction      Max Stress FI       numbers must match
-```
+### Request type: Python rules first
 
-| Step | Files | What it does |
+<p align="center"><img src="docs/figures/F2_router.png" alt="Router" width="100%"></p>
+
+`python/router.py` decides from cues in the text:
+- analysis of a given laminate;
+- a design request;
+- a thick-plate problem: only with a pressure and its unit and a stacking sequence;
+- a question on the material data.
+
+The LLM is asked only to confirm weak design wording such as "I need a laminate that can carry …". Any other answer
+than "design" is refused, and unclear text is refused with a hint of what to write.
+
+### Reading the request and the guardrail
+
+<p align="center"><img src="docs/figures/F4_guardrail.png" alt="Guardrail" width="100%"></p>
+
+**Reading.** The LLM copies the values and units of the request into a fixed JSON form (`python/schemas.py`,
+`python/llm.py`). Python then:
+- expands the stacking sequence (`[0/90]2s` → 8 plies);
+- converts the units;
+- checks that each value is written in the text with its unit;
+- states the defaults it used.
+
+A load without a clear direction is refused, not guessed.
+
+**Explaining.** The explanation of the result is accepted only if:
+- every number is a value of the computed data;
+- each number is named as the quantity it is;
+- every comparison with a threshold (for example "1.70 ≥ 1.5") is true;
+- the verdict matches the computed one.
+
+If the first explanation fails, the LLM gets one retry with the list of problems. If that also fails, a text written
+by Python is shown. Figure 4 uses a real sentence of `gemma3:4b` that an older guardrail let through and the
+comparison check now rejects, and the log of a request that fails twice. Its strip shows which text was shown in the
+85-request evaluation (69 requests with an explanation) and the counts of the comparison check.
+
+### Stacking-sequence design: exact search, else GA
+
+<p align="center"><img src="docs/figures/F5_optimisation.png" alt="Optimisation" width="100%"></p>
+
+`python/design.py` and `python/optimization/`:
+- **Objectives:** the fewest plies, or the stiffest laminate with a fixed ply count.
+- **Constraints:** Max Stress and Tsai-Wu with a safety factor, and Rayleigh-Ritz buckling with D16, D26 and shear of
+  both signs.
+- **Design rules:** symmetric, balanced, ≥ 10 % of the plies in each direction, ≤ 4 identical plies in a row; angles
+  0, ±45, 90.
+- **Search:**
+  - the exact search with proven bounds runs first (30 s per request in the agent);
+  - if it cannot finish, the agent uses GA + local search and reports the best design found together with the
+    proven lower bound.
+- **Checks of every design:**
+  - strength again in MATLAB (`matlab/clt_engine.m`);
+  - buckling with an independent polynomial Ritz solution;
+  - comparison with the smallest quasi-isotropic laminate.
+
+### Material data: retrieval with an exact-name gate
+
+<p align="center"><img src="docs/figures/F3_rag.png" alt="RAG" width="100%"></p>
+
+`python/rag.py` ranks the database rows by embedding similarity (`nomic-embed-text`) plus a name-match score. Values
+are passed to the LLM only for a material whose name is written in the question. For a near name, such as T3000/5208 for
+T300/5208, the LLM is told that the name is not in the database and gets the nearest names, never their numbers. Every property number in the answer
+must be a value of the matched material, and every report id must be the source of that material.
+
+### Generic material names: Random Forest
+
+<p align="center"><img src="docs/figures/F6_random_forest.png" alt="Random forest" width="100%"></p>
+
+When the text names only a material group (CFRP, GFRP, Kevlar), `python/ml.py` predicts the nine ply properties with
+Random Forest models trained on the 25 lamina systems (`python/model/`). The result is labelled "ML prediction" and is
+for reference only. The strip of Figure 6 shows the leave-one-out test: E1 predicted with a mean error of 21.3 GPa
+(33.3 GPa when the mean of the data is used), and R² of the nine properties.
+
+### Thick plates: FSDT finite elements
+
+<p align="center"><img src="docs/figures/F7_fsdt_fem.png" alt="FSDT" width="100%"></p>
+
+`python/plate.py` and `matlab/fsdt/`:
+- **Problem:** a simply supported rectangular laminated plate under uniform or sinusoidal pressure.
+- **Solver:** FSDT with the CS-DSG3 triangle, 64 × 64 mesh in MATLAB.
+- **Origin of the element code:** adapted from the CS-DSG3 code by Dr. Nguyễn Sỹ Ngọc, used with permission
+  ([`NOTICE.md`](matlab/fsdt/csdsg3_source/NOTICE.md)).
+- **Checks by Python before the answer:**
+  - the closed-form Navier solution;
+  - the change from a 32 × 32 mesh;
+  - the share of transverse shear;
+  - the sensitivity to the transverse shear moduli.
+
+## Results
+
+All numbers below are copied from the reports in this repository. The plotting scripts and the source of every number
+are listed in [`docs/figures/SOURCES.md`](docs/figures/SOURCES.md).
+
+### Classic benchmarks (Le Riche & Haftka)
+
+<p align="center"><img src="docs/figures/R1_classic_benchmarks.png" alt="Benchmarks" width="560"></p>
+
+**Reference.** R. Le Riche, *Optimization of composite structures by genetic algorithms*, PhD dissertation, Virginia
+Polytechnic Institute and State University, 1994, Chapters 3 and 4. The same model as the source is used: closed-form
+buckling, D16 = D26 = 0, m, n ≤ 5.
+
+| check | result |
+|---|---|
+| printed buckling factors of published designs | 26/26 within 0.032 %; 25/26 within 0.00015 % |
+| exact optimum of the 4 fixed-thickness problems | 3 equal to the published optimum; 1 (Ny/Nx = 0.25) +0.031 % above the published GA design |
+| minimum-mass problem, 3 load cases | 48 plies in 3/3, as published |
+| automatic checks (`tests/benchmarks/run_benchmarks.py`) | 63/63 |
+
+Source: [`deliverables/autorun_20261209/05_benchmark_kinh_dien.md`](deliverables/autorun_20261209/05_benchmark_kinh_dien.md).
+
+One value differs by more than 1 %. It is λ_cr of the best 52-ply design of load case 1: 1.2619 here, 1.201 in the
+thesis. The thesis calls it a design "obtained", not an optimum by λ; the details are in the report.
+
+### End-to-end success rate
+
+<p align="center"><img src="docs/figures/R2_success_per_branch.png" alt="Success rate" width="560"></p>
+
+**Test set.** 85 new requests in six groups: analysis, question, design, plate, unclear and hard wording. They were
+written before the first run, with the expected answers and the grader locked by SHA-256.
+
+| expected route | n | `gpt-oss-120b` (main) | `gemma3:4b` (offline) |
+|---|---|---|---|
+| analysis | 22 | 17/22 = 77.3 % [56.6; 89.9] | 13/22 = 59.1 % [38.7; 76.7] |
+| design | 22 | 18/22 = 81.8 % [61.5; 92.7] | 17/22 = 77.3 % [56.6; 89.9] |
+| plate (FSDT) | 11 | 11/11 = 100 % [74.1; 100] | 11/11 = 100 % [74.1; 100] |
+| question | 16 | 14/16 = 87.5 % [64.0; 96.5] | 16/16 = 100 % [80.6; 100] |
+| refuse | 14 | 11/14 = 78.6 % [52.4; 92.4] | 11/14 = 78.6 % [52.4; 92.4] |
+| **all** | **85** | **71/85 = 83.5 % [74.2; 89.9]** | **68/85 = 80.0 % [70.3; 87.1]** |
+
+- **Runs:** `gpt-oss-120b` ran once per request. `gemma3:4b` (temperature 0, seed 42) ran 3 times with the same grade
+  on all 85 requests.
+- **Intervals:** brackets are 95 % Wilson intervals.
+- **Grader false alarms:**
+  - the locked grader removes every bracketed text to skip stacking sequences, which also removes the per-ply data
+    list, so correctly quoted per-ply values are flagged as unsupported;
+  - with that check corrected, after the runs, the scores are 74/85 and 76/85 (open diamonds in the figure);
+  - every failure was also read by hand; the causes, and the remaining real failures, are listed in the report.
+
+Source: [`deliverables/autorun_20261209/07_agent_eval.md`](deliverables/autorun_20261209/07_agent_eval.md).
+
+### Retrieval: no number for a name that is not in the database
+
+<p align="center"><img src="docs/figures/R3_rag_before_after.png" alt="RAG before and after" width="560"></p>
+
+**Test.** Questions on names that are close to, but not in, the database (set A), and on names that are in it
+(set B). `gemma3:4b`, 3 runs of each question.
+
+| set | before | after |
 |---|---|---|
-| 1. Extraction | `python/llm.py`, `python/schemas.py` | `openai/gpt-oss-120b` through Hugging Face Inference Providers (default); automatic fallback to `gemma3:4b` on Ollama when offline. Schema-enforced JSON, one retry with the list of problems found. |
-| Checks | `python/layup.py`, `python/numwords.py`, `python/llm.py` | Layup expansion (`[0/90]2s` → 8 plies), unit conversion, number words (EN / VI), load direction from the wording, ply count and thickness consistency. |
-| 2. Properties | `python/materials.py`, `python/ml.py`, `python/model/` | Measured values when the text names one of the 25 materials of the database (fibre **and** matrix must match one row); otherwise Random Forest predictions for the material group (CFRP, GFRP, Kevlar). |
-| 3. CLT | `matlab/clt_engine.m`, `python/matlab_clt.py` | Q → Q̄ → ABD → mid-plane strain and curvature → ply stresses → Max Stress failure index. |
-| 4. Explanation | `python/llm.py` | Explanation in English or Vietnamese; every number must be in the CLT data and be named as what it is (meaning check, English and Vietnamese); one retry, else a pre-built explanation. |
-| RAG | `python/rag.py` | `nomic-embed-text` embeddings + cosine similarity + exact material-name match; Python looks up exact values and rankings and prints the sources; each report number must be the source of its material. |
-| Request type | `python/router.py` | Python rules decide: analysis of a given laminate, design request, or material question; the LLM only confirms weak wording ("I need a laminate that can carry ..."); unclear text is refused with a hint. |
-| Design | `python/design.py` | Design request in words → LLM copies the values, Python checks them against the text and prints the defaults used → optimiser (exact search, else GA + local search) → checks (MATLAB `clt_engine.m`, independent polynomial Ritz buckling, smallest quasi-isotropic laminate) → explanation with the same checks. |
-| Optimisation | `python/optimization/` | Layer 1 stacking-sequence optimisation: Max Stress, Tsai-Wu, Rayleigh-Ritz buckling with D16, D26 and Nxy (optionally for both shear directions); exact search with proven bounds, genetic algorithm (GA), GA + local search, NSGA-II. |
+| A, name not in the database: answer without numbers | 12/39 | 39/39 |
+| B, name in the database: correct value | 42/42 | 42/42 |
 
-## Repository layout
+A deliberately wrong fake LLM is stopped by the Python checks in 27/27 cases.
 
-```
-run_demo.bat                    one-command demo (environment check, reference check, agent, RAG, design)
-python/
-  main.py                       agent pipeline (command line)
-  router.py                     request type: analysis / design / material question
-  design.py                     design a laminate from a request in words (command line)
-  design_cases.py, benchmark_design.py, test_design_checks.py   design test requests, benchmark, checks
-  llm.py, schemas.py            LLM extraction, explanation and guardrails
-  layup.py, numwords.py         deterministic parsing helpers
-  materials.py, ml.py, model/   measured properties and Random Forest models
-  composite_lamina_dataset_v4.csv   25 unidirectional lamina systems with their sources
-  matlab_clt.py                 Python - MATLAB bridge
-  rag.py                        material questions with sources
-  demo.py                       reference check (prints PASS / FAIL)
-  run_demo.py                   demo driver used by run_demo.bat
-  benchmark_llm.py, benchmark_rag.py, test_checks.py, test_ml.py, evaluate_model.py, check_ollama.py
-  llm_v1_baseline.py, llm_hf_old.py   earlier versions, kept for comparison
-  optimization/                 Layer 1 optimisation: CLT (numpy), failure criteria, buckling, design rules,
-                                exhaustive search, GA, NSGA-II, experiments, pytest suite
-matlab/clt_engine.m             CLT engine
-deliverables/
-  benchmark/                    benchmark results of the LLM and RAG steps
-  optimization/                 Layer 1 report (BAO_CAO_LOP1.md; section 9 is an English summary),
-                                result tables (results/) and figures (figures/)
-  demo_log_backup_*.txt         logs of complete demo runs
-PROGRESS.md                     progress log (Vietnamese)
-```
+Source: [`deliverables/autorun_20261209/02_rag_no_guess.md`](deliverables/autorun_20261209/02_rag_no_guess.md).
 
-## Requirements
+### Stiffest laminate against the quasi-isotropic laminate
 
-- Windows 10 / 11 (developed and tested on Windows 11).
-- Python 3.12 (tested with 3.12.10) in a virtual environment `venv\` at the repository root; the batch files call
-  `venv\Scripts\python.exe`.
-- MATLAB (tested with R2025a) and the MATLAB Engine API for Python (`matlabengine` 25.1.2 for R2025a; the engine
-  version must match the MATLAB release).
-- [Ollama](https://ollama.com) with the models `gemma3:4b` (offline LLM) and `nomic-embed-text` (RAG embeddings).
-  A GPU is recommended (tested on an RTX 3060 Laptop GPU, 6 GB).
-- Optional: a Hugging Face account with Inference Providers credits. The token is read from the environment variable
-  `HF_TOKEN`; it is never stored in the repository. Without a token the agent uses Ollama only.
+<p align="center"><img src="docs/figures/R4_max_stiffness_vs_QI.png" alt="Stiffness" width="560"></p>
+
+**Problem.** IM7/8552, 0.5 m × 0.5 m simply supported plate, safety factor 1.5. Each design is compared with the
+quasi-isotropic laminate `[0/45/-45/90]ns` with the same ply count. The measure:
+- loads that can buckle the plate: increase of the buckling factor λ (16 × 16 Ritz terms);
+- tension only: decrease of the in-plane compliance.
+
+| load case | 0.125 mm plies | 0.18288 mm plies |
+|---|---|---|
+| C1 uniaxial tension (compliance) | −50.3 % | −52.4 % |
+| C2 biaxial tension (compliance) | −17.6 % | −17.4 % |
+| C3 uniaxial compression (λ) | +26.2 % | +28.7 % |
+| C4 biaxial compression (λ) | +26.2 % | +26.2 % |
+| C5 pure shear (λ) | +25.5 % (best known; search incomplete after 3600 s, gap 0.455 %) | +26.9 % |
+| C6 tension + shear (λ) | +88.8 % | +102.9 % |
+| C7 compression + shear (λ) | +28.3 % | +31.5 % |
+
+- **Proven optima:** 14 of the 16 problems. C5 at 0.125 mm is incomplete (above). C8, a very large load, has no
+  feasible design within 64 plies at 0.125 mm; at 0.18288 mm it needs 64 plies and has no quasi-isotropic laminate
+  to compare with, so it is not drawn.
+- **Agent:** 8 design requests in words that ask for the stiffest laminate give the same stacking sequence and the
+  same λ (or compliance) as `results.csv`, with both models; 10/10 end-to-end cases are correct
+  ([report](deliverables/autorun_20261209/04_max_stiffness.md)).
+
+Source: [`deliverables/optimization/stiffness_step2/summary.md`](deliverables/optimization/stiffness_step2/summary.md),
+`results.csv`.
+
+### Other checks
+
+| check | result | source |
+|---|---|---|
+| FSDT: own Navier solution vs published FSDT values (Natarajan et al., arXiv:1312.4032, Table 2) | 8/8 within 0.061 % | [`06_fsdt_fem.md`](deliverables/autorun_20261209/06_fsdt_fem.md) |
+| FSDT: CS-DSG3 (64 × 64) vs Navier, a/h = 4 to 100, w and stresses | within 0.5 %; 60/60 validation checks | [`06_fsdt_fem.md`](deliverables/autorun_20261209/06_fsdt_fem.md) |
+| Python CLT vs MATLAB `clt_engine.m` | 60/60 random laminates, largest relative difference 2.5 × 10⁻¹⁵ | [`BAO_CAO_LOP1.md`](deliverables/optimization/BAO_CAO_LOP1.md) |
+| optimisation test suite (pytest) | 154/154 | `python/optimization/tests/` |
+| Random Forest, leave-one-out over 25 materials | R² = 0.44 (E1), 0.30 (G12), 0.31 (Xt); below 0.13 or negative for the other six properties | `python/model/loocv_results.json` |
 
 ## Installation
 
+**Tested environment:**
+- Windows 11;
+- Python 3.12;
+- MATLAB R2025a with the MATLAB Engine API for Python (the engine version must match the MATLAB release);
+- [Ollama](https://ollama.com).
+
 ```bat
-git clone https://github.com/thvien-vo/CompositeAgent.git
+git clone <repository URL>
 cd CompositeAgent
 py -3.12 -m venv venv
 venv\Scripts\python.exe -m pip install -r python\requirements.txt
 venv\Scripts\python.exe -m pip install -r python\optimization\requirements-opt.txt
 ollama pull gemma3:4b
 ollama pull nomic-embed-text
-set HF_TOKEN=<your Hugging Face token>
 ```
 
-The Random Forest models are included in `python/model/`. The RAG index (`python/rag_index.json`) is built
-automatically on first use.
+**Main LLM (optional).** `openai/gpt-oss-120b` is used through Hugging Face Inference Providers. The token is read
+from the environment variable `HF_TOKEN`; it is never stored in the repository. Without it, or when the service is
+unavailable, the agent uses `gemma3:4b` on Ollama.
 
-## Usage
+**Prebuilt files:**
+- the Random Forest models are included in `python/model/`;
+- the retrieval index is built on first use.
 
-### Demo
+## Quick start
 
-```bat
-run_demo.bat                  full demo: environment check, reference check, 4 problems, 4 RAG questions,
-                              2 design requests
-run_demo.bat --offline        local model only (Ollama), no internet needed
-run_demo.bat --interactive    afterwards, type your own problem, design request or question
-run_demo.bat --lang vi        explanation in Vietnamese
-run_demo.bat --parts 2        run only part 2 (agent); --parts 4 only the design part; --no-wait skips the pauses
-```
-
-Each run is also saved in `logs\demo_<date>_<time>.log`.
-
-### Reference check
-
-```bat
-venv\Scripts\python.exe python\demo.py
-```
-
-CFRP `[0/45/-45/90]s`, 0.125 mm plies, Nx = 1000, Ny = 500, Nxy = 100 N/m. Expected: maximum failure index
-≈ 0.00238, critical ply 4, ABD(1,1) ≈ 5.94 × 10⁷ N/m; the script prints `PASS` or `FAIL`.
-
-### Agent and RAG
+**Analysis of a given laminate.** The material is generic, so the ply properties come from the Random Forest:
 
 ```bat
 venv\Scripts\python.exe python\main.py "CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m"
-venv\Scripts\python.exe python\main.py --backend ollama --lang vi "<problem text>"
+```
+
+```text
+[1/4] LLM reads the problem ...
+  material : CFRP
+  plies    : 4  angles = [0.0, 90.0, 90.0, 0.0]
+  loads    : Nx=1000  Ny=0  Nxy=0 N/m   Mx=0  My=0  Mxy=0 N*m/m
+[2/4] Ply properties ...
+  source   : ML prediction (group CFRP)
+[3/4] MATLAB computes CLT ...
+  max failure index = 0.003715   (Max Stress; >= 1 means failure)
+  critical ply      = 2 (angle 90 deg), same index in plies [2, 3]
+  safety factor     = 269.2   -> SAFE
+[4/4] LLM explains the result ...
+===== EXPLANATION (LLM) =====
+The maximum failure index = 0.003715 occurs in the critical ply = 2 (ply number) whose fibre angle is 90 deg. ...
+[guardrail] every number in the explanation matches the CLT data and is named as what it is
+```
+
+**Question on the material data:**
+
+```bat
 venv\Scripts\python.exe python\rag.py "What is Xt of IM7/8552?"
 ```
 
-### Design a laminate from a request in words
+```text
+[1] IM7/8552           score 1.558 (similarity 0.558 + name match 1.00)
+[2] IM7/8551-7         score 0.783 (similarity 0.533 + name match 0.25)   [name not in the question: values withheld]
+[F] Database value looked up by Python: Xt (longitudinal tensile strength) of IM7/8552 = 2212 MPa
+    (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf)
+=== ANSWER (Hugging Face (openai/gpt-oss-120b)) ===
+Xt of IM7/8552 is 2212 MPa (source [1]: Source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured).
+[guardrail] every property number in the answer is a value of IM7/8552 (checked by Python)
+[fact-check] the answer AGREES with the database value looked up by Python
+```
+
+**Design from a request in words:**
 
 ```bat
 venv\Scripts\python.exe python\design.py "Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m."
-venv\Scripts\python.exe python\design.py --backend ollama --lang vi "Thiết kế tấm carbon/epoxy nhẹ nhất chịu nén Nx = -20 kN/m."
-venv\Scripts\python.exe python\design.py "Which 24-ply AS4/8552 laminate has the largest safety margin under Nx = -10 kN/m?"
 ```
 
-What the request may contain (anything not given takes the default, and the defaults used are printed):
-
-| Item | How to write it | Default |
-|---|---|---|
-| Material | a material of the database (`IM7/8552`, `AS4/8552`, `T700GC/TC1225`...) → measured values; or a fibre type (`carbon/epoxy`, `glass/epoxy`, `Kevlar/epoxy`) → ML prediction, printed with a warning that the result is for reference only | none: a request without material is refused |
-| Loads | `Nx = -20 kN/m`, `a compressive load of 20 N/mm in the x direction`, `shear force 5 kN/m`; N/m, kN/m, N/mm, numbers in words; compression is negative | none; moments (Mx, My, Mxy) are refused |
-| Objective | `lightest` / `nhẹ nhất` (fewest plies); `largest safety margin` / `bền nhất` with a fixed ply count (`a 24-ply laminate`) | lightest |
-| Ply count | `between 16 and 40 plies`, `at most 24 plies`, `24-ply` | 8-64 plies |
-| Safety factor, ply thickness, plate | `safety factor 2`, `0.15 mm plies`, `0.6 m x 0.4 m` | 1.5; 0.125 mm; 0.5 m x 0.5 m |
-| Shear direction | `the shear acts in one direction only` / `chỉ một chiều` | both directions (+Nxy and -Nxy) |
-| Design rules | `no more than 3 plies of the same angle in a row`, `at least 15 % of the plies in each direction` | symmetric, balanced, >= 10 % per direction, <= 4 identical plies in a row; angles 0, ±45, 90 |
-
-The answer gives the stacking sequence (e.g. `[45/-45_2/0_2/90]s`) and the plies of each angle, says whether it is a
-**proven optimum** (exact search) or the **best design found** (GA + local search, with the proven lower bound of the
-ply count), prints the reserve factor of Max Stress, Tsai-Wu and buckling with the governing criterion, the MATLAB
-re-check, the independent buckling check and the comparison with the smallest quasi-isotropic laminate (fewer plies
-in %; no mass in kg, the data have no density). Unsupported requests (another objective, other angles, moments,
-unsymmetric laminates) are refused with the reason. The exact search is limited to 30 s per request: whether it
-finishes, and the lower bound of the ply count it proves, can depend on the load of the computer; the design given by
-GA + local search (fixed seed) does not. One request takes about 5-60 s.
-
-### Tests and benchmarks
-
-```bat
-venv\Scripts\python.exe python\test_checks.py                          checks without any LLM -> ALL PASS
-venv\Scripts\python.exe python\test_explain_checks.py                  explanation checks -> ALL PASS
-venv\Scripts\python.exe python\test_design_checks.py                   design checks (no LLM) -> ALL PASS
-venv\Scripts\python.exe python\benchmark_llm.py --set new --backends ollama
-venv\Scripts\python.exe python\benchmark_rag.py --set holdout
-venv\Scripts\python.exe python\benchmark_design.py --backend ollama --explain
+```text
+  loads    : Nx=0  Ny=0  Nxy=40000 N/m   (shear checked for +Nxy and -Nxy)
+  objective: lightest (fewest plies); plies 8-64; safety factor 1.5
+  search   : exact search optimal (1.4 s)
+  RESULT   : [-45/45_2/-45/45/-45_2/45/90/0_2/90]s   24 plies (3 mm)  ->  proven optimum (exact search)
+  margin   : 1.699 (required 1.5) governed by buckling, shear -Nxy  -> MEETS the safety factor
+  check MATLAB clt_engine.m (strength): PASS  (largest relative difference Python/MATLAB 2.5e-15)
+  check buckling (Nxy=40000): sine-series Ritz 1.699 vs independent polynomial Ritz 1.698 -> difference +0.05 %
+  quasi-isotropic: smallest [0/45/-45/90]ns meeting the same constraints = 32 plies -> this design has 25.0 % fewer plies
+[guardrail] every number in the explanation is one of the design data and is named as what it is
 ```
 
-### Stacking-sequence optimisation (Layer 1)
+These outputs are shortened from real runs with `gpt-oss-120b` (full outputs in
+[`deliverables/autorun_20261209/readme_examples/`](deliverables/autorun_20261209/readme_examples/); total times printed:
+7.8 s and 10.8 s).
 
-```bat
-python\optimization\run_optimization.bat           pytest + all experiments (about 1-1.5 h, at most 4 processes)
-python\optimization\run_optimization.bat --quick   reduced run (3 seeds, smaller budget) -> results_quick\, figures_quick\
+**Other commands:**
+- add `--backend ollama` to run offline, and `--lang vi` for a Vietnamese explanation;
+- `run_demo.bat` runs a complete demo;
+- `venv\Scripts\python.exe tests\run_checks.py --out <folder>` runs every deterministic test.
+
+## Repository structure
+
 ```
-
-Single steps, from the `python` folder:
-
-```bat
-..\venv\Scripts\python.exe -m optimization.run_tests                      pytest suite
-..\venv\Scripts\python.exe -m optimization.experiments.run_cases          8 load cases x 2 ply thicknesses
-..\venv\Scripts\python.exe -m optimization.experiments.matlab_recheck     re-check the final designs in MATLAB
-..\venv\Scripts\python.exe -m optimization.experiments.leriche_haftka_exp Le Riche & Haftka benchmark
+python/
+  main.py, router.py          agent entry point and request type
+  llm.py, schemas.py          LLM reading, explanation and guardrails
+  compare_check.py            check of comparisons in explanations
+  design.py                   design from a request in words
+  plate.py, fsdt.py           thick-plate branch, Navier solution
+  rag.py                      material questions with sources
+  materials.py, ml.py, model/ measured properties and Random Forest models
+  composite_lamina_dataset_v4.csv   25 lamina systems with their sources
+  optimization/               CLT, failure criteria, Ritz buckling, exact search, GA, NSGA-II, pytest suite
+matlab/
+  clt_engine.m                CLT engine
+  fsdt/                       CS-DSG3 plate element (see its README for the origin of the code)
+tests/                        evaluation and check suites (agent_eval, benchmarks, fsdt, guardrail, rag_no_guess, ...)
+docs/figures/                 figures of this README, their sources and SOURCES.md
+deliverables/                 reports and result files (several reports are in Vietnamese)
 ```
-
-Python API:
-
-```python
-from optimization import optimize, Rules, Plate
-
-res = optimize({"Nx": -1e4, "Ny": -5e3, "Nxy": 0}, material="IM7/8552", method="ga", seed=1,
-               rules=Rules(max_contiguous=4), plate=Plate(0.5, 0.5), safety_factor=1.5)
-print(res.summary())    # stacking sequence, ply count, reserve factors, governing criterion and ply
-```
-
-#### Fixed thickness: stiffest laminate (`objective="max_stiffness"`)
-
-`optimize(..., objective=..., fixed_plies=N)` adds two fixed-thickness objectives; the default `"min_plies"`
-(fewest plies) is unchanged. `"max_margin"` gives the largest safety margin for N plies. `"max_stiffness"` keeps the
-material, the ply thickness, the ply count N, the plate and the load case fixed and looks for the stiffest stacking
-sequence under the same design rules. Two constraints apply: strength margin min(RF Max Stress, RF Tsai-Wu) ≥ 1.5,
-and buckling factor λ ≥ 1.5 (Ritz model of the optimiser, smaller value over +Nxy and −Nxy). The objective depends
-on whether the load can buckle the plate. If it can, the largest λ wins. If it cannot (tension only, λ = ∞ for every
-laminate), the smallest in-plane compliance c = Nᵀ A⁻¹ N wins (N/m, i.e. J/m²). Values within a relative 10⁻⁹ count
-as equal. Ties, buckling objective: larger strength margin, then the lexicographically smallest sequence (0 < +45 <
-−45 < 90 from the outer ply). Ties, compliance objective: (1) smallest c, (2) largest strength margin, (3) largest
-bending stiffness in the main load direction (the largest of |Nx|, |Ny|, |Nxy|: D11, D22 or D66), (4) the
-lexicographically smallest sequence. For in-plane loads on a symmetric laminate, c and the strength margin depend on
-the ply counts per angle only (checked over every valid design of 16 and 24 plies: identical numbers within each count
-tuple), so the stacking order is decided by D: the exact search finds the best count tuples by (1)–(2) and then an
-exact dynamic programme over the valid arrangements of these tuples gives the largest D of (3) and the sequence of (4).
-
-Choice of N without `fixed_plies` (column "N from" of the results): the ply count of the smallest quasi-isotropic
-laminate `[0/45/-45/90]ks` (N = 8k, 8–64) that meets both constraints ("QI_ks"); if none does, the smallest ply count
-with which the objective `min_plies` finds a feasible design ("min_plies fallback", with whether that count is proven
-to be the fewest; when the load cannot buckle the plate it is proven by a count-level scan of the largest strength
-margin). Only if neither exists is the problem reported as infeasible with no N. A given N must be even, between 8 and
-64; if no stacking sequence of N plies meets the constraints, the result is infeasible.
-
-Reported buckling factor: the search and its proofs use the Ritz double sine series with 8 × 8 terms ("proven in the
-8x8 Ritz model"). Every λ reported for `max_stiffness` (results, tables, figures, `analyze_design`) is the converged
-value with 16 × 16 terms, given with the polynomial Ritz solution (p = 16) and the 8 × 8 value next to it;
-`analyze_design` and the result file give the same number for the same design. The k best designs of the 8 × 8 model
-(k = 20 first) are re-evaluated with 16 × 16 terms; k is doubled (up to 500) while (λ8 of rank 1 − λ8 of rank k) /
-λ8 of rank 1 is smaller than the largest relative 8 × 8 vs 16 × 16 difference in the list. The 16 × 16 basis contains
-the 8 × 8 one, so λ16 ≤ λ8 for every design and no design outside the list can be better by λ16; the design reported
-is the best of the list by λ16 and the result says when it differs from the 8 × 8 optimum. The objectives `min_plies`
-and `max_margin` keep the 8 × 8 values in their ranking and results (16 × 16 and polynomial values are only added).
-
-The exact search (`stiffness.exact_stiffness`) enumerates ply counts for the compliance objective; c and the
-strength margin depend on the counts only. For λ it is a branch and bound over the plies. Its bounds are Rayleigh
-quotients of fixed Ritz modes, linear in D, maximised by the rearrangement inequality; the proof is in the
-docstring. If the time limit is reached, the result is reported as `incomplete`, with the best design found and the
-gap to the bound; it is never reported as proven. GA and GA + local search use the same order, with the ply-count
-operators switched off.
-
-Limitations: one load case (or ±Nxy), in-plane loads, angles 0/±45/90. Ritz values are upper bounds; "proven" means
-proven in the 8 × 8 Ritz model (the 16 × 16 choice is exact by the top-k rule above, the polynomial solution is an
-independent check). Comparisons between the two ply thicknesses at the same N are not like for like (different total
-thickness). Step 1 results (verification on small problems): `deliverables/optimization/stiffness_step1/summary.md`
-(`..\venv\Scripts\python.exe -m optimization.experiments.stiffness_step1`; kept as the record of step 1). Step 2
-results (the 16 problems at the default N, with max_margin, the quasi-isotropic laminate, GA and GA + local search):
-`deliverables/optimization/stiffness_step2/summary.md`
-(`..\venv\Scripts\python.exe -m optimization.experiments.stiffness_step2`, resumable with `--reuse`); figures and
-table in `deliverables/figures_stiffness/` (`venv_fig\Scripts\python.exe
-deliverables\figures_stiffness\python\make_figures.py`).
-
-## Main verification results
-
-Agent (details in `PROGRESS.md` and `deliverables/benchmark/`):
-
-- Reference check (`demo.py`): PASS after every change.
-- LLM extraction, 28 + 16 hand-written problems with known answers: 28/28 and 16/16 with both `gpt-oss-120b` and
-  `gemma3:4b` (the Python checks bring `gemma3:4b` alone from 9/28 to 28/28); no silently wrong answer in the final
-  runs. The first version gave 0/28 with Hugging Face because the loads were silently set to zero.
-- RAG: development set 12/12, hold-out set 6/6 with both models (`gemma3:4b` 11/12 and 5/6 before the citation
-  check); the right material retrieved in 18/18 questions.
-- ML, leave-one-out over 25 materials: R² = 0.44 (E1), 0.30 (G12), 0.31 (Xt); negative for E2, ν12, Xc and S.
-- Request type (rules): 44/44 old analysis problems and 18/18 old RAG questions classified correctly.
-- Design in words, 21 test requests written before the code (15 to design, 6 to refuse): 21/21 fully correct with
-  `gemma3:4b` and with `gpt-oss-120b` (request read correctly, same design as a direct `optimize(...)` call, MATLAB
-  re-check passed, the 6 unsupported or unclear requests refused).
-
-Optimisation (IM7/8552, simply supported 0.5 m × 0.5 m plate, safety factor 1.5; details in
-`deliverables/optimization/BAO_CAO_LOP1.md`):
-
-- Buckling: Rayleigh-Ritz with D16, D26 and Nxy, checked before use: square isotropic plate in shear k_s = 9.328
-  (9.34 in the literature), long plate 5.351 (5.35); within 0.62 % of an independent polynomial Ritz solution.
-- Python CLT vs MATLAB `clt_engine.m`: 60/60 random laminates, maximum relative error 2.5 × 10⁻¹⁵.
-- Exact search with proven bounds: global optimum proven for 15 of 16 problems (8 load cases × 2 ply thicknesses);
-  against it, GA + local search 300/300 runs, GA 294/300, NSGA-II 213/300.
-- Le Riche & Haftka benchmark (their own assumptions): published optima 3973.01, 9998.19 and 13518.66 reproduced;
-  minimum-thickness problem of 1995: 48 plies, as published.
-- MATLAB re-check of the 51 final designs: 51/51 pass. pytest: 154/154 pass (102 before the stiffness objective,
-  136 after its step 1).
-- Mass saving against the smallest quasi-isotropic `[0/±45/90]ns` laminate with the same margin and the same buckling
-  model (0.125 mm plies): −50 % uniaxial tension, −37.5 % biaxial tension, −16.7 % and −8.3 % compression, −25 % pure
-  shear (42 vs 56 plies), −25 % tension + shear, −16.7 % compression + shear; the very large load is infeasible within
-  64 plies.
-- Shear that may reverse (option `shear_both_signs`, default in the design agent): pure shear needs 46 plies instead of
-  42 (32 instead of 28 with 0.18288 mm plies); the published one-direction results do not change when the option is off.
-- Fixed thickness, stiffest laminate (`max_stiffness`, step 1, `deliverables/optimization/stiffness_step1/`): the exact
-  search equals the enumeration of every valid design (same status, same value within 10⁻⁹, same sequence, same
-  largest strength margin) in 16/16 problems with 16 plies (10 056 designs each; 10 of them proven infeasible) and
-  6/6 with 24 plies (1 864 416 designs each). Against the quasi-isotropic laminate with the same N (feasible
-  problems): λ +26 to +31 % in uniaxial compression and compression + shear, +27 % in pure shear (40 plies), +89 % in
-  tension + shear (32 plies); c −45 to −52 % in uniaxial tension. Over 20 seeds at 24 plies with buckling, GA + local
-  search reaches the proven optimum in 16–19 runs and the plain GA in 11–16. Ritz 8 × 8 vs 16 × 16 for the 5 best
-  designs: at most −0.56 %, no change of the best design. MATLAB re-check of the 16 designs: 16/16 pass. The
-  previous demo design request is unchanged.
-- Fixed thickness, stiffest laminate (`max_stiffness`, step 2, `deliverables/optimization/stiffness_step2/`, the 16
-  problems at the default N, shear of both signs): 15 problems have a default N (14 from the smallest feasible QI
-  laminate; very large load with 0.18288 mm plies: 64 plies from `min_plies`); the very large load with 0.125 mm plies
-  is infeasible (no design of 8–64 plies), as in the fewest-plies study. 14 proven optima; pure shear with 0.125 mm
-  plies (N = 56) is INCOMPLETE after 3600 s: best known λ8 = 2.9054, gap 0.455 % to the bound of the 8 × 8 model, and
-  no GA run found a better design. Against the QI laminate with the same N (λ with 16 × 16 terms): +26.2 to +31.5 % in
-  compression and compression + shear, +25.5 % (best known) and +26.9 % in pure shear, +88.8 % and +102.9 % in
-  tension + shear; c −50.3 / −52.4 % in uniaxial and −17.6 / −17.4 % in biaxial tension. The 16 × 16 check changes the
-  reported design only for tension + shear with 0.18288 mm plies (both sequences in the summary). The enumeration of
-  every valid 24-ply design of that case (1 864 416 per thickness) gives the same optimum as the exact search and
-  max_margin; the max_margin optimum is not unique (208 902 and 269 640 designs tie at the largest margin, which is
-  set by strength), so "strongest" means the design max_margin returns. Percentages against QI are rounded once from
-  the unrounded values (results.csv, column "vs QI 1 decimal (%)"). GA + local search (20 seeds, 10 000 designs)
-  reaches the 8 × 8 optimum in 17–20 runs except pure shear
-  (3/20 with 40 plies; 5/20 reach the best known design with 56 plies); plain GA 0–20. MATLAB re-check of the 30
-  designs (max_stiffness and max_margin): 30/30 pass. Figures and LaTeX table: `deliverables/figures_stiffness/`.
 
 ## Limitations
 
-- Small dataset (25 lamina systems); several ML properties have a negative R²; measured values only for these 25
-  materials, at room temperature and dry. Designs made with ML-predicted properties are for reference only.
-- CLT in the agent: linear elastic, Max Stress criterion, first-ply failure; no hygrothermal stresses, no delamination.
-- The test sets are small and written by the author; load directions and the meaning of explanations are checked with
-  keyword rules (English and Vietnamese), so unusual wording is refused or replaced by a pre-built explanation.
-- RAG indexes the table rows only; the vectors are stored in a JSON file (no vector database yet).
-- Optimisation and design: in-plane loads only, angles 0/±45/90, symmetric and balanced laminates, one load case (or
-  ±Nxy); Ritz values are upper bounds; strengths are mean values, not B-basis allowables; the exact search cannot
-  always finish within its time limit (then the best design found is reported); NSGA-II is weaker with D16, D26; the
-  "GA-deceptive" Le Riche & Haftka case is solved exactly in only 3/20 runs.
+- **Small models need the guardrail.** `gemma3:4b` writes wrong comparisons and wrong numbers in some explanations.
+  In the evaluation its first explanation was rejected in 15 of 69 requests: 5 were corrected by the retry and 10
+  were replaced by a Python text. The guardrail checks
+  values, quantity names, comparisons and verdicts. It does not understand every sentence: qualitative statements
+  without numbers are not checked.
+- **The test sets are small and written by the project.** The success rates have wide confidence intervals (the 95 %
+  interval of the overall rate is about 16 points wide, and wider per branch). The router and the guardrails use keyword rules in English and
+  Vietnamese, so unusual wording is refused or answered with a Python text.
+- **FSDT branch:** only simply supported rectangular plates, uniform or sinusoidal pressure, static and linear.
+  Transverse shear stresses come from the constitutive law (constant in each ply).
+- **Optimisation:**
+  - in-plane loads, one load case (or ±Nxy), angles 0/±45/90, symmetric and balanced laminates;
+  - Ritz buckling values are upper bounds, and "proven" means proven in the 8 × 8 Ritz model;
+  - the exact search may not finish within its time limit; the best design found is then reported, with the gap.
+- **The "stiffest laminate" problem statement awaits review by the supervisor.** That covers the choice of the ply
+  count, the objective and the tie-breaking order; the results above may change with it.
+- **Material data:**
+  - 25 lamina systems at room temperature, dry;
+  - strengths are mean values, not design allowables;
+  - the Random Forest reaches R² ≥ 0.3 only for E1, G12 and Xt (0.13 or less, or negative, for the other six
+    properties), so designs with predicted properties are for reference only;
+  - retrieval needs the material name written in the order of the database.
+- **Code of others:** the CS-DSG3 element routines in `matlab/fsdt/csdsg3_source/` are by Dr. Nguyễn Sỹ Ngọc and
+  are used with the author's permission. They are not covered by the licence of this repository; reusing them needs
+  the author's permission (see `matlab/fsdt/csdsg3_source/NOTICE.md`).
 
-## Next steps
+## Supervisors
 
-- Layer 2: optimisation that accounts for the ML prediction error of the ply properties.
-- Layer 3: compare designs proposed by the LLM itself with the optimiser; stiffness objective (step 2): all load cases
-  and ply thicknesses, several load cases at once, moments.
-- Several load cases at once; buckling shape functions that meet the edge conditions.
-- More data and features, prediction intervals; PostgreSQL + pgvector for RAG; a larger independent test set.
+- Dr. Nguyễn Sỹ Ngọc — Ho Chi Minh City University of Technology (HCMUT), VNU-HCM
+- Prof. Masaaki Nishikawa — Kyoto University
+
+Dr. Nguyễn Sỹ Ngọc is also the author of the CS-DSG3 code (FSDT plate elements) that the plate mode is built on; it
+is used with the author's permission, see [`NOTICE.md`](matlab/fsdt/csdsg3_source/NOTICE.md).
+
+## Citation
+
+Coming soon.
 
 ## Data sources
 
-- NCAMP qualification reports (Wichita State University, NIAR): 15 material systems, values checked on the PDF page.
+- NCAMP qualification reports (Wichita State University, NIAR): 15 material systems; values checked on the PDF page.
 - S.W. Tsai, H.T. Hahn, *Introduction to Composite Materials*, 1980: 5 material systems.
-- P.D. Soden, M.J. Hinton, A.S. Kaddour, World-Wide Failure Exercise (1998): 5 material systems.
-- R. Le Riche, R.T. Haftka (1993, 1995) and R. Le Riche (PhD thesis, 1994): optimisation benchmark.
+- P.D. Soden, M.J. Hinton, A.S. Kaddour, *Composites Science and Technology* 58 (1998) 1011–1022 (World-Wide Failure
+  Exercise): 5 material systems.
+- R. Le Riche, PhD dissertation, Virginia Polytechnic Institute and State University, 1994: optimisation benchmarks.
+
+## Figure credits
+
+Icons: Microsoft Fluent Emoji (MIT), SVG Logos by Gil Barbara (CC0 1.0), Skill Icons by tandpfun (MIT). Product logos
+are trademarks of their respective owners and are used for identification only. The icon files, their sources and
+the licence texts are in [`docs/figures/assets/`](docs/figures/assets/ATTRIBUTION.md).

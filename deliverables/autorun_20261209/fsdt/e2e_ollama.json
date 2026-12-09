@@ -1,0 +1,549 @@
+{
+ "backend": "ollama",
+ "model": "gemma3:4b",
+ "n": 8,
+ "n_pass": 8,
+ "hf_calls": 0,
+ "rows": [
+  {
+   "id": "P1",
+   "lang": "en",
+   "expected_kind": "plate",
+   "text": "Thick plate: T300/5208 laminate [0/90]s with 2 mm plies, 200 mm x 200 mm, simply supported on all edges, uniform pressure 0.5 MPa. Find the deflection and the ply stresses (FSDT).",
+   "kind": "plate",
+   "why": "plate words: thick plate, deflection, fsdt; pressure 0.5 MPa; stacking sequence in the text",
+   "read": {
+    "angles": [
+     0.0,
+     90.0,
+     90.0,
+     0.0
+    ],
+    "t": 0.002,
+    "a": 0.2,
+    "b": 0.2,
+    "q0": 500000.0,
+    "load": "uniform",
+    "material": "T300/5208"
+   },
+   "read_wrong": [],
+   "uniform_thickness": true,
+   "w_max_mm": 1.3957540515853775,
+   "w_clt_mm": 1.3400593414537236,
+   "shear_pct": 4.156137598446574,
+   "shear_share_pct": 3.990295429799584,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.001395060385866289,
+    "diff_pct": 0.04972298877641279,
+    "pass": true
+   },
+   "fi": 0.3899355543426353,
+   "safe": true,
+   "a_h": 25.0,
+   "g_sensitivity_pct": 4.075652967203314,
+   "notes": [
+    "ply thickness x 4 != total thickness; the text speaks of each ply -> using ply",
+    "T300/5208 comes from a textbook; verification status 'verified_online' (Confirmed against UC3M OCW exercise sheet)"
+   ],
+   "defaults": [
+    "transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)"
+   ],
+   "llm_form": {
+    "fibre_words": "T300/5208",
+    "material_name": "T300/5208",
+    "material": "CFRP",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 2,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 200,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "plate_a": {
+     "value": 200,
+     "unit": "mm"
+    },
+    "plate_b": {
+     "value": 200,
+     "unit": "mm"
+    },
+    "pressure": {
+     "value": 0.5,
+     "unit": "MPa"
+    },
+    "load_shape": "uniform",
+    "edges": "simply supported",
+    "G13": {
+     "value": 0,
+     "unit": "MPa"
+    },
+    "G23": {
+     "value": 0,
+     "unit": "MPa"
+    }
+   },
+   "form_attempts": 1,
+   "explanation": "The largest deflection of the plate is 1.396 mm; without transverse shear deformation (classical plate theory) the deflection would be 1.34 mm: the transverse shear increases the deflection by 4.16 % over the classical value, which is 3.99 % of the FSDT deflection. The largest Max Stress failure index is 0.3899 in ply 4 (0°), so no ply fails; the safety factor 1/FI is 2.565. The largest transverse shear force is 48.06 kN/m (average transverse shear stress 6.007 MPa); it is not compared with a strength, because the data have no interlaminar strength. Check: the finite elements differ by +0.05 % from the closed-form Navier solution. G13 and G23 are assumed values; if they were half as large, the deflection would increase by 4.08 %.",
+   "explanation_source": "prebuilt",
+   "first_issues": [
+    "'1.34' is the deflection without transverse shear (a deflection), but the sentence calls it 'increase' (a percentage)",
+    "'4.16%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 3.99 %)"
+   ],
+   "final_issues": [
+    "'4.16%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 3.99 %)"
+   ],
+   "prebuilt_self_check": [],
+   "rejected": [
+    "The finite element analysis, utilizing first-order shear deformation theory, yielded a largest deflection of 1.396 mm at the center of the simply supported plate under a uniform pressure of 500.0 kPa.  Approximately 3.99% of this deflection, or 4.16% relative to the classical plate theory value, is attributable to transverse shear, which is a significant increase compared to the 1.34 mm predicted by classical plate theory.  The largest Max Stress failure index was 0.3899, indicating that ply 4 (0 deg) would fail under tension, but the governing stress of 15.6 MPa is well below the material strength of 40.0 MPa, resulting in a safety factor of 2.565.  Notably, the transverse shear stress of 6.007 MPa was not checked against a strength due to the absence of interlaminar strength data, and the finite element solution demonstrated a difference of only 0.05% from the closed-form Navier solution, confirming the accuracy of the model.",
+    "The finite element analysis, utilizing first-order shear deformation theory, resulted in a largest deflection of 1.396 mm at the center of the simply supported plate under a uniform pressure of 500.0 kPa. Approximately 3.99% of this deflection, or 4.16% relative to the classical plate theory value, is attributed to transverse shear. The largest Max Stress failure index was 0.3899, indicating that ply 4 (0 deg) would fail under tension, but the governing stress of 15.6 MPa is well below the material strength of 40.0 MPa, leading to a safety factor of 2.565.  The transverse shear stress of 6.007 MPa was not checked against a strength due to the lack of interlaminar strength data.  Furthermore, the finite element solution demonstrated a difference of only 0.05% from the closed-form Navier solution, confirming the model’s accuracy."
+   ],
+   "guardrail_now": [],
+   "solve_s": 10.104932069778442,
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n  (Ollama (gemma3:4b), 3.6 s)\n  material : T300/5208 -> measured: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page\n  plies    : 4  angles = [0.0, 90.0, 90.0, 0.0]  thickness [2.0] mm, total 8 mm\n  plate    : 200 mm x 200 mm, all edges simply supported\n  pressure : 500 kPa, uniform\n  E1=181 GPa  E2=10.3 GPa  G12=7.17 GPa  nu12=0.28  G13=7.17 GPa (assumed)  G23=3.552 GPa (assumed)\n  [default] transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)\n  [note] ply thickness x 4 != total thickness; the text speaks of each ply -> using ply\n  [note] T300/5208 comes from a textbook; verification status 'verified_online' (Confirmed against UC3M OCW exercise sheet)\n\n[2/4] MATLAB CS-DSG3 finite elements (FSDT) ...\n\n[3/4] Checks: Navier (cross-ply) or two meshes; plate without transverse shear ...\nStarting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  (10.1 s)\n  mesh     : 64 x 64 cells (2 CS-DSG3 triangles each), 20349 unknowns\n  a/h      : 25\n  deflection: largest 1.39575 mm; without transverse shear (classical plate theory) 1.34006 mm -> transverse shear: +4.16 % over the classical value (3.99 % of the FSDT deflection)\n  check    : Navier FSDT (closed form, cross-ply) 1.39506 mm -> FEM differs +0.050 %  PASS (<= 1 %)\n           classical plate theory: FEM without shear 1.34006 mm vs Navier 1.33938 mm (+0.051 %)\n  G13, G23 assumed: halving both increases the deflection by 4.08 %\n  Max Stress: largest failure index 0.3899 in ply 4 (0 deg, top) at x = 100 mm, y = 100 mm: transverse tension, sigma2 = 15.6 MPa vs Yt = 40 MPa\n  safety factor 1/FI = 2.565 -> SAFE (in-plane Max Stress)\n  transverse shear: largest Qxz = 48.06 kN/m at x = 0 mm, y = 100 mm; average stress Q/h = 6.007 MPa (not checked: no interlaminar strength in the data)\n\n[4/4] LLM explains the result ...\n  [check] the explanation has 2 problem(s) -> asking the LLM again (once):\n          - '1.34' is the deflection without transverse shear (a deflection), but the sentence calls it 'increase' (a percentage)\n          - '4.16%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 3.99 %)\n  (Ollama (gemma3:4b), 6.2 s)\n\nTotal time: 20.0 s\n\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====\nThe largest deflection of the plate is 1.396 mm; without transverse shear deformation (classical plate theory) the deflection would be 1.34 mm: the transverse shear increases the deflection by 4.16 % over the classical value, which is 3.99 % of the FSDT deflection. The largest Max Stress failure index is 0.3899 in ply 4 (0°), so no ply fails; the safety factor 1/FI is 2.565. The largest transverse shear force is 48.06 kN/m (average transverse shear stress 6.007 MPa); it is not compared with a strength, because the data have no interlaminar strength. Check: the finite elements differ by +0.05 % from the closed-form Navier solution. G13 and G23 are assumed values; if they were half as large, the deflection would increase by 4.08 %.\n  (pre-built explanation written by Python from the results (correct by construction): the LLM text did not pass the checks)\n",
+   "time_s": 19.992281675338745,
+   "pass": true
+  },
+  {
+   "id": "P2",
+   "lang": "en",
+   "expected_kind": "plate",
+   "text": "What is the deflection under pressure of an IM7/8552 [0/45/-45/90]s plate, ply thickness 0.125 mm, a = 150 mm, b = 100 mm, uniform pressure of 20 kPa?",
+   "kind": "plate",
+   "why": "plate words: deflection; pressure 20 kPa; stacking sequence in the text",
+   "read": {
+    "angles": [
+     0.0,
+     45.0,
+     -45.0,
+     90.0,
+     90.0,
+     -45.0,
+     45.0,
+     0.0
+    ],
+    "t": 0.000125,
+    "a": 0.15,
+    "b": 0.1,
+    "q0": 20000.0,
+    "load": "uniform",
+    "material": "IM7/8552"
+   },
+   "read_wrong": [],
+   "uniform_thickness": true,
+   "w_max_mm": 3.9770961761852948,
+   "w_clt_mm": 3.9697358992010594,
+   "shear_pct": 0.18540973936620464,
+   "shear_share_pct": 0.18506660785093665,
+   "check": {
+    "method": "mesh",
+    "w_coarse": 0.003988328111487043,
+    "diff_pct": -0.09387338075652989,
+    "pass": true
+   },
+   "fi": 0.29135534065782887,
+   "safe": true,
+   "a_h": 100.0,
+   "g_sensitivity_pct": 0.38069529295055027,
+   "notes": [],
+   "defaults": [
+    "all edges simply supported (the support is not written)",
+    "transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)"
+   ],
+   "llm_form": {
+    "fibre_words": "IM7/8552",
+    "material_name": "IM7/8552",
+    "material": "CFRP",
+    "layup": "[0/45/-45/90]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "plate_a": {
+     "value": 150,
+     "unit": "mm"
+    },
+    "plate_b": {
+     "value": 100,
+     "unit": "mm"
+    },
+    "pressure": {
+     "value": 20,
+     "unit": "kPa"
+    },
+    "load_shape": "uniform",
+    "edges": "not given",
+    "G13": {
+     "value": 0,
+     "unit": "Pa"
+    },
+    "G23": {
+     "value": 0,
+     "unit": "Pa"
+    }
+   },
+   "form_attempts": 1,
+   "explanation": "The largest deflection of the plate is 3.977 mm; without transverse shear deformation (classical plate theory) the deflection would be 3.97 mm: the transverse shear increases the deflection by 0.185 % over the classical value, which is 0.185 % of the FSDT deflection. The largest Max Stress failure index is 0.2914 in ply 8 (0°), so no ply fails; the safety factor 1/FI is 3.432. The largest transverse shear force is 0.9821 kN/m (average transverse shear stress 0.9821 MPa); it is not compared with a strength, because the data have no interlaminar strength. Check: the estimated discretisation error of the deflection is 0.094 %. G13 and G23 are assumed values; if they were half as large, the deflection would increase by 0.381 %.",
+   "explanation_source": "prebuilt",
+   "first_issues": [
+    "'64.1 MPa' is the in-plane strength Yt, but its sentence is about the transverse shear (no transverse shear strength is in the data)"
+   ],
+   "final_issues": [
+    "'64.1 MPa' is the in-plane strength Yt, but its sentence is about the transverse shear (no transverse shear strength is in the data)"
+   ],
+   "prebuilt_self_check": [],
+   "rejected": [
+    "The finite element analysis, utilizing first-order shear deformation theory, yielded a largest deflection of 3.977 mm at the center of the plate, with a classical plate theory prediction of 3.97 mm.  The increase of 0.185% in deflection due to transverse shear, relative to the classical value, indicates that this effect is significant given the side-to-thickness ratio of 100.0 mm.  The largest Max Stress failure index of 0.2914 suggests that ply 8 (0 deg) is approaching failure with a governing stress of 18.68 MPa, but the safety factor of 3.432 allows for a pressure increase of this magnitude before the first ply fails.  Notably, the transverse shear stress of 0.9821 MPa was not checked against a strength of 64.1 MPa, and the estimated discretisation error of 0.094% was assessed using two different element meshes.",
+    "The finite element analysis, utilizing first-order shear deformation theory, resulted in a largest deflection of 3.977 mm at the center of the plate. This is an increase of 0.185% relative to the deflection predicted by classical plate theory, which was 3.97 mm, and this increase is primarily due to transverse shear. The largest Max Stress failure index was 0.2914, indicating that ply 8 (0 deg) is approaching failure with a governing stress of 18.68 MPa, but the safety factor of 3.432 allows for a pressure increase of this magnitude before the first ply fails.  The average transverse shear stress of 0.9821 MPa was calculated, but this value was not checked against a strength of 64.1 MPa, and the estimated discretisation error of 0.094% was assessed using two meshes."
+   ],
+   "guardrail_now": [],
+   "solve_s": 2.112366199493408,
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n  (Ollama (gemma3:4b), 3.4 s)\n  material : IM7/8552 -> measured: NCAMP NCP-RP-2009-028 Rev B, p.37\n  plies    : 8  angles = [0.0, 45.0, -45.0, 90.0, 90.0, -45.0, 45.0, 0.0]  thickness [0.125] mm, total 1 mm\n  plate    : 150 mm x 100 mm, all edges simply supported\n  pressure : 20 kPa, uniform\n  E1=162.1 GPa  E2=8.96 GPa  G12=4.69 GPa  nu12=0.316  G13=4.69 GPa (assumed)  G23=3.09 GPa (assumed)\n  [default] all edges simply supported (the support is not written)\n  [default] transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)\n\n[2/4] MATLAB CS-DSG3 finite elements (FSDT) ...\n\n[3/4] Checks: Navier (cross-ply) or two meshes; plate without transverse shear ...\n  (2.1 s)\n  mesh     : 64 x 44 cells (2 CS-DSG3 triangles each), 13969 unknowns\n  a/h      : 100\n  deflection: largest 3.9771 mm; without transverse shear (classical plate theory) 3.96974 mm -> transverse shear: +0.185 % over the classical value (0.185 % of the FSDT deflection)\n  check    : mesh 32 -> 64 changes w by -0.282 % -> estimated error 0.094 %  PASS (<= 1 %)\n  G13, G23 assumed: halving both increases the deflection by 0.381 %\n  Max Stress: largest failure index 0.2914 in ply 8 (0 deg, top) at x = 75 mm, y = 50 mm: transverse tension, sigma2 = 18.68 MPa vs Yt = 64.1 MPa\n  safety factor 1/FI = 3.432 -> SAFE (in-plane Max Stress)\n  transverse shear: largest Qxz = 0.9821 kN/m at x = 150 mm, y = 56.82 mm; average stress Q/h = 0.9821 MPa (not checked: no interlaminar strength in the data)\n\n[4/4] LLM explains the result ...\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - '64.1 MPa' is the in-plane strength Yt, but its sentence is about the transverse shear (no transverse shear strength is in the data)\n  (Ollama (gemma3:4b), 5.8 s)\n\nTotal time: 11.3 s\n\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====\nThe largest deflection of the plate is 3.977 mm; without transverse shear deformation (classical plate theory) the deflection would be 3.97 mm: the transverse shear increases the deflection by 0.185 % over the classical value, which is 0.185 % of the FSDT deflection. The largest Max Stress failure index is 0.2914 in ply 8 (0°), so no ply fails; the safety factor 1/FI is 3.432. The largest transverse shear force is 0.9821 kN/m (average transverse shear stress 0.9821 MPa); it is not compared with a strength, because the data have no interlaminar strength. Check: the estimated discretisation error of the deflection is 0.094 %. G13 and G23 are assumed values; if they were half as large, the deflection would increase by 0.381 %.\n  (pre-built explanation written by Python from the results (correct by construction): the LLM text did not pass the checks)\n",
+   "time_s": 11.349932670593262,
+   "pass": true
+  },
+  {
+   "id": "P3",
+   "lang": "vi",
+   "expected_kind": "plate",
+   "text": "Tấm dày Scotchply 1002 xếp lớp [0/90/0], mỗi lớp dày 3 mm, tấm vuông 120 mm x 120 mm, tựa đơn bốn cạnh, chịu áp suất phân bố đều 2 MPa. Tính độ võng và ứng suất trong các lớp.",
+   "kind": "plate",
+   "why": "plate words: tấm dày, độ võng; pressure 2 MPa; stacking sequence in the text",
+   "read": {
+    "angles": [
+     0.0,
+     90.0,
+     0.0
+    ],
+    "t": 0.003,
+    "a": 0.12,
+    "b": 0.12,
+    "q0": 2000000.0,
+    "load": "uniform",
+    "material": "Scotchply 1002"
+   },
+   "read_wrong": [],
+   "uniform_thickness": true,
+   "w_max_mm": 1.7065710619468457,
+   "w_clt_mm": 1.6146404340026526,
+   "shear_pct": 5.693566568025266,
+   "shear_share_pct": 5.386861994443959,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.001706841070658036,
+    "diff_pct": -0.01581920635915779,
+    "pass": true
+   },
+   "fi": 1.5220864006306376,
+   "safe": false,
+   "a_h": 13.333333333333332,
+   "g_sensitivity_pct": 5.402444707366749,
+   "notes": [
+    "total thickness 9 mm is not written in the text -> ignored",
+    "Scotchply 1002 comes from a textbook; verification status 'needs_check'"
+   ],
+   "defaults": [
+    "transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)"
+   ],
+   "llm_form": {
+    "fibre_words": "Scotchply 1002",
+    "material_name": "Scotchply 1002",
+    "material": "GFRP",
+    "layup": "[0/90/0]",
+    "ply_thickness": {
+     "value": 3,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 9,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "plate_a": {
+     "value": 120,
+     "unit": "mm"
+    },
+    "plate_b": {
+     "value": 120,
+     "unit": "mm"
+    },
+    "pressure": {
+     "value": 2,
+     "unit": "MPa"
+    },
+    "load_shape": "uniform",
+    "edges": "simply supported",
+    "G13": {
+     "value": 0,
+     "unit": "MPa"
+    },
+    "G23": {
+     "value": 0,
+     "unit": "MPa"
+    }
+   },
+   "form_attempts": 1,
+   "explanation": "Độ võng lớn nhất của tấm là 1.707 mm; nếu bỏ biến dạng cắt ngang (lý thuyết tấm cổ điển) độ võng là 1.615 mm: cắt ngang làm độ võng tăng 5.69 % so với giá trị cổ điển, tức chiếm 5.39 % độ võng FSDT. Chỉ số phá hủy Max Stress lớn nhất là 1.522 ở lớp 3 (0°), lớp này bị phá hủy; hệ số an toàn 1/FI là 0.657. Lực cắt ngang lớn nhất là 105.1 kN/m (ứng suất cắt ngang trung bình 11.68 MPa), không được so với độ bền vì dữ liệu không có độ bền liên lớp. Kiểm tra: phần tử hữu hạn lệch -0.016 % so với nghiệm giải tích Navier. G13 và G23 là giá trị giả định; nếu chúng chỉ bằng một nửa thì độ võng tăng 5.4 %.",
+   "explanation_source": "prebuilt",
+   "first_issues": [
+    "'5.69%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 5.39 %)"
+   ],
+   "final_issues": [
+    "'1.522' is the largest failure index (a failure index), but the sentence calls it 'ứng suất' (a stress)",
+    "'5.69%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 5.39 %)",
+    "'31.0 MPa' is the in-plane strength Yt, but its sentence is about the transverse shear (no transverse shear strength is in the data)"
+   ],
+   "prebuilt_self_check": [],
+   "rejected": [
+    "Dựa trên phân tích tấm composite bằng lý thuyết biến dạng cắt bậc nhất và phần tử hữu hạn, độ võng lớn nhất được ghi nhận là 1.707 mm tại vị trí giữa tấm. Sự gia tăng độ võng này, so với kết quả tính bằng lý thuyết tấm phẳng cổ điển, là 5.69%, với phần lớn (5.39%) đến từ biến dạng cắt ngang. Chỉ số ứng suất lớn nhất cho thấy một lớp (ply 3) có chỉ số 1.522, cho thấy không có lớp nào thất bại.  Mặc dù ứng suất làm chủ là 47.18 MPa, nhưng cường độ vật liệu chỉ đạt 31.0 MPa, do đó, hệ số an toàn là 0.657. Lưu ý rằng ứng suất cắt ngang không được kiểm tra so với cường độ, và các phần tử hữu hạn đã được kiểm tra bằng cách so sánh với giải pháp Navier cổ điển, với sai số là -0.016%.",
+    "Dựa trên phân tích tấm composite bằng lý thuyết biến dạng cắt bậc nhất và phần tử hữu hạn, độ võng lớn nhất được ghi nhận là 1.707 mm tại vị trí giữa tấm. Sự gia tăng độ võng này so với kết quả tính bằng lý thuyết tấm phẳng cổ điển là 5.69%, trong đó 5.39% đến từ biến dạng cắt ngang. Chỉ số ứng suất lớn nhất đạt 1.522, cho thấy một lớp (ply 3) có nguy cơ thất bại, nhưng hệ số an toàn chỉ là 0.657, cho phép tăng áp lực lên gấp 0.657 lần trước khi lớp đầu tiên bị phá vỡ. Lưu ý rằng ứng suất cắt ngang đạt 11.68 MPa, nhưng không được kiểm tra so với cường độ vật liệu 31.0 MPa. Các phần tử hữu hạn đã được kiểm tra và cho thấy sai số nhỏ là -0.016% so với giải pháp Navier cổ điển, và với tỷ lệ a/h là 13.33, biến dạng cắt ngang đóng vai trò đáng kể."
+   ],
+   "guardrail_now": [],
+   "solve_s": 3.194427728652954,
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n  (Ollama (gemma3:4b), 3.3 s)\n  material : Scotchply 1002 -> measured: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page\n  plies    : 3  angles = [0.0, 90.0, 0.0]  thickness [3.0] mm, total 9 mm\n  plate    : 120 mm x 120 mm, all edges simply supported\n  pressure : 2000 kPa, uniform\n  E1=38.6 GPa  E2=8.27 GPa  G12=4.14 GPa  nu12=0.26  G13=4.14 GPa (assumed)  G23=2.852 GPa (assumed)\n  [default] transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)\n  [note] total thickness 9 mm is not written in the text -> ignored\n  [note] Scotchply 1002 comes from a textbook; verification status 'needs_check'\n  [note] numbers in the text that the agent did not use: ['1002']\n\n[2/4] MATLAB CS-DSG3 finite elements (FSDT) ...\n\n[3/4] Checks: Navier (cross-ply) or two meshes; plate without transverse shear ...\n  (3.2 s)\n  mesh     : 64 x 64 cells (2 CS-DSG3 triangles each), 20349 unknowns\n  a/h      : 13.33  (thick: transverse shear matters)\n  deflection: largest 1.70657 mm; without transverse shear (classical plate theory) 1.61464 mm -> transverse shear: +5.69 % over the classical value (5.39 % of the FSDT deflection)\n  check    : Navier FSDT (closed form, cross-ply) 1.70684 mm -> FEM differs -0.016 %  PASS (<= 1 %)\n           classical plate theory: FEM without shear 1.61464 mm vs Navier 1.61497 mm (-0.020 %)\n  G13, G23 assumed: halving both increases the deflection by 5.4 %\n  Max Stress: largest failure index 1.522 in ply 3 (0 deg, top) at x = 60 mm, y = 60 mm: transverse tension, sigma2 = 47.18 MPa vs Yt = 31 MPa\n  safety factor 1/FI = 0.657 -> FAILS (in-plane Max Stress)\n  transverse shear: largest Qxz = 105.1 kN/m at x = 120 mm, y = 60 mm; average stress Q/h = 11.68 MPa (not checked: no interlaminar strength in the data)\n\n[4/4] LLM explains the result ...\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - '5.69%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 5.39 %)\n  (Ollama (gemma3:4b), 6.6 s)\n\nTotal time: 13.1 s\n\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====\nĐộ võng lớn nhất của tấm là 1.707 mm; nếu bỏ biến dạng cắt ngang (lý thuyết tấm cổ điển) độ võng là 1.615 mm: cắt ngang làm độ võng tăng 5.69 % so với giá trị cổ điển, tức chiếm 5.39 % độ võng FSDT. Chỉ số phá hủy Max Stress lớn nhất là 1.522 ở lớp 3 (0°), lớp này bị phá hủy; hệ số an toàn 1/FI là 0.657. Lực cắt ngang lớn nhất là 105.1 kN/m (ứng suất cắt ngang trung bình 11.68 MPa), không được so với độ bền vì dữ liệu không có độ bền liên lớp. Kiểm tra: phần tử hữu hạn lệch -0.016 % so với nghiệm giải tích Navier. G13 và G23 là giá trị giả định; nếu chúng chỉ bằng một nửa thì độ võng tăng 5.4 %.\n  (bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)\n",
+   "time_s": 13.070690631866455,
+   "pass": true
+  },
+  {
+   "id": "P4",
+   "lang": "en",
+   "expected_kind": "plate",
+   "text": "Does transverse shear matter here? AS4/3501-6 plate [0/90/90/0], total thickness 10 mm, 100 mm x 100 mm, sinusoidal pressure with peak q0 = 1 MPa, all edges simply supported.",
+   "kind": "plate",
+   "why": "plate words: transverse shear; pressure 1 MPa; stacking sequence in the text",
+   "read": {
+    "angles": [
+     0.0,
+     90.0,
+     90.0,
+     0.0
+    ],
+    "t": 0.0025,
+    "a": 0.1,
+    "b": 0.1,
+    "q0": 1000000.0,
+    "load": "sine",
+    "material": "AS4/3501-6"
+   },
+   "read_wrong": [],
+   "uniform_thickness": true,
+   "w_max_mm": 0.08674356855886665,
+   "w_clt_mm": 0.07223684702438435,
+   "shear_pct": 20.08216323393157,
+   "shear_share_pct": 16.72368542762641,
+   "check": {
+    "method": "navier",
+    "w_navier": 8.673282946520939e-05,
+    "diff_pct": 0.01238180942959577,
+    "pass": true
+   },
+   "fi": 0.11388623632340505,
+   "safe": true,
+   "a_h": 10.0,
+   "g_sensitivity_pct": 16.342156544127228,
+   "notes": [
+    "ply thickness x 4 != total thickness; the text speaks of a total -> using total",
+    "ply thickness = total thickness / 4 plies",
+    "AS4/3501-6 comes from a textbook; verification status 'needs_check'"
+   ],
+   "defaults": [
+    "transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)"
+   ],
+   "llm_form": {
+    "fibre_words": "AS4/3501-6",
+    "material_name": "AS4/3501-6",
+    "material": "CFRP",
+    "layup": "[0/90/90/0]",
+    "ply_thickness": {
+     "value": 10,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 10,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "plate_a": {
+     "value": 100,
+     "unit": "mm"
+    },
+    "plate_b": {
+     "value": 100,
+     "unit": "mm"
+    },
+    "pressure": {
+     "value": 1,
+     "unit": "MPa"
+    },
+    "load_shape": "sinusoidal",
+    "edges": "simply supported",
+    "G13": {
+     "value": 0,
+     "unit": "MPa"
+    },
+    "G23": {
+     "value": 0,
+     "unit": "MPa"
+    }
+   },
+   "form_attempts": 1,
+   "explanation": "The finite element analysis, utilizing first-order shear deformation theory, determined the largest deflection of 0.08674 mm at the center of the simply supported plate under a pressure of 1000.0 kPa. Approximately 16.7% of this deflection, which is an increase of 20.1% over the classical plate theory value of 0.07224 mm, arises from transverse shear. The largest Max Stress failure index of 0.1139 confirms that ply 4 (0 deg) will not fail, given a governing stress of 5.467 MPa and a material strength of 48.0 MPa, leading to a safety factor of 8.781.  It’s important to note that the transverse shear stress of 2.337 MPa was not checked against a strength due to the absence of interlaminar strength data. The finite element solution was verified by showing a difference of only 0.012% from the closed-form Navier solution.",
+   "explanation_source": "llm-retry",
+   "first_issues": [
+    "'20.1%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 16.7 %)"
+   ],
+   "final_issues": [],
+   "prebuilt_self_check": null,
+   "rejected": [
+    "The finite element analysis, utilizing first-order shear deformation theory, yielded a largest deflection of 0.08674 mm at the center of the simply supported plate under a pressure of 1000.0 kPa.  Approximately 16.7% of this deflection, or 20.1%, is attributable to transverse shear, which is a significant increase over the 0.07224 mm deflection predicted by classical plate theory.  The largest Max Stress failure index of 0.1139 indicates that ply 4 (0 deg) will not fail, with the governing stress of 5.467 MPa significantly lower than the material strength of 48.0 MPa, resulting in a safety factor of 8.781.  Notably, the transverse shear stress of 2.337 MPa was not checked against a strength due to the lack of interlaminar strength data, and the finite element solution was verified with a difference of only 0.012% from the closed-form Navier solution."
+   ],
+   "guardrail_now": [],
+   "solve_s": 3.218322515487671,
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n  (Ollama (gemma3:4b), 4.2 s)\n  material : AS4/3501-6 -> measured: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page\n  plies    : 4  angles = [0.0, 90.0, 90.0, 0.0]  thickness [2.5] mm, total 10 mm\n  plate    : 100 mm x 100 mm, all edges simply supported\n  pressure : 1000 kPa, sinusoidal (peak)\n  E1=126 GPa  E2=11 GPa  G12=6.6 GPa  nu12=0.28  G13=6.6 GPa (assumed)  G23=3.793 GPa (assumed)\n  [default] transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)\n  [note] ply thickness x 4 != total thickness; the text speaks of a total -> using total\n  [note] ply thickness = total thickness / 4 plies\n  [note] AS4/3501-6 comes from a textbook; verification status 'needs_check'\n  [note] numbers in the text that the agent did not use: ['6']\n\n[2/4] MATLAB CS-DSG3 finite elements (FSDT) ...\n\n[3/4] Checks: Navier (cross-ply) or two meshes; plate without transverse shear ...\n  (3.2 s)\n  mesh     : 64 x 64 cells (2 CS-DSG3 triangles each), 20349 unknowns\n  a/h      : 10  (thick: transverse shear matters)\n  deflection: largest 0.0867436 mm; without transverse shear (classical plate theory) 0.0722368 mm -> transverse shear: +20.1 % over the classical value (16.7 % of the FSDT deflection)\n  check    : Navier FSDT (closed form, cross-ply) 0.0867328 mm -> FEM differs +0.012 %  PASS (<= 1 %)\n           classical plate theory: FEM without shear 0.0722368 mm vs Navier 0.0722335 mm (+0.005 %)\n  G13, G23 assumed: halving both increases the deflection by 16.3 %\n  Max Stress: largest failure index 0.1139 in ply 4 (0 deg, top) at x = 50 mm, y = 50 mm: transverse tension, sigma2 = 5.467 MPa vs Yt = 48 MPa\n  safety factor 1/FI = 8.781 -> SAFE (in-plane Max Stress)\n  transverse shear: largest Qxz = 23.37 kN/m at x = 0 mm, y = 50 mm; average stress Q/h = 2.337 MPa (not checked: no interlaminar strength in the data)\n\n[4/4] LLM explains the result ...\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - '20.1%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 16.7 %)\n  (Ollama (gemma3:4b), 6.5 s)\n\nTotal time: 13.9 s\n\n===== EXPLANATION (LLM) =====\nThe finite element analysis, utilizing first-order shear deformation theory, determined the largest deflection of 0.08674 mm at the center of the simply supported plate under a pressure of 1000.0 kPa. Approximately 16.7% of this deflection, which is an increase of 20.1% over the classical plate theory value of 0.07224 mm, arises from transverse shear. The largest Max Stress failure index of 0.1139 confirms that ply 4 (0 deg) will not fail, given a governing stress of 5.467 MPa and a material strength of 48.0 MPa, leading to a safety factor of 8.781.  It’s important to note that the transverse shear stress of 2.337 MPa was not checked against a strength due to the absence of interlaminar strength data. The finite element solution was verified by showing a difference of only 0.012% from the closed-form Navier solution.\n\n[guardrail] every number in the explanation is one of the plate data and is named as what it is (after one retry)\n",
+   "time_s": 13.939685821533203,
+   "pass": true
+  },
+  {
+   "id": "P5",
+   "lang": "vi",
+   "expected_kind": "plate",
+   "text": "Độ võng của tấm CFRP [45/-45]s, mỗi lớp 1 mm, kích thước 300 mm x 200 mm, áp suất đều 5 kPa, tựa đơn.",
+   "kind": "plate",
+   "why": "plate words: độ võng; pressure 5 kPa; stacking sequence in the text",
+   "read": {
+    "angles": [
+     45.0,
+     -45.0,
+     -45.0,
+     45.0
+    ],
+    "t": 0.001,
+    "a": 0.3,
+    "b": 0.2,
+    "q0": 5000.0,
+    "load": "uniform",
+    "material": "CFRP"
+   },
+   "read_wrong": [],
+   "uniform_thickness": true,
+   "w_max_mm": 0.20203565335002296,
+   "w_clt_mm": 0.200044667940069,
+   "shear_pct": 0.9952704215792751,
+   "shear_share_pct": 0.985462405739157,
+   "check": {
+    "method": "mesh",
+    "w_coarse": 0.000202658492235098,
+    "diff_pct": -0.1024447381414569,
+    "pass": true
+   },
+   "fi": 0.04404648889276243,
+   "safe": true,
+   "a_h": 50.0,
+   "g_sensitivity_pct": 1.1759520423290315,
+   "notes": [
+    "ply thickness x 4 != total thickness; the text speaks of each ply -> using ply"
+   ],
+   "defaults": [
+    "transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)"
+   ],
+   "llm_form": {
+    "fibre_words": "CFRP",
+    "material_name": "45/-45",
+    "material": "CFRP",
+    "layup": "[45/-45]s",
+    "ply_thickness": {
+     "value": 1,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 300,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "plate_a": {
+     "value": 300,
+     "unit": "mm"
+    },
+    "plate_b": {
+     "value": 200,
+     "unit": "mm"
+    },
+    "pressure": {
+     "value": 5,
+     "unit": "kPa"
+    },
+    "load_shape": "uniform",
+    "edges": "simply supported",
+    "G13": {
+     "value": 0,
+     "unit": "Pa"
+    },
+    "G23": {
+     "value": 0,
+     "unit": "Pa"
+    }
+   },
+   "form_attempts": 1,
+   "explanation": "Độ võng lớn nhất của tấm là 0.202 mm; nếu bỏ biến dạng cắt ngang (lý thuyết tấm cổ điển) độ võng là 0.2 mm: cắt ngang làm độ võng tăng 0.995 % so với giá trị cổ điển, tức chiếm 0.985 % độ võng FSDT. Chỉ số phá hủy Max Stress lớn nhất là 0.04405 ở lớp 4 (45°), không lớp nào bị phá hủy; hệ số an toàn 1/FI là 22.7. Lực cắt ngang lớn nhất là 0.6141 kN/m (ứng suất cắt ngang trung bình 0.1535 MPa), không được so với độ bền vì dữ liệu không có độ bền liên lớp. Kiểm tra: sai số rời rạc hoá ước tính của độ võng là 0.1 %. G13 và G23 là giá trị giả định; nếu chúng chỉ bằng một nửa thì độ võng tăng 1.18 %.",
+   "explanation_source": "prebuilt",
+   "first_issues": [
+    "'0.04405' is the largest failure index (a failure index), but its sentence does not say what it is",
+    "'0.995%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 0.985 %)"
+   ],
+   "final_issues": [
+    "'0.995%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 0.985 %)"
+   ],
+   "prebuilt_self_check": [],
+   "rejected": [
+    "Dựa trên phân tích tấm composite bằng lý thuyết biến dạng cắt bậc nhất và phần tử hữu hạn, độ võng lớn nhất tại tâm tấm là 0.202 mm. Sự gia tăng độ võng này, so với kết quả lý thuyết sử dụng lý thuyết tấm phẳng cổ điển, là 0.995%, trong đó 0.985% đến từ biến dạng cắt ngang.  Mức độ suy giảm của lớp composite (ply) ở lớp 4 (45 độ) chịu kéo cắt là 0.04405, do đó không có lớp nào bị phá vỡ.  Mặc dù có thể tính toán lực cắt ngang lớn nhất là 0.6141 kN/m và ứng suất cắt ngang trung bình là 0.1535 MPa, nhưng chúng ta không kiểm tra ứng suất này so với cường độ chịu kéo của vật liệu vì dữ liệu không bao gồm thông tin về cường độ giữa các lớp.  Kết quả mô phỏng đã được kiểm tra bằng cách sử dụng hai lưới phần tử khác nhau, với sai số ước tính về độ võng là 0.1%.\n",
+    "Dựa trên phân tích tấm composite bằng lý thuyết biến dạng cắt bậc nhất và phần tử hữu hạn, độ võng lớn nhất tại vị trí trung tâm của tấm là 0.202 mm. Sự gia tăng độ võng này so với kết quả tính toán theo lý thuyết tấm phẳng cổ điển là 0.995%, trong đó phần lớn (0.985%) đến từ ảnh hưởng của biến dạng cắt ngang. Mức độ suy giảm của lớp composite (ply) ở lớp 4 (45 độ) chịu kéo cắt có chỉ số là 0.04405, cho thấy không có lớp nào bị phá vỡ, do đó đảm bảo hệ số an toàn là 22.7.  Mặc dù đã xác định lực cắt ngang lớn nhất là 0.6141 kN/m và ứng suất cắt ngang trung bình là 0.1535 MPa, nhưng ứng suất này không được kiểm tra so với cường độ vật liệu vì dữ liệu không cung cấp thông tin về cường độ giữa các lớp.  Sai số ước tính về độ võng từ việc sử dụng hai lưới phần tử khác nhau chỉ là 0.1%, cho thấy kết quả mô phỏng khá chính xác."
+   ],
+   "guardrail_now": [],
+   "solve_s": 2.2398149967193604,
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n  (Ollama (gemma3:4b), 3.8 s)\n  material : CFRP -> ML prediction (group CFRP)\n  plies    : 4  angles = [45.0, -45.0, -45.0, 45.0]  thickness [1.0] mm, total 4 mm\n  plate    : 300 mm x 200 mm, all edges simply supported\n  pressure : 5 kPa, uniform\n  E1=140.5 GPa  E2=8.948 GPa  G12=4.515 GPa  nu12=0.32  G13=4.515 GPa (assumed)  G23=3.085 GPa (assumed)\n  [default] transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)\n  [note] ply thickness x 4 != total thickness; the text speaks of each ply -> using ply\n\n[2/4] MATLAB CS-DSG3 finite elements (FSDT) ...\n\n[3/4] Checks: Navier (cross-ply) or two meshes; plate without transverse shear ...\n  (2.2 s)\n  mesh     : 64 x 44 cells (2 CS-DSG3 triangles each), 13969 unknowns\n  a/h      : 50\n  deflection: largest 0.202036 mm; without transverse shear (classical plate theory) 0.200045 mm -> transverse shear: +0.995 % over the classical value (0.985 % of the FSDT deflection)\n  check    : mesh 32 -> 64 changes w by -0.307 % -> estimated error 0.102 %  PASS (<= 1 %)\n  G13, G23 assumed: halving both increases the deflection by 1.18 %\n  Max Stress: largest failure index 0.04405 in ply 4 (45 deg, top) at x = 0 mm, y = 0 mm: transverse tension, sigma2 = 2.808 MPa vs Yt = 63.76 MPa\n  safety factor 1/FI = 22.7 -> SAFE (in-plane Max Stress)\n  transverse shear: largest Qxz = 0.6141 kN/m at x = 4.688 mm, y = 4.545 mm; average stress Q/h = 0.1535 MPa (not checked: no interlaminar strength in the data)\n  [warning] ply properties are ML predictions: the result is for reference only\n\n[4/4] LLM explains the result ...\n  [check] the explanation has 2 problem(s) -> asking the LLM again (once):\n          - '0.04405' is the largest failure index (a failure index), but its sentence does not say what it is\n          - '0.995%' is the increase over the classical plate theory deflection, but the sentence gives it as a part of the deflection (that part is 0.985 %)\n  (Ollama (gemma3:4b), 7.2 s)\n\nTotal time: 13.2 s\n\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====\nĐộ võng lớn nhất của tấm là 0.202 mm; nếu bỏ biến dạng cắt ngang (lý thuyết tấm cổ điển) độ võng là 0.2 mm: cắt ngang làm độ võng tăng 0.995 % so với giá trị cổ điển, tức chiếm 0.985 % độ võng FSDT. Chỉ số phá hủy Max Stress lớn nhất là 0.04405 ở lớp 4 (45°), không lớp nào bị phá hủy; hệ số an toàn 1/FI là 22.7. Lực cắt ngang lớn nhất là 0.6141 kN/m (ứng suất cắt ngang trung bình 0.1535 MPa), không được so với độ bền vì dữ liệu không có độ bền liên lớp. Kiểm tra: sai số rời rạc hoá ước tính của độ võng là 0.1 %. G13 và G23 là giá trị giả định; nếu chúng chỉ bằng một nửa thì độ võng tăng 1.18 %.\n  (bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)\n",
+   "time_s": 13.241570949554443,
+   "pass": true
+  },
+  {
+   "id": "R1",
+   "lang": "en",
+   "expected_kind": "refused",
+   "text": "Thick plate [0/90]s T300/5208, 1 mm plies, 200 mm x 200 mm with clamped edges, uniform pressure 0.2 MPa: deflection?",
+   "kind": "refused",
+   "why": "the request asks for 'clamped', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supported: clamped or free edges, point loads, in-plane loads with the pressure, buckling, vibration, holes",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 3.468790292739868,
+   "pass": true
+  },
+  {
+   "id": "R2",
+   "lang": "en",
+   "expected_kind": "refused",
+   "text": "Deflection of a T300/5208 [0/90]s plate, 1 mm plies, 200 mm x 200 mm, under a point load at the centre and a pressure of 10 kPa.",
+   "kind": "refused",
+   "why": "the request asks for 'point load', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supported: clamped or free edges, point loads, in-plane loads with the pressure, buckling, vibration, holes",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 3.5949816703796387,
+   "pass": true
+  },
+  {
+   "id": "A1",
+   "lang": "en",
+   "expected_kind": "analysis",
+   "text": "CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m",
+   "kind": "analysis",
+   "why": "stacking sequence in the text: [0/90]s",
+   "log": "",
+   "time_s": 0.0,
+   "pass": true
+  }
+ ]
+}

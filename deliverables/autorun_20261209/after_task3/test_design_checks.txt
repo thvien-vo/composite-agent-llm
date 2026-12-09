@@ -1,0 +1,8 @@
+$ python test_design_checks.py
+(free RAM before: 2.48 GB)
+
+classifier: 83 requests checked
+reading: design requests read by Python alone
+LLM values: checked against the text
+explanations: wrong sentences caught, correct ones and pre-built texts pass
+ALL PASS

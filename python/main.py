@@ -99,7 +99,7 @@ def print_explanation(out):
         return
     info = out.get("explanation") or {}
     if info.get("source") == "prebuilt":
-        print("\n===== EXPLANATION (pre-built by Python) =====")
+        print("\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====")
         print(out["answer"].strip())
         print(f"  {info['note']}")
         return

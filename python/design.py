@@ -8,11 +8,16 @@ design.py - design a composite laminate from a request in words (English or Viet
       else GA + local search with a fixed seed -> "proven optimum" or "best design found";
   (4) the final design is checked again: strength in MATLAB clt_engine.m (must match Python), buckling against an
       independent polynomial Ritz solution, reserve factor of each criterion, and the smallest quasi-isotropic
-      laminate that meets the same constraints (% fewer plies; no mass in kg: the data have no density);
+      laminate that meets the same constraints (% fewer plies; no mass in kg: the data have no density); for the
+      stiffest laminate: 16 x 16 buckling factor, polynomial check, MATLAB strength, quasi-isotropic laminate with the
+      SAME ply count (% higher buckling factor or lower compliance);
   (5) the LLM explains the result; every number and the words next to it are checked (English and Vietnamese);
       one retry, else a pre-built explanation.
-Supported: in-plane loads Nx, Ny, Nxy (moments are refused); objectives "fewest plies" (default) and "largest
-safety margin for a given ply count"; plies 0, +45, -45, 90; symmetric and balanced laminates (the 10 % rule and the
+Supported: in-plane loads Nx, Ny, Nxy (moments are refused); objectives "fewest plies" (default), "largest
+safety margin for a given ply count" and "stiffest laminate" (max_stiffness: fixed ply count - given, from a total
+thickness, or by default the smallest quasi-isotropic laminate meeting the constraints - largest buckling factor, or
+smallest in-plane compliance when the loads cannot buckle the plate; formulation awaiting the supervisor's approval,
+see optimization/stiffness.py); plies 0, +45, -45, 90; symmetric and balanced laminates (the 10 % rule and the
 limit of identical plies in a row can be changed); simply supported a x b plate. A shear load is checked in both
 directions unless the text says that it acts in one direction only.
 
@@ -28,6 +33,7 @@ from typing import Dict, List, Optional
 
 import llm
 import materials
+from compare_check import comparison_issues
 from numwords import convert as numbers_from_words
 
 DEFAULTS = {"safety_factor": 1.5, "ply_thickness": 0.125e-3, "a": 0.5, "b": 0.5, "n_min": 8, "n_max": 64,
@@ -44,8 +50,9 @@ class DesignRefusal(ValueError):
     """The request asks for something the design function does not support, or is unclear: say what and why."""
 
 
-SUPPORTED = ("supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default) or 'largest "
-             "safety margin' for a given number of plies; plies 0, +45, -45, 90; symmetric, balanced laminates")
+SUPPORTED = ("supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default), 'largest "
+             "safety margin' for a given number of plies, or 'stiffest' (largest buckling factor for a fixed ply "
+             "count); plies 0, +45, -45, 90; symmetric, balanced laminates")
 
 
 @dataclass
@@ -59,7 +66,8 @@ class DesignSpec:
     b: float = 0.5                   # m, along y
     n_min: int = 8
     n_max: int = 64
-    objective: str = "min_plies"     # or "max_margin" (n_min == n_max)
+    objective: str = "min_plies"     # or "max_margin" (n_min == n_max) or "max_stiffness"
+    #                                    (n_min == n_max when the text fixes the ply count, else the default rule)
     shear_both: bool = False         # check +Nxy and -Nxy
     max_contiguous: Optional[int] = 4
     min_fraction: Optional[float] = 0.10
@@ -117,7 +125,7 @@ Fields:
 - "ply_count_min", "ply_count_max": limits of the number of plies if written ("between 16 and 40 plies",
   "at most 24 plies"), else 0.
 - "objective_words": the words of the text that say what is to be optimised, e.g. "lightest", "largest safety
-  margin", "nhẹ nhất", "bền nhất"; "" if none.
+  margin", "stiffest", "nhẹ nhất", "bền nhất", "cứng nhất"; "" if none.
 - "shear_direction": "one" if the text says the shear acts in one direction only, "both" if it says the shear may
   reverse, "" otherwise.
 - "angles": the ply angles the text allows, as numbers (e.g. [0, 45, -45, 90]); [] if the text does not list them.
@@ -138,6 +146,7 @@ PLY_T_RES = [
     r"(?:ply\s+thickness|thickness\s+of\s+(?:each|one|a)\s+ply|t_?ply|each\s+ply|per\s+ply|mỗi\s+lớp(?:\s+dày)?|"
     r"(?:độ|chiều)\s+dày\s+(?:mỗi\s+)?lớp|dày\s+mỗi\s+lớp)\s*(?:is|of|=|:|là|bằng)?\s*" + _N + r"\s*(mm|µm|μm|um|in)\b",
     _N + r"\s*(mm|µm|μm|um|in)\s*(?:per\s+ply|each|mỗi\s+lớp)",
+    r"\d+\s*(?:plies|layers)\s+(?:of|at)\s+" + _N + r"\s*(mm|µm|μm|um|in)\b(?!\s*(?:laminate|plate|panel|thick))",
 ]
 PLATE_RES = [
     _N + r"\s*(mm|cm|m)?\s*[x×*]\s*" + _N + r"\s*(mm|cm|m)\b",
@@ -163,10 +172,24 @@ MIN_PLIES_WORDS = (r"lightest|fewest\s+plies|minimum\s+(?:number\s+of\s+)?plies|
 MAX_MARGIN_WORDS = (r"strongest|(?:largest|highest|maximum|max)\s+(?:safety\s+)?margin|"
                     r"maximi[sz]e\s+(?:the\s+)?(?:safety\s+)?margin|(?:largest|highest|maximum)\s+(?:reserve|safety)"
                     r"\s+factor|bền\s+nhất|biên\s+an\s+toàn\s+lớn\s+nhất|hệ\s+số\s+an\s+toàn\s+lớn\s+nhất")
-OTHER_OBJECTIVE = (r"stiffest|(?:maximum|highest|max)\s+stiffness|maximi[sz]e\s+(?:the\s+)?(?:stiffness|buckling\s+load|"
-                   r"(?:natural\s+)?frequency)|cheapest|(?:minimum|lowest)\s+(?:cost|deflection|strain)|"
-                   r"minimi[sz]e\s+(?:the\s+)?(?:cost|deflection|strain)|cứng\s+nhất|rẻ\s+nhất|độ\s+cứng\s+lớn\s+nhất|"
-                   r"tần\s+số")
+# stiffest laminate (objective max_stiffness, fixed ply count): largest buckling factor
+STIFF_WORDS = (r"stiffest|(?:maximum|highest|max|largest|greatest)\s+(?:bending\s+|buckling\s+)?stiffness|"
+               r"maximi[sz]e\s+(?:the\s+)?(?:bending\s+|buckling\s+)?stiffness|maximi[sz]e\s+(?:the\s+)?buckling\s+"
+               r"(?:load|factor|resistance)|(?:highest|largest|maximum|max)\s+buckling\s+(?:load|factor)|"
+               r"cứng\s+nhất|độ\s+cứng\s+lớn\s+nhất|(?:tối\s+đa|cực\s+đại)(?:\s+hóa)?\s+độ\s+cứng|"
+               r"hệ\s+số\s+(?:tải\s+)?(?:mất\s+ổn\s+định|tới\s+hạn)\s+lớn\s+nhất")
+FIXED_THICKNESS = (r"(?:fixed|given|constant)\s+(?:laminate\s+|total\s+)?thickness|"
+                   r"độ\s+dày\s+(?:tấm\s+)?(?:cố\s+định|cho\s+trước|không\s+đổi)")
+LAM_T_RES = [   # total laminate thickness written in the text (not the ply thickness)
+    r"(?:total|laminate|overall|plate|panel)\s+thickness\s*(?:of|=|:|is)?\s*" + _N + r"\s*(mm|cm|in)\b",
+    r"(?:fixed|given|constant)\s+thickness\s*(?:of|=|:|is)?\s*" + _N + r"\s*(mm|cm|in)\b",
+    _N + r"\s*(mm|cm|in)\s*[-‑ ]?\s*thick\s+(?:laminate|plate|panel)",
+    r"(?:tấm|laminate)(?:\s+[\w/\-]+){0,3}\s+dày\s+" + _N + r"\s*(mm|cm)\b(?!\s*(?:mỗi|một|each|per))",
+    r"(?:độ|chiều)\s+dày\s+(?:tổng|tấm|cố\s+định)(?:\s+là|\s*=|\s*:)?\s*" + _N + r"\s*(mm|cm)\b",
+]
+OTHER_OBJECTIVE = (r"maximi[sz]e\s+(?:the\s+)?(?:natural\s+)?frequency|(?:highest|maximum|max)\s+(?:natural\s+)?frequency|"
+                   r"cheapest|(?:minimum|lowest)\s+(?:cost|deflection|strain)|"
+                   r"minimi[sz]e\s+(?:the\s+)?(?:cost|deflection|strain)|rẻ\s+nhất|tần\s+số")
 ONE_DIRECTION = (r"one\s+direction\s+only|only\s+(?:in\s+)?one\s+direction|in\s+one\s+direction|always\s+(?:acts?\s+)?"
                  r"(?:in\s+)?(?:the\s+)?(?:same|positive|negative)\s+(?:direction|sign)|(?:does|will)\s+not\s+reverse|"
                  r"never\s+reverses|always\s+positive|chỉ\s+(?:theo\s+)?một\s+chiều|không\s+đổi\s+chiều|"
@@ -203,6 +226,7 @@ def read_text_values(text):
     out["safety_factor"] = _f(m.group(1)) if m else None
     m = take(_first(PLY_T_RES, text))
     out["ply_thickness"] = _f(m.group(1)) * _LEN[m.group(2)] if m else None
+    ply_t_span = m.span(1) if m else None
     out["plate"] = None
     for p in PLATE_RES:
         m = re.search(p, text, flags=re.IGNORECASE)
@@ -245,6 +269,15 @@ def read_text_values(text):
     out["objective_other"] = [x.group(0) for x in re.finditer(OTHER_OBJECTIVE, low)]
     out["objective_min"] = [x.group(0) for x in re.finditer(MIN_PLIES_WORDS, low)]
     out["objective_max"] = [x.group(0) for x in re.finditer(MAX_MARGIN_WORDS, low)]
+    out["objective_stiff"] = [x.group(0) for x in re.finditer(STIFF_WORDS, low)]
+    out["fixed_thickness"] = [x.group(0) for x in re.finditer(FIXED_THICKNESS, low)]
+    out["laminate_thickness"] = None
+    for pat in LAM_T_RES:      # not the number already read as the ply thickness ("tấm ... dày 0,15 mm mỗi lớp")
+        m = next((x for x in re.finditer(pat, text, flags=re.IGNORECASE) if x.span(1) != ply_t_span), None)
+        if m:
+            take(m)
+            out["laminate_thickness"] = _f(m.group(1)) * _LEN[m.group(2)]
+            break
     out["one_direction"] = bool(re.search(ONE_DIRECTION, low))
     out["both_directions"] = bool(re.search(BOTH_DIRECTIONS, low)) and not out["one_direction"]
     out["unsupported_rules"] = [x.group(0) for x in re.finditer(UNSUPPORTED_RULES, low)]
@@ -284,6 +317,7 @@ def build_spec(raw, text):
     nums, units = llm._text_numbers(text), llm._text_units(text)
     notes, defaults = [], []
     tv = read_text_values(text)
+    raw = llm.quantity_objects(raw, text, ("ply_thickness", "plate_a", "plate_b"), notes=notes)
 
     # --- material: a named CSV material (measured values) or the fibre group (ML prediction)
     row, note = materials.resolve(raw.get("material_name", ""), text)
@@ -331,51 +365,83 @@ def build_spec(raw, text):
     # --- objective and ply count
     if tv["objective_other"]:
         raise DesignRefusal(f"objective '{tv['objective_other'][0]}' is not supported; " + SUPPORTED)
+    # stiffest laminate (max_stiffness): asked in words, or a fixed laminate thickness with no other objective.
+    # Asked together with 'lightest' / 'largest margin' it is ambiguous: the default of the other words is kept and
+    # the choice is printed (spec.notes).
+    stiff_words = tv["objective_stiff"] or (tv["fixed_thickness"] if not (tv["objective_min"] or tv["objective_max"])
+                                            else [])
+    if not stiff_words and tv["laminate_thickness"] is not None and not (tv["objective_min"] or tv["objective_max"]):
+        stiff_words = ["a fixed laminate thickness"]
+    if stiff_words and (tv["objective_min"] or tv["objective_max"]):
+        other = (tv["objective_min"] or tv["objective_max"])[0]
+        notes.append(f"the text asks for '{stiff_words[0]}' and for '{other}': two objectives -> mode used: '{other}' "
+                     "(the default); for the stiffest laminate, remove '" + other + "'")
+        stiff_words = []
     n_min, n_max = DEFAULTS["n_min"], DEFAULTS["n_max"]
     exact = set(tv["n_exact"])
     python_counts = bool(exact or tv["n_range"] or tv["n_min"] or tv["n_max"])
-    llm_n = int(raw.get("ply_count") or 0)
-    if python_counts and llm_n and llm_n not in exact:
-        notes.append(f"LLM read a fixed ply count {llm_n}, but the text gives a limit of the ply count, not a fixed "
-                     "number -> using the text")
-    if not python_counts and int(raw.get("ply_count") or 0) > 0:
-        n = int(raw["ply_count"])
-        if _grounded_number(n, nums) and re.search(PLY, text, flags=re.IGNORECASE):
-            exact = {n}
-            notes.append(f"ply count {n} read by the LLM (written in the text)")
-    if len(exact) > 1:
-        raise DesignRefusal(f"the text gives several ply counts {sorted(exact)}; give one, or a range "
-                            "('between 16 and 40 plies')")
-    if exact:
-        n_min = n_max = exact.pop()
-        if tv["objective_min"]:
-            raise DesignRefusal(f"'{tv['objective_min'][0]}' and a fixed number of plies ({n_min}) contradict each "
-                                "other: with a fixed ply count the objective is the largest safety margin")
-        objective = "max_margin"
+    if stiff_words:
+        objective = "max_stiffness"
+        if tv["n_range"] or tv["n_min"] or tv["n_max"]:
+            raise DesignRefusal(f"'{stiff_words[0]}' with a range of ply counts: the stiffest laminate is found for ONE "
+                                "ply count; give it ('with 24 plies'), or give none (default: the smallest "
+                                "quasi-isotropic laminate that meets the constraints)")
+        if not python_counts and int(raw.get("ply_count") or 0) > 0:
+            n = int(raw["ply_count"])
+            if _grounded_number(n, nums) and re.search(PLY, text, flags=re.IGNORECASE):
+                exact = {n}
+                notes.append(f"ply count {n} read by the LLM (written in the text)")
+        if len(exact) > 1:
+            raise DesignRefusal(f"the text gives several ply counts {sorted(exact)}; give one")
+        if exact:
+            n_min = n_max = exact.pop()
+        notes.append(f"mode: stiffest laminate (objective max_stiffness), because the text says '{stiff_words[0]}'")
     else:
-        if tv["objective_max"]:
-            raise DesignRefusal(f"'{tv['objective_max'][0]}' needs a fixed number of plies (e.g. 'a 24-ply "
-                                "laminate'); without it the objective is the lightest laminate")
-        objective = "min_plies"
-        if not tv["objective_min"]:
-            defaults.append("objective: lightest laminate (fewest plies)")
-        if tv["n_range"]:
-            n_min, n_max = tv["n_range"]
+        llm_n = int(raw.get("ply_count") or 0)
+        if python_counts and llm_n and llm_n not in exact:
+            notes.append(f"LLM read a fixed ply count {llm_n}, but the text gives a limit of the ply count, not a fixed "
+                         "number -> using the text")
+        if not python_counts and int(raw.get("ply_count") or 0) > 0:
+            n = int(raw["ply_count"])
+            if _grounded_number(n, nums) and re.search(PLY, text, flags=re.IGNORECASE):
+                exact = {n}
+                notes.append(f"ply count {n} read by the LLM (written in the text)")
+        if len(exact) > 1:
+            raise DesignRefusal(f"the text gives several ply counts {sorted(exact)}; give one, or a range "
+                                "('between 16 and 40 plies')")
+        if exact:
+            n_min = n_max = exact.pop()
+            if tv["objective_min"]:
+                raise DesignRefusal(f"'{tv['objective_min'][0]}' and a fixed number of plies ({n_min}) contradict each "
+                                    "other: with a fixed ply count the objective is the largest safety margin")
+            objective = "max_margin"
+            if not tv["objective_max"]:
+                notes.append(f"mode: largest safety margin with {n_min} plies (the default when the ply count is fixed "
+                             "and no objective is written; for the stiffest laminate write 'stiffest')")
         else:
-            if tv["n_min"]:
-                n_min = tv["n_min"]
-            if tv["n_max"]:
-                n_max = tv["n_max"]
-            for key, val in (("ply_count_min", tv["n_min"]), ("ply_count_max", tv["n_max"])):
-                v = int(raw.get(key) or 0)
-                if v and not python_counts and _grounded_number(v, nums):
-                    if key == "ply_count_min":
-                        n_min = v
-                    else:
-                        n_max = v
-                    notes.append(f"{key.replace('_', ' ')} {v} read by the LLM (written in the text)")
-        if (n_min, n_max) == (DEFAULTS["n_min"], DEFAULTS["n_max"]):
-            defaults.append("ply count 8-64")
+            if tv["objective_max"]:
+                raise DesignRefusal(f"'{tv['objective_max'][0]}' needs a fixed number of plies (e.g. 'a 24-ply "
+                                    "laminate'); without it the objective is the lightest laminate")
+            objective = "min_plies"
+            if not tv["objective_min"]:
+                defaults.append("objective: lightest laminate (fewest plies)")
+            if tv["n_range"]:
+                n_min, n_max = tv["n_range"]
+            else:
+                if tv["n_min"]:
+                    n_min = tv["n_min"]
+                if tv["n_max"]:
+                    n_max = tv["n_max"]
+                for key, val in (("ply_count_min", tv["n_min"]), ("ply_count_max", tv["n_max"])):
+                    v = int(raw.get(key) or 0)
+                    if v and not python_counts and _grounded_number(v, nums):
+                        if key == "ply_count_min":
+                            n_min = v
+                        else:
+                            n_max = v
+                        notes.append(f"{key.replace('_', ' ')} {v} read by the LLM (written in the text)")
+            if (n_min, n_max) == (DEFAULTS["n_min"], DEFAULTS["n_max"]):
+                defaults.append("ply count 8-64")
     if n_min > n_max:
         raise DesignRefusal(f"ply count range {n_min}-{n_max} is empty")
     if n_max > 64:
@@ -410,6 +476,10 @@ def build_spec(raw, text):
             return 0.0
 
     t_llm = length(raw.get("ply_thickness"))
+    lam_t = tv["laminate_thickness"]
+    if lam_t is not None and t_llm and abs(t_llm - lam_t) <= 1e-9 * lam_t:
+        notes.append(f"LLM gave the laminate thickness {lam_t * 1e3:g} mm as the ply thickness -> ignored")
+        t_llm = 0.0
     t = pick("ply thickness", tv["ply_thickness"], t_llm, DEFAULTS["ply_thickness"], lambda v: f"{v * 1e3:g} mm",
              bool(t_llm) and llm._grounded_si(t_llm, nums, units, llm.LENGTH_UNITS), lambda v: 0.02e-3 <= v <= 1e-3)
     a_llm, b_llm = length(raw.get("plate_a")), length(raw.get("plate_b"))
@@ -424,6 +494,30 @@ def build_spec(raw, text):
         raise DesignRefusal(f"ply thickness {t * 1e3:g} mm is outside 0.02-1 mm")
     if not (0.05 <= a <= 5.0 and 0.05 <= b <= 5.0):
         raise DesignRefusal(f"plate {a:g} m x {b:g} m is outside 0.05-5 m")
+    if lam_t is not None and objective != "max_stiffness":
+        notes.append(f"laminate thickness {lam_t * 1e3:g} mm written in the text is not used by the objective "
+                     f"'{objective}'")
+    if objective == "max_stiffness":
+        if lam_t is not None:        # fixed thickness -> ply count
+            n_t = lam_t / t
+            if abs(n_t - round(n_t)) > 1e-6 * n_t or round(n_t) % 2:
+                raise DesignRefusal(f"a laminate thickness of {lam_t * 1e3:g} mm is not an even number of "
+                                    f"{t * 1e3:g} mm plies ({n_t:.4g} plies); a symmetric laminate needs an even "
+                                    "number of plies")
+            n_t = int(round(n_t))
+            if n_min == n_max and n_min != n_t:
+                raise DesignRefusal(f"the text gives {n_min} plies and a laminate thickness of {lam_t * 1e3:g} mm "
+                                    f"(= {n_t} plies of {t * 1e3:g} mm): they do not agree")
+            n_min = n_max = n_t
+            notes.append(f"ply count {n_t} = laminate thickness {lam_t * 1e3:g} mm / ply thickness {t * 1e3:g} mm")
+        if n_min == n_max and not 8 <= n_min <= 64:
+            raise DesignRefusal(f"{n_min} plies: 8-64 plies are supported")
+        if n_min == n_max and n_min % 2:
+            raise DesignRefusal(f"{n_min} plies: a symmetric laminate has an even number of plies")
+        if n_min != n_max:
+            defaults.append("ply count: the smallest quasi-isotropic laminate [0/45/-45/90]ns (8-64 plies) that meets "
+                            "the constraints, else the fewest plies (default rule of the stiffest-laminate "
+                            "formulation, awaiting approval)")
 
     # --- design rules (symmetric and balanced always)
     max_contig, min_frac = DEFAULTS["max_contiguous"], DEFAULTS["min_fraction"]
@@ -470,7 +564,18 @@ def parse_design(user_text, backend=None):
     base = DESIGN_PROMPT.format(text=text)
     prompt, attempts = base, []
     for attempt in (1, 2):
-        raw = llm._extract_json(llm.ask_llm(prompt, json_schema=DESIGN_SCHEMA, backend=backend))
+        reply = llm.ask_llm(prompt, json_schema=DESIGN_SCHEMA, backend=backend)
+        try:
+            raw = llm._extract_json(reply)
+        except ValueError as e:      # not valid JSON (e.g. a provider that broke off): ask again once
+            attempts.append({"invalid_json": reply[:2000]})
+            if attempt == 2:
+                LAST_DESIGN = {"raw": None, "attempts": attempts, "backend": llm.LAST_BACKEND, "error": str(e)}
+                raise DesignRefusal(f"the LLM did not answer with valid JSON twice: {str(e)[:200]}") from None
+            print(f"[design.py] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
+            prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
+                             "JSON object.")
+            continue
         attempts.append(raw)
         try:
             spec = build_spec(raw, text)
@@ -534,6 +639,8 @@ def solve(spec, check_matlab=True):
     from optimization.api import design_search, quasi_isotropic
     from optimization.evaluate import analyze_design
     from optimization.rules import ANGLES, check_rules, notation
+    if spec.objective == "max_stiffness":
+        return solve_stiffness(spec, check_matlab=check_matlab)
     t0 = time.time()
     mat = material_of(spec)
     p = problem_of(spec, mat)
@@ -583,12 +690,129 @@ def solve(spec, check_matlab=True):
     return out
 
 
+def solve_stiffness(spec, check_matlab=True):
+    """Objective max_stiffness (optimization/stiffness.py, formulation awaiting the supervisor's approval):
+    ply count fixed (given, from the laminate thickness, or the default rule: smallest quasi-isotropic laminate
+    meeting the constraints, else the fewest plies); exact search within EXACT_TIME_LIMIT (proven in the 8x8 Ritz
+    model), else GA + local search ("best found", not proven, with the gap to the open bound). Reported: the 16 x 16
+    buckling factor (checked with the polynomial Ritz solution p = 16), the strength margin (Python and MATLAB) and
+    the quasi-isotropic laminate with the SAME ply count."""
+    import numpy as np
+    from optimization import stiffness as st
+    from optimization.api import design_search
+    from optimization.evaluate import analyze_design
+    from optimization.rules import check_rules
+    t0 = time.time()
+    mat = material_of(spec)
+    p = problem_of(spec, mat)
+    try:
+        pf, nsrc = st.resolve_ply_count(p, None, fallback_time_limit=EXACT_TIME_LIMIT)
+    except st.NoFeasiblePlyCount as e:
+        raise DesignRefusal(f"no ply count can be fixed for the stiffest laminate: {str(e)[:300]}") from None
+    except ValueError as e:      # e.g. no valid design with the ply count of the text
+        raise DesignRefusal(f"the stiffest laminate cannot be designed: {str(e)[:300]}") from None
+    if nsrc["source"] == "rules":
+        nsrc = {"source": "given", "n": pf.rules.n_min}
+    search = design_search(pf, objective="max_stiffness", time_limit=EXACT_TIME_LIMIT)
+    full = [int(x) for x in search["full"]]
+    half = full[:len(full) // 2]
+    rec = st.stiffness_record(pf, half, search["status"], search["proven"], search["time_s"])
+    det = analyze_design(pf, full, report_lambda=True)   # rf["buckling"] = 16 x 16 value (reported)
+    kind = rec["kind"]
+    lam16, rs, sf = rec["lambda_16x16"], rec["strength_margin"], pf.safety_factor
+    rf = dict(det["rf"])
+    governing = det["governing"]
+    feasible = bool(rec["feasible"])
+    out = {"spec": asdict(spec), "material": mat.to_dict(), "search": search, "full": full,
+           "notation": rec["notation"], "n_plies": len(full), "counts": counts_per_angle(full),
+           "thickness_mm": len(full) * spec.ply_thickness * 1e3, "rf": rf, "margin": rec["margin"],
+           "feasible": feasible, "governing": governing,
+           "critical_ply": det["critical_ply"], "critical_angle": det["critical_angle"],
+           "governing_shear_sign": det.get("governing_shear_sign"), "D16_over_D11": det["D16_over_D11"],
+           "rules_ok": all(check_rules(full, pf.rules).values()), "search_time_s": search["time_s"],
+           "objective": "max_stiffness", "kind": kind, "n_source": nsrc, "record": rec,
+           "lambda_16x16": lam16, "lambda_poly16": rec["lambda_poly16"], "lambda_8x8": rec["lambda_8x8"],
+           "strength_margin": rs, "compliance": rec["c_N_per_m"], "qi_same_n": rec["qi"],
+           "vs_qi_pct": rec["improvement_vs_qi_pct"], "gap": search.get("gap"),
+           "quasi_isotropic": {"n": None, "margin": None, "found": False, "notation": None}, "reduction_pct": None}
+    if not feasible:
+        out["failing"] = [c for c, v in rf.items() if v < sf]
+    bk = []
+    if kind == "lambda" and np.isfinite(lam16):
+        lp = rec["lambda_poly16"]
+        bk.append({"Nxy": None, "lambda_sine": lam16, "lambda_polynomial": lp,
+                   "difference_pct": 100.0 * (lam16 - lp) / lp if (lp and np.isfinite(lp)) else None,
+                   "converged_terms": tuple(rec["report_terms"])})
+    out["buckling_check"] = bk
+    out["matlab"] = None
+    if check_matlab:
+        try:
+            _share_matlab_engine()
+            from optimization.matlab_check import verify_design
+            v = verify_design(pf, full, analyze_design(pf, full))   # same model as the MATLAB check (8 x 8)
+            rfm = v["rf_matlab"]
+            out["matlab"] = {"pass": v["pass"], "e_rf": v["e_rf"], "rf_matlab": rfm,
+                             "e_clt": max(v["clt"]["e_ABD"], v["clt"]["e_stress"], v["clt"]["e_FI"]),
+                             "strength_margin": min(rfm[k] for k in ("max_stress", "tsai_wu") if k in rfm)}
+        except Exception as e:
+            out["matlab"] = {"pass": None, "error": f"{type(e).__name__}: {str(e)[:200]}"}
+    out["time_s"] = time.time() - t0
+    return out
+
+
 # ---------------------------------------------------------------------------------------- step 5: explanation
 CRIT_NAME = {"max_stress": "Max Stress", "tsai_wu": "Tsai-Wu", "buckling": "buckling"}
 CRIT_VI = {"max_stress": "Max Stress", "tsai_wu": "Tsai-Wu", "buckling": "mất ổn định"}
 
 
+N_SOURCE_TEXT = {  # how the ply count of the stiffest laminate was fixed
+    "given": ("given in the request", "cho trong yêu cầu"),
+    "QI_ks": ("the smallest quasi-isotropic laminate [0/45/-45/90]ns that meets the constraints (default rule)",
+              "tấm tựa đẳng hướng [0/45/-45/90]ns nhỏ nhất thỏa các ràng buộc (quy tắc mặc định)"),
+    "min_plies fallback": ("the fewest plies that meet the constraints (no quasi-isotropic laminate meets them)",
+                           "số lớp ít nhất thỏa các ràng buộc (không có tấm tựa đẳng hướng nào thỏa)"),
+}
+
+
+def stiffness_status_text(r, lang="en"):
+    s = r["search"]
+    vi = lang == "vi"
+    if s["proven"] and s["status"] == "optimal":
+        if r.get("kind") == "compliance":       # no buckling model involved
+            return "tối ưu đã chứng minh (tìm kiếm chính xác)" if vi else "proven optimum (exact search)"
+        ex = s.get("exact") or {}
+        if ex.get("best_differs"):     # the 16x16 value picked another design of the top-k list than the 8x8 optimum
+            if ex.get("k_rule_met"):
+                return ("tối ưu đã chứng minh theo giá trị 16x16 (tìm kiếm chính xác 8x8 + kiểm tra top-k)" if vi else
+                        "proven optimum by the 16x16 value (exact 8x8 search + top-k check)")
+            return ("tốt nhất theo giá trị 16x16 trong nhóm đầu của tìm kiếm chính xác 8x8, chưa chứng minh tối ưu"
+                    if vi else "best by the 16x16 value among the top designs of the exact 8x8 search, not proven "
+                               "optimal")
+        text = ("tối ưu đã chứng minh trong mô hình Ritz 8x8 (tìm kiếm chính xác)" if vi else
+                "proven optimum in the 8x8 Ritz model (exact search)")
+        if ex.get("k_rule_met") is None:        # no 16x16 ranking (no feasible design by the buckling value)
+            return text
+        if ex["k_rule_met"]:
+            return text + ("; cũng tốt nhất theo giá trị 16x16 (kiểm tra top-k)" if vi else
+                           "; also the best by the 16x16 value (top-k check)")
+        return text + ("; chưa chứng minh là tốt nhất theo giá trị 16x16 trong giới hạn thời gian" if vi else
+                       "; not proven best by the 16x16 value within the time limit")
+    if s["proven"]:
+        return ("đã chứng minh là không khả thi (tìm kiếm chính xác); in ra: phương án tốt nhất khi nới ràng buộc"
+                if vi else "proven infeasible (exact search); shown: the best design with the constraints relaxed")
+    gap = r.get("gap")
+    g = (f"; khoảng cách tới cận trên {100 * gap:.2f} %" if vi else
+         f"; gap to the upper bound {100 * gap:.2f} %") if gap is not None else ""
+    if s["status"] == "best found":
+        return (f"phương án tốt nhất tìm được (GA + tìm kiếm cục bộ), chưa chứng minh tối ưu{g}" if vi else
+                f"best design found (GA + local search), not proven optimal{g}")
+    return ("không tìm được phương án đạt (GA + tìm kiếm cục bộ), chưa chứng minh tối ưu" if vi else
+            "no feasible design found (GA + local search), not proven")
+
+
 def status_text(r, lang="en"):
+    if r.get("objective") == "max_stiffness":
+        return stiffness_status_text(r, lang)
     s = r["search"]
     if s["proven"] and r["spec"]["objective"] == "max_margin":
         n = r["n_plies"]
@@ -610,8 +834,57 @@ def status_text(r, lang="en"):
             "không tìm được phương án đạt (GA + tìm kiếm cục bộ), chưa chứng minh là không khả thi")
 
 
+def stiffness_data(r):
+    """design_data of the stiffest laminate (objective max_stiffness)."""
+    sp = r["spec"]
+    c = r["counts"]
+    rows = [("stacking sequence", r["notation"], "", "half laminate from the outer surface to the mid-plane, s = "
+             "symmetric"),
+            ("number of plies", r["n_plies"], "plies", "fixed: " + N_SOURCE_TEXT[r["n_source"]["source"]][0]),
+            ("0 deg plies", c["0"], "plies", ""), ("+45 deg plies", c["+45"], "plies", ""),
+            ("-45 deg plies", c["-45"], "plies", ""), ("90 deg plies", c["90"], "plies", ""),
+            ("laminate thickness", round(r["thickness_mm"], 4), "mm", "total thickness"),
+            ("objective", "the stiffest laminate for this ply count: the largest buckling load factor" if
+             r["kind"] == "lambda" else "the stiffest laminate for this ply count: the smallest in-plane compliance "
+             "(the loads cannot make the plate buckle)", "", ""),
+            ("result status", status_text(r), "", "proven optimum or best design found")]
+    if r["kind"] == "lambda":
+        rows.append(("buckling load factor", round(r["lambda_16x16"], 4), "", "load multiplier at which the plate "
+                     "buckles (Rayleigh-Ritz, 16 x 16 terms, with D16 and D26): the quantity that is maximised"))
+    else:
+        rows.append(("in-plane compliance", round(r["compliance"], 4), "N/m", "N^T A^-1 N: the quantity that is "
+                     "minimised"))
+    rows += [("strength reserve factor", round(r["strength_margin"], 4), "", "smallest of the Max Stress and "
+              "Tsai-Wu reserve factors"),
+             ("required safety factor", sp["safety_factor"], "", "the strength reserve factor and the buckling load "
+              "factor must be at least this"),
+             ("verdict", "the design meets the safety factor" if r["feasible"] else
+              "the design does NOT meet the safety factor", "", "")]
+    qi = r["qi_same_n"]
+    if qi:
+        if r["kind"] == "lambda":
+            rows.append(("quasi-isotropic laminate with the same number of plies", qi["notation"], "",
+                         f"its buckling load factor is {round(qi['lambda_16x16'], 4)}"))
+            pct = r["vs_qi_pct"]
+            word = "higher" if pct >= 0 else "lower"
+            rows.append((f"buckling load factor {word} than the quasi-isotropic laminate", round(abs(pct), 1), "%",
+                         f"say it with this sentence: 'The buckling load factor is {abs(pct):.1f} % {word} than that "
+                         f"of the quasi-isotropic laminate {qi['notation']} with the same number of plies "
+                         f"({round(qi['lambda_16x16'], 4)}).'"))
+        else:
+            rows.append(("quasi-isotropic laminate with the same number of plies", qi["notation"], "",
+                         f"its in-plane compliance is {round(qi['c_N_per_m'], 4)} N/m"))
+            rows.append(("in-plane compliance lower than the quasi-isotropic laminate", round(r["vs_qi_pct"], 1), "%",
+                         ""))
+    rows.append(("material properties", "measured (" + r["material"]["source"] + ")" if sp["row"] else
+                 f"ML prediction for {sp['group']} (has an error, result for reference only)", "", ""))
+    return rows
+
+
 def design_data(r):
     """Named quantities (value, unit, meaning) passed to the LLM; also the value table of the checks."""
+    if r.get("objective") == "max_stiffness":
+        return stiffness_data(r)
     sp = r["spec"]
     rows = [("stacking sequence", r["notation"], "", "half laminate from the outer surface to the mid-plane, s = "
              "symmetric"),
@@ -672,11 +945,29 @@ only with the explanation, without an introduction.
 """
 
 
+EXPLAIN_PROMPT_STIFF = """You explain the result of a composite laminate design to an engineer, in {language}.
+The design is the STIFFEST laminate for a fixed number of plies. Use ONLY the data below. Give every number exactly
+as written, together with its name. Do not compute new numbers, do not convert units, do not add advice about other
+laminates.
+
+DATA (name = value unit - meaning):
+{data}
+
+Write 4 to 7 sentences: the stacking sequence and its number of plies (with the plies of each angle) and how the
+number of plies was fixed, whether the result is a proven optimum or the best design found, the quantity that is
+optimised (the buckling load factor, or the in-plane compliance), the strength reserve factor and whether the design
+meets the safety factor, and the comparison with the quasi-isotropic laminate with the same number of plies. Write
+natural sentences (do not copy the data lines as "name = value") and answer only with the explanation, without an
+introduction.
+"""
+
+
 def _explain_prompt(r, lang):
     lines = []
     for name, v, unit, meaning in design_data(r):
         lines.append(f"- {name} = {v}{(' ' + unit) if unit else ''}" + (f" - {meaning}" if meaning else ""))
-    return EXPLAIN_PROMPT.format(language="Vietnamese" if lang == "vi" else "English", data="\n".join(lines))
+    prompt = EXPLAIN_PROMPT_STIFF if r.get("objective") == "max_stiffness" else EXPLAIN_PROMPT
+    return prompt.format(language="Vietnamese" if lang == "vi" else "English", data="\n".join(lines))
 
 
 DESIGN_KIND_WORDS = {
@@ -691,23 +982,76 @@ DESIGN_KIND_WORDS = {
     "angle": ["degree", "degrees", "deg", "angle", "góc"],
     "load": ["load", "loads", "force", "tải", "lực"],
     "criterion": ["max stress", "tsai-wu", "tsai wu"],
+    "compliance": ["compliance", "in-plane compliance", "độ mềm"],
 }
 DESIGN_KIND_SYMBOLS = {"angle": ["°"], "load": ["Nx", "Ny", "Nxy"]}
 DESIGN_KIND_NAMES = {"ply": "a ply count / ply number", "safety_factor": "a reserve factor / safety factor",
                      "buckling": "a buckling load factor", "percent": "a percentage", "thickness": "a thickness",
-                     "angle": "an angle", "load": "a load", "criterion": "a criterion name"}
+                     "angle": "an angle", "load": "a load", "criterion": "a criterion name",
+                     "compliance": "an in-plane compliance"}
 DESIGN_COMPATIBLE = {"buckling": {"safety_factor"}, "safety_factor": {"buckling"}}
 _VOCAB = None
 
 
-def _vocab():
-    global _VOCAB
+# stiffest laminate: the percentages are a difference of the buckling factor (or compliance) from the
+# quasi-isotropic laminate, or the gap to the upper bound (the fewest-plies words are unchanged)
+DESIGN_KIND_WORDS_STIFF = dict(DESIGN_KIND_WORDS, percent=DESIGN_KIND_WORDS["percent"] + [
+    "higher", "lower", "increase", "decrease", "improvement", "more", "greater", "difference", "gap", "cao hơn",
+    "thấp hơn", "tăng", "khoảng cách", "chênh lệch"])
+_VOCAB_STIFF = None
+
+
+def _vocab(stiff=False):
+    global _VOCAB, _VOCAB_STIFF
+    if stiff:
+        if _VOCAB_STIFF is None:
+            _VOCAB_STIFF = llm.keyword_vocabulary(DESIGN_KIND_WORDS_STIFF, DESIGN_KIND_SYMBOLS, DESIGN_COMPATIBLE,
+                                                  DESIGN_KIND_NAMES)
+        return _VOCAB_STIFF
     if _VOCAB is None:
         _VOCAB = llm.keyword_vocabulary(DESIGN_KIND_WORDS, DESIGN_KIND_SYMBOLS, DESIGN_COMPATIBLE, DESIGN_KIND_NAMES)
     return _VOCAB
 
 
+def _value_table_stiff(r):
+    sp = r["spec"]
+    rows = [(r["n_plies"], "ply", "the number of plies")]
+    rows += [(v, "ply", f"the number of {a} deg plies") for a, v in r["counts"].items() if v]
+    rows += [(r["thickness_mm"] * 1e-3, "thickness", "the laminate thickness"),
+             (sp["ply_thickness"], "thickness", "the ply thickness"),
+             (r["strength_margin"], "safety_factor", "the strength reserve factor"),
+             (r["margin"], "safety_factor", "the safety margin"),
+             (sp["safety_factor"], "safety_factor", "the required safety factor")]
+    for c, v in r["rf"].items():
+        if v != float("inf"):
+            rows.append((v, "buckling" if c == "buckling" else "safety_factor", f"the {CRIT_NAME[c]} reserve factor"))
+    if r["kind"] == "lambda":
+        rows.append((r["lambda_16x16"], "buckling", "the buckling load factor"))
+    else:
+        rows.append((r["compliance"], "compliance", "the in-plane compliance"))
+    qi = r["qi_same_n"]
+    if qi:
+        rows.append((qi["lambda_16x16"] if r["kind"] == "lambda" else qi["c_N_per_m"],
+                     "buckling" if r["kind"] == "lambda" else "compliance",
+                     "the value of the quasi-isotropic laminate with the same number of plies"))
+        if r["vs_qi_pct"] is not None:
+            rows.append((abs(r["vs_qi_pct"]), "percent", "the difference from the quasi-isotropic laminate"))
+    if r.get("gap") is not None:
+        rows.append((100 * r["gap"], "percent", "the gap to the upper bound"))
+    if r["critical_ply"]:
+        rows.append((r["critical_ply"], "ply", "the critical ply"))
+    if r["critical_angle"] is not None:
+        rows.append((r["critical_angle"], "angle", "the angle of the critical ply"))
+    rows += [(a, "angle", "a ply angle") for a in (45.0, 90.0)]
+    for k, v in sp["loads"].items():
+        if v:
+            rows.append((v, "load", k))
+    return [(float(v), k, lab) for v, k, lab in rows if v is not None and float(v) != 0]
+
+
 def _value_table(r):
+    if r.get("objective") == "max_stiffness":
+        return _value_table_stiff(r)
     sp = r["spec"]
     rows = [(r["n_plies"], "ply", "the number of plies")]
     rows += [(v, "ply", f"the number of {a} deg plies") for a, v in r["counts"].items() if v]
@@ -755,11 +1099,16 @@ _GOVERNED_RE = (r"(?:governed|controlled|limited|determined|decided|driven)\s+by
 
 def design_explanation_issues(text, r):
     """Every number must be one of the data and be named as what it is (English or Vietnamese); the verdicts
-    (feasible or not, proven or not, governing criterion) must agree with the result."""
+    (feasible or not, proven or not, governing criterion) must agree with the result; every comparison of two
+    numbers must be true (compare_check, with the required safety factor as the threshold)."""
     # report numbers, pages and years of the material source are names, not quantities
     text = re.sub(r"NCP[-‑–]RP[-‑–][\w‑–-]+(?:\s+Rev\s+[\w-]+)?", "report", text)
     text = re.sub(r"\bp\.\s*\d+|\(\d{4}\)", "", text)
-    issues = llm.check_meaning(text, None, None, None, table=_value_table(r), vocab=_vocab(), report_unknown=True,
+    if r.get("objective") == "max_stiffness":   # "Ritz 8x8", "16 x 16 terms": sizes of the series, not quantities
+        text = re.sub(r"(?<![\w.])(\d+)\s*[x×]\s*(\d+)(?![\w.])",
+                      lambda m: "N-term" if m.group(1) == m.group(2) else m.group(0), text)
+    issues = llm.check_meaning(text, None, None, None, table=_value_table(r),
+                               vocab=_vocab(r.get("objective") == "max_stiffness"), report_unknown=True,
                                noun_after=True)
     t = llm._normalize(text).lower()
     if r["feasible"] and re.search(_NOT_FEASIBLE_RE, t):
@@ -788,14 +1137,16 @@ def design_explanation_issues(text, r):
         before = t[max(0, m.start() - 14):m.start()]
         if llm._negated(t, m.start()) or re.search(r"\b(?:not|chưa)\s+(?:been\s+|được\s+)?$", before):
             continue
-        if r["search"].get("n_proven") and re.search(r"ply\s+count|number\s+of\s+plies|số\s+lớp",
-                                                     t[max(0, m.start() - 50):m.end() + 50]):
+        if r["search"].get("n_proven") and r.get("objective") != "max_stiffness" and re.search(
+                r"ply\s+count|number\s+of\s+plies|số\s+lớp", t[max(0, m.start() - 50):m.end() + 50]):
             continue      # the ply count IS proven minimal (only the margin is not)
         issues.append(f"the result is the best design found, not a proven optimum, but the text says '{m.group()}'")
         break
     # a margin / reserve factor of the DESIGN written after "quasi-isotropic" in the same sentence is given to the
     # quasi-isotropic laminate (its margin is not in the data): "a quasi-isotropic laminate ... would reach 0.296"
     design_rf = [r["margin"]] + [v for v in r["rf"].values() if v != float("inf")]
+    if r.get("objective") == "max_stiffness":
+        design_rf = []    # the quasi-isotropic laminate of the same ply count has its own values in the data
     for sm in re.finditer(r"(?:[^.!?;\n]|\.(?=\d))+", re.sub(r"\[[^\]]*\]\s*[a-z0-9]*", "layup", t)):
         sent = sm.group()
         q = re.search(r"quasi[- ]?isotropic|tựa\s+đẳng\s+hướng", sent)
@@ -807,7 +1158,7 @@ def design_explanation_issues(text, r):
                 issues.append(f"'{x.group()}' is a reserve factor of the DESIGN, but the sentence gives it to the "
                               "quasi-isotropic laminate")
                 break
-    m = re.search(_WRONG_WAY_RE, t)
+    m = re.search(_WRONG_WAY_RE, t) if r.get("objective") != "max_stiffness" else None   # same ply count
     if m:
         issues.append(f"the DESIGN has fewer plies than the quasi-isotropic laminate, but the text says "
                       f"'{m.group().strip()}' (the comparison is the wrong way round)")
@@ -817,11 +1168,68 @@ def design_explanation_issues(text, r):
         if said != r["governing"]:
             issues.append(f"the margin is governed by {CRIT_NAME[r['governing']]}, but the text says "
                           f"'{m.group().strip()}'")
+    # every comparison of two numbers must be true ("1.6988 ... less than the required safety factor of 1.5")
+    issues += comparison_issues(text, threshold=r["spec"]["safety_factor"])
     return issues
+
+
+def prebuilt_stiffness(r, lang="en"):
+    """Pre-built explanation of the stiffest laminate (objective max_stiffness)."""
+    c = r["counts"]
+    sf = r["spec"]["safety_factor"]
+    qi = r["qi_same_n"]
+    src = N_SOURCE_TEXT[r["n_source"]["source"]]
+    if lang == "vi":
+        out = [f"Thứ tự xếp lớp {r['notation']} có {r['n_plies']} lớp: {c['0']} lớp 0°, {c['+45']} lớp +45°, "
+               f"{c['-45']} lớp -45° và {c['90']} lớp 90°; số lớp được cố định theo {src[1]}; kết quả: "
+               f"{status_text(r, 'vi')}."]
+        if r["kind"] == "lambda":
+            out.append(f"Hệ số tải tới hạn mất ổn định (đại lượng được cực đại) là {r['lambda_16x16']:.4g}.")
+        else:
+            out.append(f"Độ mềm trong mặt phẳng (đại lượng được cực tiểu, tải không gây mất ổn định) là "
+                       f"{r['compliance']:.4g} N/m.")
+        out.append(f"Hệ số dự trữ bền là {r['strength_margin']:.4g} (yêu cầu hệ số an toàn {sf:g}), "
+                   + ("thiết kế đạt yêu cầu." if r["feasible"] else "thiết kế KHÔNG đạt yêu cầu."))
+        if qi and r["vs_qi_pct"] is not None:
+            if r["kind"] == "lambda":
+                out.append(f"Tấm tựa đẳng hướng {qi['notation']} cùng số lớp có hệ số tải tới hạn "
+                           f"{qi['lambda_16x16']:.4g}; thiết kế này {'cao' if r['vs_qi_pct'] >= 0 else 'thấp'} hơn "
+                           f"{abs(r['vs_qi_pct']):.1f} %.")
+            else:
+                out.append(f"Tấm tựa đẳng hướng {qi['notation']} cùng số lớp có độ mềm {qi['c_N_per_m']:.4g} N/m; "
+                           f"thiết kế này giảm {r['vs_qi_pct']:.1f} %.")
+        note = ("(bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua "
+                "được bước kiểm tra)")
+    else:
+        out = [f"The stacking sequence {r['notation']} has {r['n_plies']} plies: {c['0']} plies at 0°, "
+               f"{c['+45']} plies at +45°, {c['-45']} plies at -45° and {c['90']} plies at 90°; the number of plies "
+               f"is fixed by {src[0]}; result: {status_text(r)}."]
+        if r["kind"] == "lambda":
+            out.append(f"The buckling load factor, the quantity that is maximised, is {r['lambda_16x16']:.4g}.")
+        else:
+            out.append(f"The in-plane compliance, the quantity that is minimised (the loads cannot make the plate "
+                       f"buckle), is {r['compliance']:.4g} N/m.")
+        out.append(f"The strength reserve factor is {r['strength_margin']:.4g} for a required safety factor of "
+                   f"{sf:g}, so the design " + ("meets the safety factor." if r["feasible"] else
+                                                "does NOT meet the safety factor."))
+        if qi and r["vs_qi_pct"] is not None:
+            if r["kind"] == "lambda":
+                out.append(f"The quasi-isotropic laminate {qi['notation']} with the same number of plies has a "
+                           f"buckling load factor of {qi['lambda_16x16']:.4g}; the buckling load factor of this "
+                           f"design is {abs(r['vs_qi_pct']):.1f} % {'higher' if r['vs_qi_pct'] >= 0 else 'lower'}.")
+            else:
+                out.append(f"The quasi-isotropic laminate {qi['notation']} with the same number of plies has an "
+                           f"in-plane compliance of {qi['c_N_per_m']:.4g} N/m; this design's is {r['vs_qi_pct']:.1f} "
+                           "% lower.")
+        note = ("(pre-built explanation written by Python from the results (correct by construction): the LLM text "
+                "did not pass the checks)")
+    return " ".join(out), note
 
 
 def prebuilt_explanation(r, lang="en"):
     """Explanation written by Python from the result (always passes its own checks)."""
+    if r.get("objective") == "max_stiffness":
+        return prebuilt_stiffness(r, lang)
     c = r["counts"]
     sf = r["spec"]["safety_factor"]
     rf = r["rf"]
@@ -842,7 +1250,7 @@ def prebuilt_explanation(r, lang="en"):
                        f"ít hơn {r['reduction_pct']:.1f} % số lớp.")
         elif r["reduction_pct"] == 0:
             out.append(f"Tấm tựa đẳng hướng nhỏ nhất cũng cần {qi['n']} lớp.")
-        note = "(bản dựng sẵn bằng Python từ kết quả tính, vì lời giải thích của LLM không qua được bước kiểm tra)"
+        note = "(bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)"
     else:
         out = [f"The stacking sequence {r['notation']} has {r['n_plies']} plies: {c['0']} plies at 0°, "
                f"{c['+45']} plies at +45°, {c['-45']} plies at -45° and {c['90']} plies at 90°; result: "
@@ -860,7 +1268,7 @@ def prebuilt_explanation(r, lang="en"):
                        f"factor, so this design has {r['reduction_pct']:.1f} % fewer plies.")
         elif r["reduction_pct"] == 0:
             out.append(f"The smallest quasi-isotropic laminate also needs {qi['n']} plies.")
-        note = "(pre-built explanation written by Python from the results, because the LLM text did not pass the checks)"
+        note = "(pre-built explanation written by Python from the results (correct by construction): the LLM text did not pass the checks)"
     return " ".join(out), note
 
 
@@ -881,8 +1289,12 @@ def explain_design(r, backend=None, lang="en"):
     if not issues2:
         return text2, {"source": "llm-retry", "issues": [], "first_issues": issues, "rejected": [text]}
     pre, note = prebuilt_explanation(r, lang)
+    # the pre-built text is correct by construction; it still goes through the same checks before it is shown
+    self_issues = design_explanation_issues(pre, r)
+    if self_issues:
+        print(f"  [guardrail] WARNING: the pre-built explanation fails its own checks: {self_issues}")
     return pre, {"source": "prebuilt", "issues": issues2, "first_issues": issues, "note": note,
-                 "rejected": [text, text2]}
+                 "rejected": [text, text2], "prebuilt_self_check": self_issues}
 
 
 # ---------------------------------------------------------------------------------------------- printing / CLI
@@ -891,7 +1303,11 @@ def print_spec(spec, material_source):
     print(f"  material : {spec.row or spec.group} -> {material_source}")
     print(f"  loads    : Nx={L['Nx']:g}  Ny={L['Ny']:g}  Nxy={L['Nxy']:g} N/m"
           + ("   (shear checked for +Nxy and -Nxy)" if spec.shear_both else ""))
-    obj = "lightest (fewest plies)" if spec.objective == "min_plies" else f"largest safety margin with {spec.n_min} plies"
+    obj = ("lightest (fewest plies)" if spec.objective == "min_plies" else
+           f"largest safety margin with {spec.n_min} plies" if spec.objective == "max_margin" else
+           "STIFFEST laminate (largest buckling factor; loads that cannot buckle the plate: smallest in-plane "
+           "compliance) with " + (f"{spec.n_min} plies" if spec.n_min == spec.n_max else "the default ply count "
+                                  "(smallest quasi-isotropic laminate meeting the constraints)"))
     print(f"  objective: {obj}; plies {spec.n_min}-{spec.n_max}; safety factor {spec.safety_factor:g}")
     print(f"  plate    : {spec.a:g} m x {spec.b:g} m, simply supported; ply thickness {spec.ply_thickness * 1e3:g} mm")
     rules = ["symmetric", "balanced"]
@@ -904,7 +1320,55 @@ def print_spec(spec, material_source):
         print(f"  [note] {n}")
 
 
+def print_result_stiffness(r):
+    s = r["search"]
+    sp = r["spec"]
+    ex = s["exact"]
+    ns = r["n_source"]
+    print(f"  ply count: {r['n_plies']} plies, fixed by {N_SOURCE_TEXT[ns['source']][0]}")
+    print(f"  search   : exact search {ex.get('status')}"
+          + (f" ({ex['time_s']:.1f} s)" if ex.get("time_s") is not None else "")
+          + (f"; GA + local search (seed {s['ga']['seed']}, {s['ga']['budget']} designs, {s['ga']['time_s']:.1f} s)"
+             if s.get("ga") else ""))
+    print(f"  RESULT   : {r['notation']}   {r['n_plies']} plies ({r['thickness_mm']:.4g} mm)  ->  {status_text(r)}")
+    c = r["counts"]
+    print(f"  plies per angle: 0: {c['0']}   +45: {c['+45']}   -45: {c['-45']}   90: {c['90']}")
+    if r["kind"] == "lambda":
+        b = r["buckling_check"][0] if r["buckling_check"] else None
+        print(f"  buckling factor (maximised): {r['lambda_16x16']:.6g} (Ritz sine series 16x16, reported)"
+              + (f"; check: polynomial Ritz p = 16 {b['lambda_polynomial']:.6g} ({b['difference_pct']:+.3f} %)"
+                 if b and b["difference_pct"] is not None else "")
+              + f"; optimisation model 8x8 {r['lambda_8x8']:.6g}")
+    else:
+        print(f"  in-plane compliance (minimised): c = {r['compliance']:.6g} N/m (the loads cannot buckle the plate)")
+    m = r["matlab"]
+    mtxt = ("MATLAB not run" if m is None else f"MATLAB not available ({m['error']})" if m.get("pass") is None else
+            f"MATLAB clt_engine.m {m['strength_margin']:.6g} -> {'PASS' if m['pass'] else 'FAIL'}")
+    print(f"  strength reserve factor: {r['strength_margin']:.6g} (Max Stress {r['rf']['max_stress']:.4g}, Tsai-Wu "
+          f"{r['rf']['tsai_wu']:.4g}); {mtxt}")
+    print(f"  margin   : {r['margin']:.4g} (required {sp['safety_factor']:g}) governed by {CRIT_NAME[r['governing']]}"
+          f"  -> {'MEETS the safety factor' if r['feasible'] else 'DOES NOT MEET the safety factor'}")
+    qi = r["qi_same_n"]
+    if qi and r["kind"] == "lambda":
+        print(f"  quasi-isotropic with the same {r['n_plies']} plies: {qi['notation']}  buckling factor "
+              f"{qi['lambda_16x16']:.6g}  -> this design {r['vs_qi_pct']:+.1f} %")
+    elif qi:
+        print(f"  quasi-isotropic with the same {r['n_plies']} plies: {qi['notation']}  compliance "
+              f"{qi['c_N_per_m']:.6g} N/m  -> this design {-r['vs_qi_pct']:+.1f} %")
+    else:
+        print(f"  quasi-isotropic: no [0/45/-45/90]ns laminate has {r['n_plies']} plies (not a multiple of 8)")
+    print("  [note] the stiffest-laminate formulation (fixed ply count rule, objective, tie-breaks) is awaiting the "
+          "supervisor's approval")
+    if not sp["row"]:
+        print(f"  [warning] {ML_WARNING}")
+    for w in r["material"]["warnings"]:
+        if w != ML_WARNING:
+            print(f"  [warning] material: {w}")
+
+
 def print_result(r):
+    if r.get("objective") == "max_stiffness":
+        return print_result_stiffness(r)
     s = r["search"]
     sp = r["spec"]
     ex = s["exact"]
@@ -987,7 +1451,7 @@ def print_explanation(out):
         return
     info = out.get("explanation") or {}
     if info.get("source") == "prebuilt":
-        print("\n===== EXPLANATION (pre-built by Python) =====")
+        print("\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====")
         print(out["answer"].strip())
         print(f"  {info['note']}")
         return

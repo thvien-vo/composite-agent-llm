@@ -1,0 +1,16 @@
+{
+ "when": "2026-12-09 17:31",
+ "steps": {
+  "rag_no_guess": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "13/13",
+    "14/14"
+   ],
+   "seconds": 46.3,
+   "kind": "llm"
+  }
+ }
+}

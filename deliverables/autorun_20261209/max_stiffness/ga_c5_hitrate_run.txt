@@ -1,0 +1,7 @@
+       problem    variant hits  mean time (s)
+  C5 N40 t0183      ga_ls  3/20  11.5
+  C5 N56 t0125      ga_ls  5/20  11.4
+  C5 N40 t0183  ga_ls_ils  7/20  8.8
+  C5 N56 t0125  ga_ls_ils  3/20  9.9
+  C5 N40 t0183        ms4  2/20  11.3
+  C5 N56 t0125        ms4  0/20  9.8

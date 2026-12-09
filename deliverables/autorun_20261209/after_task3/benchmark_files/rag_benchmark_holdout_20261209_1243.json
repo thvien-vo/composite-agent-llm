@@ -1,0 +1,104 @@
+[
+ {
+  "backend": "ollama",
+  "id": "Q1",
+  "question": "What is the transverse tensile strength Yt of AS4/MTM45-1?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "AS4/MTM45-1",
+   "HTS40/MTM45-1",
+   "AS4/3501-6"
+  ],
+  "missing": [],
+  "seconds": 2.6,
+  "suspicious": [],
+  "answer": "The transverse tensile strength Yt of AS4/MTM45-1 is 47.7 MPa (source: NCAMP NCP-RP-2008-004 Rev B, Table 3-3 p.35, RTD (75F) mean as-measured; verification status: verified_pdf). This value was obtained from a database lookup. The material AS4/MTM45-1 consists of AS4 fibre (carbon) in Cytec MTM45-1 matrix (epoxy) with a fibre volume fraction of 0.58."
+ },
+ {
+  "backend": "ollama",
+  "id": "Q2",
+  "question": "Cho biết mô đun ngang E2 của vật liệu T700GC/TC1225.",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T700GC/TC1225",
+   "IM7G/EP2202",
+   "T1100GC/TC380"
+  ],
+  "missing": [],
+  "seconds": 1.9,
+  "suspicious": [],
+  "answer": "The transverse modulus E2 of material T700GC/TC1225 is 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_pdf). This value was obtained from a database lookup. The material is T700GC 12K T1E fibre in Toray Cetex TC1225 (LM PAEK) matrix."
+ },
+ {
+  "backend": "ollama",
+  "id": "Q3",
+  "question": "Which glass fibre material has the lowest Xc?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "E-glass/LY556",
+   "Scotchply 1002",
+   "E-glass/MY750"
+  ],
+  "missing": [],
+  "seconds": 3.2,
+  "suspicious": [],
+  "answer": "The E-glass/LY556 material has a longitudinal compressive strength (Xc) of 570 MPa (source: [1]: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I)). Scotchply 1002 has a value of 610 MPa (source: [2]: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic), and E-glass/MY750 has a value of 800 MPa (source: [3]: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I)). Therefore, E-glass/LY556 has the lowest Xc among these materials."
+ },
+ {
+  "backend": "ollama",
+  "id": "Q4",
+  "question": "What is the in-plane shear strength of IM7/8552 and how is it defined?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "IM7/8552",
+   "IM7/8551-7",
+   "IM7/BT250E-6"
+  ],
+  "missing": [],
+  "seconds": 2.3,
+  "suspicious": [],
+  "answer": "The in-plane shear strength of IM7/8552 is 91.1 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured). This value is defined as F12s at 5% strain (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured). The database value was looked up by Python (status: verified_pdf)."
+ },
+ {
+  "backend": "ollama",
+  "id": "Q5",
+  "question": "Xt của T300/5208 là bao nhiêu và lấy từ nguồn nào?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": true,
+  "retrieved": [
+   "T300/5208",
+   "T300/BSL914C",
+   "T40-800/5215"
+  ],
+  "missing": [],
+  "seconds": 1.1,
+  "suspicious": [],
+  "answer": "The longitudinal tensile strength (Xt) of T300/5208 is 1500 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic; status: verified_online)."
+ },
+ {
+  "backend": "ollama",
+  "id": "Q6",
+  "question": "What is the density of IM7/8552?",
+  "ok": true,
+  "retrieval_hit": true,
+  "fact_consistent": null,
+  "retrieved": [
+   "IM7/8552",
+   "IM7/8551-7",
+   "IM7/MTM45-1"
+  ],
+  "missing": [],
+  "seconds": 0.7,
+  "suspicious": [],
+  "answer": "The database does not contain the density of IM7/8552. [1]"
+ }
+]

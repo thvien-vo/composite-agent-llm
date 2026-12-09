@@ -1,0 +1,42 @@
+test_checks              exit=0 3.3 s  ALL_PASS=True PASS_marker=False
+test_explain_checks      exit=0 3.9 s  ALL_PASS=True PASS_marker=False
+test_design_checks       exit=0 18.8 s  ALL_PASS=True PASS_marker=False
+test_ml                  exit=0 3.6 s  ALL_PASS=False PASS_marker=False
+demo_reference           exit=0 9.7 s  ALL_PASS=False PASS_marker=True
+pytest_optimization      exit=0 204.6 s  passed=154 ALL_PASS=False PASS_marker=False
+demo_analysis            exit=0 31.5 s  ALL_PASS=False PASS_marker=False max_FI=0.3405 ABD11=7.637e+07 critical_ply=4 safety_factor=2.937 explanation_source=llm guardrail=[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)
+demo_design              exit=0 19.0 s  ALL_PASS=False PASS_marker=False sequence=[-45/45_2/-45/45/-45_2/45/90/0_2/90]s plies=24 status=proven optimum matlab=PASS explanation_source=llm
+guardrail_compare        exit=0 0.1 s  ALL_PASS=True PASS_marker=False
+guardrail_wiring         exit=0 6.1 s  ALL_PASS=True PASS_marker=False
+rag_guarantee            exit=0 6.7 s  ALL_PASS=True PASS_marker=False
+bench_llm_old28          exit=0 127.3 s  ALL_PASS=False PASS_marker=False scores=['28/28'] saved=llm_benchmark_old28_20261209_1346
+  free RAM 0.80 GB < 1.5 GB: waiting 30 s
+bench_llm_new            exit=0 58.8 s  ALL_PASS=False PASS_marker=False scores=['16/16'] saved=llm_benchmark_new_20261209_1347
+  free RAM 0.92 GB < 1.5 GB: waiting 30 s
+bench_rag_dev            exit=0 32.3 s  ALL_PASS=False PASS_marker=False scores=['12/12'] saved=rag_benchmark_dev_20261209_1348
+bench_rag_holdout        exit=0 17.1 s  ALL_PASS=False PASS_marker=False scores=['6/6'] saved=rag_benchmark_holdout_20261209_1349
+bench_design             exit=0 258.8 s  ALL_PASS=False PASS_marker=False scores=['22/22'] saved=design_benchmark_ollama_20261209_1353
+rag_no_guess             exit=0 48.4 s  ALL_PASS=False PASS_marker=False scores=['13/13', '14/14']
+max_stiffness_e2e        exit=0 172.2 s  ALL_PASS=True PASS_marker=False scores=['10/10']
+# Checks run 2026-12-09 13:57
+
+| step | exit | result | s |
+|---|---|---|---|
+| test_checks | 0 | ALL_PASS=True, PASS_marker=False | 3.3 |
+| test_explain_checks | 0 | ALL_PASS=True, PASS_marker=False | 3.9 |
+| test_design_checks | 0 | ALL_PASS=True, PASS_marker=False | 18.8 |
+| test_ml | 0 | ALL_PASS=False, PASS_marker=False | 3.6 |
+| demo_reference | 0 | ALL_PASS=False, PASS_marker=True | 9.7 |
+| pytest_optimization | 0 | passed=154, ALL_PASS=False, PASS_marker=False | 204.6 |
+| demo_analysis | 0 | ALL_PASS=False, PASS_marker=False, max_FI=0.3405, ABD11=7.637e+07, critical_ply=4, safety_factor=2.937, explanation_source=llm, guardrail=[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry) | 31.5 |
+| demo_design | 0 | ALL_PASS=False, PASS_marker=False, sequence=[-45/45_2/-45/45/-45_2/45/90/0_2/90]s, plies=24, status=proven optimum, matlab=PASS, explanation_source=llm | 19.0 |
+| guardrail_compare | 0 | ALL_PASS=True, PASS_marker=False | 0.1 |
+| guardrail_wiring | 0 | ALL_PASS=True, PASS_marker=False | 6.1 |
+| rag_guarantee | 0 | ALL_PASS=True, PASS_marker=False | 6.7 |
+| bench_llm_old28 | 0 | ALL_PASS=False, PASS_marker=False, scores=['28/28'], saved=llm_benchmark_old28_20261209_1346 | 127.3 |
+| bench_llm_new | 0 | ALL_PASS=False, PASS_marker=False, scores=['16/16'], saved=llm_benchmark_new_20261209_1347 | 58.8 |
+| bench_rag_dev | 0 | ALL_PASS=False, PASS_marker=False, scores=['12/12'], saved=rag_benchmark_dev_20261209_1348 | 32.3 |
+| bench_rag_holdout | 0 | ALL_PASS=False, PASS_marker=False, scores=['6/6'], saved=rag_benchmark_holdout_20261209_1349 | 17.1 |
+| bench_design | 0 | ALL_PASS=False, PASS_marker=False, scores=['22/22'], saved=design_benchmark_ollama_20261209_1353 | 258.8 |
+| rag_no_guess | 0 | ALL_PASS=False, PASS_marker=False, scores=['13/13', '14/14'] | 48.4 |
+| max_stiffness_e2e | 0 | ALL_PASS=True, PASS_marker=False, scores=['10/10'] | 172.2 |

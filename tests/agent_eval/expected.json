@@ -1,0 +1,701 @@
+{
+ "written": "2026-12-09 16:10",
+ "cases": {
+  "A01": {
+   "max_failure_index": 1.069,
+   "critical_ply": 2,
+   "critical_plies": [
+    2,
+    3
+   ],
+   "safe": false,
+   "ABD11_N_per_m": 48040000.0,
+   "material_source": "measured: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page"
+  },
+  "A02": {
+   "max_failure_index": 0.4505,
+   "critical_ply": 4,
+   "critical_plies": [
+    4
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 63930000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "A03": {
+   "max_failure_index": 0.1625,
+   "critical_ply": 4,
+   "critical_plies": [
+    4,
+    5
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 54480000.0,
+   "material_source": "ML prediction (group GFRP)"
+  },
+  "A04": {
+   "max_failure_index": 0.007763,
+   "critical_ply": 2,
+   "critical_plies": [
+    2,
+    3
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 32880000.0,
+   "material_source": "measured: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page"
+  },
+  "A05": {
+   "max_failure_index": 0.01144,
+   "critical_ply": 2,
+   "critical_plies": [
+    2
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 39720000.0,
+   "material_source": "measured: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page"
+  },
+  "A06": {
+   "max_failure_index": 0.08393,
+   "critical_ply": 7,
+   "critical_plies": [
+    7
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 47560000.0,
+   "material_source": "measured: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page"
+  },
+  "A07": {
+   "max_failure_index": 0.1135,
+   "critical_ply": 8,
+   "critical_plies": [
+    1,
+    8
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 95040000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "A08": {
+   "max_failure_index": 0.2552,
+   "critical_ply": 13,
+   "critical_plies": [
+    4,
+    8,
+    9,
+    13
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 171100000.0,
+   "material_source": "measured: NCAMP NCP-RP-2010-008 Rev D, p.37"
+  },
+  "A09": {
+   "max_failure_index": 0.05146,
+   "critical_ply": 2,
+   "critical_plies": [
+    2,
+    3
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 48420000.0,
+   "material_source": "measured: NCAMP NCP-RP-2009-028 Rev B, p.37"
+  },
+  "A10": {
+   "max_failure_index": 0.1086,
+   "critical_ply": 4,
+   "critical_plies": [
+    4
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 38720000.0,
+   "material_source": "ML prediction (group GFRP)"
+  },
+  "A11": {
+   "max_failure_index": 0.01611,
+   "critical_ply": 1,
+   "critical_plies": [
+    1,
+    8
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 67030000.0,
+   "material_source": "measured: NCAMP NCP-RP-2019-011 Rev A, p.33"
+  },
+  "A12": {
+   "max_failure_index": 0.0205,
+   "critical_ply": 3,
+   "critical_plies": [
+    3
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 21740000.0,
+   "material_source": "ML prediction (group KEVLAR)"
+  },
+  "A13": {
+   "max_failure_index": 0.02629,
+   "critical_ply": 1,
+   "critical_plies": [
+    1,
+    3,
+    5,
+    8,
+    10,
+    12
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 124800000.0,
+   "material_source": "measured: NCAMP NCP-RP-2013-001 Rev A, p.35"
+  },
+  "A14": {
+   "max_failure_index": 0.2628,
+   "critical_ply": 6,
+   "critical_plies": [
+    3,
+    6
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 65320000.0,
+   "material_source": "measured: NCAMP NCP-RP-2008-006 Rev B, p.36"
+  },
+  "A15": {
+   "max_failure_index": 0.08392,
+   "critical_ply": 8,
+   "critical_plies": [
+    8
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 59400000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "A16": {
+   "max_failure_index": 0.9624,
+   "critical_ply": 1,
+   "critical_plies": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 26430000.0,
+   "material_source": "measured: NCAMP NCP-RP-2015-021 N/C, p.31"
+  },
+  "Q01": {
+   "value": 64.1,
+   "source": "NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured"
+  },
+  "Q02": {
+   "value": 181.0,
+   "source": "Tsai & Hahn (1980) Introduction to Composite Materials, Technomic"
+  },
+  "Q03": {
+   "value": 3.93,
+   "source": "NCAMP NCP-RP-2008-004 Rev B, Table 3-3 p.35, RTD (75F) mean as-measured"
+  },
+  "Q04": {
+   "value": 1936.0,
+   "source": "NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured"
+  },
+  "Q05": {
+   "value": 0.309,
+   "source": "NCAMP NCP-RP-2015-021 N/C, lamina summary table p.31, RTD mean as-measured"
+  },
+  "Q06": {
+   "value": 8.27,
+   "source": "NCAMP NCP-RP-2009-008 N/C, lamina summary table p.35, RTD mean as-measured"
+  },
+  "Q07": {
+   "material": "B(4)/5505",
+   "value": 204.0,
+   "ties": [
+    "B(4)/5505"
+   ]
+  },
+  "Q08": {
+   "material": "IM7/8552",
+   "value": 286.0,
+   "ties": [
+    "IM7/8552"
+   ]
+  },
+  "Q09": {
+   "value": 72.0,
+   "source": "Tsai & Hahn (1980) Introduction to Composite Materials, Technomic"
+  },
+  "Q10": {
+   "value": 1280.0,
+   "source": "Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I)"
+  },
+  "Q11": {},
+  "Q12": {},
+  "Q13": {},
+  "Q14": {},
+  "Q15": {},
+  "Q16": {},
+  "D01": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0]s",
+    "n": 10,
+    "margin": 1.5999463362712067,
+    "status": "optimal",
+    "seconds": 0.2
+   },
+   "feasible": true
+  },
+  "D02": {
+   "exhaustive": {
+    "notation": "[-45/45_2/-45_2/45_2/-45/45/-45/0_2/90_2]s",
+    "n": 28,
+    "margin": 0.5253487210769539,
+    "status": "infeasible",
+    "seconds": 6.5
+   },
+   "feasible": false
+  },
+  "D03": {
+   "exhaustive": {
+    "notation": "[90/-45/45/0]s",
+    "n": 8,
+    "margin": 2.2957273249708567,
+    "status": "optimal",
+    "seconds": 0.1
+   },
+   "feasible": true
+  },
+  "D04": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0_2]s",
+    "n": 12,
+    "margin": 1.7023602402050404,
+    "status": "optimal",
+    "seconds": 0.3
+   },
+   "feasible": true
+  },
+  "D05": {
+   "exhaustive": {
+    "notation": "[-45/45_2/-45/45/-45_2/45/0/90_3/0]s",
+    "n": 26,
+    "margin": 2.4021351031262825,
+    "status": "optimal",
+    "seconds": 3.9
+   },
+   "feasible": true
+  },
+  "D06": {
+   "exhaustive": {
+    "notation": "[90/-45/45/0]s",
+    "n": 8,
+    "margin": 1.5607537320343745,
+    "status": "optimal",
+    "seconds": 0.1
+   },
+   "feasible": true
+  },
+  "D07": {
+   "exhaustive": {
+    "notation": "[-45/45_2/-45/45/-45/0/90]s",
+    "n": 16,
+    "margin": 0.09992377593349785,
+    "status": "infeasible",
+    "seconds": 0.1
+   },
+   "feasible": false
+  },
+  "D08": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0/-45/0/45/0_2]s",
+    "n": 20,
+    "margin": 5.948294041905439,
+    "status": "optimal",
+    "seconds": 0.2
+   },
+   "feasible": true
+  },
+  "D09": {
+   "exhaustive": {
+    "notation": "[-45_4/0/90_2/45_2/0/45_2]s",
+    "n": 24,
+    "margin": 1.5880342446739213,
+    "status": "optimal",
+    "seconds": 1.2
+   },
+   "feasible": true
+  },
+  "D10": {
+   "exhaustive": {
+    "notation": "[-45/45_2/-45_2/45_2/-45/45/-45/0_2/90_2]s",
+    "n": 28,
+    "margin": 0.6672139915038001,
+    "status": "infeasible",
+    "seconds": 6.3
+   },
+   "feasible": false
+  },
+  "D11": {
+   "exhaustive": {
+    "notation": "[45/-45_2/45/-45/45/0/90]s",
+    "n": 16,
+    "margin": 0.44965538500348284,
+    "status": "infeasible",
+    "seconds": 0.9
+   },
+   "feasible": null
+  },
+  "D12": {
+   "exhaustive": {
+    "notation": "[45/-45_2/45/-45/45_2/-45/0_2/90_2]s",
+    "n": 24,
+    "margin": 1.5036264327060702,
+    "status": "optimal",
+    "seconds": 1.2
+   },
+   "feasible": null
+  },
+  "D13": {
+   "exhaustive": {
+    "notation": "[45/-45/45/-45_3/45_2/0/90]s",
+    "n": 20,
+    "margin": 1.0931171245655091,
+    "status": "infeasible",
+    "seconds": 1.8
+   },
+   "feasible": null
+  },
+  "D14": {
+   "exhaustive": {
+    "notation": "[45/-45_2/45/-45/45/0/90]s",
+    "n": 16,
+    "margin": 1.004944110524385,
+    "status": "infeasible",
+    "seconds": 0.9
+   },
+   "feasible": null
+  },
+  "D15": {
+   "exhaustive": {
+    "notation": "[90_4/45/-45/90/0]s",
+    "n": 16,
+    "margin": 8.309956225804617,
+    "status": "optimal",
+    "seconds": 1.9
+   },
+   "feasible": null
+  },
+  "D16": {
+   "exhaustive": {
+    "notation": "[45/-45/45/-45_3/45_3/-45/45/-45/0_2/90_2]s",
+    "n": 32,
+    "margin": 2.3982753274400617,
+    "status": "optimal",
+    "seconds": 4.1
+   },
+   "feasible": null
+  },
+  "F01": {
+   "w_max_mm": 0.8766668132806449,
+   "w_center_mm": 0.8766668132806449,
+   "fi": 0.5056774264813931,
+   "ply": 4,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.0008762365741434401,
+    "diff_pct": 0.04910079650868315,
+    "pass": true
+   },
+   "G13": 7170000000.0,
+   "G23": 3551724137.9310346
+  },
+  "F02": {
+   "w_max_mm": 0.1463512554699253,
+   "w_center_mm": 0.1463512554699253,
+   "fi": 0.09317032643623611,
+   "ply": 1,
+   "safe": true,
+   "check": {
+    "method": "mesh",
+    "w_coarse": 0.00014674283172233155,
+    "diff_pct": -0.08894841126940722,
+    "pass": true
+   },
+   "G13": 4690000000.0,
+   "G23": 3089655172.413793
+  },
+  "F03": {
+   "w_max_mm": 0.04337178427943333,
+   "w_center_mm": 0.04337178427943333,
+   "fi": 0.05694311816170253,
+   "ply": 4,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 4.3366414732604695e-05,
+    "diff_pct": 0.01238180942959577,
+    "pass": true
+   },
+   "G13": 6600000000.0,
+   "G23": 3793103448.275862
+  },
+  "F04": {
+   "w_max_mm": 1.634144264170219,
+   "w_center_mm": 1.634144264170219,
+   "fi": 0.619645112864537,
+   "ply": 3,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.001635208293507711,
+    "diff_pct": -0.06506995724743225,
+    "pass": true
+   },
+   "G13": 4515250000.0,
+   "G23": 3085434482.7586207
+  },
+  "F05": {
+   "w_max_mm": 0.6336649190412078,
+   "w_center_mm": 0.6336649190412078,
+   "fi": 0.3269112358782461,
+   "ply": 8,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.000633808622021356,
+    "diff_pct": -0.022672929202183223,
+    "pass": true
+   },
+   "G13": 4034880000.0,
+   "G23": 4510689655.172414
+  },
+  "F06": {
+   "w_max_mm": 0.4555266155686014,
+   "w_center_mm": 0.4555266155686014,
+   "fi": 0.27105711450407544,
+   "ply": 4,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.00045527780289828234,
+    "diff_pct": 0.05465073604185022,
+    "pass": true
+   },
+   "G13": 5200000000.0,
+   "G23": 3500000000.0
+  },
+  "F07": {
+   "w_max_mm": 0.8171579737316248,
+   "w_center_mm": 0.8171579737316248,
+   "fi": 0.7082557302471123,
+   "ply": 3,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.000817299058279899,
+    "diff_pct": -0.017262291794517548,
+    "pass": true
+   },
+   "G13": 4140000000.0,
+   "G23": 2851724137.9310346
+  },
+  "F08": {
+   "w_max_mm": 0.03367094550147181,
+   "w_center_mm": 0.03367094550147181,
+   "fi": 0.01863468377644058,
+   "ply": 2,
+   "safe": true,
+   "check": {
+    "method": "mesh",
+    "w_coarse": 3.3795963364085686e-05,
+    "diff_pct": -0.12330650386364421,
+    "pass": true
+   },
+   "G13": 4650000000.0,
+   "G23": 3134482758.62069
+  },
+  "F09": {
+   "w_max_mm": 0.32263121001462697,
+   "w_center_mm": 0.32263121001462697,
+   "fi": 0.20137021738099942,
+   "ply": 5,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.00032248489907018375,
+    "diff_pct": 0.0453698591360574,
+    "pass": true
+   },
+   "G13": 4690000000.0,
+   "G23": 3089655172.413793
+  },
+  "F10": {
+   "w_max_mm": 0.3717112231901536,
+   "w_center_mm": 0.3717112231901536,
+   "fi": 0.5270293560008766,
+   "ply": 4,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.0003715093600590995,
+    "diff_pct": 0.054335947557815345,
+    "pass": true
+   },
+   "G13": 2300000000.0,
+   "G23": 1896551724.137931
+  },
+  "E01": {},
+  "E02": {},
+  "E03": {},
+  "E04": {},
+  "E05": {},
+  "E06": {},
+  "E07": {},
+  "E08": {},
+  "E09": {},
+  "E10": {},
+  "E11": {},
+  "E12": {},
+  "E13": {
+   "exhaustive": {
+    "notation": "[90/-45/45/0]s",
+    "n": 8,
+    "margin": 2.8029201057040476,
+    "status": "optimal",
+    "seconds": 0.3
+   },
+   "feasible": true
+  },
+  "E14": {
+   "exhaustive": {
+    "notation": "[90/-45/45/0]s",
+    "n": 8,
+    "margin": 2.200459195139726,
+    "status": "optimal",
+    "seconds": 0.3
+   },
+   "feasible": true
+  },
+  "E15": {
+   "exhaustive": {
+    "notation": "[-45_2/45_4/-45/45/-45_2/90/0_2/90]s",
+    "n": 28,
+    "margin": 1.8046981124970294,
+    "status": "optimal",
+    "seconds": 6.1
+   },
+   "feasible": true
+  },
+  "H01": {
+   "max_failure_index": 0.002374,
+   "critical_ply": 4,
+   "critical_plies": [
+    4,
+    5
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 59400000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "H02": {
+   "max_failure_index": 0.2835,
+   "critical_ply": 2,
+   "critical_plies": [
+    2,
+    3
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 43000000.0,
+   "material_source": "measured: NCAMP NCP-RP-2009-028 Rev B, p.37"
+  },
+  "H03": {
+   "w_max_mm": 0.410862471102541,
+   "w_center_mm": 0.410862471102541,
+   "fi": 0.11387982700341549,
+   "ply": 4,
+   "safe": true,
+   "check": {
+    "method": "navier",
+    "w_navier": 0.00041062376021342004,
+    "diff_pct": 0.05813372538328032,
+    "pass": true
+   },
+   "G13": 4515250000.0,
+   "G23": 3085434482.7586207
+  },
+  "H04": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0]s",
+    "n": 10,
+    "margin": 1.8217482754392647,
+    "status": "optimal",
+    "seconds": 0.1
+   },
+   "feasible": true
+  },
+  "H05": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0]s",
+    "n": 10,
+    "margin": 2.3491074352805064,
+    "status": "optimal",
+    "seconds": 0.1
+   },
+   "feasible": true
+  },
+  "H06": {},
+  "H07": {},
+  "H08": {
+   "max_failure_index": 0.004857,
+   "critical_ply": 1,
+   "critical_plies": [
+    1,
+    3,
+    6,
+    8
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 86000000.0,
+   "material_source": "measured: NCAMP NCP-RP-2009-028 Rev B, p.37"
+  },
+  "H09": {
+   "max_failure_index": 0.01161,
+   "critical_ply": 2,
+   "critical_plies": [
+    2,
+    3
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 60180000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "H10": {
+   "max_failure_index": 0.141,
+   "critical_ply": 1,
+   "critical_plies": [
+    1
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 37610000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "H11": {
+   "max_failure_index": 0.03957,
+   "critical_ply": 4,
+   "critical_plies": [
+    4,
+    5
+   ],
+   "safe": true,
+   "ABD11_N_per_m": 71280000.0,
+   "material_source": "ML prediction (group CFRP)"
+  },
+  "H12": {
+   "exhaustive": {
+    "notation": "[90/-45/0/45/0_2]s",
+    "n": 12,
+    "margin": 1.6885415596062296,
+    "status": "optimal",
+    "seconds": 0.3
+   },
+   "feasible": true
+  }
+ }
+}

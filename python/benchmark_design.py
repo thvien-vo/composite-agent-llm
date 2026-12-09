@@ -66,6 +66,15 @@ def direct_optimize(e, proven):
                      ply_thickness=e["ply_thickness"], ritz_terms=design.RITZ_TERMS, shear_both_signs=e["shear_both"],
                      rules=Rules(n_min=e["n_min"], n_max=e["n_max"], max_contiguous=e["max_contiguous"],
                                  min_fraction=e["min_fraction"]))
+    if e["objective"] == "max_stiffness":      # stiffest laminate: ply count rule + exact search (else GA)
+        from types import SimpleNamespace
+        from optimization import stiffness as st
+        pf, _ = st.resolve_ply_count(p, None, fallback_time_limit=design.EXACT_TIME_LIMIT)
+        s = st.stiffness_search(pf, time_limit=design.EXACT_TIME_LIMIT)
+        full = [int(x) for x in s["full"]]
+        rec = st.stiffness_record(pf, full[:len(full) // 2], s["status"], s["proven"], s["time_s"], poly=False)
+        return SimpleNamespace(method="exhaustive" if s["proven"] else "exact + ga", notation=rec["notation"],
+                               n_plies=len(full), margin=rec["margin"], status=s["status"])
     if proven:
         return optimize(None, problem=p, method="exhaustive", time_limit=design.EXACT_TIME_LIMIT)
     return optimize(None, problem=p, method="ga", seed=0,

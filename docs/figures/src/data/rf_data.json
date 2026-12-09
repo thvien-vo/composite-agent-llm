@@ -1,0 +1,114 @@
+{
+ "features": [
+  "fiber_class",
+  "matrix_family",
+  "Vf"
+ ],
+ "rf_params": {
+  "n_estimators": 300,
+  "max_depth": 4,
+  "random_state": 0
+ },
+ "n_rows": 25,
+ "fiber_class_counts": {
+  "carbon": 19,
+  "glass": 4,
+  "boron": 1,
+  "aramid": 1
+ },
+ "material_db": {
+  "CFRP": [
+   "carbon",
+   "epoxy"
+  ],
+  "GFRP": [
+   "glass",
+   "epoxy"
+  ],
+  "KEVLAR": [
+   "aramid",
+   "epoxy"
+  ]
+ },
+ "default_vf": {
+  "CFRP": 0.589,
+  "GFRP": 0.541,
+  "KEVLAR": 0.6
+ },
+ "prediction_CFRP": {
+  "E1": 140526000000.0,
+  "E2": 8947760000.0,
+  "G12": 4515250000.0,
+  "nu12": 0.32019,
+  "Xt": 2194450000.0,
+  "Xc": 1445880000.0,
+  "Yt": 63756300.0,
+  "Yc": 218012000.0,
+  "S": 81338100.0
+ },
+ "loocv": {
+  "E1_GPa": {
+   "n": 25,
+   "MAE": 21.3263,
+   "MAE_baseline_mean": 33.3075,
+   "R2": 0.44,
+   "MAPE_pct": 17.9
+  },
+  "E2_GPa": {
+   "n": 25,
+   "MAE": 1.8501,
+   "MAE_baseline_mean": 2.251,
+   "R2": -0.023,
+   "MAPE_pct": 19.4
+  },
+  "G12_GPa": {
+   "n": 25,
+   "MAE": 0.6098,
+   "MAE_baseline_mean": 0.9209,
+   "R2": 0.302,
+   "MAPE_pct": 15.5
+  },
+  "nu12": {
+   "n": 24,
+   "MAE": 0.0275,
+   "MAE_baseline_mean": 0.0238,
+   "R2": -0.406,
+   "MAPE_pct": 9.3
+  },
+  "Xt_MPa": {
+   "n": 25,
+   "MAE": 421.4855,
+   "MAE_baseline_mean": 549.9167,
+   "R2": 0.305,
+   "MAPE_pct": 21.2
+  },
+  "Xc_MPa": {
+   "n": 25,
+   "MAE": 326.4966,
+   "MAE_baseline_mean": 355.65,
+   "R2": -0.104,
+   "MAPE_pct": 40.9
+  },
+  "Yt_MPa": {
+   "n": 25,
+   "MAE": 15.0988,
+   "MAE_baseline_mean": 16.178,
+   "R2": 0.035,
+   "MAPE_pct": 40.1
+  },
+  "Yc_MPa": {
+   "n": 25,
+   "MAE": 41.7173,
+   "MAE_baseline_mean": 41.09,
+   "R2": 0.128,
+   "MAPE_pct": 29.0
+  },
+  "S_MPa": {
+   "n": 24,
+   "MAE": 12.5971,
+   "MAE_baseline_mean": 10.9203,
+   "R2": -0.229,
+   "MAPE_pct": 20.1
+  }
+ }
+}

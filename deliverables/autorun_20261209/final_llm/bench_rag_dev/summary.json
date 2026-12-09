@@ -1,0 +1,16 @@
+{
+ "when": "2026-12-09 17:25",
+ "steps": {
+  "bench_rag_dev": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "scores": [
+    "12/12"
+   ],
+   "saved": "rag_benchmark_dev_20261209_1725",
+   "seconds": 34.3,
+   "kind": "llm"
+  }
+ }
+}

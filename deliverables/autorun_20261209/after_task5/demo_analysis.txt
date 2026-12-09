@@ -1,0 +1,42 @@
+$ python main.py --backend ollama T300/5208 laminate [0/45/-45/90]s, 0.125 mm plies, Nx = 100 N/mm.
+(free RAM before: 4.28 GB)
+
+===== PROBLEM =====
+T300/5208 laminate [0/45/-45/90]s, 0.125 mm plies, Nx = 100 N/mm.
+
+[1/4] LLM reads the problem ...
+[llm.py] check failed (2 ply thicknesses were given but the layup '[0/45/-45/90]s' has 8 plies) -> asking the LLM to correct its answer
+[llm.py] note: ignored a list of 6 ply thicknesses (layup has 8 plies)
+  (Ollama (gemma3:4b), 13.2 s)
+  material : CFRP
+  plies    : 8  angles = [0.0, 45.0, -45.0, 90.0, 90.0, -45.0, 45.0, 0.0]
+  thickness: [0.125] mm per ply, total 1 mm
+  loads    : Nx=100000  Ny=0  Nxy=0 N/m   Mx=0  My=0  Mxy=0 N*m/m
+
+[2/4] Ply properties ...
+  source   : measured: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page
+  [warning] T300/5208 comes from a textbook; verification status 'verified_online' (Confirmed against UC3M OCW exercise sheet)
+  E1=181 GPa  E2=10.3 GPa  G12=7.17 GPa  nu12=0.28
+  Xt=1500  Xc=1500  Yt=40  Yc=246  S=68 MPa
+
+[3/4] MATLAB computes CLT ...
+Starting MATLAB engine (this takes 10-30 seconds)...
+MATLAB engine is ready.
+  (4.8 s)
+  ABD(1,1)          = 7.637e+07 N/m
+  max failure index = 0.3405   (Max Stress; >= 1 means failure)
+  critical ply      = 4 (angle 90 deg), same index in plies [4, 5]
+  governing mode    = transverse (sigma2, tension): 13.62 MPa vs Yt = 40 MPa
+  safety factor     = 2.937   -> SAFE
+
+[4/4] LLM explains the result ...
+  [check] the explanation has 1 problem(s) -> asking the LLM again (once):
+          - '2.937' is the safety factor 1/FI (a safety factor), but the sentence calls it 'load' (a load)
+  (Ollama (gemma3:4b), 6.5 s)
+
+Total time: 24.5 s
+
+===== EXPLANATION (LLM) =====
+The Classical Laminate Theory calculation for this 8-ply CFRP laminate reveals a maximum failure index of 0.3405, indicating that the laminate is currently safe. The critical ply is number 4, at a 90-degree angle, experiencing a governing transverse (sigma2, tension) stress of 13.62 MPa compared with a transverse tensile strength (Yt) of 40 MPa. This resulted in a failure index of 0.3405, which is |13.62 / 40| = 0.3405, and is less than 1. The safety factor is 2.937, calculated as 1 / maximum failure index. Examining the per-ply stresses, ply 4 exhibits the highest failure index of 0.3405. ABD(1,1) = 7.637e+07 N/m is the in-plane extensional stiffness of the laminate in x.
+
+[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)

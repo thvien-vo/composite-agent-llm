@@ -32,16 +32,31 @@ def fake_raw(exp, loads_mode, text):
             "ply_thickness_list": [] if same else [{"value": x, "unit": "m"} for x in t], "loads": loads}
 
 
+def bare_lengths(raw, as_string):
+    """Lengths as a bare number in mm or a string "x mm" (a provider that does not enforce the JSON schema)."""
+    def one(q):
+        v = q["value"] * 1e3
+        return (f"{v:g} mm" if as_string else v) if v else 0
+    raw = dict(raw)
+    for k in ("ply_thickness", "total_thickness"):
+        raw[k] = one(raw[k])
+    raw["ply_thickness_list"] = [one(q) for q in raw["ply_thickness_list"]]
+    return raw
+
+
 def main():
     cases = SETS["old28"] + NEW
     bad = 0
     tally = {}
-    for mode in ("perfect", "no_loads", "misplaced"):
+    for mode in ("perfect", "no_loads", "misplaced", "lengths_as_strings", "lengths_as_numbers"):
         for name, text, exp in cases:
-            if mode != "perfect" and not any(exp["loads"].values()) and not exp.get("refuse"):
+            if mode in ("no_loads", "misplaced") and not any(exp["loads"].values()) and not exp.get("refuse"):
                 continue
+            raw = fake_raw(exp, mode, text)
+            if mode.startswith("lengths_"):
+                raw = bare_lengths(raw, mode == "lengths_as_strings")
             try:
-                problem, warns = llm.build_problem(fake_raw(exp, mode, text), text)
+                problem, warns = llm.build_problem(raw, text)
                 err = None
             except ValueError as e:
                 problem, err = None, str(e)
@@ -50,7 +65,7 @@ def main():
                 ok = problem is None
             elif problem is None:
                 outcome = "refused"
-                ok = mode != "perfect"  # refusing is acceptable only when the LLM answer was bad
+                ok = mode not in ("perfect", "lengths_as_strings")  # refusing: only when the LLM answer was bad
             else:
                 good = compare(exp, problem)[0]
                 outcome = "correct" if good else "SILENT WRONG"
