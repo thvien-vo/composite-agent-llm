@@ -5,14 +5,23 @@ failure load of a FIXED-thickness laminate), not forced into the fewest-plies pr
 SOURCES (read for this project)
   [T]  R. Le Riche, "Optimization of composite structures by genetic algorithms", PhD thesis, Virginia Tech,
        Oct. 1994, Chapter 3 "Optimization of laminate stacking sequence for buckling load maximization by
-       genetic algorithms" (same title and content as Le Riche & Haftka, AIAA J. 31(5):951-956, 1993).
-       Open access: https://vtechworks.lib.vt.edu/handle/10919/38270 . Problem: sec. 3.1 (thesis pp. 31-34);
-       reference designs: Tables 3.1-3.3 (pp. 50-51) and Fig. 3.12 (p. 55).
+       genetic algorithms" (same title as Le Riche & Haftka, AIAA J. 31(5):951-956, 1993, doi:10.2514/3.11710;
+       page range from Scilit and the ACNP index, the thesis reference list prints "951-970").
+       Open access: https://vtechworks.lib.vt.edu/handle/10919/38270 . Problem: sec. 3.1 (thesis pp. 31-35);
+       reference designs: Tables 3.1-3.3 (pp. 51-52) and Fig. 3.12 (p. 55).
   [P]  R. Le Riche, R.T. Haftka, "Improved genetic algorithm for minimum thickness composite laminate design",
        Composites Engineering 5(2):143-161, 1995 (http://www.emse.fr/~leriche/ga95.pdf): same plate, material and
        allowables (pp. 144-145, 154); minimum-thickness load cases.
-  The AIAA 1993 paper itself was NOT available to us; its problem data are taken from [T] (same author, same
-  chapter title, the thesis states the 1993 work as its Chapter 3) and cross-checked with [P].
+  The AIAA 1993 paper itself was NOT available to us; its problem data are taken from [T]. The thesis cites that
+  paper as [LeRiche93] (same authors, same title as Chapter 3; reference list, printed p. 157) but does not
+  say in words that Chapter 3 reproduces it; likewise Chapter 4 has the title of [LeRiche94a] = [P] ("submitted
+  for publication in Composites Engineering"). Earlier the problem data were also cross-checked with [P].
+  Re-checked on 09/12/2026 against the thesis PDF (vtechworks, LD5655.V856_1994.L467.pdf, 215 pages; page images
+  read for every stacking sequence): sec. 3.1 pp. 31-35 (eq. 3.1 p. 32, allowables p. 33, f = 1.5 p. 34, material
+  p. 35), Tables 3.1-3.2 p. 51, Table 3.3 p. 52, Fig. 3.12 p. 55. [P] = thesis Chapter 4 (same title): plate,
+  material, allowables and load cases p. 73, Table 4.2 (optimal designs) p. 74, the 44/48/52-ply values p. 64
+  ("the best 44, 48 and 52 ply designs obtained for load case 1": designs found, not stated as optima per ply
+  count). The PDF of [P] at emse.fr could not be reached on 09/12/2026 (connection refused).
 
 PROBLEM [T sec. 3.1]
   Simply supported plate a = 20 in, b = 5 in (b = 10 in for the buckling-only case of Table 3.2), loads
