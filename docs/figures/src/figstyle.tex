@@ -1,0 +1,64 @@
+% figstyle.tex - shared style of the TikZ diagrams of the paper (Task 8).
+% Latin Modern (lmodern); colours of the figure brief; stages in dashed rounded frames with a bold number;
+% blocks with an icon on the left (fontawesome5) and a solid title bar with white text; thick black block arrows
+% between stages; dashed coloured arrows for feedback. Block backgrounds are 30 % tints, borders 1.4 pt.
+% Diagrams are drawn at print size: single column 8.5 cm (text >= 8 pt = \footnotesize at 10 pt),
+% double column 17.5 cm (text >= 9 pt = \small at 10 pt).
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.arrows,shapes.misc,fit,backgrounds,calc}
+\usepackage[most]{tcolorbox}
+
+\definecolor{cLLM}{HTML}{0047AB}
+\definecolor{cDATA}{HTML}{009E73}
+\definecolor{cMECH}{HTML}{D55E00}
+\definecolor{cPY}{HTML}{6A1B9A}
+\definecolor{cERR}{HTML}{C2185B}
+\definecolor{cIO}{HTML}{555555}
+\definecolor{pA}{HTML}{0047AB}   % 0 deg
+\definecolor{pB}{HTML}{D55E00}   % +45 deg
+\definecolor{pC}{HTML}{009E73}   % -45 deg
+\definecolor{pD}{HTML}{6A1B9A}   % 90 deg
+
+\tikzset{
+  stage/.style={draw=black!75, dashed, dash pattern=on 3pt off 2pt, rounded corners=5pt, line width=0.9pt,
+                inner sep=5pt},
+  stagelabel/.style={anchor=west, font=\bfseries, fill=white, inner sep=1.5pt},
+  flow/.style={-{Triangle[length=2.6mm,width=3.6mm]}, line width=2.0pt, black},
+  thin/.style={-{Stealth[length=1.8mm]}, line width=0.9pt, black!80},
+  feedback/.style={-{Stealth[length=2.0mm]}, dashed, dash pattern=on 3pt off 2pt, line width=1.2pt, draw=#1},
+  num/.style={circle, fill=#1, text=white, font=\bfseries, inner sep=0.8pt, minimum size=3.6mm},
+}
+
+% \blk{colour}{icon}{title}{body}{width}: block with a solid title bar (white text) and an icon on the left.
+\newcommand{\blk}[5]{%
+  \begin{tcolorbox}[enhanced, width=#5, colback=#1!30, colframe=#1, boxrule=1.4pt, arc=1.5pt,
+      left=2pt, right=2pt, top=1.5pt, bottom=1.5pt, toptitle=0.5pt, bottomtitle=0.5pt,
+      coltitle=white, fonttitle=\bfseries, title={#3}, halign title=left, before upper={\raggedright}]
+    \begin{tabular}{@{}l@{\hspace{3pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-1.6em-3pt\relax}@{}}
+      \makebox[1.6em][c]{\raisebox{-0.2\height}{\color{#1}\large\faIcon{#2}}} & #4
+    \end{tabular}
+  \end{tcolorbox}}
+
+% \sblk{colour}{icon}{text}{width}: small block without title bar (icon on the left).
+\newcommand{\sblk}[4]{%
+  \begin{tcolorbox}[enhanced, width=#4, colback=#1!30, colframe=#1, boxrule=1.4pt, arc=1.5pt,
+      left=2pt, right=2pt, top=1.5pt, bottom=1.5pt, before upper={\raggedright}]
+    \begin{tabular}{@{}l@{\hspace{3pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-1.6em-3pt\relax}@{}}
+      \makebox[1.6em][c]{\raisebox{-0.2\height}{\color{#1}\large\faIcon{#2}}} & #3
+    \end{tabular}
+  \end{tcolorbox}}
+
+% \chat{colour}{icon}{text}{width}: chat-style input / output box (rounded, light, typewriter-free).
+\newcommand{\chat}[4]{%
+  \begin{tcolorbox}[enhanced, width=#4, colback=white, colframe=#1, boxrule=1.2pt, arc=4pt,
+      left=3pt, right=3pt, top=2pt, bottom=2pt, before upper={\raggedright}]
+    \begin{tabular}{@{}l@{\hspace{3pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-1.6em-3pt\relax}@{}}
+      \makebox[1.6em][c]{\raisebox{-0.2\height}{\color{#1}\large\faIcon{#2}}} & #3
+    \end{tabular}
+  \end{tcolorbox}}
