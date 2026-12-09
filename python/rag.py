@@ -496,11 +496,23 @@ def prebuilt_answer(question, hits, ranking, fact, exact=None):
         lines = ranking.split("\n")
         out = [("Xếp hạng do Python tính trên toàn bộ cơ sở dữ liệu: " if vi else "") + lines[0]] \
             + ["; ".join(x.strip() for x in lines[1:4]) + "."]
-    else:
-        out = [("Cơ sở dữ liệu không có giá trị trả lời trực tiếp câu hỏi này. Các dòng gần nhất: "
-                if vi else "The database does not contain a value that answers this question directly. Closest rows: ")
-               + "; ".join(f"{h['material']} ({'nguồn' if vi else 'source'}: {df.loc[h['material'], 'source']})"
-                           for h in hits) + "."]
+    else:   # materials named exactly (e.g. two of them compared): only their own rows, never another material's
+        col = detect_property(question)
+        parts = []
+        for m in exact:
+            r = df.loc[m]
+            src = f"{'nguồn' if vi else 'source'}: {r['source']}"
+            if col:
+                label = "Vf (fibre volume fraction)" if col == "Vf" else next(lab for c, lab, u in PROPS if c == col)
+                unit = "" if col == "Vf" else next(u for c, lab, u in PROPS if c == col)
+                v = r[col]
+                shown = (("không có trong cơ sở dữ liệu" if vi else "not reported in the database") if pd.isna(v)
+                         else f"{float(v):g} {unit}".rstrip())
+                parts.append(f"{label} {'của' if vi else 'of'} {m} = {shown} ({src})")
+            else:
+                parts.append(f"{m} ({src})")
+        out = [("Giá trị trong cơ sở dữ liệu của các vật liệu được nêu đúng tên: " if vi else
+                "Database rows of the materials named in the question: ") + "; ".join(parts) + "."]
     return " ".join(out)
 
 
