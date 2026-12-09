@@ -59,8 +59,10 @@ Các số trong README được đối chiếu lại với tệp nguồn khi vi�
    - Nếu repo sẽ công khai thì cần chọn giấy phép.
    - Riêng các tệp trong `matlab/fsdt/csdsg3_source/` là mã của người khác, không có giấy phép (Việc 6). Cần xin phép
      tác giả hoặc viết lại trước khi công khai.
-2. **Tên tác giả, người hướng dẫn, đối tác:** README cũ có 3 dòng này; README mới bỏ đi theo quy tắc 9b của PROMPT.
-   Nếu muốn ghi lại thì anh tự thêm.
+2. **Tên tác giả và hai người hướng dẫn:** README cũ có 3 dòng này; README mới bỏ đi theo quy tắc 9b của PROMPT.
+   - README cũ ghi GS. Masaaki Nishikawa là "Partner"; đúng ra thầy là người hướng dẫn (supervisor).
+   - Đã thêm lại mục "Supervisors" theo yêu cầu: TS. Nguyễn Sỹ Ngọc (HCMUT, ĐHQG-HCM) và GS. Masaaki Nishikawa (Đại học
+     Kyoto).
 3. **Lệnh `git clone`:** README cũ ghi URL có tên tài khoản GitHub. README mới ghi `git clone <repository URL>`.
    Remote hiện tại cũng đã đổi tên repo, nên URL cũ không còn đúng.
 4. **Các phần chi tiết của README cũ đã bị bỏ:**

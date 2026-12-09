@@ -164,7 +164,8 @@ Các mục này nằm trong `.git/info/exclude`.
 10. **Bộ chấm RAG (`score.py`):** không sửa sau khi thấy báo nhầm ở lượt gpt-oss. Ghi lại và đề xuất cách sửa.
 11. **Hình:** dữ liệu poster được tính lại bằng mã dự án chứ không chép số. venv_fig không cài thêm gói cho hình.
 12. **README:**
-    - bỏ tên tác giả, người hướng dẫn, đối tác, và URL clone có tên tài khoản, theo quy tắc 9b;
+    - bỏ tên tác giả, tên hai người hướng dẫn và URL clone có tên tài khoản, theo quy tắc 9b (mục "Supervisors"
+      được thêm lại sau, xem `09_readme.md`);
     - không thêm LICENSE;
     - bỏ các phần chi tiết của README cũ; chúng vẫn còn trong git.
 13. **venv_fig:** thêm `markdown-it-py` 4.3.0 và `mdurl` 0.1.2 để xem trước README. `markdown` 3.11.4 cài rồi gỡ.

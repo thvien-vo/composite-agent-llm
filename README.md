@@ -368,6 +368,11 @@ deliverables/                 reports and result files (several reports are in V
 - **Code of others:** the CS-DSG3 element routines in `matlab/fsdt/csdsg3_source/` come from an existing package
   with no licence statement; see `matlab/fsdt/README.md`.
 
+## Supervisors
+
+- Dr. Nguyễn Sỹ Ngọc — Ho Chi Minh City University of Technology (HCMUT), VNU-HCM
+- Prof. Masaaki Nishikawa — Kyoto University
+
 ## Citation
 
 Coming soon.
