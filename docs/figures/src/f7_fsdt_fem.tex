@@ -1,0 +1,34 @@
+% F7 - thick plate branch (python/plate.py, python/fsdt.py, matlab/fsdt/csdsg3_laminate_plate.m): FSDT with CS-DSG3
+% finite elements in MATLAB, checked by Python. Single column, 8.5 cm.
+% Example = router.GUIDE example (4); numbers: data/fsdt_plate.json (data_fsdt.py): a/h = 25, 64 x 64 cells,
+% 20 349 dof, w = 1.82 mm, Navier 0.06 %, mesh 32 -> 64: -0.18 %, transverse shear +4.5 % over the plate without
+% transverse shear, G13 / G23 halved: +4.4 %, FI = 0.29. Inset: f7_inset.py.
+\documentclass[10pt,border=0.5pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\footnotesize
+\begin{tikzpicture}[node distance=1.5mm]
+  % 1 request
+  \node[inner sep=0] (req) {\chat{cIO}{user}{\emph{``Deflection of a CFRP [0/90]s plate, 2~mm plies,
+        200~mm $\times$ 200~mm, uniform pressure 0.5~MPa''}}{7.55cm}};
+  \node[stage, fit=(req), inner ysep=4pt] (s1) {};
+  \node[stagelabel] at ($(s1.north west)+(6pt,0)$) {1\enspace Thick plate};
+  % 2 FEM
+  \node[inner sep=0, below=9mm of req] (fem) {\blk{cMECH}{th}{FSDT, CS-DSG3 finite elements (MATLAB)}{simply
+        supported, $a/h$~=~25; $G_{13}$, $G_{23}$ assumed when not given (stated in the answer); 64 $\times$ 64
+        cells, two triangles each, 20\,349 unknowns}{7.55cm}};
+  \node[inner sep=0, below=1mm of fem] (inset) {\includegraphics{build/f7_inset.pdf}};
+  \node[stage, fit=(fem)(inset), inner ysep=4pt] (s2) {};
+  \node[stagelabel] at ($(s2.north west)+(6pt,0)$) {2\enspace Solve};
+  % 3 checks
+  \node[inner sep=0, below=9mm of inset] (chk) {\blk{cPY}{clipboard-check}{Python checks}{%
+        FEM vs Navier series (cross-ply): +0.06\,\% \faIcon{check}\newline
+        mesh 32 $\rightarrow$ 64: 0.18\,\% change\newline
+        transverse shear: +4.5\,\% over the plate without it\newline
+        $G_{13}$, $G_{23}$ halved: +4.4\,\%; Max Stress FI~=~0.29}{7.55cm}};
+  \node[stage, fit=(chk), inner ysep=4pt] (s3) {};
+  \node[stagelabel] at ($(s3.north west)+(6pt,0)$) {3\enspace Check};
+  \draw[flow] (s1.south) -- (s2.north);
+  \draw[flow] (s2.south) -- (s3.north);
+\end{tikzpicture}
+\end{document}

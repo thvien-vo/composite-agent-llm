@@ -1,0 +1,36 @@
+% F3 - RAG on the material data (python/rag.py, answer): search finds the closest names, but a property value
+% reaches the LLM only when the question names a database material exactly (Task 2 fix). Single column, 8.5 cm.
+% Question and answer: Task 2, set A, A1 (deliverables/autorun_20261209/rag_no_guess/after.jsonl, gemma3:4b);
+% before the fix gemma3:4b answered 181 GPa, the E1 of T300/5208 (logs/demo_20261120_235853.log).
+% Inset: data/rag_scores.json (data_rag_scores.py), drawn by f3_inset.py.
+\documentclass[10pt,border=0.5pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\footnotesize
+\begin{tikzpicture}[node distance=1.5mm]
+  % 1 question
+  \node[inner sep=0] (q) {\chat{cIO}{user}{\emph{``What is the Young's modulus E1 of T3000/5208?''}}{7.55cm}};
+  \node[stage, fit=(q), inner ysep=4pt] (s1) {};
+  \node[stagelabel] at ($(s1.north west)+(6pt,0)$) {1\enspace Question};
+  % 2 retrieval + gate
+  \node[inner sep=0, below=9mm of q.south west, anchor=north west] (srch) {\blk{cDATA}{search}{Search}{score =
+        \textcolor{cDATA}{\textbf{cosine}} of the embeddings + \textcolor{cPY}{\textbf{name match}}}{2.85cm}};
+  \node[inner sep=0, anchor=north west] (inset) at ($(srch.north east)+(0.6mm,0)$)
+        {\includegraphics{build/f3_inset.pdf}};
+  \node[inner sep=0, below=1.5mm of srch.south west, anchor=north west] (gate)
+        {\blk{cPY}{fingerprint}{Exact-name gate}{\textbf{exact name} (e.g.\ T300/5208): the value is looked
+        up by Python, with its source.\newline \textbf{no exact name}: no number of the table goes to the LLM,
+        only \emph{``The database has no material named T3000/5208. Closest names: T300/5208,
+        \dots''}}{7.55cm}};
+  \node[stage, fit=(srch)(inset)(gate), inner ysep=4pt] (s2) {};
+  \node[stagelabel] at ($(s2.north west)+(6pt,0)$) {2\enspace Retrieve};
+  % 3 answer
+  \node[inner sep=0, below=9mm of gate] (ans) {\chat{cLLM}{robot}{\emph{``The database does not contain it. The
+        database has no material named T3000/5208.''}\newline
+        {\color{cPY}\faIcon{clipboard-check}} each number must belong to the material that is asked}{7.55cm}};
+  \node[stage, fit=(ans), inner ysep=4pt] (s3) {};
+  \node[stagelabel] at ($(s3.north west)+(6pt,0)$) {3\enspace Answer};
+  \draw[flow] (s1.south) -- (s2.north);
+  \draw[flow] (s2.south) -- (s3.north);
+\end{tikzpicture}
+\end{document}

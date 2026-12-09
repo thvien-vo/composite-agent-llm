@@ -1,0 +1,41 @@
+% F4 - guardrail of the explanations (llm.explain_checked, design.explain_design, plate.explain_checked,
+% rag.answer): every number and every comparison of the LLM text is checked by Python; one retry with the issue
+% list, then an explanation written by Python. Single column, 8.5 cm.
+% Example sentence: real gemma3:4b output, logs/demo_20261030_143623.log line 256 (design branch), flagged by
+% compare_check (Task 3 report, 3d); the corrected wording is the one of logs/demo_20261101_115242.log line 47.
+% Inset: which text was shown in the Task 7 benchmark (f4_inset.py).
+\documentclass[10pt,border=0.5pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\footnotesize
+\begin{tikzpicture}[node distance=1.5mm]
+  % 1 LLM draft
+  \node[inner sep=0] (draft) {\chat{cLLM}{robot}{\emph{``\dots the safety margin is 1.6988, which is
+        \textcolor{cERR}{\textbf{less than}} the required safety factor of 1.5.''}}{7.55cm}};
+  \node[stage, fit=(draft), inner ysep=4pt] (s1) {};
+  \node[stagelabel] at ($(s1.north west)+(6pt,0)$) {1\enspace LLM explanation};
+  % 2 checks
+  \node[inner sep=0, below=9mm of draft] (chk) {\blk{cPY}{clipboard-check}{Python checks every sentence}{%
+        \faIcon{check}\ each number is a value of the result, with its name and unit\newline
+        \faIcon{check}\ each comparison of two numbers is true\newline
+        \textcolor{cERR}{\faIcon{times}\ 1.6988 \emph{less than} 1.5 is false}\newline
+        \faIcon{check}\ the verdict (safe, feasible) agrees with the result}{7.55cm}};
+  \node[stage, fit=(chk), inner ysep=4pt] (s2) {};
+  \node[stagelabel] at ($(s2.north west)+(6pt,0)$) {2\enspace Guardrail};
+  % 3 outcome
+  \node[inner sep=0, below=9mm of chk.south west, anchor=north west] (ok)
+        {\sblk{cDATA}{check-circle}{\textbf{No issue}\newline the LLM text is shown}{3.73cm}};
+  \node[inner sep=0, right=1.1mm of ok] (retry)
+        {\sblk{cERR}{redo-alt}{\textbf{Issue}\newline one retry with the issue list}{3.73cm}};
+  \node[inner sep=0, below=1.5mm of ok.south west, anchor=north west] (pre)
+        {\sblk{cPY}{file-alt}{\textbf{Still wrong after the retry:} the explanation is written by Python from
+        the same values (checked again before it is shown)}{7.55cm}};
+  \node[inner sep=0, below=1mm of pre] (inset) {\includegraphics{build/f4_inset.pdf}};
+  \node[stage, fit=(ok)(retry)(pre)(inset), inner ysep=4pt] (s3) {};
+  \node[stagelabel] at ($(s3.north west)+(6pt,0)$) {3\enspace Answer};
+  % arrows
+  \draw[flow] (s1.south) -- (s2.north);
+  \draw[flow] (s2.south) -- (s3.north);
+  \draw[feedback=cERR] (retry.east) -- ++(2.2mm,0) |- (draft.east);
+\end{tikzpicture}
+\end{document}
