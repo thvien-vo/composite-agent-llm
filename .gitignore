@@ -31,3 +31,7 @@ deliverables/CompositeAgent_slides*
 deliverables/make_slides.py
 deliverables/md_to_docx.py
 deliverables/*.pdf
+
+# Figure tools: node packages (KaTeX, Iconify icon sets; `npm install` in tools/figures) and figure build files
+tools/figures/node_modules/
+docs/figures/src/build/

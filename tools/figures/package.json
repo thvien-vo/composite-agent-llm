@@ -1,0 +1,13 @@
+{
+  "name": "compositeagent-figure-tools",
+  "private": true,
+  "description": "Icon sets and KaTeX used to build the schematic figures (docs/figures/src). node_modules is not committed.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@iconify-json/fluent-emoji": "^1.2.7",
+    "@iconify-json/fluent-emoji-flat": "^1.2.6",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/skill-icons": "^1.2.4",
+    "katex": "^0.19.1"
+  }
+}
