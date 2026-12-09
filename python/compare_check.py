@@ -5,10 +5,15 @@ A sentence that compares two numbers ("1.6988 ... less than ... 1.5", "the index
 "hệ số an toàn 2,9 lớn hơn 1,5") must be true. comparison_issues(text) finds each comparison word, takes the number
 written just before it (same sentence, same clause) and the number written just after it, and checks the relation.
 
-  greater: greater/larger/higher/bigger than, more than, above, exceeds/exceeding/exceed, in excess of, at least (>=),
-           not less/lower/smaller than (>=), lớn hơn, cao hơn, vượt quá, vượt, ít nhất (>=), không nhỏ hơn (>=), >, >=, ≥
-  less:    less/lower/smaller than, below, at most (<=), no more than / not more than / not greater than (<=),
-           does not exceed (<=), nhỏ hơn, thấp hơn, bé hơn, dưới, tối đa (<=), không vượt quá (<=), <, <=, ≤
+  greater: greater/larger/higher/bigger than, more than, above, exceeds/exceeding/exceed, surpass(es), in excess of,
+           over / trên (only with a number right after), at least (>=), not less/lower/smaller than (>=), lớn hơn,
+           cao hơn, vượt quá, vượt, ít nhất (>=), không nhỏ hơn (>=), >, >=, ≥
+  less:    less/lower/smaller than, below, falls short of, under (only with a number right after), at most (<=),
+           no more than / not more than / not greater than (<=), does not exceed (<=), nhỏ hơn, thấp hơn, bé hơn,
+           dưới, tối đa (<=), không vượt quá (<=), <, <=, ≤
+Lists and pronouns: "Both 1.2 and 1.8 exceed 1.5" compares every number of the list; "1.2; this exceeds 1.5" and
+"The margin is 1.2. This is above 1.5" take the last quantity of the previous clause or sentence.
+Not covered: "twice", "double", "half of", comparisons without a second number ("a low margin").
 Skipped (not a comparison of two quantities): an operand that is a percentage ("25 % fewer plies than ...", "10 %
 higher than"), a ply number / ply count / angle ("in ply 4 the index is below 1": 4 is a ply), an operand separated
 from the word by '=' or another number, or more than a few words away. When the number after the word is missing but
@@ -31,9 +36,18 @@ _OPS = [
     (r"at\s+least|ít\s+nhất|tối\s+thiểu|≥|(?<![-=<])>=", ">="),
     (r"at\s+most|tối\s+đa|≤|<=(?![>=])", "<="),
     (r"(?:greater|larger|higher|bigger)\s+than|more\s+than|in\s+excess\s+of|above|exceeds|exceeding|exceeded|exceed|"
-     r"well\s+above|lớn\s+hơn|cao\s+hơn|vượt\s+quá|vượt|(?<![-=<])>", ">"),   # not "->", "=>"
-    (r"(?:less|lower|smaller)\s+than|below|well\s+below|nhỏ\s+hơn|thấp\s+hơn|bé\s+hơn|dưới|<(?![-=>])", "<"),   # not "<-"
+     r"surpass(?:es|ed|ing)?|well\s+above|lớn\s+hơn|cao\s+hơn|vượt\s+quá|vượt|(?<![-=<])>|"   # not "->", "=>"
+     r"(?:well\s+)?over(?=\s*" + _NUM + r")|trên(?=\s*" + _NUM + r")", ">"),     # "over 1.5", "trên 1,5" only
+    (r"(?:less|lower|smaller)\s+than|below|well\s+below|falls?\s+short\s+of|fell\s+short\s+of|falling\s+short\s+of|"
+     r"nhỏ\s+hơn|thấp\s+hơn|bé\s+hơn|dưới|<(?![-=>])|under(?=\s*" + _NUM + r")", "<"),   # not "<-"; "under 1" only
 ]
+# "1.2; this exceeds 1.5", "The margin is 1.2. This is below 1.5": the left operand is the last quantity of the
+# previous clause or sentence
+_PRONOUN_START = re.compile(r"^\s*(?:this|it|which|that|these|both|điều\s+này|giá\s+trị\s+này|con\s+số\s+này|"
+                            r"hệ\s+số\s+này|nó)\b(?:\s+(?:value|number|factor|margin))?(?:\s+(?:is|are|was|"
+                            r"remains|still|clearly|well|thus|therefore|là|vẫn|rõ\s+ràng))*\s*$", re.IGNORECASE)
+# "Both 1.2 and 1.8 exceed 1.5", "1.2, 1.6 and 1.8 are above 1.5": every number of the list is compared
+_LIST_GAP = re.compile(r"^\s*(?:,\s*(?:and\s+)?|and\s+|và\s+|,\s*và\s+)$", re.IGNORECASE)
 _OP_RE = re.compile("|".join(f"(?P<g{i}>{p})" for i, (p, _) in enumerate(_OPS)), re.IGNORECASE)
 # "a higher Xt (2212 MPa) than ...": the comparative and 'than' with a quantity between them (at most 60 characters)
 _SPLIT_RE = re.compile(r"\b(?P<w>higher|greater|larger|bigger|lower|smaller)\s+"
@@ -93,9 +107,15 @@ def comparison_issues(text, threshold=None, rel_tol=1e-9):
     required safety factor) used when the words after the comparison name it without writing the number."""
     t = _normalize(text)
     issues = []
+    prev_nums, prev_sent, prev_end = [], "", None
     for sm in _SENT_RE.finditer(t):
         sent = sm.group()
         nums = _numbers(sent)
+        # quantities of the previous clause / sentence, for "1.2; this exceeds 1.5" (only when they are separated
+        # by '.', ';' or '!' alone)
+        carried = ([n for n in prev_nums if _operand_ok(prev_sent, n)]
+                   if prev_end is not None and re.fullmatch(r"\s*[.;!]\s*", t[prev_end:sm.start()]) else [])
+        prev_nums, prev_sent, prev_end = nums, sent, sm.end()
         for om in _OP_RE.finditer(sent):
             rel = next(r for i, (_, r) in enumerate(_OPS) if om.group(f"g{i}") is not None)
             word = om.group().strip()
@@ -126,7 +146,16 @@ def comparison_issues(text, threshold=None, rel_tol=1e-9):
                     if _operand_ok(sent, n):
                         left = n
                         break
-            if left is None:
+            lefts = [left] if left is not None else []
+            if left is not None:         # "Both 1.2 and 1.8 exceed 1.5": the other numbers of the list
+                i = nums.index(left)
+                while i > 0 and _LIST_GAP.match(sent[nums[i - 1][1]:nums[i][0]]) and _operand_ok(sent, nums[i - 1]):
+                    i -= 1
+                    lefts.insert(0, nums[i])
+            elif carried and _PRONOUN_START.match(sent[:om.start()]):
+                many = re.match(r"\s*(?:these|both)\b", sent, flags=re.IGNORECASE)
+                lefts = carried[-2:] if many else carried[-1:]
+            if not lefts:
                 continue
             if right is None:
                 after = sent[om.end():om.end() + 60]
@@ -136,13 +165,14 @@ def comparison_issues(text, threshold=None, rel_tol=1e-9):
                     continue
             else:
                 rv, rtok = right[2], right[3]
-            lv = left[2]
-            tol = rel_tol * max(abs(lv), abs(rv), 1e-300)
-            true = {">": lv > rv + tol, ">=": lv >= rv - tol, "<": lv < rv - tol, "<=": lv <= rv + tol}[rel]
-            if not true:
-                issues.append(f"the comparison '{left[3]} ... {word} ... {rtok}' is false ({left[3]} is "
-                              f"{'smaller' if lv < rv else 'larger' if lv > rv else 'equal to'} than {rtok.split()[0]})"
-                              .replace("equal to than", "equal to"))
+            for left in lefts:
+                lv = left[2]
+                tol = rel_tol * max(abs(lv), abs(rv), 1e-300)
+                true = {">": lv > rv + tol, ">=": lv >= rv - tol, "<": lv < rv - tol, "<=": lv <= rv + tol}[rel]
+                if not true:
+                    issues.append(f"the comparison '{left[3]} ... {word} ... {rtok}' is false ({left[3]} is "
+                                  f"{'smaller' if lv < rv else 'larger' if lv > rv else 'equal to'} than "
+                                  f"{rtok.split()[0]})".replace("equal to than", "equal to"))
         # split form: "a higher tensile strength Xt (2212 MPa) than T300/5208 (1500 MPa)"
         for sp in _SPLIT_RE.finditer(sent):
             if re.search(r"\bnot\s*$|\bno\s*$", sent[:sp.start()]):
