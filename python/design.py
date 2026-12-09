@@ -28,6 +28,7 @@ from typing import Dict, List, Optional
 
 import llm
 import materials
+from compare_check import comparison_issues
 from numwords import convert as numbers_from_words
 
 DEFAULTS = {"safety_factor": 1.5, "ply_thickness": 0.125e-3, "a": 0.5, "b": 0.5, "n_min": 8, "n_max": 64,
@@ -755,7 +756,8 @@ _GOVERNED_RE = (r"(?:governed|controlled|limited|determined|decided|driven)\s+by
 
 def design_explanation_issues(text, r):
     """Every number must be one of the data and be named as what it is (English or Vietnamese); the verdicts
-    (feasible or not, proven or not, governing criterion) must agree with the result."""
+    (feasible or not, proven or not, governing criterion) must agree with the result; every comparison of two
+    numbers must be true (compare_check, with the required safety factor as the threshold)."""
     # report numbers, pages and years of the material source are names, not quantities
     text = re.sub(r"NCP[-‑–]RP[-‑–][\w‑–-]+(?:\s+Rev\s+[\w-]+)?", "report", text)
     text = re.sub(r"\bp\.\s*\d+|\(\d{4}\)", "", text)
@@ -817,6 +819,8 @@ def design_explanation_issues(text, r):
         if said != r["governing"]:
             issues.append(f"the margin is governed by {CRIT_NAME[r['governing']]}, but the text says "
                           f"'{m.group().strip()}'")
+    # every comparison of two numbers must be true ("1.6988 ... less than the required safety factor of 1.5")
+    issues += comparison_issues(text, threshold=r["spec"]["safety_factor"])
     return issues
 
 

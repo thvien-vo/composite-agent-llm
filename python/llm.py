@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 
 import materials
+from compare_check import comparison_issues
 from schemas import CLTInput
 from ml import MATERIAL_DB
 from layup import LayupError, expand_layup
@@ -1176,7 +1177,8 @@ def check_meaning(text, problem, result, material, table=None, vocab=None, repor
 
 
 def explanation_issues(text, problem, result, material):
-    """Meaning check + safe / not safe verdict + numbers that are not in the data (check_explanation)."""
+    """Meaning check + safe / not safe verdict + numbers that are not in the data (check_explanation) + every
+    comparison of two numbers is true (compare_check)."""
     issues = check_meaning(text, problem, result, material)
     t = _normalize(text)
     safe = summarize(problem, result, material)["safe"]
@@ -1205,6 +1207,7 @@ def explanation_issues(text, problem, result, material):
                               f"{'failure index' if kind == 'failure_index' else 'safety factor'} is "
                               f"'{cm.group().strip()}'")
     issues += [f"'{x}' is not one of the numbers given" for x in check_explanation(text, problem, result, material)]
+    issues += comparison_issues(text)      # "1.6988 ... less than ... 1.5": every comparison must be true
     return issues
 
 
