@@ -368,3 +368,11 @@ c10fe87cef6567dc0442aa6c823edf17a3de07d3c7787394234bee0c4b695dac *pilot_cases_ex
 - Nguồn số: docs/figures/SOURCES.md. Báo cáo: 08_hinh_ve.md.
 - venv_fig: không cài thêm gói. MATLAB (data_fsdt.py) đã đóng.
 - .git/info/exclude: thêm docs/figures/src/build/.
+
+## 17:10 — Việc 9: XONG (17:00–17:10, trong hạn 3 h)
+- README.md tiếng Anh viết lại (F1–F7, R1–R4, số có nguồn, Quick start với đầu ra thật của gpt-oss: readme_examples/).
+  5 lượt gọi HF (622 dòng trong logs/hf_calls.log). MATLAB đã đóng.
+- tests/check_readme.py: ALL PASS (bắt được 5 lỗi trên README cũ). tests/preview_readme.py: đã xem HTML kiểu GitHub.
+- venv_fig: thêm markdown-it-py 4.3.0 + mdurl 0.1.2 (markdown 3.11.4 cài rồi gỡ).
+- Phát hiện và sửa một câu sai trong 05 (14/26 giá trị không bằng số in sau làm tròn 0,01; vẫn ≤ 0,00015 %).
+- Cần anh quyết định: LICENSE (chưa có), tên tác giả (đã bỏ khỏi README), mã CS-DSG3 không giấy phép. Chi tiết: 09_readme.md 9c.
