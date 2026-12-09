@@ -267,10 +267,47 @@ Nhánh: `autorun-20261209` (tạo từ `main` @ eb05e41). Không gộp vào main
   - giải phóng mô hình, chờ RAM ≥ 4 GB;
   - chạy từng bước còn lại ở tiền cảnh (`--only`), giải phóng gemma3 giữa các bước và kiểm tra RAM trước mỗi bước.
 
-## 16:12 — Việc 6 XONG (14:45–16:12, trong giới hạn 8 giờ)
+## 16:06 — Việc 6 XONG (14:45–16:06, trong giới hạn 8 giờ)
 - Kiểm chứng FSDT: 60/60 (chạy đủ) và 37/37 (chế độ nhanh trong hồi quy).
 - Chế độ tấm: 47/47. e2e: gpt-oss-120b 8/8, gemma3:4b 8/8.
 - Hồi quy đầy đủ, chạy thành 2 phần vì bị dừng do thiếu bộ nhớ: không hỏng gì mới; mọi bước cũ cho số giống sau Việc 5.
 - Commit mã: 7472e8e.
 - Báo cáo `06_fsdt_fem.md`. Vấn đề giấy phép của mã CS-DSG3 chép từ Project A cần người dùng quyết định trước khi
   công khai repo.
+
+## 16:07 — Việc 7 bắt đầu (giới hạn 5 giờ, tới 21:07): bộ đo tỉ lệ thành công [A6]
+- Đã soạn `tests/agent_eval/`, gồm 85 câu (`cases.py`) viết mới sau Việc 1–6, không chép từ các bộ cũ:
+  - analysis 16, question 16, design 16, plate 10, unclear 15, hard 12.
+- Đáp án:
+  - viết tay: nhánh và dữ liệu vào;
+  - tính bằng Python/MATLAB từ dữ liệu viết tay (`make_expected.py`): FI, tối ưu, độ võng, giá trị CSV.
+- Tiêu chí: `grade.py` và `CRITERIA.md`.
+- Thứ tự làm:
+  1. chạy thử bộ chạy và bộ chấm trên 7 câu CŨ (`pilot_cases.py`, không thuộc bộ đo), để sửa lỗi bộ máy mà không chỉnh
+     tiêu chí theo kết quả thật;
+  2. tính expected.json;
+  3. KHOÁ (SHA-256);
+  4. chạy gemma3 ×3, gpt-oss ×1.
+
+## 16:13 — Việc 7: KHOÁ BỘ ĐO (trước lần chạy đầu)
+- Chạy thử trên 7 câu cũ (pilot_cases.py, không thuộc bộ đo): gemma3 7/7, gpt-oss 7/7 (11 lần gọi HF).
+- Lỗi bộ máy tìm ra khi chạy thử và đã sửa TRƯỚC khi khoá:
+  - số dạng 9.99e7 bị cắt thành 9;
+  - phép kiểm độc lập C5 quá lỏng (bỏ sai 0,5 %, chỉ giữ độ làm tròn của số được viết);
+  - gạch nối không ngắt U+2011 của gpt-oss làm '2009' trong mã báo cáo bị coi là số;
+  - '2.565' trong tiếng Việt từng bị đọc thành 2565.
+- Phép thử âm: FI +1 %, số bịa, Ny sai, chuỗi thiết kế sai, q0 sai, từ chối không gợi ý, sai giá trị CSV, số bịa cho vật liệu không có, sai nhánh. Bộ chấm bắt đủ cả 9.
+- expected.json tính lúc 16:10–16:12 (79 s, MATLAB và bộ tối ưu, không LLM).
+- SHA-256 (sha256sum):
+```
+9ed505836c4c96de284a0939fefb0e78793280813b2fb13d93a3f2dfa896c981 *cases.py
+17d7a0ba8efbe8be520ba3c5b55db0dd716af57d0ab9415b8699f40da5169e5c *expected.json
+f3afac1552fc2c6836992a215e0ecdd6293ea573cf9387f90935fddabe200ca3 *grade.py
+f669795aec4f4d26a2fe4623ce798d37e34ae454389ad1a652aefead52d8b21a *CRITERIA.md
+e40d13f721fafbacef7a73b7986a31f252f02ef0999585a2aef518cd025b0404 *run_eval.py
+0626f333e0272c9e39e692490ded05f6b64f2d7c6c320dd70d7e4290ec44b1c5 *make_expected.py
+e3f02b2cf29446ae95719293f3d580f8c68cde95569dabcefeaac0b748b720f0 *report_eval.py
+6eba48629a4470f9e1c64b21525c3731f456776391c6e9960636401da7f8e250 *pilot_cases.py
+c10fe87cef6567dc0442aa6c823edf17a3de07d3c7787394234bee0c4b695dac *pilot_cases_expected.json
+```
+- Từ giờ KHÔNG sửa cases.py, expected.json, grade.py, CRITERIA.md. run_eval.py và report_eval.py nếu phải sửa vì lỗi bộ chạy thì ghi lại tại đây.
