@@ -104,6 +104,26 @@ CASES: List[LHCase] = [
 MIN_THICKNESS_CASES = [("LC1", 13000.0, 1625.0), ("LC2", 12500.0, 3125.0), ("LC3", 9800.0, 4900.0)]
 P_LC1_LAMBDAS = {44: 0.879, 48: 1.040, 52: 1.201}
 
+# [T] Fig. 3.12 p. 55 (48 plies, a = 20 in, b = 5 in, buckling + strain + contiguity): GA designs of the thesis and
+# branch-and-bound designs (Nagendra et al. 1992, quoted by [T]). (case, method, stacks outer->mid or None,
+# notation as printed, lambda_cr as printed). The printed B&B notations give 14 plies per half (28 plies), not 24:
+# they cannot be decoded into a 48-ply design, so only their lambda_cr is used.
+FIG_3_12 = [
+    ("LH-C", "GA [T]", "90 ± ± ± ± ± 0 ± 0 0 ± 0", "(90_2/±45_5/0_2/±45/0_4/±45/0_2)s", 12674.84),
+    ("LH-C", "branch and bound (Nagendra 1992, in [T])", None, "(±45_2/90_2/±45/0_2/±45/0_2)s", 12622.44),
+    ("LH-D", "GA [T]", "90 ± ± 0 ± 0 ± 0 ± 0 ± 0", "(90_2/±45_2/0_2/[±45/0_2]_4)s", 13514.13),
+    ("LH-D", "branch and bound (Nagendra 1992, in [T])", None, "(±45_3/0_2/±45/0_4/±45/0_2)s", 13511.33),
+]
+
+# [T] Table 4.2 p. 74 (= [P]): optimal minimum-thickness designs (48 plies) of load cases 1-3
+# (case, stacks outer->mid, notation as printed, failure mode, number of practical optima as printed).
+# The multiple load case of the table is not reproduced (no multiple-load-case mode in this project).
+TABLE_4_2 = [
+    ("LC1", "± ± ± ± ± 0 0 ± 0 0 90 0", "[±45_5/0_4/±45/0_4/90_2/0_2]s", "strain", ">13"),
+    ("LC2", "± ± 90 ± ± ± 0 ± 0 0 ± 0", "[±45_2/90_2/±45_3/0_2/±45/0_4/±45/0_2]s", "strain", "3"),
+    ("LC3", "90 ± ± 90 ± 90 ± ± ± ± ± ±", "[90_2/±45_2/(90_2/±45)_2/±45_5]s", "buckling", "13"),
+]
+
 
 def problem(case: LHCase, modes=(5, 5)) -> Problem:
     """Fixed-thickness problem of the benchmark (Nx = 1 lb/in, so lambda is in lb/in as in the source)."""
