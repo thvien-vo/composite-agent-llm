@@ -1,7 +1,8 @@
 """
 router.py - what does the user want? Three kinds of request, decided by Python rules first:
   "analysis" : a GIVEN laminate (stacking sequence in the text) under loads -> CLT agent (main.py, unchanged)
-  "design"   : choose the stacking sequence (lightest / strongest for a ply count) -> design.py (optimiser)
+  "design"   : choose the stacking sequence (lightest / strongest for a ply count / stiffest laminate) -> design.py
+               (optimiser)
   "question" : a question about the material data -> RAG (rag.py)
 The LLM is asked only when the rules see weak wording for a design ("I need a laminate that can carry ...") and
 no other cue; its answer is accepted only if it confirms the design. Contradictory or unclear text is refused with
@@ -21,6 +22,17 @@ DESIGN_CUES = (
     r"\bdesign(?:ing)?\b|\boptimi[sz]|\boptimum\b|\boptimal\b|\blightest\b|\bfewest\b|\bthinnest\b|"
     r"\bminimum (?:number of )?plies\b|\bminimi[sz]e (?:the )?(?:weight|mass|thickness|number of plies)|"
     r"\bstrongest\b|\b(?:largest|highest|maximum|max) (?:safety )?margin|\bmaximi[sz]e (?:the )?(?:safety )?margin|"
+    # stiffest laminate (objective max_stiffness): only with a laminate word ("which material is the stiffest?"
+    # stays a material question)
+    r"\bstiffest (?:[\w/\-]+ ){0,3}(?:laminate|layup|lay-up|stacking|plate|panel)s?\b|"
+    r"\b(?:largest|highest|maximum|max|greatest) (?:bending |buckling )?stiffness (?:[\w/\-]+ ){0,2}"
+    r"(?:laminate|layup|lay-up|stacking|plate|panel)s?\b|"
+    r"\b(?:laminate|layup|lay-up|stacking|plate|panel)s? (?:[\w/\-]+ ){0,3}(?:with|of|for) (?:the )?"
+    r"(?:largest|highest|maximum|max|greatest) (?:bending |buckling )?stiffness\b|"
+    r"\bmaximi[sz]e (?:the )?(?:bending |buckling )?stiffness of (?:the |a |an )?(?:[\w/\-]+ ){0,2}"
+    r"(?:laminate|layup|lay-up|plate|panel)\b|"
+    r"\b(?:fixed|given|constant) (?:laminate |total )?thickness\b|"
+    r"tấm(?: [\w/\-]+){0,3} cứng nhất|cứng nhất(?: [\w/\-]+){0,3} (?:lớp|tấm)\b|độ dày (?:tấm )?cố định|"
     r"\bbest (?:stacking|layup|lay-up|laminate)|\b(?:which|what) (?:stacking|layup|lay-up)|\bhow many plies|"
     r"\bfind (?:the |a )?(?:best |optimum |lightest )?(?:stacking|layup|lay-up|laminate)|"
     r"thiết kế|tối ưu|nhẹ nhất|ít lớp nhất|mỏng nhất|bền nhất|bao nhiêu lớp|"
