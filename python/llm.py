@@ -569,6 +569,36 @@ def read_loads(raw_loads, text, nums, units, warnings):
     return loads, qs
 
 
+def quantity_objects(raw, text, keys, list_keys=(), notes=None):
+    """Lengths must be {"value", "unit"} objects. Some providers do not enforce the JSON schema (gpt-oss through the
+    Hugging Face router, 09/12/2026: "ply_thickness": 0.18288 or "0.18288 mm"): a string "<number> <unit>" is split;
+    a bare number takes the unit written right after that number in the text, else it is not used (value 0)."""
+    def one(key, v):
+        if isinstance(v, dict) or v is None:
+            return v
+        q = {"value": 0, "unit": "m"}
+        if isinstance(v, str):
+            m = re.fullmatch(r"\s*([-+]?\d+(?:[.,]\d+)?)\s*([a-zA-Zµμ]+)\s*", v)
+            if m:
+                q = {"value": float(m.group(1).replace(",", ".")), "unit": m.group(2)}
+        elif isinstance(v, (int, float)) and not isinstance(v, bool) and v and text:
+            m = re.search(r"(?<![\d.,])" + re.escape(f"{v:g}").replace(r"\.", r"[.,]") +
+                          r"\s*(mm|cm|m|µm|μm|um|in)\b", text)
+            if m:
+                q = {"value": float(v), "unit": m.group(1)}
+            elif notes is not None:
+                notes.append(f"LLM gave {key} = {v:g} without a unit -> not used")
+        return q
+    raw = dict(raw)
+    for k in keys:
+        if k in raw:
+            raw[k] = one(k, raw[k])
+    for k in list_keys:
+        if isinstance(raw.get(k), list):
+            raw[k] = [one(k, v) for v in raw[k]]
+    return raw
+
+
 def build_problem(raw, text=None):
     """Deterministic part of step 1: raw LLM JSON (values as written) -> CLTInput in SI units.
     If the original text is given, every LLM value is checked against it (grounding):
@@ -579,6 +609,7 @@ def build_problem(raw, text=None):
         text = numbers_from_words(text)[0]  # "two kN/m" -> "2 kN/m" so every number can be checked
     nums = _text_numbers(text) if text else None
     units = _text_units(text) if text else None
+    raw = quantity_objects(raw, text, ("ply_thickness", "total_thickness"), ("ply_thickness_list",), warnings)
 
     # material group (CFRP / GFRP / KEVLAR) and, if named, the specific material system of the CSV
     material = raw.get("material")
