@@ -1,0 +1,28 @@
+test_checks              exit=0 3.2 s  ALL_PASS=True PASS_marker=False
+test_explain_checks      exit=0 3.6 s  ALL_PASS=True PASS_marker=False
+test_design_checks       exit=0 17.8 s  ALL_PASS=True PASS_marker=False
+test_ml                  exit=0 3.5 s  ALL_PASS=False PASS_marker=False
+demo_reference           exit=0 10.2 s  ALL_PASS=False PASS_marker=True
+pytest_optimization      exit=0 194.0 s  passed=154 ALL_PASS=False PASS_marker=False
+demo_analysis            exit=0 29.2 s  ALL_PASS=False PASS_marker=False max_FI=0.3405 ABD11=7.637e+07 critical_ply=4 safety_factor=2.937 explanation_source=llm guardrail=[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)
+demo_design              exit=0 18.0 s  ALL_PASS=False PASS_marker=False sequence=[-45/45_2/-45/45/-45_2/45/90/0_2/90]s plies=24 status=proven optimum matlab=PASS explanation_source=llm
+guardrail_compare        exit=0 0.1 s  ALL_PASS=True PASS_marker=False
+guardrail_wiring         exit=0 5.4 s  ALL_PASS=True PASS_marker=False
+rag_guarantee            exit=0 6.2 s  ALL_PASS=True PASS_marker=False
+benchmarks_classic       exit=0 38.7 s  ALL_PASS=True PASS_marker=False scores=['60/60']
+# Checks run 2026-12-09 14:42
+
+| step | exit | result | s |
+|---|---|---|---|
+| test_checks | 0 | ALL_PASS=True, PASS_marker=False | 3.2 |
+| test_explain_checks | 0 | ALL_PASS=True, PASS_marker=False | 3.6 |
+| test_design_checks | 0 | ALL_PASS=True, PASS_marker=False | 17.8 |
+| test_ml | 0 | ALL_PASS=False, PASS_marker=False | 3.5 |
+| demo_reference | 0 | ALL_PASS=False, PASS_marker=True | 10.2 |
+| pytest_optimization | 0 | passed=154, ALL_PASS=False, PASS_marker=False | 194.0 |
+| demo_analysis | 0 | ALL_PASS=False, PASS_marker=False, max_FI=0.3405, ABD11=7.637e+07, critical_ply=4, safety_factor=2.937, explanation_source=llm, guardrail=[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry) | 29.2 |
+| demo_design | 0 | ALL_PASS=False, PASS_marker=False, sequence=[-45/45_2/-45/45/-45_2/45/90/0_2/90]s, plies=24, status=proven optimum, matlab=PASS, explanation_source=llm | 18.0 |
+| guardrail_compare | 0 | ALL_PASS=True, PASS_marker=False | 0.1 |
+| guardrail_wiring | 0 | ALL_PASS=True, PASS_marker=False | 5.4 |
+| rag_guarantee | 0 | ALL_PASS=True, PASS_marker=False | 6.2 |
+| benchmarks_classic | 0 | ALL_PASS=True, PASS_marker=False, scores=['60/60'] | 38.7 |

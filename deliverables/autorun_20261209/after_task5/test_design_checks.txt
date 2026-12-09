@@ -1,0 +1,18 @@
+$ python test_design_checks.py
+(free RAM before: 5.16 GB)
+
+classifier: 84 requests checked
+reading: design requests read by Python alone
+LLM values: checked against the text
+explanations: wrong sentences caught, correct ones and pre-built texts pass
+stiffest laminate: reading, results.csv values, explanation checks
+[design.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "angles": [],
+  "plate_a":      
+
+   ) -> asking the LLM again
+[design.py] the LLM answer is not valid JSON (LLM did not return JSON:
+no json here) -> asking the LLM again
+JSON retry: checked with a fake LLM; lengths without the schema object read safely
+ALL PASS
