@@ -346,3 +346,101 @@ Prompt nguyên văn đã chép vào PROMPT.md (không commit). Đã đọc lại
 - **Commit** trên data-v2 theo từng phần, rồi push `origin data-v2` (không force). Không merge, không mở PR.
   - PR_DESCRIPTION.md cập nhật, không commit.
   - NCAMP_TO_DOWNLOAD.md được commit (tài liệu, không có dữ liệu trích).
+
+## 2026-12-10 — phiên 5: quyết định 16 (quy tắc nguồn NCAMP) và 18 MPDR tải tay
+
+Đã đọc lại PROMPT.md và log này trước mỗi bước và sau mỗi lần nén ngữ cảnh.
+
+**1. Quy tắc nguồn (quyết định 16).** Áp lại bằng cách quét toàn văn từng file. Tìm "Distribution Statement A",
+"general distribution to the public", "proprietary", "limited", "export controlled"; với bìa dạng ảnh thì đọc trên
+ảnh trang.
+- 6 SAR đã bỏ: đều có câu "intended for general distribution to the public" (trang 9–10), không có chữ
+  proprietary / limited / export. Kết quả: khôi phục.
+- NMS 451/6 Rev A: câu đó ở trang 1. Kết quả: khôi phục.
+- NCP-RP-2008-006 Rev B: không có câu nào. Kết quả: vẫn bỏ.
+- `removed_sources.csv` giữ mọi dòng cũ và thêm ba cột `status`, `status_decision`, `status_reason`.
+  - restored: 7 tài liệu, kèm câu và trang;
+  - removed: 1 tài liệu;
+  - rejected: 2 file tải tay không đạt.
+  - Lý do giữ dòng thay vì xoá: changes.csv chỉ ghi thêm, nên lịch sử bỏ rồi khôi phục cần đọc được ở một chỗ.
+- `sources.csv` thêm ba cột `distribution_basis`, `distribution_page`, `sha256`.
+  - **Tự quyết:** 7 datasheet Toray và Hexcel không có câu phân phối, nên ghi `public_datasheet_no_statement`.
+  - Lý do: quyết định 16 chỉ nói về tài liệu NCAMP. Datasheet vẫn là `typical_datasheet` (quyết định 2: chỉ tra cứu).
+    Không loại chúng, vì bạn chưa yêu cầu.
+- MPDR M91 có Statement A ở trang 1, đọc trên ảnh trang vì lớp chữ không giải mã được. Vẫn không lấy giá trị: cần
+  OCR, mà RAM không đủ.
+
+**2. 18 file tải tay:** 16 đạt, 2 không đạt.
+- Với mỗi file, tôi kiểm bìa: mã, bản sửa đổi, ngày, vật liệu và sợi đúng tên file.
+- Không đạt:
+  - CAM-RP-2008-007 Rev C (dòng 17): không có câu phân phối nào.
+  - `NCAMP_AS4-MTM45-1_MH-cure-data_MPDR.pdf` (dòng 13): không phải MPDR. Đây là bộ phiếu số liệu thô (Test Plan AITR
+    1392, ACG, 7/22/2014), không có mã báo cáo hay bản sửa đổi, và không có câu phân phối.
+- Bỏ qua theo yêu cầu: A2.6 S2/BT250E-6 và B5 TC250.
+- **Dòng 18:** bìa CAM-RP-2009-010 ghi "CYTEC (Formerly Advanced Composites Group) 12K HTS5631 Unidirectional
+  MTM45-1/HTS(12k)-145-32%RW". Trang 24 ghi "Fiber: Tenax-E HTS40 F13 12K 800tex". Không sửa tên trong v4.
+- Hai MPDR CAM-RP-2010-048 (T40-800/5215) và CAM-RP-2010-079 (T650/5250-5) có dấu "DISCONTINUED" in chéo mọi trang.
+  Vẫn dùng, vì quy tắc 16 chỉ xét câu phân phối, và dấu này là trạng thái vật liệu, không phải giới hạn phân phối.
+
+**3. Trích dữ liệu.**
+- **Bộ trích B mới:** `tools/data_v2/ncamp_grid.py` đọc bảng tóm tắt lamina theo vị trí chữ.
+  - Nhóm cột theo dòng điều kiện (CTD/RTD/…); cột Normalized/Measured lấy ở dòng dưới.
+  - Nhãn hàng gom chữ chính (F, E, G, ν) với chỉ số trên/dưới cỡ nhỏ.
+  - Chọn hàng bằng token (`F1tu`, `E2t&!UNT0`, `G12s@1`).
+- **Bộ trích A:** ô bảng docling (`lookup.table_cell`), phải chứa đúng một số.
+- **Dòng cũ:**
+  - 9 tính chất: cột Measured, `use = comparison:N`, chỉ đối chiếu, không sửa v4.
+  - CPT chuẩn hoá: `long_only`, để đối chiếu với CPT của SAR.
+  - Density và Vf của nhóm LT: `base:N`.
+- **Tự quyết (ưu tiên nguồn):**
+  - CPT của dòng cũ vẫn lấy từ SAR. 12/12 dòng có cả SAR và MPDR cho cùng một số; checks.py kiểm cứng điều này.
+  - Density của dòng cũ: MPDR cùng bộ dữ liệu được ưu tiên hơn datasheet cùng hệ. Vì vậy Hexcel 8552 (dòng 11, 12)
+    và Toray 3960 (dòng 23) chuyển sang `long_only`.
+  - Vf đo của MPDR vào cột mới `Vf_measured` / `Vf_measured_basis`. Cột `Vf` của v4 (suy ra) giữ nguyên, vì không
+    được sửa dòng cũ.
+- **Vật liệu mới:**
+  - Giá trị Measured vào file rộng, giống các dòng NCAMP của v4 (RTD mean as measured). E1, Xt, Xc chuẩn hoá vào
+    file dài.
+  - `data_type = ncamp_mean`; build_wide dừng nếu Xt của dòng mới là back-out.
+- **Chọn hàng (Xt và các hàng đặc biệt):**
+  - Xt theo `Xt_method` v4: "from UNT0" cho 11, 12, 18, 21, 22; hàng "(e) Eq 2.4.2.1" cho 19, cả Xt và Xc.
+  - T1100G/3960: S và G12 lấy hàng "(IPS)". Hàng "(VNS)" là V-notch D5379.
+  - AS4/LMPAEK: S là hàng "F12 5% strain" (IPS, D3518), không phải hàng chú thích 2 (D7078 V-notch rail).
+- **Không lấy (không đoán):**
+  - nu12 dòng 18: bảng không có hàng ν12t; trang LT in "n21t" 0.318, không đổi nhãn.
+  - S dòng 21, 22: MPDR in "---" ở RTD.
+- **Tự quyết, vật liệu mới:**
+  - AS4/LMPAEK không có phép thử kéo ngang, nên E2 = E2c (ghi trong định nghĩa) và Yt trống. Đưa vào câu hỏi cho bạn.
+  - EP2190: họ nhựa unknown. Báo cáo không ghi epoxy cho EP2190; tôi không điền từ tên sản phẩm.
+  - Slit tape TC1225: `product_form` = "UD tape", vì schema chỉ nhận UD tape. "slit 0.25 in" ghi ở tên và notes.
+- **Kết quả chốt:**
+  - 200 giá trị MPDR: 127 khớp ngay, 73 chốt bằng ảnh trang (render cả trang, 150 dpi; ô nhỏ thì phóng 4×).
+  - Trang AS7-LMPAEK giãn chữ: pdfplumber không gom được từ, kể cả với x_tolerance 10. Cả 12 giá trị docling được
+    chốt bằng ảnh, khớp 12/12.
+  - Ô bị dấu DISCONTINUED che được đọc ở trang TT của cùng nhóm mẫu: F2tu 6.09 (dòng 21), E2t 1.35 (dòng 22). E2t
+    dòng 21 là "1.13", còn thấy một phần; min/max trang 27 là 1.10/1.15.
+- **Mẫu 10 %:** mẫu băm cố định chọn 10/127 ô MPDR khớp (7.9 %). Tôi xem thêm 6 ô đã khớp trên các trang đã render
+  (ghi "additional sample check" trong `visual_checks.csv`), thành 16/127 (12.6 %). Tổng cả file 45/328, khớp 45/45.
+- **cure_process:**
+  - Dòng 17 = OOA (NMS 451/6 trang 1). Slit tape = OOA (trang 8: "Oven Consolidation Cycle 'C'").
+  - Các MPDR khác chỉ ghi tên quy trình (NPS …), nên unknown, có dẫn trang. Dòng 13, 18 vẫn unknown (quyết định 15).
+- **test_method của S dòng cũ:** pm45 cho 11 dòng (11, 12, 14, 18–21, 23–26), theo trang IPS của MPDR cùng bộ dữ liệu
+  ("Test method: ASTM D3518-…").
+  - Dòng 21: MPDR không in S ở RTD, nhưng trang IPS cùng chương trình thử ghi D3518-94. Giá trị S của v4 lấy từ
+    SAR 2010-037 của cùng bộ dữ liệu.
+
+**4. Kết quả.**
+- build_long: 493 giá trị, 0 chờ ảnh, 323 dùng được để huấn luyện. changes.csv thêm 318 dòng:
+  - 25 dòng nguồn;
+  - 207 giá trị: 200 từ MPDR, 7 khôi phục;
+  - 2 dòng cột mới;
+  - 85 ô của file rộng.
+- build_wide: 48 dòng (23 mới). Dòng cũ: CPT 9 → 16, density 4 → 13, Vf đo 12.
+- checks.py: 0 lỗi cứng, 5 cảnh báo (giống trước).
+  - Mục quyết định 16 đạt.
+  - Đối chiếu 9 tính chất v4 với MPDR: khớp ±0.3 %. Riêng nu12 dòng 21: 0.16 so với 0.164.
+- rf_experiment: A tái lập 9/9. B_base so với A đổi từ −0.03 đến +0.09. S_5pct (pm45) có 15 dòng, R² −0.07.
+- run_checks (không --llm), 17:48–17:58: chạy trọn một lượt qua `run_guarded.py` (thấp nhất 1.00 GB, không bị dừng).
+  14/14 bước giống baseline 2026-12-09 (bỏ cột thời gian). `rag_index.json` và `python/model/` không bị ghi.
+- 00_TONG_KET.md: mục 6 thay các đoạn còn số của lần trước (số dòng mới, grouped CV, train trên dòng mới) bằng số
+  của lần chạy này.
