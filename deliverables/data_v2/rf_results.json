@@ -180,10 +180,10 @@
       "MAPE_pct": 28.2
     },
     "S_5pct_MPa": {
-      "n": 14,
-      "MAE": 12.4144,
-      "R2": -0.169,
-      "MAPE_pct": 16.7
+      "n": 1,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null
     },
     "S_pm45_max_MPa": {
       "n": 4,
@@ -248,10 +248,10 @@
       "MAPE_pct": 30.4
     },
     "S_5pct_MPa": {
-      "n": 14,
-      "MAE": 12.4144,
-      "R2": -0.169,
-      "MAPE_pct": 16.7
+      "n": 1,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null
     },
     "S_pm45_max_MPa": {
       "n": 0,
@@ -356,13 +356,12 @@
       }
     },
     "S_5pct_MPa": {
-      "n": 14,
-      "MAE": 13.7531,
-      "R2": -0.703,
-      "MAPE_pct": 17.4,
+      "n": 1,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
       "groups": {
-        "epoxy": 13,
-        "PAEK": 1
+        "epoxy": 1
       }
     },
     "S_pm45_max_MPa": {
@@ -472,13 +471,12 @@
       }
     },
     "S_5pct_MPa": {
-      "n": 14,
-      "MAE": 13.7531,
-      "R2": -0.703,
-      "MAPE_pct": 17.4,
+      "n": 1,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
       "groups": {
-        "epoxy": 13,
-        "PAEK": 1
+        "epoxy": 1
       }
     },
     "S_pm45_max_MPa": {
@@ -558,7 +556,7 @@
       "n_train": 3
     },
     "S_5pct_MPa": {
-      "n": 14,
+      "n": 1,
       "MAE": null,
       "R2": null,
       "MAPE_pct": null,
@@ -661,7 +659,7 @@
       ]
     },
     "S_5pct_MPa": {
-      "base": 14,
+      "base": 1,
       "new": 0,
       "new_materials": []
     },
