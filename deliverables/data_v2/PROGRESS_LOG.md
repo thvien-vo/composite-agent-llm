@@ -263,3 +263,86 @@ Prompt nguyên văn đã chép vào PROMPT.md (không commit). Đã đọc lại
   - Kết quả chép vào `run_checks/`; console ở work/ (không commit).
 - **Commit** trên data-v2 theo từng phần, rồi push `origin data-v2` (không force). Không merge, không mở PR.
   PR_DESCRIPTION.md cập nhật, không commit.
+
+## 2026-12-10 — phiên 4: quyết định 13–15 và danh sách NCAMP cần tải
+
+Đã đọc lại PROMPT.md (đã chép prompt phiên 4 vào cuối, không commit) và nhật ký này trước khi làm.
+
+**Quyết định của người dùng:**
+- 13: bỏ NCP-RP-2008-006 khỏi danh sách nguồn như 6 SAR, gỡ mọi chỗ dẫn trang của nó (kể cả base_s_definition.csv).
+- 14: bỏ NMS 451/6; dòng 17 để trống CPT, cure_process = unknown, ghi lý do.
+- 15: giữ cure_process = unknown cho Toray 2511 và dòng 13, 18.
+
+**Đã làm:**
+- `config/removed_sources.csv` thêm 2 dòng, NCAMP_2008_006 và NMS_451_6, và 2 cột:
+  - `listed_in`: file từng dẫn tài liệu, cũng là file của dòng "source" trong changes.csv. 2008-006 chưa từng nằm trong
+    sources.csv, nên ghi base_s_definition.csv.
+  - `cpt_withdrawn`: build_wide chỉ lấy lý do thiếu CPT từ các dòng có giá trị `yes`. Cột này cần vì dòng 17 nay có hai
+    tài liệu bị bỏ.
+  - Đã kiểm lại 2008-006 bằng pdfplumber (12 trang đầu): không có câu phân phối nào.
+- `sources.csv`: bỏ dòng NMS_451_6, các dòng khác giữ nguyên từng byte.
+- `make_specs.py`: bỏ hàng đọc CPT của dòng 17. spec.csv còn 335 dòng.
+- `base_s_definition.csv`: dòng 17 chuyển sang cột S_definition của v4 ("F12s at 5% strain"), test_method unknown.
+  - **Quyết định khi vắng người dùng:** bỏ luôn số trang trong câu "page check on … withdrawn" của 6 dòng thuộc
+    quyết định 11 (12, 13, 18, 19, 21, 22).
+  - Lý do: người dùng nói gỡ mọi chỗ dẫn trang "giống 6 SAR". Xử lý mọi nguồn đã bỏ như nhau thì một phép kiểm chung
+    mới áp dụng được.
+- `cure_process.csv`:
+  - BASE-17: OOA → unknown, kèm lý do.
+  - BASE-13, BASE-18: gỡ câu nhắc NMS 451/6, ghi "kept unknown (user decision 15)".
+  - TCMA-2511 ×2: thêm "kept unknown (user decision 15)".
+- Code:
+  - build_long: dòng "source" ghi theo `listed_in`.
+  - build_wide: CPT chỉ lấy từ `cpt_withdrawn = yes`; reason_of có cure_process / cure_process_basis.
+    - **Sửa lỗi:** dòng "columns" ở file rộng tính nhầm material_id là cột mới, vì file cũ được đọc với material_id
+      làm chỉ mục.
+    - Lần chạy đầu có ghi một dòng thừa. Tôi khôi phục 3 file dữ liệu từ backup (bằng bản đã commit), sửa lỗi, rồi
+      chạy lại.
+    - changes.csv chỉ thêm, không sửa dòng cũ. Dòng 564 cũ (ghi nhầm material_id) được đính chính bằng một dòng
+      mới, who = "manual correction".
+  - checks.py:
+    - Phép kiểm cứng mới: không trang nào của tài liệu đã bỏ còn được dẫn trong base_s_definition.csv,
+      cure_process.csv và các cột S_definition_source / CPT_basis / cure_process_basis.
+    - Cột `source` của dòng cũ là chữ v4, chép nguyên, nên không kiểm.
+    - Đã thử trên bản config cũ: phép kiểm bắt đủ 8 tài liệu.
+- **Kết quả build:**
+  - File dài: 287 → 286 giá trị (mất CPT BASE-17 từ NMS_451_6); 194 khớp, usable 116.
+  - File rộng: 44 dòng; dòng cũ có CPT 10 → 9; OOA chỉ còn Toray 2510 (wide: autoclave 16, OOA 1, unknown 27).
+  - changes.csv: 595 → 614. Gồm:
+    - 2 dòng bỏ nguồn;
+    - 1 giá trị CPT ở file dài;
+    - 15 ô ở file rộng: 7 S_definition_source, CPT_mm, CPT_basis, cure_process, 5 cure_process_basis;
+    - 1 dòng đính chính.
+- **Kiểm thử:**
+  - pandera + 6 phép kiểm + quyết định 10–15: 0 lỗi cứng, 5 cảnh báo; checks_warnings.csv không đổi.
+  - RF: rf_report.md và rf_results.json không đổi byte nào, vì CPT không phải đầu vào.
+  - run_checks: xem bên dưới.
+- **Còn ghi nhận:** cột `source` của 7 dòng cũ (chép nguyên từ v4), file v4, rag_index.json và
+  tests/agent_eval/expected.json vẫn nhắc các báo cáo đã bỏ. Theo quy tắc không sửa; đã đưa vào mục 9 của TỔNG KẾT
+  thành câu hỏi.
+
+**NCAMP_TO_DOWNLOAD.md:**
+- Chỉ dùng công cụ tìm kiếm. Không mở trang wichita.edu nào, không lách.
+- Phần A (dòng cũ):
+  - A1, thiếu CPT: 12, 13, 17, 18, 19, 21, 22.
+  - A2, thiếu density: 14, 20, 24, 25, 26, 27.
+  - A3, chỉ thiếu cure: 11, 23.
+- Phần B (vật liệu UD mới): EP2190 IMS65, Victrex LMPAEK AS4 và AS7, TC1225 băng xẻ không hồ, TC250 (chưa xác nhận).
+- Nhiều ví dụ của người dùng (8552 AS4, 5320-1, MTM45-1, TC380, BT250E-6, NCT4708) đã là dòng cũ, nên được xếp vào
+  phần A.
+- Không ghi dữ liệu nào từ kết quả tìm kiếm vào file. Đã bỏ hai mô tả lấy từ tóm tắt tìm kiếm ("vacuum-bag-only" của
+  NMS 532/5, "BMI").
+- Đã tạo thư mục `sources/manual/` (bị git bỏ qua).
+- **run_checks** (không --llm), 14:53–15:00, qua run_guarded (ngưỡng 0.9 GB):
+  - Đợt 1 chạy 13 bước. Bộ giám sát dừng ở `fsdt_validation` (0.58 GB), vì gemma3:4b và nomic-embed-text do các demo
+    nạp vẫn chiếm khoảng 2.8 GB.
+  - Đợt 2 (`--only fsdt_validation`) cũng bị dừng (0.85 GB) và không để lại kết quả.
+  - **Quyết định khi vắng người dùng:** gỡ hai model bằng `ollama stop`. Lý do: chúng do chính run_checks nạp và sẽ tự
+    gỡ sau keep_alive. Không đóng ứng dụng nào của người dùng.
+  - Đợt 3 (15:00): 37/37, thấp nhất 4.05 GB.
+  - Gộp summary và ghi rõ cách chạy.
+  - **14/14 bước giống hệt** baseline 2026-12-09 và lần chạy sau quyết định 10–12.
+  - python/ không đổi (đã so dấu thời gian trước và sau). Không còn MATLAB.
+- **Commit** trên data-v2 theo từng phần, rồi push `origin data-v2` (không force). Không merge, không mở PR.
+  - PR_DESCRIPTION.md cập nhật, không commit.
+  - NCAMP_TO_DOWNLOAD.md được commit (tài liệu, không có dữ liệu trích).
