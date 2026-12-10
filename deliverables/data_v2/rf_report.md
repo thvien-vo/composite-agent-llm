@@ -12,17 +12,17 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 
 | property | A n | A R2 | A MAE | B0 n | B0 R2 | B0 MAE | B n | B R2 | B MAE | B_base n | B_base R2 | B_base MAE |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_GPa | 25 | 0.44 | 21.3263 | 42 | 0.506 | 18.5594 | 31 | 0.567 | 17.2787 | 25 | 0.448 | 20.0777 |
-| E2_GPa | 25 | -0.023 | 1.8501 | 41 | 0.082 | 1.2639 | 29 | -0.035 | 1.6263 | 25 | -0.039 | 1.838 |
-| G12_GPa | 25 | 0.302 | 0.6098 | 35 | 0.291 | 0.5961 | 27 | 0.245 | 0.6455 | 25 | 0.335 | 0.6118 |
-| nu12 | 24 | -0.406 | 0.0275 | 32 | -0.238 | 0.0221 | 25 | -0.358 | 0.0263 | 24 | -0.36 | 0.027 |
-| Xt_MPa | 25 | 0.305 | 421.4855 | 42 | 0.299 | 359.2403 | 32 | 0.272 | 385.5687 | 25 | 0.282 | 426.8948 |
-| Xc_MPa | 25 | -0.104 | 326.4966 | 41 | 0.018 | 240.217 | 29 | -0.071 | 286.91 | 25 | -0.078 | 316.2426 |
-| Yt_MPa | 25 | 0.035 | 15.0988 | 41 | 0.032 | 14.2043 | 30 | 0.032 | 14.6581 | 25 | 0.046 | 15.0712 |
-| Yc_MPa | 25 | 0.128 | 41.7173 | 32 | 0.115 | 37.4956 | 28 | 0.107 | 40.9885 | 25 | 0.078 | 42.9349 |
+| E1_GPa | 25 | 0.44 | 21.3263 | 46 | 0.514 | 17.2773 | 35 | 0.543 | 16.2302 | 25 | 0.41 | 20.3865 |
+| E2_GPa | 25 | -0.023 | 1.8501 | 45 | 0.099 | 1.1595 | 33 | -0.033 | 1.4561 | 25 | -0.043 | 1.8211 |
+| G12_GPa | 25 | 0.302 | 0.6098 | 39 | 0.284 | 0.5827 | 31 | 0.239 | 0.6219 | 25 | 0.342 | 0.6118 |
+| nu12 | 24 | -0.406 | 0.0275 | 36 | -0.211 | 0.0221 | 29 | -0.326 | 0.0255 | 24 | -0.381 | 0.0271 |
+| Xt_MPa | 25 | 0.305 | 421.4855 | 46 | 0.305 | 363.9093 | 36 | 0.291 | 386.5982 | 25 | 0.288 | 426.6792 |
+| Xc_MPa | 25 | -0.104 | 326.4966 | 45 | 0.004 | 224.8788 | 33 | -0.045 | 249.2878 | 25 | -0.055 | 309.5215 |
+| Yt_MPa | 25 | 0.035 | 15.0988 | 44 | 0.22 | 13.8548 | 33 | 0.323 | 13.0563 | 25 | 0.127 | 14.2453 |
+| Yc_MPa | 25 | 0.128 | 41.7173 | 36 | 0.159 | 36.1645 | 32 | 0.156 | 38.9458 | 25 | 0.128 | 41.5608 |
 | S_MPa (v1, mixed) | 24 | -0.229 | 12.5971 | - | - | - | - | - | - | - | - | - |
-| S merged (all definitions) | - | - | - | 40 | -0.484 | 22.1974 | - | - | - | - | - | - |
-| S_5pct_MPa | - | - | - | - | - | - | 1 | - | - | 1 | - | - |
+| S merged (all definitions) | - | - | - | 44 | -0.427 | 21.0027 | - | - | - | - | - | - |
+| S_5pct_MPa | - | - | - | - | - | - | 15 | -0.07 | 10.3095 | 11 | -0.207 | 12.0831 |
 | S_pm45_max_MPa | - | - | - | - | - | - | 4 | - | - | 0 | - | - |
 | S_unknown_MPa | - | - | - | - | - | - | 10 | -0.126 | 11.3303 | 10 | -0.126 | 11.3303 |
 
@@ -30,15 +30,15 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 
 | property | base rows | new rows | new materials |
 |---|---|---|---|
-| E1_GPa | 25 | 6 | MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, MH17-S2-SP381-284, MH17-S2-SP381-111 |
-| E2_GPa | 25 | 4 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997 |
-| G12_GPa | 25 | 2 | MH17-AS4-3502, MH17-T650-976 |
-| nu12 | 24 | 1 | MH17-CELION-938 |
-| Xt_MPa | 25 | 7 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, MH17-S2-SP381-284, MH17-S2-SP381-111 |
-| Xc_MPa | 25 | 4 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997 |
-| Yt_MPa | 25 | 5 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976 |
-| Yc_MPa | 25 | 3 | MH17-AS4-3502, MH17-AS4-997, MH17-T650-976 |
-| S_5pct_MPa | 1 | 0 | - |
+| E1_GPa | 25 | 10 | MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, MH17-S2-SP381-284, MH17-S2-SP381-111, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| E2_GPa | 25 | 8 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| G12_GPa | 25 | 6 | MH17-AS4-3502, MH17-T650-976, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| nu12 | 24 | 5 | MH17-CELION-938, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| Xt_MPa | 25 | 11 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, MH17-S2-SP381-284, MH17-S2-SP381-111, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| Xc_MPa | 25 | 8 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| Yt_MPa | 25 | 8 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, NCAMP-IMS65-EP2190, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| Yc_MPa | 25 | 7 | MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| S_5pct_MPa | 11 | 4 | NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
 | S_pm45_max_MPa | 0 | 4 | MH17-CELION-938, MH17-AS4-3502, MH17-T650-976, MH17-S2-SP381-111 |
 | S_unknown_MPa | 10 | 0 | - |
 
@@ -46,15 +46,15 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 
 | property | C_base n | C_base R2 | C_base MAE | C_v2 n | C_v2 R2 | C_v2 MAE | v2 groups |
 |---|---|---|---|---|---|---|---|
-| E1_GPa | 25 | -0.011 | 30.8004 | 31 | -0.048 | 31.2781 | {"epoxy": 29, "bismaleimide": 1, "PAEK": 1} |
-| E2_GPa | 25 | -0.051 | 1.9036 | 29 | -0.044 | 1.6635 | {"epoxy": 27, "bismaleimide": 1, "PAEK": 1} |
-| G12_GPa | 25 | -0.034 | 0.9099 | 27 | -0.029 | 0.8908 | {"epoxy": 25, "bismaleimide": 1, "PAEK": 1} |
-| nu12 | 24 | -0.289 | 0.0251 | 25 | -0.284 | 0.0244 | {"epoxy": 23, "bismaleimide": 1, "PAEK": 1} |
-| Xt_MPa | 25 | -0.135 | 572.084 | 32 | -0.214 | 534.3928 | {"epoxy": 30, "bismaleimide": 1, "PAEK": 1} |
-| Xc_MPa | 25 | -0.036 | 339.5429 | 29 | -0.029 | 305.4847 | {"epoxy": 27, "bismaleimide": 1, "PAEK": 1} |
-| Yt_MPa | 25 | -3.154 | 33.5258 | 30 | -3.195 | 32.5383 | {"epoxy": 28, "bismaleimide": 1, "PAEK": 1} |
-| Yc_MPa | 25 | -0.52 | 55.2529 | 28 | -0.431 | 50.3363 | {"epoxy": 26, "bismaleimide": 1, "PAEK": 1} |
-| S_5pct_MPa | 1 | - | - | 1 | - | - | {"epoxy": 1} |
+| E1_GPa | 25 | -0.011 | 30.8004 | 35 | -0.111 | 28.3584 | {"epoxy": 29, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| E2_GPa | 25 | -0.051 | 1.9036 | 33 | -0.056 | 1.471 | {"epoxy": 27, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| G12_GPa | 25 | -0.034 | 0.9099 | 31 | -0.151 | 0.8464 | {"epoxy": 25, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| nu12 | 24 | -0.289 | 0.0251 | 29 | -0.716 | 0.027 | {"epoxy": 23, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| Xt_MPa | 25 | -0.135 | 572.084 | 36 | -0.841 | 676.8608 | {"epoxy": 30, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| Xc_MPa | 25 | -0.036 | 339.5429 | 33 | -0.039 | 267.1839 | {"epoxy": 27, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| Yt_MPa | 25 | -3.154 | 33.5258 | 33 | -1.926 | 29.2337 | {"epoxy": 28, "PAEK": 3, "bismaleimide": 1, "unknown": 1} |
+| Yc_MPa | 25 | -0.52 | 55.2529 | 32 | -0.908 | 56.8178 | {"epoxy": 26, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| S_5pct_MPa | 11 | -1.132 | 15.9471 | 15 | -1.162 | 15.0782 | {"epoxy": 10, "PAEK": 4, "unknown": 1} |
 | S_pm45_max_MPa | 0 | - | - | 4 | - | - | {"epoxy": 4} |
 | S_unknown_MPa | 10 | - | - | 10 | - | - | {"epoxy": 10} |
 
@@ -62,14 +62,14 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 
 | property | n train | n test | R2 | MAE |
 |---|---|---|---|---|
-| E1_GPa | 6 | 25 | 0.451 | 22.2314 |
-| E2_GPa | 4 | 25 | - | - |
-| G12_GPa | 2 | 25 | - | - |
-| nu12 | 1 | 24 | - | - |
-| Xt_MPa | 7 | 25 | 0.045 | 505.1561 |
-| Xc_MPa | 4 | 25 | - | - |
-| Yt_MPa | 5 | 25 | -0.146 | 16.3792 |
-| Yc_MPa | 3 | 25 | - | - |
-| S_5pct_MPa | 0 | 1 | - | - |
+| E1_GPa | 10 | 25 | 0.605 | 19.0774 |
+| E2_GPa | 8 | 25 | -0.048 | 1.9052 |
+| G12_GPa | 6 | 25 | -0.11 | 0.9072 |
+| nu12 | 5 | 24 | -0.369 | 0.0257 |
+| Xt_MPa | 11 | 25 | 0.074 | 491.9437 |
+| Xc_MPa | 8 | 25 | -0.072 | 331.0468 |
+| Yt_MPa | 8 | 25 | -0.251 | 16.6871 |
+| Yc_MPa | 7 | 25 | -0.626 | 56.4086 |
+| S_5pct_MPa | 4 | 11 | - | - |
 | S_pm45_max_MPa | 4 | 0 | - | - |
 | S_unknown_MPa | 0 | 10 | - | - |
