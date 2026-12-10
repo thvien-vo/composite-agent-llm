@@ -110,3 +110,75 @@
 - 02:17 `tests/run_checks.py` (không --llm), chạy qua run_guarded: 14/14 bước giống hệt baseline 2026-12-09.
   rag_index.json và python/model/ không bị ghi. MATLAB đã đóng sau demo. Kết quả ở `deliverables/data_v2/run_checks/`.
 - Viết `00_TONG_KET.md`. Commit trên data-v2, chưa push.
+
+## 2026-12-10 — phiên 2: áp dụng quyết định mục 9
+
+- Ở nhánh `data-v2` (không tạo nhánh mới). Đã đọc PROMPT.md, file này và 00_TONG_KET.md. Nguyên văn prompt phiên 2
+  được thêm vào cuối PROMPT.md (không commit).
+- Sao lưu file dữ liệu, changes.csv, báo cáo kiểm tra và kết quả RF vào thư mục tạm trước khi dựng lại.
+
+### Quyết định của người dùng và cách làm
+1. **Không chuyển** Agent, RAG, RF, demo (kể cả tra cứu theo tên). Không sửa gì trong `python/`.
+2. **Datasheet:** file dài có cột mới `usable_for_training` (bool). `typical_datasheet` → false. File rộng: dòng datasheet
+   có `usable_for_training = False`, `value_label = typical`, `train_excluded = all values: typical data sheet (lookup only)`.
+3. **Toray M46J:** bỏ E2, Yt, Yc, G12 (trùng hệt bảng T800S cùng datasheet; đã so lại: 9.0, 51, 221, 3.79 ở cả hai).
+   Cách làm: `tools/data_v2/config/decisions.csv` (action `drop`). build_long không ghi 4 giá trị này, ghi lý do vào
+   `notes` của các giá trị còn lại của M46J và một dòng "value → (trống)" cho mỗi giá trị trong changes.csv. Giữ E1, Xt,
+   Xc, S_5pct, density, Vf, CPT.
+   **Tôi chọn:** M46J vẫn ở file rộng (4/9 tính chất). Tiêu chí ≥ 6/9 là tiêu chí nhận vật liệu, đếm trên những gì nguồn
+   in (8/9); quyết định chỉ bỏ giá trị chứ không bỏ vật liệu. Dòng này là datasheet nên không vào huấn luyện.
+4. **AS4/938 E1:** cả hai giá trị (chuẩn hoá 22.4 Msi = 154.4 GPa, đo 19.4 Msi = 133.8 GPa) đều có trong file dài,
+   `quality_flag = suspect_normalisation`, `usable_for_training = false` (decisions.csv, action `flag`). Tôi gắn cờ cho
+   cả hai vì quyết định nói "E1 của dòng này". File rộng vẫn hiện E1 chuẩn hoá như in, kèm `train_excluded`.
+   Ghi chú bối cảnh từ trang 107: header in fibre volume 52–57 %.
+5. **Screening:** cột mới `data_class` (screening / interim / b18 / b30 / mean, đọc từ bảng MIL-HDBK; `not_applicable`
+   cho nguồn khác và cho giá trị header density/CPT/Vf). `screening` → `usable_for_training = false`. 82 giá trị.
+6. **Độ bền cắt:** không còn tính chất `S` gộp. **Tôi dùng 4 tên** (hai tên của người dùng không đủ để không gộp):
+   - `S_5pct`: ứng suất tại biến dạng cắt 5 % (NCAMP cũ; Toray 2511 ×2, 3900, 3960, 4000).
+   - `S_pm45_max`: ứng suất cực đại thử kéo ±45 (12 bộ MIL-HDBK: D3518-76/-82, SRM 7-88).
+   - `S_vnotch_max`: ứng suất cực đại V-notch D5379 (Toray 2510: "F12 @ ultimate"). Không phải 5 %, không phải ±45.
+   - `S_unknown`: nguồn không ghi định nghĩa (Hexcel 8552 ×2, F655 "offset or ultimate not stated"), và 10 dòng văn
+     liệu cũ.
+   Phân loại bằng `schema.shear_property()` theo `property_definition` trích từ trang nguồn; định nghĩa không khớp mẫu
+   nào thì dừng build. File rộng: bỏ cột `S_MPa`; thêm `S_5pct_MPa`, `S_pm45_max_MPa`, `S_vnotch_max_MPa`,
+   `S_unknown_MPa`, `S_definition_source`. Giá trị S của dòng cũ chuyển nguyên vẹn sang cột đúng định nghĩa.
+   **Định nghĩa 25 dòng cũ** (`tools/data_v2/config/base_s_definition.csv`): đọc lại trang nguồn đã trích dẫn của 14
+   dòng NCAMP bằng pdfplumber. Cả 14 trang đều có hàng "F12 s5%" tách khỏi hàng "F12 s0.2%", và RTD mean khớp giá trị cũ
+   (sai số làm tròn ≤ 0.05 MPa). Dòng 24 (chữ giãn cách) chốt bằng ảnh trang. Dòng 22: RTD là NA, không có S. 10 dòng văn liệu
+   (Tsai & Hahn, WWFE): nguồn không truy cập được → `unknown`.
+   **Lưu ý:** `S_5pct` gồm hai phương pháp thử: ±45 D3518 (NCAMP; dòng 23 ghi rõ trên trang) và V-notch D5379 (Toray).
+   Cùng vật liệu T1100G/3960, trang 34 của NCP-RP-2023-002 in IPS F12s5% RTD mean 13.43 ksi và VNS 15.35 ksi
+   (+14 %). Mọi giá trị V-notch đều là datasheet (không huấn luyện) nên RF không bị ảnh hưởng; phương pháp ghi ở
+   `property_definition` / `S_definition`. Để người dùng quyết định có tách thêm không.
+7. **LOOCV:** viết lại `rf_experiment.py`: A (trước: v1, mô hình đang dùng; tái lập loocv_results.json 9/9), B0 (tham
+   chiếu: mọi giá trị, S gộp), B (sau: chỉ giá trị usable, mỗi định nghĩa S một mô hình). Thuộc tính ít hơn 5 dòng thì
+   không dựng mô hình (S_pm45_max chỉ có 4 dòng usable). Mô hình thử ghi vào `deliverables/data_v2/models/` (xoá các
+   .joblib cũ của lần thử trước trong thư mục đó). `python/model/` không bị ghi.
+8. **Kiểm tra:** pandera (trong build_long và checks.py) thêm hai luật: `usable_for_training` đúng theo quy tắc;
+   `data_class` chỉ có trên MIL-HDBK. checks.py thêm mục "User decisions" (cứng): không còn S gộp; 4 giá trị M46J vắng ở
+   cả hai file; E1 AS4/938 đã gắn cờ; `train_excluded` của file rộng khớp `usable_for_training` của file dài. Bất biến
+   dòng cũ đổi thành: 22 cột khác giữ nguyên, S_MPa nằm nguyên vẹn ở đúng một cột S_* theo định nghĩa.
+- **changes.csv:** lần chạy thử đầu ghi lý do có ngoặc lồng nhau. Tôi khôi phục changes.csv và file dài từ bản sao lưu
+  (lần chạy đó chưa commit), sửa định dạng rồi chạy lại. Lần chạy thứ hai không thêm dòng nào: build idempotent. Ghi thêm
+  198 dòng: 1 dòng thêm cột, 21 đổi tên S → S_*, 2 đổi quality_flag, 170 usable_for_training = False, 4 giá trị bị bỏ.
+- Kết quả: file dài 293 giá trị (201 khớp hai bộ trích, 92 chốt bằng ảnh). File rộng 44 dòng. checks.py: 0 lỗi cứng,
+  5 cảnh báo mềm, giống hệt trước.
+- **RF** (`rf_experiment.py`, qua run_guarded, đỉnh 0.15 GB):
+  - A tái lập loocv_results.json 9/9.
+  - B (usable) chấm trên 25 dòng cũ: R² đổi −0.05 đến +0.05 so với A.
+  - S_5pct R² −0.169 (14 dòng); S_unknown −0.126 (10 dòng); S_pm45_max 4 dòng nên không dựng mô hình. S gộp (B0)
+    −0.484.
+  - Chi tiết ở 00_TONG_KET.md mục 6.
+- **run_checks** (không --llm), 12:44–12:56:
+  - Đợt 1 bị run_guarded dừng ở demo_design (RAM khả dụng 0.72 GB khi MATLAB khởi động; ngưỡng 0.9 GB). 7 bước đầu
+    đã xong.
+  - **Quyết định:** không hạ ngưỡng. Chạy 6 bước nhẹ còn lại bằng `--only`. Chờ Ollama tự giải phóng gemma3 (RAM
+    khả dụng lên 3.45 GB) rồi chạy riêng demo_design (thấp nhất 2.02 GB).
+  - Gộp ba summary thành `run_checks/summary.json` / `summary.md`, có ghi chú cách chạy.
+  - 14/14 bước giống hệt baseline 2026-12-09 và lần chạy 02:17. MATLAB tự đóng; không còn tiến trình sót.
+  - python/ không đổi (git status sạch, ngày sửa rag_index.json và model vẫn là 10/2026).
+- **Kiểu xuống dòng:** ghi file bằng Python chế độ text đã đổi schema.py sang CRLF (git lưu LF) → đã đưa về LF.
+  PROGRESS_LOG.md đưa hết về CRLF (trước đó lẫn 3 dòng LF). Một đường dẫn Windows có `\r` bị hiểu thành ký tự CR
+  trong 00_TONG_KET.md → đã sửa, đã quét không còn CR lẻ.
+- **Commit** trên data-v2 theo từng phần, rồi push `origin data-v2` (không force), không merge.
+  PR_DESCRIPTION.md (tiếng Anh) viết sau khi push, không commit (giống PR_DESCRIPTION của autorun).
