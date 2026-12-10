@@ -20,6 +20,14 @@ they gave are logged as removed, with the reason); every value carries the cure_
 Third set (13-15): NCP-RP-2008-006 and NMS 451/6 joined config/removed_sources.csv; the file where a removed source
 was listed (column listed_in) is the file of its line in changes.csv.
 
+User decision 16 (2026-12-10) replaces decisions 11-14 on distribution labels: an NCAMP document is used if it carries
+'Distribution Statement A' or the sentence 'intended for general distribution to the public'. Every source carries
+distribution_basis and distribution_page (sources.csv), copied to the long file; the SHA-256 listed in sources.csv
+must match the file. removed_sources.csv keeps its rows with a status: 'removed' and 'rejected' sources must not be
+listed or read; 'restored' ones are back in sources.csv (their restore is logged once, and the values they give
+again are logged with the restore reason). Spec kind 'grid' reads an NCAMP lamina summary table (ncamp_grid.py):
+extractor A the docling cell (it must hold a single number), extractor B the word positions of the PDF page.
+
 Outputs: data/materials_v2_long.csv, deliverables/data_v2/work/pending_visual.csv (values still to look at),
 deliverables/data_v2/work/build_long_report.txt, and new lines appended to deliverables/data_v2/changes.csv.
 
@@ -38,6 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lookup  # noqa: E402
 import mh17  # noqa: E402
+import ncamp_grid  # noqa: E402
 from schema import (LONG_COLUMNS, LONG_SCHEMA, SHEAR_PROPERTIES, TARGET_UNIT, convert,  # noqa: E402
                     shear_property, shear_test_method, usable_for_training)
 
@@ -114,11 +123,25 @@ def main():
     mats = material_info()
     visual = {v["key"]: v for v in read_csv(VISUAL)} if os.path.exists(VISUAL) else {}
     decisions = {(d["material_id"], d["property"]): d for d in read_csv(DECISIONS)}
-    removed = {r["source_key"]: r for r in read_csv(REMOVED_SOURCES)}
+    status = {r["source_key"]: r for r in read_csv(REMOVED_SOURCES)}
+    removed = {k: r for k, r in status.items() if r["status"] in ("removed", "rejected")}
+    restored = {k: r for k, r in status.items() if r["status"] == "restored"}
+    if set(status) != set(removed) | set(restored):
+        raise SystemExit("removed_sources.csv: status must be removed, rejected or restored")
     cure = {c["material_id"]: c for c in read_csv(CURE)}
     still = sorted(set(removed) & set(sources))
     if still:
         raise SystemExit(f"sources.csv still lists removed sources: {still}")
+    missing = sorted(set(restored) - set(sources))
+    if missing:
+        raise SystemExit(f"restored sources not in sources.csv: {missing}")
+    for k, src in sources.items():  # decision 16: every source names its distribution basis
+        if src["distribution_basis"] not in ("statement_A", "general_public_sentence",
+                                             "public_datasheet_no_statement"):
+            raise SystemExit(f"{k}: distribution_basis {src['distribution_basis']!r}")
+        if src["source_type"].startswith("ncamp") and (src["distribution_basis"] == "public_datasheet_no_statement"
+                                                       or not src["distribution_page"]):
+            raise SystemExit(f"{k}: an NCAMP document needs a distribution sentence and its page")
     still = sorted({s["source_key"] for s in spec} & set(removed))
     if still:
         raise SystemExit(f"spec.csv still reads removed sources: {still}")
@@ -130,6 +153,8 @@ def main():
         src = sources[s["source_key"]]
         pdf = os.path.join(SRC, src["file"].replace("/", os.sep))
         stem = os.path.splitext(os.path.basename(pdf))[0]
+        if sha256(pdf) != src["sha256"]:
+            raise SystemExit(f"{s['source_key']}: SHA-256 of {src['file']} differs from sources.csv")
         page = int(s["page"])
         prop = s["property"]  # extraction key of the spec
         out_prop = shear_property(s["property_definition"]) if prop == "S" else prop  # stored property
@@ -145,6 +170,12 @@ def main():
             table_txt = f"{hdr['table']} - {wb}"
             if B.get("unit_ok") is False:
                 warnings.append(f"{visual_key(s)}: unit label of the block does not match {s['unit_raw']}")
+        elif s["kind"] == "grid":
+            va, wa = ncamp_grid.read_a(lookup.load(stem, page, "docling"), s)
+            vb, wb = ncamp_grid.read_b(pdf, page, s)
+            ca = cb = None
+            hdr = None
+            table_txt = f"lamina summary table - {wb if vb is not None else wa}"
         else:
             va, ca, wa = lookup.lookup(s, stem, "docling")
             vb, cb, wb = lookup.lookup(s, stem, "pdfplumber")
@@ -227,7 +258,9 @@ def main():
             source_type=src["source_type"], source_title=src["title"], source_id_revision=src["source_id_revision"],
             url_or_doi=src["url_or_doi"], page=str(page), table=table_txt, source_sha256=sha256(pdf),
             distribution_statement=src["distribution_statement"],
-            dist_statement_A=src["dist_statement_A"].lower() == "true", quality_flag=quality,
+            dist_statement_A=src["dist_statement_A"].lower() == "true",
+            distribution_basis=f"{src['distribution_basis']} (p.{src['distribution_page']})"
+            if src["distribution_page"] else src["distribution_basis"], quality_flag=quality,
             data_class=data_class, usable_for_training=usable_for_training(quality, data_class, out_prop, test_method),
             extractor_a=vers["docling"] or "docling: not run on this page (stopped for low memory)",
             extractor_b=vers["pdfplumber"] or "pdfplumber: no output",
@@ -251,7 +284,7 @@ def main():
     df = LONG_SCHEMA.validate(df)  # hard fail on a schema error
     if not pending:  # the data file (and its change log) is written only once every check is settled
         os.makedirs(os.path.dirname(LONG_OUT), exist_ok=True)
-        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged, removed, cure)
+        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged, removed, cure, restored, sources)
         df.to_csv(LONG_OUT, index=False, encoding="utf-8")
     else:
         df.to_csv(os.path.join(WORK, "long_draft.csv"), index=False, encoding="utf-8")
@@ -300,7 +333,12 @@ def removed_reason(rid, removed):
             f"{r['replacement_search']}")
 
 
-def log_changes(df, drop_reasons, flag_reasons, removed, cure):
+def restore_reason(r):
+    return (f"restored: {r['source_id_revision']} is back in the source list ({r['status_decision']}): "
+            f"{r['status_reason']}")
+
+
+def log_changes(df, drop_reasons, flag_reasons, removed, cure, restored, sources):
     """Append one line per new, changed, renamed or removed value to changes.csv (never rewrites it)."""
     old = {}
     if os.path.exists(LONG_OUT):
@@ -308,9 +346,11 @@ def log_changes(df, drop_reasons, flag_reasons, removed, cure):
             old[r["record_id"]] = r
     new_file = not os.path.exists(CHANGES)
     logged = set()  # (file, record_id, field) already in changes.csv, for the one-off lines below
+    logged_new = set()  # (file, record_id, field, new) for lines that may come twice with another value
     if not new_file:
         for c in read_csv(CHANGES):
             logged.add((c["file"], c["record_id"], c["field"]))
+            logged_new.add((c["file"], c["record_id"], c["field"], c["new"]))
     now = dt.datetime.now().isoformat(timespec="seconds")
     f_long = "data/materials_v2_long.csv"
     f_src = "tools/data_v2/config/sources.csv"
@@ -319,10 +359,26 @@ def log_changes(df, drop_reasons, flag_reasons, removed, cure):
         w = csv.writer(f)
         if new_file:
             w.writerow(["timestamp", "file", "record_id", "field", "old", "new", "reason", "who"])
-        for key, r in sorted(removed.items()):  # decisions 11, 13, 14: the source list itself
+        for key, r in sorted(removed.items()):  # decisions 11, 13, 14, 16: the source list itself
             if (r["listed_in"], key, "source") not in logged:
-                w.writerow([now, r["listed_in"], key, "source", r["source_id_revision"], "",
-                            f"removed from the source list: {r['reason']}; {r['decision']}", "build_long.py"])
+                what = "not admitted to" if r["status"] == "rejected" else "removed from"
+                w.writerow([now, r["listed_in"], key, "source", r["source_id_revision"] if r["status"] == "removed"
+                            else "", "", f"{what} the source list: {r['reason']}; {r['decision']}", "build_long.py"])
+        for key, r in sorted(restored.items()):  # decision 16: back in the source list
+            if (f_src, key, "source", r["source_id_revision"]) not in logged_new:
+                w.writerow([now, f_src, key, "source", "", r["source_id_revision"], restore_reason(r),
+                            "build_long.py"])
+        for key, src in sorted(sources.items()):  # decision 16: new sources (the hand-downloaded MPDRs)
+            if (f_src, key, "source") not in logged and key not in restored and src["source_type"] == "ncamp_mpdr" \
+                    and src["file"].startswith("manual/"):
+                w.writerow([now, f_src, key, "source", "", src["source_id_revision"],
+                            f"added: hand-downloaded NCAMP report, cover checked, {src['distribution_basis']} "
+                            f"(p.{src['distribution_page']}), SHA-256 {src['sha256']} (user decision 16, 2026-12-10)",
+                            "build_long.py"])
+        if old and "distribution_basis" not in old_cols:
+            w.writerow([now, f_long, "*", "columns", "", "distribution_basis",
+                        "column added: distribution basis of the source and its page (user decision 16, 2026-12-10; "
+                        "tools/data_v2/config/sources.csv)", "build_long.py"])
         if old and "usable_for_training" not in old_cols:
             w.writerow([now, f_long, "*", "columns", "", "data_class; usable_for_training",
                         "columns added (user decisions 2, 4, 5, 2026-12-10)", "build_long.py"])
@@ -348,7 +404,9 @@ def log_changes(df, drop_reasons, flag_reasons, removed, cure):
                                 "user decision 6, 2026-12-10", "build_long.py"])
                     matched.add(cand)
             if prev is None:
+                src_key = rid.split("|")[4]
                 w.writerow([now, f_long, rid, "value", "", r.value,
+                            restore_reason(restored[src_key]) if src_key in restored else
                             "added from source (two extractors / page image)", "build_long.py"])
                 continue
             matched.add(prev["record_id"])

@@ -106,7 +106,8 @@ LONG_COLUMNS = [
     "norm_basis", "vf_nominal", "vf_measured", "cpt_nominal", "cpt_measured",
     "derived", "derivation_formula", "uncertainty_pct",
     "source_type", "source_title", "source_id_revision", "url_or_doi", "page", "table", "source_sha256",
-    "distribution_statement", "dist_statement_A", "quality_flag", "data_class", "usable_for_training",
+    "distribution_statement", "dist_statement_A", "distribution_basis", "quality_flag", "data_class",
+    "usable_for_training",
     "extractor_a", "extractor_b", "value_extractor_a", "value_extractor_b", "extractors_agree",
     "verified_by_image", "use", "notes",
 ]
@@ -159,6 +160,8 @@ LONG_SCHEMA = pa.DataFrameSchema(
         "source_sha256": pa.Column(str, pa.Check.str_matches(r"^[0-9a-f]{64}$")),
         "distribution_statement": pa.Column(str, pa.Check(_nonempty)),
         "dist_statement_A": pa.Column(bool),
+        "distribution_basis": pa.Column(str, pa.Check.str_matches(
+            r"^(statement_A|general_public_sentence) \(p\.\d+\)$|^public_datasheet_no_statement$")),
         "quality_flag": pa.Column(str, pa.Check.isin(QUALITY)),
         "data_class": pa.Column(str, pa.Check.isin(DATA_CLASSES)),
         "usable_for_training": pa.Column(bool),
