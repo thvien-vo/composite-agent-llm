@@ -31,6 +31,10 @@ status restored), so base rows 12, 13, 17, 18, 19, 21 and 22 have their nominal 
 same system) and its measured fibre volume (new columns Vf_measured / Vf_measured_basis; the v4 Vf column is
 unchanged). New MPDR materials take data_type ncamp_mean, as the v4 NCAMP rows.
 
+User decision 17 (2026-12-10): a value renamed by decisions.csv (action rename: AS4/LMPAEK E2 -> E2c) stays in the
+long file only, its wide column is empty and the note gives the reason; the admission rule still counts it, as it
+counts a dropped value.
+
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
 import csv
@@ -159,7 +163,7 @@ def main():
             raise SystemExit(f"{mid}: more than one shear definition in the wide values")
         have = lamina_have(val)
         md = dec[dec["material_id"] == mid]
-        removed = md[md["action"] == "drop"]["property"].tolist()
+        removed = md[md["action"].isin(["drop", "rename"])]["property"].tolist()
         admitted = set(have) | set(removed)  # the admission rule counts what the source carries
         if len(admitted) < MIN_PROPS or not {"E1", "E2"} <= admitted:
             excluded.append(f"{mid}: {len(have)}/9 lamina properties {have}")
@@ -196,7 +200,11 @@ def main():
         r["note"] = (f"E1/Xt/Xc basis: {'; '.join(fdom)}. " + (m["notes"] if isinstance(m["notes"], str) else "")).strip()
         for (action, decision, reason), d in md.groupby(["action", "decision", "reason"]):
             props = ", ".join(sorted(d["property"]))
-            what = "left empty" if action == "drop" else f"flagged {d['set_quality_flag'].iloc[0]}"
+            what = ("left empty" if action == "drop" else
+                    f"stored as {d['set_property'].iloc[0]} in the long file only (not for training), left empty here"
+                    if action == "rename" else f"flagged {d['set_quality_flag'].iloc[0]}")
+            if action == "rename":  # decision 17: a sentence of its own
+                r["note"] = r["note"].rstrip(".") + "."
             r["note"] += f" {props} {what}, {decision}: {reason}."
         xt = val["Xt"]
         if len(xt) and "back-out" in str(xt.iloc[0]["property_definition"]):
@@ -277,18 +285,12 @@ def log_changes(new):
 
 
 def reason_of(col):
-    """Reason of a changed cell (the decision that changed it in this run: user decision 16, 2026-12-10)."""
-    d16 = "user decision 16, 2026-12-10"
-    return {"CPT_mm": f"nominal CPT of a source back in the source list ({d16}); see CPT_basis",
-            "CPT_basis": f"source back in the source list ({d16})",
-            "density_gcm3": f"density of the LT test group of the MPDR of the same data set ({d16}); see density_basis",
-            "density_basis": f"MPDR of the same data set preferred to a data sheet of the same system ({d16})",
-            "S_definition_source": f"page check of a report back in the source list cited again ({d16})",
-            "S_test_method": f"'Test method' of the in-plane shear test page of the MPDR of the same data set ({d16})",
-            "train_excluded": f"S_5pct test method now known (pm45) from the MPDR ({d16}); see S_test_method",
-            "cure_process": f"NMS 451/6 back in the source list ({d16}); see cure_process_basis",
-            "cure_process_basis": f"evidence: restored reports and MPDR pages cited ({d16})"}.get(
-        col, "rebuilt from the long file and the config")
+    """Reason of a changed cell (the decisions that change cells in this run: user decision 17, 2026-12-10)."""
+    d17 = "user decision 17, 2026-12-10"
+    return {"E2_GPa": f"the transverse modulus of CAM-RP-2021-025 is the compression modulus: stored as E2c in the "
+                      f"long file only, not for training; E2 (tension) left empty ({d17})",
+            "n_lamina_props": f"count without E2, now stored as E2c in the long file only ({d17})",
+            "note": f"reason of the empty E2 and Yt added ({d17})"}.get(col, "rebuilt from the long file and the config")
 
 
 if __name__ == "__main__":

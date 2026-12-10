@@ -22,6 +22,10 @@ Second set of decisions of 2026-12-10, numbered 10-12 after the first nine:
       (tools/data_v2/config/removed_sources.csv).
   12. every value carries cure_process (autoclave / OOA / unknown) of its material (config/cure_process.csv);
       OOA and autoclave data stay in the same files.
+
+User decision 17 (2026-12-10): the transverse modulus of AS4/LMPAEK (CAM-RP-2021-025) is a compression modulus (the
+report has no transverse tension test); it is stored as property E2c (config/decisions.csv, action rename), which is
+not a model target and so never usable_for_training. E2 (tension) and Yt of that material stay empty.
 """
 import re
 
@@ -35,7 +39,7 @@ UREG.define("Msi = 1000000 * psi")
 
 SHEAR_PROPERTIES = ["S_5pct", "S_pm45_max", "S_vnotch_max", "S_unknown"]
 TARGET_UNIT = {  # property -> unit stored in the data
-    "E1": "GPa", "E2": "GPa", "G12": "GPa", "nu12": "-", "nu21": "-",
+    "E1": "GPa", "E2": "GPa", "E2c": "GPa", "G12": "GPa", "nu12": "-", "nu21": "-",
     "Xt": "MPa", "Xc": "MPa", "Yt": "MPa", "Yc": "MPa", **{p: "MPa" for p in SHEAR_PROPERTIES},
     "density": "g/cm^3", "CPT": "mm", "Vf": "-",
 }
@@ -115,14 +119,16 @@ LONG_COLUMNS = [
 PROPERTIES = list(TARGET_UNIT)
 QUALITY = ["primary_report", "typical_datasheet", "literature", "suspect_normalisation"]
 NOT_FOR_TRAINING_QUALITY = ["typical_datasheet", "suspect_normalisation"]
+# properties stored for lookup that no model trains on: E2c, the transverse compression modulus (user decision 17)
+NOT_FOR_TRAINING_PROPERTIES = ["E2c"]
 # MIL-HDBK-17 data classes as printed on the tables (lower case); not_applicable for other sources and header values
 DATA_CLASSES = ["screening", "interim", "b18", "b30", "mean", "not_applicable"]
 
 
 def usable_for_training(quality_flag, data_class, prop=None, test_method=None):
-    """Rule of user decisions 2, 4, 5 and 10 (2026-12-10)."""
+    """Rule of user decisions 2, 4, 5, 10 and 17 (2026-12-10)."""
     return (quality_flag not in NOT_FOR_TRAINING_QUALITY and data_class != "screening"
-            and not (prop == "S_5pct" and test_method != "pm45"))
+            and not (prop == "S_5pct" and test_method != "pm45") and prop not in NOT_FOR_TRAINING_PROPERTIES)
 
 
 FIBRE_CLASSES = ["carbon", "glass", "aramid", "boron"]

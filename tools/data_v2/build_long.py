@@ -28,6 +28,10 @@ listed or read; 'restored' ones are back in sources.csv (their restore is logged
 again are logged with the restore reason). Spec kind 'grid' reads an NCAMP lamina summary table (ncamp_grid.py):
 extractor A the docling cell (it must hold a single number), extractor B the word positions of the PDF page.
 
+User decision 17 (2026-12-10): decisions.csv action 'rename' stores a value under the property set_property (long
+file only, use long_only); the record id changes with the property and the rename is logged once (AS4/LMPAEK E2 is
+the compression modulus E2c, not usable for training).
+
 Outputs: data/materials_v2_long.csv, deliverables/data_v2/work/pending_visual.csv (values still to look at),
 deliverables/data_v2/work/build_long_report.txt, and new lines appended to deliverables/data_v2/changes.csv.
 
@@ -47,8 +51,8 @@ sys.path.insert(0, HERE)
 import lookup  # noqa: E402
 import mh17  # noqa: E402
 import ncamp_grid  # noqa: E402
-from schema import (LONG_COLUMNS, LONG_SCHEMA, SHEAR_PROPERTIES, TARGET_UNIT, convert,  # noqa: E402
-                    shear_property, shear_test_method, usable_for_training)
+from schema import (LONG_COLUMNS, LONG_SCHEMA, NOT_FOR_TRAINING_PROPERTIES, SHEAR_PROPERTIES,  # noqa: E402
+                    TARGET_UNIT, convert, shear_property, shear_test_method, usable_for_training)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CFG = os.path.join(HERE, "config")
@@ -146,6 +150,7 @@ def main():
     if still:
         raise SystemExit(f"spec.csv still reads removed sources: {still}")
     used_decisions, dropped, flagged = set(), {}, {}  # dropped: record_id -> (material_id, property, reason)
+    renamed = {}  # decision 17: new record_id -> (old record_id, reason)
     rows, pending, absent, warnings = [], [], [], []
     used_visual = set()
 
@@ -228,9 +233,20 @@ def main():
             col = wb.split("column ")[-1].split(",")[0] if "column " in wb else ""
             cond = f"{col} (MIL-HDBK-17 condition column)" if col else cond
         m = mats[s["material_id"]]
-        record_id = f"{s['material_id']}|{out_prop}|{s['statistic']}|{s['pick']}|{s['source_key']}|p{page}"
         quality = src["quality_flag"]
+        use = s["use"]
         dec = decisions.get((s["material_id"], out_prop))
+        if dec and dec["action"] == "rename":  # decision 17: stored under another property, long file only
+            used_decisions.add((s["material_id"], out_prop))
+            new_prop = dec["set_property"]
+            if new_prop not in TARGET_UNIT or TARGET_UNIT[new_prop] != TARGET_UNIT[out_prop]:
+                raise SystemExit(f"decisions.csv: cannot rename {out_prop} to {new_prop!r}")
+            old_id = f"{s['material_id']}|{out_prop}|{s['statistic']}|{s['pick']}|{s['source_key']}|p{page}"
+            why = f"{dec['reason']}; {dec['decision']}"
+            notes.append(f"stored as {new_prop}, not {out_prop} ({dec['decision']}): {dec['reason']}")
+            out_prop, use, dec = new_prop, "long_only", None
+            renamed[f"{s['material_id']}|{out_prop}|{s['statistic']}|{s['pick']}|{s['source_key']}|p{page}"] =                 (old_id, why)
+        record_id = f"{s['material_id']}|{out_prop}|{s['statistic']}|{s['pick']}|{s['source_key']}|p{page}"
         if dec:
             used_decisions.add((s["material_id"], out_prop))
             if dec["action"] == "drop":
@@ -265,7 +281,7 @@ def main():
             extractor_a=vers["docling"] or "docling: not run on this page (stopped for low memory)",
             extractor_b=vers["pdfplumber"] or "pdfplumber: no output",
             value_extractor_a="" if va is None else va, value_extractor_b="" if vb is None else vb,
-            extractors_agree=agree, verified_by_image=bool(vis), use=s["use"],
+            extractors_agree=agree, verified_by_image=bool(vis), use=use,
             notes="; ".join(n for n in notes if n)))
 
     unused_dec = set(decisions) - used_decisions
@@ -284,7 +300,8 @@ def main():
     df = LONG_SCHEMA.validate(df)  # hard fail on a schema error
     if not pending:  # the data file (and its change log) is written only once every check is settled
         os.makedirs(os.path.dirname(LONG_OUT), exist_ok=True)
-        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged, removed, cure, restored, sources)
+        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged, removed, cure, restored, sources,
+                    renamed)
         df.to_csv(LONG_OUT, index=False, encoding="utf-8")
     else:
         df.to_csv(os.path.join(WORK, "long_draft.csv"), index=False, encoding="utf-8")
@@ -321,6 +338,7 @@ RULE_TEXT = {  # why a value is not usable for training (schema.usable_for_train
     "suspect_normalisation": "quality_flag suspect_normalisation (user decision 4, 2026-12-10)",
     "screening": "MIL-HDBK-17 data class Screening (user decision 5, 2026-12-10)",
     "s5": "S_5pct with test_method {tm}: S_5pct trains on pm45 only (user decision 10, 2026-12-10)",
+    "property": "property {p} is stored for lookup and is not a model target (user decision 17, 2026-12-10)",
 }
 
 
@@ -338,7 +356,7 @@ def restore_reason(r):
             f"{r['status_reason']}")
 
 
-def log_changes(df, drop_reasons, flag_reasons, removed, cure, restored, sources):
+def log_changes(df, drop_reasons, flag_reasons, removed, cure, restored, sources, renamed):
     """Append one line per new, changed, renamed or removed value to changes.csv (never rewrites it)."""
     old = {}
     if os.path.exists(LONG_OUT):
@@ -403,6 +421,14 @@ def log_changes(df, drop_reasons, flag_reasons, removed, cure, restored, sources
                                 f"shear strength stored by its definition ({r.property_definition}); "
                                 "user decision 6, 2026-12-10", "build_long.py"])
                     matched.add(cand)
+            if prev is None and rid in renamed and renamed[rid][0] in old:  # decision 17: same value, new property
+                cand, why = renamed[rid]
+                prev = old[cand]
+                w.writerow([now, f_long, f"{cand} -> {rid}", "property", prev["property"], r.property, why,
+                            "build_long.py"])
+                if prev["use"] != r.use:
+                    w.writerow([now, f_long, rid, "use", prev["use"], r.use, why, "build_long.py"])
+                matched.add(cand)
             if prev is None:
                 src_key = rid.split("|")[4]
                 w.writerow([now, f_long, rid, "value", "", r.value,
@@ -426,7 +452,9 @@ def log_changes(df, drop_reasons, flag_reasons, removed, cure, restored, sources
             if str(prev_use) != str(r.usable_for_training):
                 why = (RULE_TEXT["screening"] if r.data_class == "screening" else
                        RULE_TEXT.get(r.quality_flag) or
-                       (RULE_TEXT["s5"].format(tm=r.test_method) if r.property == "S_5pct" else ""))
+                       (RULE_TEXT["s5"].format(tm=r.test_method) if r.property == "S_5pct" else "") or
+                       (RULE_TEXT["property"].format(p=r.property) if r.property in NOT_FOR_TRAINING_PROPERTIES
+                        else ""))
                 if prev_use or not r.usable_for_training:  # a first True is the default and is not logged
                     w.writerow([now, f_long, rid, "usable_for_training", prev_use, r.usable_for_training, why,
                                 "build_long.py"])

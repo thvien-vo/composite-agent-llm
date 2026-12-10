@@ -1,6 +1,7 @@
-material_id,property,action,set_quality_flag,decision,reason
-TCMA-2511-M46J,E2,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty"
-TCMA-2511-M46J,Yt,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty"
-TCMA-2511-M46J,Yc,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty"
-TCMA-2511-M46J,G12,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty"
-MH17-AS4-938,E1,flag,suspect_normalisation,user decision 4 (2026-12-10),"normalized E1 printed as 22.4 Msi, 15.5 % above the measured mean 19.4 Msi of the same table (p.107; header fibre volume 52-57 %); both values kept, neither used for training"
+material_id,property,action,set_quality_flag,decision,reason,set_property
+TCMA-2511-M46J,E2,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty",
+TCMA-2511-M46J,Yt,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty",
+TCMA-2511-M46J,Yc,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty",
+TCMA-2511-M46J,G12,drop,,user decision 3 (2026-12-10),"value identical to the T800SC-24K UD table (P211AS-200) of the same 2511 data sheet; resin-dominated property, possibly not measured on the M46J product; left empty",
+MH17-AS4-938,E1,flag,suspect_normalisation,user decision 4 (2026-12-10),"normalized E1 printed as 22.4 Msi, 15.5 % above the measured mean 19.4 Msi of the same table (p.107; header fibre volume 52-57 %); both values kept, neither used for training",
+NCAMP-AS4-LMPAEK,E2,rename,,user decision 17 (2026-12-10),"CAM-RP-2021-025 has no transverse tension test (TT); the transverse modulus of its lamina summary table (p.27) is E2c, from transverse compression (TC). Stored as property E2c (long file only), not used for training; E2 (tension) and Yt left empty",E2c
