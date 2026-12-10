@@ -10,7 +10,8 @@ plus the user decisions of 2026-12-10 (hard): shear strength split by definition
 M46J values removed; AS4/938 E1 flagged; usable_for_training of the long file and train_excluded of the wide
 file consistent with each other; test_method on every shear strength and S_5pct trainable only when pm45 (10);
 no value from the six reports without Distribution Statement A, their base rows without CPT and with the reason
-(11); cure_process on every value and row, Toray 2510 OOA (12).
+(11); cure_process on every value and row, Toray 2510 OOA (12); NCP-RP-2008-006 and NMS 451/6 out of the
+source list too (13, 14), and no page of a removed source cited in the config or in the columns built from it.
 
 Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 1 on a hard failure.
 
@@ -18,6 +19,7 @@ Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 
 """
 import numbers
 import os
+import re
 import sys
 
 import pandas as pd
@@ -35,6 +37,7 @@ BASE_CSV = os.path.join(ROOT, "python", "composite_lamina_dataset_v4.csv")
 INPUTS = os.path.join(HERE, "config", "consistency_inputs.csv")
 DECISIONS = os.path.join(HERE, "config", "decisions.csv")
 BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
+CURE = os.path.join(HERE, "config", "cure_process.csv")
 REMOVED_SOURCES = os.path.join(HERE, "config", "removed_sources.csv")
 SOURCES = os.path.join(HERE, "config", "sources.csv")
 OUT_DIR = os.path.join(ROOT, "deliverables", "data_v2")
@@ -295,7 +298,7 @@ def trainable(wide, col):
 
 
 def check_decisions_10_12(long, wide, rep):
-    rep.h("User decisions 10-12 of 2026-12-10 (hard)")
+    rep.h("User decisions 10-15 of 2026-12-10 (hard)")
     # 10: test_method of every shear strength; S_5pct trains on pm45 only
     sh = long[long["property"].isin(SHEAR_PROPERTIES)]
     if not sh["test_method"].isin(SHEAR_TEST_METHODS).all() or \
@@ -332,15 +335,29 @@ def check_decisions_10_12(long, wide, rep):
     left = sorted(set(removed["source_key"]) & (src_keys | set(used)))
     if left:
         rep.fail(f"removed sources still listed or used: {left}")
-    for _, g in removed.iterrows():
+    cpt_gone = removed[removed["cpt_withdrawn"] == "yes"]
+    for _, g in cpt_gone.iterrows():
         w = wide[wide["material_id"] == f"BASE-{g['base_id']}"]
         if len(w) != 1 or pd.notna(w["CPT_mm"].iloc[0]) or "left the source list" not in str(w["CPT_basis"].iloc[0]):
             rep.fail(f"base row {g['base_id']}: CPT still set, or CPT_basis without the reason")
+    # 13, 14: no page of a removed source is cited, in the config or in the wide-file columns built from it (the
+    # source column of a base row is the v4 text, copied unchanged, and is not checked)
+    names = [re.split(r" Rev | N/C| \(|,", s)[0].strip() for s in removed["source_id_revision"]]
+    cite = re.compile(r"(?:" + "|".join(map(re.escape, names)) + r")(?: Rev [^ ,;]+)?,? p\.\s?\d")
+    texts = ([("base_s_definition.csv", t) for c in ("evidence", "test_method_evidence")
+              for t in pd.read_csv(BASE_S)[c].dropna()] +
+             [("cure_process.csv", t) for t in pd.read_csv(CURE)["evidence"].dropna()] +
+             [(f"wide {c}", t) for c in ("S_definition_source", "CPT_basis", "cure_process_basis")
+              for t in wide[c].dropna()])
+    cited = sorted({(where, m.group(0)) for where, t in texts for m in [cite.search(str(t))] if m})
+    if cited:
+        rep.fail(f"pages of removed sources still cited: {cited}")
     base = wide[wide["origin"] != "new_v2"]
-    rep.p(f"- **11. sources without Distribution Statement A:** {len(removed)} reports out of the source list and "
-          f"read by no value ({', '.join(removed['source_id_revision'].str.split(' ').str[0])}); base rows "
-          f"{', '.join(str(b) for b in removed['base_id'])} have no CPT, with the reason in CPT_basis. Base rows with "
-          f"a CPT: {int(base['CPT_mm'].notna().sum())} of {len(base)}.")
+    rep.p(f"- **11, 13, 14. sources out of the source list:** {len(removed)} documents, read by no value "
+          f"({', '.join(names)}); no page of them is cited in "
+          f"base_s_definition.csv, cure_process.csv or the wide-file columns built from them. Base rows "
+          f"{', '.join(str(b) for b in sorted(set(cpt_gone['base_id'])))} lost their CPT, with the reason in "
+          f"CPT_basis. Base rows with a CPT: {int(base['CPT_mm'].notna().sum())} of {len(base)}.")
     # 12: cure_process
     if not (long["cure_process"].isin(CURE_PROCESSES).all() and wide["cure_process"].isin(CURE_PROCESSES).all()):
         rep.fail("cure_process outside autoclave / OOA / unknown")
