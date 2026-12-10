@@ -12,11 +12,18 @@ file consistent with each other; test_method on every shear strength and S_5pct 
 no value from the six reports without Distribution Statement A, their base rows without CPT and with the reason
 (11); cure_process on every value and row, Toray 2510 OOA (12); NCP-RP-2008-006 and NMS 451/6 out of the
 source list too (13, 14), and no page of a removed source cited in the config or in the columns built from it.
+User decision 16 (replaces 11-14 on distribution labels): every source names its distribution basis
+(statement_A / general_public_sentence with its page for NCAMP documents; public_datasheet_no_statement for the data
+sheets, which stay lookup-only), the SHA-256 of every source file matches sources.csv, the sources with status
+'removed' or 'rejected' are neither listed nor read, the restored ones are listed and read, the nominal CPT of a
+statistical analysis report equals the normalization CPT of the MPDR of the same data set, and the new MPDR
+materials are primary-report means usable for training.
 
 Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 1 on a hard failure.
 
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\checks.py
 """
+import hashlib
 import numbers
 import os
 import re
@@ -328,14 +335,15 @@ def check_decisions_10_12(long, wide, rep):
         for c in (COL[p] for p in SHEAR_PROPERTIES) for m in SHEAR_TEST_METHODS
         if ((wide[c].notna()) & (wide["S_test_method"] == m)).any()) +
         f". S_5pct rows a model may train on: {len(t5)} ({', '.join(t5['material_id']) or 'none'}), all pm45.")
-    # 11: the removed sources
+    # 11: the removed sources (decision 16: only the rows with status removed or rejected are out)
     removed = pd.read_csv(REMOVED_SOURCES)
+    removed = removed[removed["status"].isin(["removed", "rejected"])]
     src_keys = set(pd.read_csv(SOURCES)["source_key"])
     used = long["record_id"].str.split("|").str[4]
     left = sorted(set(removed["source_key"]) & (src_keys | set(used)))
     if left:
         rep.fail(f"removed sources still listed or used: {left}")
-    cpt_gone = removed[removed["cpt_withdrawn"] == "yes"]
+    cpt_gone = removed[(removed["status"] == "removed") & (removed["cpt_withdrawn"] == "yes")]
     for _, g in cpt_gone.iterrows():
         w = wide[wide["material_id"] == f"BASE-{g['base_id']}"]
         if len(w) != 1 or pd.notna(w["CPT_mm"].iloc[0]) or "left the source list" not in str(w["CPT_basis"].iloc[0]):
@@ -353,11 +361,13 @@ def check_decisions_10_12(long, wide, rep):
     if cited:
         rep.fail(f"pages of removed sources still cited: {cited}")
     base = wide[wide["origin"] != "new_v2"]
-    rep.p(f"- **11, 13, 14. sources out of the source list:** {len(removed)} documents, read by no value "
-          f"({', '.join(names)}); no page of them is cited in "
-          f"base_s_definition.csv, cure_process.csv or the wide-file columns built from them. Base rows "
-          f"{', '.join(str(b) for b in sorted(set(cpt_gone['base_id'])))} lost their CPT, with the reason in "
-          f"CPT_basis. Base rows with a CPT: {int(base['CPT_mm'].notna().sum())} of {len(base)}.")
+    lost = ", ".join(str(b) for b in sorted(set(cpt_gone["base_id"])))
+    rep.p(f"- **11, 13, 14 (as revised by 16). sources out of the source list:** {len(removed)} documents, read by "
+          f"no value ({', '.join(names)}); no page of them is cited in "
+          f"base_s_definition.csv, cure_process.csv or the wide-file columns built from them. "
+          + (f"Base rows {lost} lost their CPT, with the reason in CPT_basis. " if lost else
+             "No base row lost its CPT to a removed source. ") +
+          f"Base rows with a CPT: {int(base['CPT_mm'].notna().sum())} of {len(base)}.")
     # 12: cure_process
     if not (long["cure_process"].isin(CURE_PROCESSES).all() and wide["cure_process"].isin(CURE_PROCESSES).all()):
         rep.fail("cure_process outside autoclave / OOA / unknown")
@@ -370,6 +380,89 @@ def check_decisions_10_12(long, wide, rep):
         f"{k} {v}" for k, v in wide["cure_process"].value_counts().items()) + "; long file " + ", ".join(
         f"{k} {v}" for k, v in long["cure_process"].value_counts().items()) +
         " values. OOA rows: " + ", ".join(wide.loc[wide["cure_process"] == "OOA", "material_id"]) + ".")
+
+
+def check_decision_16(long, wide, rep):
+    rep.h("User decision 16 of 2026-12-10: source rule for NCAMP documents (hard)")
+    src = pd.read_csv(SOURCES, dtype=str, keep_default_na=False)
+    status = pd.read_csv(REMOVED_SOURCES, dtype=str, keep_default_na=False)
+    ok_basis = {"statement_A", "general_public_sentence", "public_datasheet_no_statement"}
+    bad = src[~src["distribution_basis"].isin(ok_basis)]
+    if len(bad):
+        rep.fail(f"sources without a valid distribution_basis: {bad['source_key'].tolist()}")
+    nc = src[src["source_type"].str.startswith("ncamp")]
+    bad = nc[(nc["distribution_basis"] == "public_datasheet_no_statement") | (nc["distribution_page"] == "")]
+    if len(bad):
+        rep.fail(f"NCAMP documents without a distribution sentence and its page: {bad['source_key'].tolist()}")
+    ds = src[src["distribution_basis"] == "public_datasheet_no_statement"]
+    if (ds["source_type"] != "manufacturer_datasheet").any() or (ds["quality_flag"] != "typical_datasheet").any():
+        rep.fail("a source without a distribution sentence is not a typical data sheet")
+    wrong = []
+    for _, r in src.iterrows():
+        path = os.path.join(OUT_DIR, "sources", r["file"].replace("/", os.sep))
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() != r["sha256"]:
+            wrong.append(r["source_key"])
+    if wrong:
+        rep.fail(f"SHA-256 of the source file differs from sources.csv: {wrong}")
+    # the long file carries the basis of its source
+    key = long["record_id"].str.split("|").str[4]
+    want = key.map(src.set_index("source_key").apply(
+        lambda r: f"{r['distribution_basis']} (p.{r['distribution_page']})" if r["distribution_page"]
+        else r["distribution_basis"], axis=1))
+    if (want != long["distribution_basis"]).any():
+        rep.fail("long file: distribution_basis differs from sources.csv")
+    out = status[status["status"].isin(["removed", "rejected"])]
+    back = status[status["status"] == "restored"]
+    if set(out["source_key"]) & (set(src["source_key"]) | set(key)):
+        rep.fail("a removed or rejected source is listed or read")
+    if not set(back["source_key"]) <= set(src["source_key"]):
+        rep.fail("a restored source is not in sources.csv")
+    unread = sorted(set(back["source_key"]) - set(key))
+    if unread:
+        rep.fail(f"restored sources read by no value: {unread}")
+    restored_basis = src[src["source_key"].isin(back["source_key"])]["distribution_basis"]
+    if (restored_basis != "general_public_sentence").any():
+        rep.fail("a restored source has no 'general distribution' sentence recorded")
+    rep.p(f"- **sources:** {len(src)} listed; distribution basis " + ", ".join(
+        f"{k} {v}" for k, v in src["distribution_basis"].value_counts().items()) +
+        f"; NCAMP documents {len(nc)}, each with the page of its sentence; SHA-256 of all {len(src)} files match.")
+    rep.p(f"- **restored (sentence 'intended for general distribution to the public'):** {len(back)} "
+          f"({', '.join(back['source_id_revision'].str.split(' ').str[:2].str.join(' '))}); values read from them: "
+          f"{int(key.isin(back['source_key']).sum())}. **Removed / rejected:** " + "; ".join(
+              f"{r['source_id_revision'].split(' (')[0]} ({r['status']})" for _, r in out.iterrows()) + ".")
+    # nominal CPT of the statistical analysis report = normalization CPT of the MPDR of the same data set
+    rep.p("")
+    rep.p("| base row | CPT used (source) | MPDR normalization CPT | agree |")
+    rep.p("|---|---|---|---|")
+    cpt = long[long["property"] == "CPT"]
+    for bid in sorted(int(u.split(":")[1]) for u in cpt["use"] if u.startswith("base:")):
+        used = cpt[cpt["use"] == f"base:{bid}"].iloc[0]
+        m = cpt[(cpt["material_id"] == f"BASE-{bid}") & (cpt["use"] == "long_only") &
+                cpt["source_type"].eq("ncamp_mpdr")]
+        if m.empty:
+            rep.p(f"| {bid} | {used['value_raw']} in ({used['source_id_revision'].split(' (')[0]}) | - | - |")
+            continue
+        agree = float(m.iloc[0]["value_raw"]) == float(used["value_raw"])
+        if not agree:
+            rep.fail(f"base row {bid}: CPT {used['value_raw']} differs from the MPDR CPT {m.iloc[0]['value_raw']}")
+        rep.p(f"| {bid} | {used['value_raw']} in ({used['source_id_revision'].split(' (')[0]}) | "
+              f"{m.iloc[0]['value_raw']} in ({m.iloc[0]['source_id_revision'].split(' (')[0]}) | "
+              f"{'yes' if agree else 'NO'} |")
+    rep.p("")
+    base = wide[wide["origin"] != "new_v2"]
+    new = wide[wide["material_id"].isin(long.loc[long["source_type"] == "ncamp_mpdr", "material_id"]) &
+               (wide["origin"] == "new_v2")]
+    if ((new["data_type"] != "ncamp_mean") | (new["quality_flag"] != "primary_report") |
+            ~new["usable_for_training"].astype(bool)).any():
+        rep.fail("a new MPDR row is not a primary-report mean usable for training")
+    rep.p(f"- **base rows** with CPT {int(base['CPT_mm'].notna().sum())}, density "
+          f"{int(base['density_gcm3'].notna().sum())}, measured Vf {int(base['Vf_measured'].notna().sum())} "
+          f"of {len(base)}. **New MPDR materials:** {len(new)} ({', '.join(new['material_id'])}), data_type "
+          "ncamp_mean, primary_report, usable for training.")
 
 
 def main():
@@ -410,6 +503,7 @@ def main():
     check_5(wide, inputs, rep)
     check_6(long, base, base_s, rep)
     check_decisions(long, wide, rep)
+    check_decision_16(long, wide, rep)
     rep.h("Summary")
     rep.p(f"- hard failures: {len(rep.hard)}")
     for c in (4, 5):
