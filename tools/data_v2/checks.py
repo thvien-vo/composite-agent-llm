@@ -431,7 +431,7 @@ def check_decision_16(long, wide, rep):
         f"{k} {v}" for k, v in src["distribution_basis"].value_counts().items()) +
         f"; NCAMP documents {len(nc)}, each with the page of its sentence; SHA-256 of all {len(src)} files match.")
     rep.p(f"- **restored (sentence 'intended for general distribution to the public'):** {len(back)} "
-          f"({', '.join(back['source_id_revision'].str.split(' ').str[:2].str.join(' '))}); values read from them: "
+          f"({', '.join(back['source_id_revision'].str.split(' (', regex=False).str[0])}); values read from them: "
           f"{int(key.isin(back['source_key']).sum())}. **Removed / rejected:** " + "; ".join(
               f"{r['source_id_revision'].split(' (')[0]} ({r['status']})" for _, r in out.iterrows()) + ".")
     # nominal CPT of the statistical analysis report = normalization CPT of the MPDR of the same data set

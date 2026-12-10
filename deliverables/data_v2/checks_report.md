@@ -246,7 +246,7 @@ MIL-HDBK-17 data classes (long file): screening 82, interim 31, b30 16, mean 13,
 ## User decision 16 of 2026-12-10: source rule for NCAMP documents (hard)
 
 - **sources:** 40 listed; distribution basis statement_A 21, general_public_sentence 12, public_datasheet_no_statement 7; NCAMP documents 32, each with the page of its sentence; SHA-256 of all 40 files match.
-- **restored (sentence 'intended for general distribution to the public'):** 7 (NCP-RP-2010-008 Rev, NCP-RP-2008-004 Rev, NCP-RP-2009-008 N/C, NCP-RP-2010-074 N/C, NCP-RP-2010-037, NCP-RP-2010-068, NMS 451/6); values read from them: 7. **Removed / rejected:** NCP-RP-2008-006 Rev B (removed); CAM-RP-2008-007 Rev C (rejected); AS4/MTM45-1 'MH' cure cycle test data sheets (rejected).
+- **restored (sentence 'intended for general distribution to the public'):** 7 (NCP-RP-2010-008 Rev D, NCP-RP-2008-004 Rev B, NCP-RP-2009-008 N/C, NCP-RP-2010-074 N/C, NCP-RP-2010-037, NCP-RP-2010-068, NMS 451/6 Rev A); values read from them: 7. **Removed / rejected:** NCP-RP-2008-006 Rev B (removed); CAM-RP-2008-007 Rev C (rejected); AS4/MTM45-1 'MH' cure cycle test data sheets (rejected).
 
 | base row | CPT used (source) | MPDR normalization CPT | agree |
 |---|---|---|---|
