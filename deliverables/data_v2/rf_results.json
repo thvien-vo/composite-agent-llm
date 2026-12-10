@@ -1,0 +1,739 @@
+{
+  "config": {
+    "rf_params": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "random_state": 0
+    },
+    "features": [
+      "fiber_class",
+      "matrix_family",
+      "Vf"
+    ],
+    "sklearn": "1.9.1",
+    "rows_v2_total": 48,
+    "excluded_no_vf": [
+      "TCMA-3900-T800S",
+      "HEX-F655-IM7"
+    ],
+    "min_rows_for_a_model": 5
+  },
+  "A": {
+    "E1_GPa": {
+      "n": 25,
+      "MAE": 21.3263,
+      "R2": 0.44,
+      "MAPE_pct": 17.9
+    },
+    "E2_GPa": {
+      "n": 25,
+      "MAE": 1.8501,
+      "R2": -0.023,
+      "MAPE_pct": 19.4
+    },
+    "G12_GPa": {
+      "n": 25,
+      "MAE": 0.6098,
+      "R2": 0.302,
+      "MAPE_pct": 15.5
+    },
+    "nu12": {
+      "n": 24,
+      "MAE": 0.0275,
+      "R2": -0.406,
+      "MAPE_pct": 9.3
+    },
+    "Xt_MPa": {
+      "n": 25,
+      "MAE": 421.4855,
+      "R2": 0.305,
+      "MAPE_pct": 21.2
+    },
+    "Xc_MPa": {
+      "n": 25,
+      "MAE": 326.4966,
+      "R2": -0.104,
+      "MAPE_pct": 40.9
+    },
+    "Yt_MPa": {
+      "n": 25,
+      "MAE": 15.0988,
+      "R2": 0.035,
+      "MAPE_pct": 40.1
+    },
+    "Yc_MPa": {
+      "n": 25,
+      "MAE": 41.7173,
+      "R2": 0.128,
+      "MAPE_pct": 29.0
+    },
+    "S_MPa": {
+      "n": 24,
+      "MAE": 12.5971,
+      "R2": -0.229,
+      "MAPE_pct": 20.1
+    }
+  },
+  "B0_all": {
+    "E1_GPa": {
+      "n": 46,
+      "MAE": 17.2773,
+      "R2": 0.514,
+      "MAPE_pct": 13.0
+    },
+    "E2_GPa": {
+      "n": 44,
+      "MAE": 1.1772,
+      "R2": 0.084,
+      "MAPE_pct": 12.7
+    },
+    "G12_GPa": {
+      "n": 39,
+      "MAE": 0.5827,
+      "R2": 0.284,
+      "MAPE_pct": 14.2
+    },
+    "nu12": {
+      "n": 36,
+      "MAE": 0.0221,
+      "R2": -0.211,
+      "MAPE_pct": 7.4
+    },
+    "Xt_MPa": {
+      "n": 46,
+      "MAE": 363.9093,
+      "R2": 0.305,
+      "MAPE_pct": 18.5
+    },
+    "Xc_MPa": {
+      "n": 45,
+      "MAE": 224.8788,
+      "R2": 0.004,
+      "MAPE_pct": 27.3
+    },
+    "Yt_MPa": {
+      "n": 44,
+      "MAE": 13.8548,
+      "R2": 0.22,
+      "MAPE_pct": 33.6
+    },
+    "Yc_MPa": {
+      "n": 36,
+      "MAE": 36.1645,
+      "R2": 0.159,
+      "MAPE_pct": 23.7
+    },
+    "S_merged_MPa": {
+      "n": 44,
+      "MAE": 21.0027,
+      "R2": -0.427,
+      "MAPE_pct": 27.0
+    }
+  },
+  "B_all": {
+    "E1_GPa": {
+      "n": 35,
+      "MAE": 16.2302,
+      "R2": 0.543,
+      "MAPE_pct": 12.7
+    },
+    "E2_GPa": {
+      "n": 32,
+      "MAE": 1.479,
+      "R2": -0.008,
+      "MAPE_pct": 15.5
+    },
+    "G12_GPa": {
+      "n": 31,
+      "MAE": 0.6219,
+      "R2": 0.239,
+      "MAPE_pct": 15.4
+    },
+    "nu12": {
+      "n": 29,
+      "MAE": 0.0255,
+      "R2": -0.326,
+      "MAPE_pct": 8.5
+    },
+    "Xt_MPa": {
+      "n": 36,
+      "MAE": 386.5982,
+      "R2": 0.291,
+      "MAPE_pct": 19.5
+    },
+    "Xc_MPa": {
+      "n": 33,
+      "MAE": 249.2878,
+      "R2": -0.045,
+      "MAPE_pct": 31.4
+    },
+    "Yt_MPa": {
+      "n": 33,
+      "MAE": 13.0563,
+      "R2": 0.323,
+      "MAPE_pct": 34.5
+    },
+    "Yc_MPa": {
+      "n": 32,
+      "MAE": 38.9458,
+      "R2": 0.156,
+      "MAPE_pct": 26.1
+    },
+    "S_5pct_MPa": {
+      "n": 15,
+      "MAE": 10.3095,
+      "R2": -0.07,
+      "MAPE_pct": 14.0
+    },
+    "S_pm45_max_MPa": {
+      "n": 4,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null
+    },
+    "S_unknown_MPa": {
+      "n": 10,
+      "MAE": 11.3303,
+      "R2": -0.126,
+      "MAPE_pct": 21.1
+    }
+  },
+  "B_base": {
+    "E1_GPa": {
+      "n": 25,
+      "MAE": 20.3865,
+      "R2": 0.41,
+      "MAPE_pct": 16.0
+    },
+    "E2_GPa": {
+      "n": 25,
+      "MAE": 1.8088,
+      "R2": -0.019,
+      "MAPE_pct": 18.9
+    },
+    "G12_GPa": {
+      "n": 25,
+      "MAE": 0.6118,
+      "R2": 0.342,
+      "MAPE_pct": 15.1
+    },
+    "nu12": {
+      "n": 24,
+      "MAE": 0.0271,
+      "R2": -0.381,
+      "MAPE_pct": 9.2
+    },
+    "Xt_MPa": {
+      "n": 25,
+      "MAE": 426.6792,
+      "R2": 0.288,
+      "MAPE_pct": 22.0
+    },
+    "Xc_MPa": {
+      "n": 25,
+      "MAE": 309.5215,
+      "R2": -0.055,
+      "MAPE_pct": 40.1
+    },
+    "Yt_MPa": {
+      "n": 25,
+      "MAE": 14.2453,
+      "R2": 0.127,
+      "MAPE_pct": 40.5
+    },
+    "Yc_MPa": {
+      "n": 25,
+      "MAE": 41.5608,
+      "R2": 0.128,
+      "MAPE_pct": 29.8
+    },
+    "S_5pct_MPa": {
+      "n": 11,
+      "MAE": 12.0831,
+      "R2": -0.207,
+      "MAPE_pct": 16.1
+    },
+    "S_pm45_max_MPa": {
+      "n": 0,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null
+    },
+    "S_unknown_MPa": {
+      "n": 10,
+      "MAE": 11.3303,
+      "R2": -0.126,
+      "MAPE_pct": 21.1
+    }
+  },
+  "C_base": {
+    "E1_GPa": {
+      "n": 25,
+      "MAE": 30.8004,
+      "R2": -0.011,
+      "MAPE_pct": 43.9,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "E2_GPa": {
+      "n": 25,
+      "MAE": 1.9036,
+      "R2": -0.051,
+      "MAPE_pct": 16.9,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "G12_GPa": {
+      "n": 25,
+      "MAE": 0.9099,
+      "R2": -0.034,
+      "MAPE_pct": 20.4,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "nu12": {
+      "n": 24,
+      "MAE": 0.0251,
+      "R2": -0.289,
+      "MAPE_pct": 8.8,
+      "groups": {
+        "epoxy": 22,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "Xt_MPa": {
+      "n": 25,
+      "MAE": 572.084,
+      "R2": -0.135,
+      "MAPE_pct": 34.6,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "Xc_MPa": {
+      "n": 25,
+      "MAE": 339.5429,
+      "R2": -0.036,
+      "MAPE_pct": 48.8,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "Yt_MPa": {
+      "n": 25,
+      "MAE": 33.5258,
+      "R2": -3.154,
+      "MAPE_pct": 95.6,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "Yc_MPa": {
+      "n": 25,
+      "MAE": 55.2529,
+      "R2": -0.52,
+      "MAPE_pct": 41.8,
+      "groups": {
+        "epoxy": 23,
+        "bismaleimide": 1,
+        "PAEK": 1
+      }
+    },
+    "S_5pct_MPa": {
+      "n": 11,
+      "MAE": 15.9471,
+      "R2": -1.132,
+      "MAPE_pct": 19.7,
+      "groups": {
+        "epoxy": 10,
+        "PAEK": 1
+      }
+    },
+    "S_pm45_max_MPa": {
+      "n": 0,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "groups": {}
+    },
+    "S_unknown_MPa": {
+      "n": 10,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "groups": {
+        "epoxy": 10
+      }
+    }
+  },
+  "C_v2": {
+    "E1_GPa": {
+      "n": 35,
+      "MAE": 28.3584,
+      "R2": -0.111,
+      "MAPE_pct": 44.6,
+      "groups": {
+        "epoxy": 29,
+        "PAEK": 4,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "E2_GPa": {
+      "n": 32,
+      "MAE": 1.5274,
+      "R2": -0.073,
+      "MAPE_pct": 13.4,
+      "groups": {
+        "epoxy": 27,
+        "PAEK": 3,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "G12_GPa": {
+      "n": 31,
+      "MAE": 0.8464,
+      "R2": -0.151,
+      "MAPE_pct": 17.6,
+      "groups": {
+        "epoxy": 25,
+        "PAEK": 4,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "nu12": {
+      "n": 29,
+      "MAE": 0.027,
+      "R2": -0.716,
+      "MAPE_pct": 9.4,
+      "groups": {
+        "epoxy": 23,
+        "PAEK": 4,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "Xt_MPa": {
+      "n": 36,
+      "MAE": 676.8608,
+      "R2": -0.841,
+      "MAPE_pct": 41.2,
+      "groups": {
+        "epoxy": 30,
+        "PAEK": 4,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "Xc_MPa": {
+      "n": 33,
+      "MAE": 267.1839,
+      "R2": -0.039,
+      "MAPE_pct": 37.7,
+      "groups": {
+        "epoxy": 27,
+        "PAEK": 4,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "Yt_MPa": {
+      "n": 33,
+      "MAE": 29.2337,
+      "R2": -1.926,
+      "MAPE_pct": 78.2,
+      "groups": {
+        "epoxy": 28,
+        "PAEK": 3,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "Yc_MPa": {
+      "n": 32,
+      "MAE": 56.8178,
+      "R2": -0.908,
+      "MAPE_pct": 40.8,
+      "groups": {
+        "epoxy": 26,
+        "PAEK": 4,
+        "bismaleimide": 1,
+        "unknown": 1
+      }
+    },
+    "S_5pct_MPa": {
+      "n": 15,
+      "MAE": 15.0782,
+      "R2": -1.162,
+      "MAPE_pct": 19.8,
+      "groups": {
+        "epoxy": 10,
+        "PAEK": 4,
+        "unknown": 1
+      }
+    },
+    "S_pm45_max_MPa": {
+      "n": 4,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "groups": {
+        "epoxy": 4
+      }
+    },
+    "S_unknown_MPa": {
+      "n": 10,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "groups": {
+        "epoxy": 10
+      }
+    }
+  },
+  "D": {
+    "E1_GPa": {
+      "n": 25,
+      "MAE": 19.0774,
+      "R2": 0.605,
+      "MAPE_pct": 17.4,
+      "n_train": 10
+    },
+    "E2_GPa": {
+      "n": 25,
+      "MAE": 1.8704,
+      "R2": -0.052,
+      "MAPE_pct": 16.5,
+      "n_train": 7
+    },
+    "G12_GPa": {
+      "n": 25,
+      "MAE": 0.9072,
+      "R2": -0.11,
+      "MAPE_pct": 18.7,
+      "n_train": 6
+    },
+    "nu12": {
+      "n": 24,
+      "MAE": 0.0257,
+      "R2": -0.369,
+      "MAPE_pct": 9.1,
+      "n_train": 5
+    },
+    "Xt_MPa": {
+      "n": 25,
+      "MAE": 491.9437,
+      "R2": 0.074,
+      "MAPE_pct": 25.3,
+      "n_train": 11
+    },
+    "Xc_MPa": {
+      "n": 25,
+      "MAE": 331.0468,
+      "R2": -0.072,
+      "MAPE_pct": 49.1,
+      "n_train": 8
+    },
+    "Yt_MPa": {
+      "n": 25,
+      "MAE": 16.6871,
+      "R2": -0.251,
+      "MAPE_pct": 51.9,
+      "n_train": 8
+    },
+    "Yc_MPa": {
+      "n": 25,
+      "MAE": 56.4086,
+      "R2": -0.626,
+      "MAPE_pct": 42.6,
+      "n_train": 7
+    },
+    "S_5pct_MPa": {
+      "n": 11,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "n_train": 4
+    },
+    "S_pm45_max_MPa": {
+      "n": 0,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "n_train": 4
+    },
+    "S_unknown_MPa": {
+      "n": 10,
+      "MAE": null,
+      "R2": null,
+      "MAPE_pct": null,
+      "n_train": 0
+    }
+  },
+  "usable_rows": {
+    "E1_GPa": {
+      "base": 25,
+      "new": 10,
+      "new_materials": [
+        "MH17-CELION-938",
+        "MH17-AS4-3502",
+        "MH17-AS4-997",
+        "MH17-T650-976",
+        "MH17-S2-SP381-284",
+        "MH17-S2-SP381-111",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "E2_GPa": {
+      "base": 25,
+      "new": 7,
+      "new_materials": [
+        "MH17-AS4-938",
+        "MH17-CELION-938",
+        "MH17-AS4-3502",
+        "MH17-AS4-997",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "G12_GPa": {
+      "base": 25,
+      "new": 6,
+      "new_materials": [
+        "MH17-AS4-3502",
+        "MH17-T650-976",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "nu12": {
+      "base": 24,
+      "new": 5,
+      "new_materials": [
+        "MH17-CELION-938",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "Xt_MPa": {
+      "base": 25,
+      "new": 11,
+      "new_materials": [
+        "MH17-AS4-938",
+        "MH17-CELION-938",
+        "MH17-AS4-3502",
+        "MH17-AS4-997",
+        "MH17-T650-976",
+        "MH17-S2-SP381-284",
+        "MH17-S2-SP381-111",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "Xc_MPa": {
+      "base": 25,
+      "new": 8,
+      "new_materials": [
+        "MH17-AS4-938",
+        "MH17-CELION-938",
+        "MH17-AS4-3502",
+        "MH17-AS4-997",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "Yt_MPa": {
+      "base": 25,
+      "new": 8,
+      "new_materials": [
+        "MH17-AS4-938",
+        "MH17-CELION-938",
+        "MH17-AS4-3502",
+        "MH17-AS4-997",
+        "MH17-T650-976",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "Yc_MPa": {
+      "base": 25,
+      "new": 7,
+      "new_materials": [
+        "MH17-AS4-3502",
+        "MH17-AS4-997",
+        "MH17-T650-976",
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "S_5pct_MPa": {
+      "base": 11,
+      "new": 4,
+      "new_materials": [
+        "NCAMP-IMS65-EP2190",
+        "NCAMP-AS4-LMPAEK",
+        "NCAMP-AS7-LMPAEK",
+        "NCAMP-T700GC-TC1225-SLIT"
+      ]
+    },
+    "S_pm45_max_MPa": {
+      "base": 0,
+      "new": 4,
+      "new_materials": [
+        "MH17-CELION-938",
+        "MH17-AS4-3502",
+        "MH17-T650-976",
+        "MH17-S2-SP381-111"
+      ]
+    },
+    "S_unknown_MPa": {
+      "base": 10,
+      "new": 0,
+      "new_materials": []
+    }
+  },
+  "A_matches_old": {
+    "E1_GPa": true,
+    "E2_GPa": true,
+    "G12_GPa": true,
+    "nu12": true,
+    "Xt_MPa": true,
+    "Xc_MPa": true,
+    "Yt_MPa": true,
+    "Yc_MPa": true,
+    "S_MPa": true
+  }
+}

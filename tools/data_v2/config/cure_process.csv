@@ -1,0 +1,54 @@
+material_id,cure_process,evidence
+BASE-1,unknown,"literature row (Tsai & Hahn (1980)); source not accessible here, the base file does not record the cure"
+BASE-2,unknown,"literature row (Tsai & Hahn (1980)); source not accessible here, the base file does not record the cure"
+BASE-3,unknown,"literature row (Tsai & Hahn (1980)); source not accessible here, the base file does not record the cure"
+BASE-4,unknown,"literature row (Tsai & Hahn (1980)); source not accessible here, the base file does not record the cure"
+BASE-5,unknown,"literature row (Tsai & Hahn (1980)); source not accessible here, the base file does not record the cure"
+BASE-6,unknown,"literature row (Soden, Hinton & Kaddour (1998)); source not accessible here, the base file does not record the cure"
+BASE-7,unknown,"literature row (Soden, Hinton & Kaddour (1998)); source not accessible here, the base file does not record the cure"
+BASE-8,unknown,"literature row (Soden, Hinton & Kaddour (1998)); source not accessible here, the base file does not record the cure"
+BASE-9,unknown,"literature row (Soden, Hinton & Kaddour (1998)); source not accessible here, the base file does not record the cure"
+BASE-10,unknown,"literature row (Soden, Hinton & Kaddour (1998)); source not accessible here, the base file does not record the cure"
+BASE-11,unknown,"NCP-RP-2009-028 p.9: panels cured per 'Baseline Cure Cycle (M) of NCAMP Process Specification NPS 81228'; MPDR CAM-RP-2009-015 p.8: same cure cycle (M), NPS 81228 Rev A; autoclave or oven not stated (the process specification is not in the source list)"
+BASE-12,unknown,NCP-RP-2010-008 p.9 and MPDR CAM-RP-2010-002 p.8: panels cured per 'Baseline Cure Cycle (M) of NCAMP Process Specification NPS 81228 Rev A'; autoclave or oven not stated (the process specification is not in the source list)
+BASE-13,unknown,"NCP-RP-2008-004 p.35: 'NPS 81451 Process Specification ""MH"" Cure Cycle'; autoclave or oven not stated (the process specification is not in the source list); same MTM45-1 resin as base row 17, but NMS 451/6 covers the IM7 tape only, so not carried over; its MPDR file was not admitted (no distribution sentence); kept unknown (user decision 15 (2026-12-10))"
+BASE-14,unknown,NCP-RP-2013-001 p.8: panels cured per 'NCAMP Process Specification NPS85321 Rev A' Baseline 'C' Cure Cycle; MPDR CAM-RP-2013-002 p.8: same cure cycle; autoclave or oven not stated (the process specification is not in the source list)
+BASE-17,OOA,"NMS 451/6 Rev A p.1, the NCAMP material specification of MTM45-1/IM7 unitape (same system as base row 17, and the source of its CPT): 'Medium Temperature, Out-of-Autoclave, Oven-Vacuum-Bag Cure Epoxy Resin'; NMS 451/6 is back in the source list (user decision 16 (2026-12-10))"
+BASE-18,unknown,"MPDR CAM-RP-2009-010 p.7: panels 'cured in accordance with ACG process specification ACGP 1001-02 Revision E ""MH"" cure cycle'; NCP-RP-2009-008 p.35: NPS 81451 baseline 'MH' cure cycle; autoclave or oven not stated (the process specification is not in the source list); kept unknown (user decision 15 (2026-12-10))"
+BASE-19,unknown,NCP-RP-2010-074 p.8 and MPDR CAM-RP-2010-041 p.8: panels cured per 'NPS 4708 Process Specification Initial Release'; autoclave or oven not stated (the process specification is not in the source list)
+BASE-20,unknown,NCP-RP-2014-006 p.8: panels cured per 'NCAMP Process Specification 82202' 'C' cure cycle; MPDR CAM-RP-2014-017 p.7: same 'C' cure cycle; autoclave or oven not stated (the process specification is not in the source list)
+BASE-21,unknown,"NCP-RP-2010-037 p.9 and MPDR CAM-RP-2010-048 p.7: panels cured per 'NCAMP Process Specification 81323 ""C"" cure cycle Rev A'; autoclave or oven not stated (the process specification is not in the source list)"
+BASE-22,unknown,NCP-RP-2010-068 p.9 and MPDR CAM-RP-2010-079 p.7: panels cured per 'NCAMP Process Specification NPS 81226 Rev C' 'C' cure cycle; autoclave or oven not stated (the process specification is not in the source list)
+BASE-23,unknown,NCP-RP-2023-002 p.8: panels cured per 'NCAMP Process Specification NPS 83961AFP' 'C' cure cycle; MPDR CAM-RP-2023-002 p.9: same 'C' cure cycle; autoclave or oven not stated (the process specification is not in the source list)
+BASE-24,unknown,"NCP-RP-2025-010 p.9: panels cured per 'NCAMP Process Specification NPS 83800 Rev B', baseline cure cycle 'C'; MPDR CAM-RP-2025-021 p.9: same baseline cure cycle 'C'; autoclave or oven not stated (the process specification is not in the source list)"
+BASE-25,unknown,"NCP-RP-2019-011 p.8: panels consolidated per 'NCAMP Process Specification NPS 81225' Baseline Consolidate Cycle 'C' (thermoplastic; autoclave, oven or press not stated); MPDR CAM-RP-2019-036 p.8: same Baseline Consolidate Cycle 'C'; autoclave, oven or press not stated"
+BASE-26,unknown,NCP-RP-2015-019 p.5: panels cured per 'Erickson Air-Crane (EAC) Process Specification NPS 81250' baseline 'C' Cure Cycle; MPDR CAM-RP-2015-038 p.5: panels cured per 'Erickson Air-Crane (EAC) Process Specification ES0098 Revision A'; autoclave or oven not stated (the process specification is not in the source list)
+BASE-27,unknown,NCP-RP-2015-021 p.5: panels cured per 'Erickson Air-Crane (EAC) Process Specification NPS 81250' baseline 'C' Cure Cycle; autoclave or oven not stated (the process specification is not in the source list)
+HEX-8552-AS4-134,autoclave,"8552 EU data sheet: the p.2 table does not state the cure; both cure cycles of p.5 apply autoclave pressure (7 bar and 3.2 bar gauge), no oven cure is mentioned"
+HEX-8552-IM7-134,autoclave,"8552 EU data sheet: the p.2 table does not state the cure; both cure cycles of p.5 apply autoclave pressure (7 bar and 3.2 bar gauge), no oven cure is mentioned"
+HEX-F655-IM7,autoclave,F655 data sheet p.4: column header 'Autoclave Cured'
+MH17-AS4-3501-6-BLEED,autoclave,MIL-HDBK-17-2F p.181 (section 4.2.12 description): 'Processing: Autoclave cure; ...'
+MH17-AS4-3501-6-NOBLEED,autoclave,MIL-HDBK-17-2F p.191 (section 4.2.13 description): 'Processing: Autoclave cure; ...'
+MH17-AS4-3502,autoclave,MIL-HDBK-17-2F p.134 (section 4.2.8 description): 'Processing: Autoclave cure; ...'
+MH17-AS4-5250-3,autoclave,MIL-HDBK-17-2F p.350 (section 4.4.4 description): 'Processing: Autoclave cure; ...'
+MH17-AS4-938,autoclave,MIL-HDBK-17-2F p.104 (section 4.2.5 description): 'Processing: Autoclave cure; ...'
+MH17-AS4-997,autoclave,MIL-HDBK-17-2F p.286 (section 4.2.28 description): 'Processing: Autoclave cure; ...'
+MH17-AS4-E7K8,autoclave,MIL-HDBK-17-2F p.86 (section 4.2.3 description): 'Processing: Autoclave cure; ...'
+MH17-CELION-938,autoclave,MIL-HDBK-17-2F p.124 (section 4.2.7 description): 'Processing: Autoclave cure; ...'
+MH17-CELION-E7K8,autoclave,MIL-HDBK-17-2F p.95 (section 4.2.4 description): 'Processing: Autoclave cure; ...'
+MH17-HITEX33-E7K8,autoclave,MIL-HDBK-17-2F p.77 (section 4.2.2 description): 'Processing: Autoclave cure; ...'
+MH17-IM6-APC2,autoclave,MIL-HDBK-17-2F p.373 (section 4.9.1 description): 'Processing: Autoclave cure; ...'
+MH17-S2-SP381-111,autoclave,MIL-HDBK-17-2F p.408 (section 6.2.2 description): 'Processing: Autoclave cure; ...'
+MH17-S2-SP381-284,autoclave,MIL-HDBK-17-2F p.394 (section 6.2.1 description): 'Processing: Autoclave cure; ...'
+MH17-T300-976,autoclave,MIL-HDBK-17-2F p.223 (section 4.2.17 description): 'Processing: Autoclave cure; ...'
+MH17-T650-976,autoclave,MIL-HDBK-17-2F p.298 (section 4.2.29 description): 'Processing: Autoclave cure; ...'
+TCMA-2510-T700G,OOA,user decision 12 (2026-12-10); 2510 data sheet p.1: 'specifically formulated for out-of-autoclave (OOA) processing'; p.2 table title 'P707AG-15 (OVEN CURE)'
+TCMA-2511-M46J,unknown,"2511 data sheet p.1: 'Curing methods include autoclave or oven cure'; the lamina table (p.4) does not say which, and p.6 gives only an oven cure cycle; kept unknown (user decision 15 (2026-12-10))"
+TCMA-2511-T800S,unknown,"2511 data sheet p.1: 'Curing methods include autoclave or oven cure'; the lamina table (p.3) does not say which, and p.6 gives only an oven cure cycle; kept unknown (user decision 15 (2026-12-10))"
+TCMA-3900-T800S,autoclave,"3900 data sheet: the p.2 table does not state the cure; the only cure the sheet gives is 'CURE CYCLE - AUTOCLAVE' (p.4), no oven cure is mentioned"
+TCMA-3960-T1100G-GR192,autoclave,3960 data sheet p.3: values read from the 'AUTOCLAVE CURE' column group of the P173EBN-19 table (the 'OVEN CURE' group is separate)
+TCMA-4000-T1100G,autoclave,4000 data sheet p.2: table header 'AUTOCLAVE CURE'
+NCAMP-IMS65-EP2190,unknown,"CAM-RP-2022-001 p.8: panels 'fabricated per a proprietary process specification which is an equivalent to NCAMP Process Specification NPS 82190 Rev A ... using baseline cure cycle ""C""'; autoclave or oven not stated (the process specification is not in the source list)"
+NCAMP-AS4-LMPAEK,unknown,"CAM-RP-2021-025 p.8: panels 'consolidated in accordance with NCAMP Process Specification NPS 81250 ... with Baseline ""C"" Consolidation Cycle' (thermoplastic); autoclave, oven or press not stated"
+NCAMP-AS7-LMPAEK,unknown,"CAM-RP-2025-009 p.7: panels 'consolidated in accordance with NCAMP Process Specification NPS 81253AFP ... with Baseline ""C"" Consolidation Cycle' (thermoplastic); autoclave, oven or press not stated"
+NCAMP-T700GC-TC1225-SLIT,OOA,"CAM-RP-2025-016 p.8: panels 'consolidated in accordance with NCAMP Process Specification NPS 81225AFP Rev B using Oven Consolidation Cycle ""C""' (oven, not autoclave)"

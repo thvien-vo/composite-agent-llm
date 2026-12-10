@@ -1,0 +1,125 @@
+{
+ "when": "2026-12-10 18:49 to 2026-12-10 18:56",
+ "note": "three invocations of tests/run_checks.py (same code): the first 7 steps, 18:49 to 18:53 (run_guarded stopped the run as demo_design started: available RAM fell to 0.70 GB while gemma3:4b, loaded by demo_analysis, was still resident and MATLAB was starting); demo_design alone with --only at 18:55, after the Ollama models were unloaded (lowest 2.13 GB); the last 6 steps with --only, 18:55 to 18:56 (lowest 1.62 GB)",
+ "steps": {
+  "test_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 3.8,
+   "kind": "unit"
+  },
+  "test_explain_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 3.9,
+   "kind": "unit"
+  },
+  "test_design_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 17.2,
+   "kind": "unit"
+  },
+  "test_ml": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 3.3,
+   "kind": "unit"
+  },
+  "demo_reference": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": true,
+   "seconds": 21.4,
+   "kind": "unit"
+  },
+  "pytest_optimization": {
+   "exit": 0,
+   "passed": 154,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 151.0,
+   "kind": "unit"
+  },
+  "demo_analysis": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "max_FI": "0.3405",
+   "ABD11": "7.637e+07",
+   "critical_ply": "4",
+   "safety_factor": "2.937",
+   "explanation_source": "llm",
+   "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)",
+   "seconds": 30.1,
+   "kind": "demo"
+  },
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 24.4,
+   "kind": "demo"
+  },
+  "guardrail_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 0.1,
+   "kind": "unit"
+  },
+  "guardrail_wiring": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 6.3,
+   "kind": "unit"
+  },
+  "rag_guarantee": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 6.1,
+   "kind": "unit"
+  },
+  "benchmarks_classic": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "60/60"
+   ],
+   "seconds": 24.1,
+   "kind": "unit"
+  },
+  "fsdt_plate_mode": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "47/47"
+   ],
+   "seconds": 4.7,
+   "kind": "unit"
+  },
+  "fsdt_validation": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "37/37"
+   ],
+   "seconds": 31.6,
+   "kind": "unit"
+  }
+ }
+}

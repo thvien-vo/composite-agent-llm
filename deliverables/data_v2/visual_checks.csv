@@ -1,0 +1,206 @@
+key,value_seen,image,checked_at,note
+MH17-HITEX33-E7K8|Xt|norm|MILHDBK17_2F|p80,313,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|Xt|meas|MILHDBK17_2F|p80,304,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|E1|norm|MILHDBK17_2F|p80,18.2,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|E1|meas|MILHDBK17_2F|p80,17.7,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|nu12|only|MILHDBK17_2F|p80,0.310,work/img/checks/MIL-HDBK-17-2F_p80.png,2026-12-10T01:46:35,
+MH17-HITEX33-E7K8|E2|only|MILHDBK17_2F|p82,1.25,work/img/checks/MIL-HDBK-17-2F_p82.png,2026-12-10T01:46:42,
+MH17-HITEX33-E7K8|S|only|MILHDBK17_2F|p85,15.0,work/img/checks/MIL-HDBK-17-2F_p85.png,2026-12-10T01:46:42,
+MH17-AS4-E7K8|E1|norm|MILHDBK17_2F|p89,19.3,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|E1|meas|MILHDBK17_2F|p89,18.7,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|CPT|first|MILHDBK17_2F|p89,0.0054,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|CPT|first|MILHDBK17_2F|p89,0.0054,work/img/checks/MIL-HDBK-17-2F_p89.png,2026-12-10T01:46:49,
+MH17-AS4-E7K8|S|only|MILHDBK17_2F|p94,16.5,work/img/checks/MIL-HDBK-17-2F_p94.png,2026-12-10T01:46:49,
+MH17-CELION-E7K8|E1|norm|MILHDBK17_2F|p98,20.0,work/img/checks/MIL-HDBK-17-2F_p98.png,2026-12-10T01:46:55,
+MH17-CELION-E7K8|E1|meas|MILHDBK17_2F|p98,21.1,work/img/checks/MIL-HDBK-17-2F_p98.png,2026-12-10T01:46:55,
+MH17-CELION-E7K8|Vf|first|MILHDBK17_2F|p98,60,work/img/checks/MIL-HDBK-17-2F_p98.png,2026-12-10T01:46:55,
+MH17-CELION-E7K8|Yt|only|MILHDBK17_2F|p100,6.00,work/img/checks/MIL-HDBK-17-2F_p100.png,2026-12-10T01:46:55,docling read 20 (No. Specimens) for E2
+MH17-CELION-E7K8|E2|only|MILHDBK17_2F|p100,1.28,work/img/checks/MIL-HDBK-17-2F_p100.png,2026-12-10T01:46:55,docling read 20 (No. Specimens) for E2
+MH17-CELION-E7K8|S|only|MILHDBK17_2F|p103,9.9,work/img/checks/MIL-HDBK-17-2F_p103.png,2026-12-10T01:46:55,
+MH17-AS4-938|Xt|norm|MILHDBK17_2F|p107,314,work/img/checks/MIL-HDBK-17-2F_p107.png,2026-12-10T01:47:03,"normalized E1 (22.4 Msi) well above measured (19.4 Msi), as printed"
+MH17-AS4-938|E1|norm|MILHDBK17_2F|p107,22.4,work/img/checks/MIL-HDBK-17-2F_p107.png,2026-12-10T01:47:03,"normalized E1 (22.4 Msi) well above measured (19.4 Msi), as printed"
+MH17-AS4-938|E1|meas|MILHDBK17_2F|p107,19.4,work/img/checks/MIL-HDBK-17-2F_p107.png,2026-12-10T01:47:03,"normalized E1 (22.4 Msi) well above measured (19.4 Msi), as printed"
+MH17-AS4-938|Yt|only|MILHDBK17_2F|p108,8.96,work/img/checks/MIL-HDBK-17-2F_p108.png,2026-12-10T01:47:03,
+MH17-AS4-938|E2|only|MILHDBK17_2F|p108,1.29,work/img/checks/MIL-HDBK-17-2F_p108.png,2026-12-10T01:47:03,
+MH17-AS4-938|Xc|norm|MILHDBK17_2F|p109,228,work/img/checks/MIL-HDBK-17-2F_p109.png,2026-12-10T01:47:03,
+MH17-AS4-938|Xc|meas|MILHDBK17_2F|p109,211,work/img/checks/MIL-HDBK-17-2F_p109.png,2026-12-10T01:47:03,
+MH17-AS4-938|Yc|only|MILHDBK17_2F|p110,30.4,work/img/checks/MIL-HDBK-17-2F_p110.png,2026-12-10T01:47:10,docling read 26.2 (Minimum)
+MH17-AS4-938|S|only|MILHDBK17_2F|p111,13.0,work/img/checks/MIL-HDBK-17-2F_p111.png,2026-12-10T01:47:10,
+MH17-CELION-938|Xt|norm|MILHDBK17_2F|p127,273,work/img/checks/MIL-HDBK-17-2F_p127.png,2026-12-10T01:47:10,
+MH17-CELION-938|E1|norm|MILHDBK17_2F|p127,19.7,work/img/checks/MIL-HDBK-17-2F_p127.png,2026-12-10T01:47:10,
+MH17-CELION-938|E1|meas|MILHDBK17_2F|p127,19.5,work/img/checks/MIL-HDBK-17-2F_p127.png,2026-12-10T01:47:10,
+MH17-CELION-938|Xc|meas|MILHDBK17_2F|p130,198,work/img/checks/MIL-HDBK-17-2F_p130.png,2026-12-10T01:47:15,
+MH17-CELION-938|S|only|MILHDBK17_2F|p132,14,work/img/checks/MIL-HDBK-17-2F_p132.png,2026-12-10T01:47:16,
+MH17-AS4-3502|E2|only|MILHDBK17_2F|p139,1.35,work/img/checks/MIL-HDBK-17-2F_p139.png,2026-12-10T01:47:16,
+MH17-AS4-3502|Yc|only|MILHDBK17_2F|p142,34.6,work/img/checks/MIL-HDBK-17-2F_p142.png,2026-12-10T01:47:16,
+MH17-AS4-3501-6-BLEED|Xt|meas|MILHDBK17_2F|p184,295,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|CPT|first|MILHDBK17_2F|p184,0.0053,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|Vf|first|MILHDBK17_2F|p184,60,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|density|first|MILHDBK17_2F|p184,1.56,work/img/checks/MIL-HDBK-17-2F_p184.png,2026-12-10T01:47:22,
+MH17-AS4-3501-6-BLEED|Yt|only|MILHDBK17_2F|p185,7.78,work/img/checks/MIL-HDBK-17-2F_p185.png,2026-12-10T01:47:22,docling read 9.50 (Maximum) for Yt
+MH17-AS4-3501-6-BLEED|E2|only|MILHDBK17_2F|p185,1.48,work/img/checks/MIL-HDBK-17-2F_p185.png,2026-12-10T01:47:22,docling read 9.50 (Maximum) for Yt
+MH17-AS4-3501-6-NOBLEED|Xt|meas|MILHDBK17_2F|p194,262,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|E1|norm|MILHDBK17_2F|p194,18.9,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|E1|meas|MILHDBK17_2F|p194,17.1,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|Vf|first|MILHDBK17_2F|p194,60,work/img/checks/MIL-HDBK-17-2F_p194.png,2026-12-10T01:47:27,
+MH17-AS4-3501-6-NOBLEED|E2|only|MILHDBK17_2F|p195,1.2,work/img/checks/MIL-HDBK-17-2F_p195.png,2026-12-10T01:47:28,docling read 9 (No. Specimens)
+MH17-AS4-3501-6-NOBLEED|Xc|norm|MILHDBK17_2F|p196,233,work/img/checks/MIL-HDBK-17-2F_p196.png,2026-12-10T01:47:28,
+MH17-AS4-3501-6-NOBLEED|Xc|meas|MILHDBK17_2F|p196,211,work/img/checks/MIL-HDBK-17-2F_p196.png,2026-12-10T01:47:28,
+MH17-T300-976|Xt|norm|MILHDBK17_2F|p226,211,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|Xt|meas|MILHDBK17_2F|p226,207,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|E1|norm|MILHDBK17_2F|p226,19.6,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|E1|meas|MILHDBK17_2F|p226,19.3,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|nu12|only|MILHDBK17_2F|p226,0.318,work/img/checks/MIL-HDBK-17-2F_p226.png,2026-12-10T01:47:33,
+MH17-T300-976|E2|only|MILHDBK17_2F|p228,1.34,work/img/checks/MIL-HDBK-17-2F_p228.png,2026-12-10T01:47:33,
+MH17-T300-976|Yc|only|MILHDBK17_2F|p231,30.0,work/img/checks/MIL-HDBK-17-2F_p231.png,2026-12-10T01:47:33,
+MH17-T300-976|S|only|MILHDBK17_2F|p232,11.1,work/img/checks/MIL-HDBK-17-2F_p232.png,2026-12-10T01:47:34,
+MH17-T300-976|G12|only|MILHDBK17_2F|p232,0.91,work/img/checks/MIL-HDBK-17-2F_p232.png,2026-12-10T01:47:34,
+MH17-AS4-997|Xt|norm|MILHDBK17_2F|p289,327,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|Xt|meas|MILHDBK17_2F|p289,325,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|E1|norm|MILHDBK17_2F|p289,19.9,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|E1|meas|MILHDBK17_2F|p289,19.8,work/img/checks/MIL-HDBK-17-2F_p289.png,2026-12-10T01:47:39,
+MH17-AS4-997|Yt|only|MILHDBK17_2F|p290,11.3,work/img/checks/MIL-HDBK-17-2F_p290.png,2026-12-10T01:47:39,
+MH17-AS4-997|Xc|norm|MILHDBK17_2F|p291,229,work/img/checks/MIL-HDBK-17-2F_p291.png,2026-12-10T01:47:39,
+MH17-AS4-997|Xc|meas|MILHDBK17_2F|p291,221,work/img/checks/MIL-HDBK-17-2F_p291.png,2026-12-10T01:47:39,
+MH17-AS4-997|Yc|only|MILHDBK17_2F|p292,37.0,work/img/checks/MIL-HDBK-17-2F_p292.png,2026-12-10T01:47:39,
+MH17-T650-976|Yt|only|MILHDBK17_2F|p302,5.71,work/img/checks/MIL-HDBK-17-2F_p302.png,2026-12-10T01:47:44,
+MH17-T650-976|E2|only|MILHDBK17_2F|p302,1.30,work/img/checks/MIL-HDBK-17-2F_p302.png,2026-12-10T01:47:44,
+MH17-T650-976|Yc|only|MILHDBK17_2F|p303,33.6,work/img/checks/MIL-HDBK-17-2F_p303.png,2026-12-10T01:47:44,
+MH17-T650-976|S|only|MILHDBK17_2F|p304,14.9,work/img/checks/MIL-HDBK-17-2F_p304.png,2026-12-10T01:47:44,docling read 80 (source code)
+MH17-AS4-5250-3|Xt|norm|MILHDBK17_2F|p353,252,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|Xt|meas|MILHDBK17_2F|p353,291,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|E1|norm|MILHDBK17_2F|p353,15.9,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|E1|meas|MILHDBK17_2F|p353,18.3,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|nu12|only|MILHDBK17_2F|p353,0.300,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|Vf|first|MILHDBK17_2F|p353,60,work/img/checks/MIL-HDBK-17-2F_p353.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|Yt|only|MILHDBK17_2F|p356,4.61,work/img/checks/MIL-HDBK-17-2F_p356.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|E2|only|MILHDBK17_2F|p356,1.24,work/img/checks/MIL-HDBK-17-2F_p356.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|S|only|MILHDBK17_2F|p360,9.61,work/img/checks/MIL-HDBK-17-2F_p360.png,2026-12-10T01:47:50,
+MH17-AS4-5250-3|G12|only|MILHDBK17_2F|p360,0.77,work/img/checks/MIL-HDBK-17-2F_p360.png,2026-12-10T01:47:50,
+MH17-IM6-APC2|E1|norm|MILHDBK17_2F|p376,21.6,work/img/checks/MIL-HDBK-17-2F_p376.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|E1|meas|MILHDBK17_2F|p376,22.9,work/img/checks/MIL-HDBK-17-2F_p376.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|nu12|only|MILHDBK17_2F|p376,0.342,work/img/checks/MIL-HDBK-17-2F_p376.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|Yt|only|MILHDBK17_2F|p379,9.41,work/img/checks/MIL-HDBK-17-2F_p379.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|S|only|MILHDBK17_2F|p383,23.9,work/img/checks/MIL-HDBK-17-2F_p383.png,2026-12-10T01:47:55,
+MH17-IM6-APC2|G12|only|MILHDBK17_2F|p383,0.78,work/img/checks/MIL-HDBK-17-2F_p383.png,2026-12-10T01:47:55,
+MH17-S2-SP381-284|Xt|norm|MILHDBK17_2F|p397,246,work/img/checks/MIL-HDBK-17-2F_p397.png,2026-12-10T01:48:01,
+MH17-S2-SP381-284|E1|norm|MILHDBK17_2F|p397,6.91,work/img/checks/MIL-HDBK-17-2F_p397.png,2026-12-10T01:48:01,
+MH17-S2-SP381-284|E1|meas|MILHDBK17_2F|p397,6.83,work/img/checks/MIL-HDBK-17-2F_p397.png,2026-12-10T01:48:01,
+MH17-S2-SP381-111|Xt|norm|MILHDBK17_2F|p411,255,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|Xt|meas|MILHDBK17_2F|p411,248,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|E1|norm|MILHDBK17_2F|p411,6.93,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|E1|meas|MILHDBK17_2F|p411,6.75,work/img/checks/MIL-HDBK-17-2F_p411.png,2026-12-10T01:48:02,docling read 4 (No. Batches) for E1 measured
+MH17-S2-SP381-111|S|only|MILHDBK17_2F|p416,19.7,work/img/checks/MIL-HDBK-17-2F_p416.png,2026-12-10T01:48:02,docling read 70 (source code)
+BASE-20|CPT|first|NCAMP_2014_006|p35,0.0072,work/img/checks/NCAMP_IM7G-EP2202_NCP-RP-2014-006_p35.png,2026-12-10T01:48:07,
+BASE-19|CPT|first|NCAMP_2010_074|p35,0.0126,work/img/checks/NCAMP_MR60H-NB4708_NCP-RP-2010-074_p35.png,2026-12-10T01:48:07,
+BASE-14|CPT|first|NCAMP_2013_001|p35,0.0055,work/img/checks/NCAMP_T650-5320-1_NCP-RP-2013-001_p35.png,2026-12-10T01:48:07,docling not run on this page (low memory)
+BASE-25|CPT|first|NCAMP_2019_011|p33,0.0054,work/img/checks/NCAMP_T700GC-TC1225_NCP-RP-2019-011_p33.png,2026-12-10T01:48:07,docling not run on this page (low memory)
+TCMA-2511-T800S|E2|paren|TORAY_2511|p3,9.0,work/img/checks/TorayCMA_2511-Prepreg-System_p3.png,2026-12-10T01:48:11,
+TCMA-2511-T800S|Xc|paren|TORAY_2511|p3,1241,work/img/checks/TorayCMA_2511-Prepreg-System_p3.png,2026-12-10T01:48:11,
+TCMA-3900-T800S|G12|paren|TORAY_3900|p2,3.94,work/img/checks/TorayCMA_3900-Prepreg-System_p2.png,2026-12-10T01:48:16,
+TCMA-3960-T1100G-GR192|E2|paren|TORAY_3960|p3,9.24,work/img/checks/TorayCMA_3960-Prepreg-System_p3.png,2026-12-10T01:48:26,autoclave cure RTA column; CPT row method ASTM D3171
+TCMA-3960-T1100G-GR192|density|first|TORAY_3960|p3,1.573,work/img/checks/TorayCMA_3960-Prepreg-System_p3.png,2026-12-10T01:48:26,autoclave cure RTA column; CPT row method ASTM D3171
+TCMA-3960-T1100G-GR192|Vf|first|TORAY_3960|p3,57.9,work/img/checks/TorayCMA_3960-Prepreg-System_p3.png,2026-12-10T01:48:26,autoclave cure RTA column; CPT row method ASTM D3171
+TCMA-4000-T1100G|CPT|paren|TORAY_4000|p2,0.147,work/img/checks/TorayCMA_4000-Prepreg-System-1_p2.png,2026-12-10T01:48:26,CPT row method ASTM D3171
+HEX-8552-AS4-134|CPT|first|HEXCEL_8552_EU|p2,0.130,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|Xt|first|HEXCEL_8552_EU|p2,2207,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|Yt|first|HEXCEL_8552_EU|p2,81,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|E1|first|HEXCEL_8552_EU|p2,141,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|E2|first|HEXCEL_8552_EU|p2,10,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|Xc|first|HEXCEL_8552_EU|p2,1531,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-AS4-134|S|first|HEXCEL_8552_EU|p2,114,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|Xt|first|HEXCEL_8552_EU|p2,2724,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|Yt|first|HEXCEL_8552_EU|p2,64,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|E1|first|HEXCEL_8552_EU|p2,164,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|E2|first|HEXCEL_8552_EU|p2,12,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|Xc|first|HEXCEL_8552_EU|p2,1690,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+HEX-8552-IM7-134|S|first|HEXCEL_8552_EU|p2,120,work/img/checks/HexPly_8552_eu_DataSheet1_p2.png,2026-12-10T01:48:35,"25 C (77 F) Dry rows; mechanical table mis-structured by both extractors, pdfplumber page text read"
+BASE-12|E1|meas|NCAMP_CAM_2010_002|p30,19.09,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|E2|meas|NCAMP_CAM_2010_002|p30,1.34,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|nu12|meas|NCAMP_CAM_2010_002|p30,0.302,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|Xt|meas|NCAMP_CAM_2010_002|p30,279.61,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|Xc|meas|NCAMP_CAM_2010_002|p30,215.29,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|Yt|meas|NCAMP_CAM_2010_002|p30,9.27,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|Yc|meas|NCAMP_CAM_2010_002|p30,38.85,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|S|meas|NCAMP_CAM_2010_002|p30,13.28,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|G12|meas|NCAMP_CAM_2010_002|p30,0.70,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p30.png,2026-12-10T17:32:38,"Table 2-1 RTD Measured column (full page render); Xt is the 'from UNT0' row, Xc 'from UNC0'; docling table has no usable RTD header (old format)"
+BASE-12|density|first|NCAMP_CAM_2010_002|p32,1.59,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p32.png,2026-12-10T17:32:46,"LT test summary header: 'Comp. density: 1.59 [g/cc]', 'Fiber volume: 59.56 % vol'; docling read 33.28 = resin content (% weight) of the line above"
+BASE-12|Vf|first|NCAMP_CAM_2010_002|p32,59.56,work/img/checks/NCAMP_AS4-8552_CAM-RP-2010-002_MPDR_p32.png,2026-12-10T17:32:46,"LT test summary header: 'Comp. density: 1.59 [g/cc]', 'Fiber volume: 59.56 % vol'; docling read 33.28 = resin content (% weight) of the line above"
+NCAMP-AS7-LMPAEK|E1|meas|NCAMP_CAM_2025_009|p26,20.39,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|E1|norm|NCAMP_CAM_2025_009|p26,20.57,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|E2|meas|NCAMP_CAM_2025_009|p26,1.341,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|nu12|meas|NCAMP_CAM_2025_009|p26,0.317,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|Xt|meas|NCAMP_CAM_2025_009|p26,362.9,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|Xt|norm|NCAMP_CAM_2025_009|p26,366.0,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|Xc|meas|NCAMP_CAM_2025_009|p26,215.3,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|Xc|norm|NCAMP_CAM_2025_009|p26,217.1,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|Yt|meas|NCAMP_CAM_2025_009|p26,12.79,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|Yc|meas|NCAMP_CAM_2025_009|p26,29.67,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|S|meas|NCAMP_CAM_2025_009|p26,9.426,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+NCAMP-AS7-LMPAEK|G12|meas|NCAMP_CAM_2025_009|p26,0.577,work/img/checks/NCAMP_AS7-LMPAEK_CAM-RP-2025-009_MPDR_p26.png,2026-12-10T17:32:53,"Table 2-1 RTA (70F) column (full page render); F1cu 'from UNC0', footnote 1 'Derived from cross-ply using back-out factor'; letter-spaced page: word positions cannot be grouped, docling value confirmed on the image"
+BASE-18|E1|meas|NCAMP_CAM_2009_010|p24,18.76,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|E2|meas|NCAMP_CAM_2009_010|p24,1.20,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|Xt|meas|NCAMP_CAM_2009_010|p24,306.84,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|Xc|meas|NCAMP_CAM_2009_010|p24,195.27,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|Yt|meas|NCAMP_CAM_2009_010|p24,8.72,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|Yc|meas|NCAMP_CAM_2009_010|p24,28.29,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|S|meas|NCAMP_CAM_2009_010|p24,10.18,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|G12|meas|NCAMP_CAM_2009_010|p24,0.57,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p24.png,2026-12-10T17:33:00,"Table 2-1 RTD Measured column (full page render); Xt row 'F1tu from UNT0' (the only F1tu row), E1 'from LT', Xc 'from UNC0'; the table has no nu12 tension row"
+BASE-18|density|first|NCAMP_CAM_2009_010|p26,1.53,work/img/checks/NCAMP_HTS40-MTM45-1_CAM-RP-2009-010_MPDR_p26.png,2026-12-10T17:33:09,LT test summary header 'Comp. densit 1.53 [g/cc]' (sample check)
+BASE-26|Yc|meas|NCAMP_CAM_2015_038|p19,27.527,work/img/checks/NCAMP_IM7-BT250E-6_CAM-RP-2015-038_MPDR_p19.png,2026-12-10T17:33:14,Table 2-1 RTD Measured column (sample check)
+BASE-26|G12|meas|NCAMP_CAM_2015_038|p19,0.629,work/img/checks/NCAMP_IM7-BT250E-6_CAM-RP-2015-038_MPDR_p19.png,2026-12-10T17:33:14,Table 2-1 RTD Measured column (sample check)
+BASE-26|Vf|first|NCAMP_CAM_2015_038|p20,57.70,work/img/checks/NCAMP_IM7-BT250E-6_CAM-RP-2015-038_MPDR_p20.png,2026-12-10T17:33:18,LT test summary header 'Fiber volume: 57.70 % vol' (docling text has no 'Fiber volume' line)
+BASE-20|Xt|meas|NCAMP_CAM_2014_017|p24,430.299,work/img/checks/NCAMP_IM7G-EP2202_CAM-RP-2014-017_MPDR_p24.png,2026-12-10T17:33:23,Table 2-1 RTD Measured column and 'Normalized by CPT=0.0072 inch' (sample check)
+BASE-20|S|meas|NCAMP_CAM_2014_017|p24,11.563,work/img/checks/NCAMP_IM7G-EP2202_CAM-RP-2014-017_MPDR_p24.png,2026-12-10T17:33:23,Table 2-1 RTD Measured column and 'Normalized by CPT=0.0072 inch' (sample check)
+BASE-20|CPT|first|NCAMP_CAM_2014_017|p24,0.0072,work/img/checks/NCAMP_IM7G-EP2202_CAM-RP-2014-017_MPDR_p24.png,2026-12-10T17:33:23,Table 2-1 RTD Measured column and 'Normalized by CPT=0.0072 inch' (sample check)
+BASE-20|density|first|NCAMP_CAM_2014_017|p26,1.578,work/img/checks/NCAMP_IM7G-EP2202_CAM-RP-2014-017_MPDR_p26.png,2026-12-10T17:33:29,LT test summary header 'Comp. density: 1.578 g/cc' (sample check)
+NCAMP-IMS65-EP2190|E1|meas|NCAMP_CAM_2022_001|p33,22.04,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|E2|meas|NCAMP_CAM_2022_001|p33,1.255,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|nu12|meas|NCAMP_CAM_2022_001|p33,0.3299,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|Xc|meas|NCAMP_CAM_2022_001|p33,207.7,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|Xc|norm|NCAMP_CAM_2022_001|p33,218.1,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|Yt|meas|NCAMP_CAM_2022_001|p33,11.14,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|Yc|meas|NCAMP_CAM_2022_001|p33,41.31,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|S|meas|NCAMP_CAM_2022_001|p33,10.63,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+NCAMP-IMS65-EP2190|G12|meas|NCAMP_CAM_2022_001|p33,0.6053,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:33:36,Table 2-1 RTA(75F) column (full page render); docling merged several label rows into one cell; F1cu row has no back-out mark
+BASE-19|E1|meas|NCAMP_CAM_2010_041|p31,20.63,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|E2|meas|NCAMP_CAM_2010_041|p31,1.12,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|nu12|meas|NCAMP_CAM_2010_041|p31,0.337,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|Xt|meas|NCAMP_CAM_2010_041|p31,356.51,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|Xc|meas|NCAMP_CAM_2010_041|p31,193.32,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|Yt|meas|NCAMP_CAM_2010_041|p31,5.75,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|Yc|meas|NCAMP_CAM_2010_041|p31,23.98,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|S|meas|NCAMP_CAM_2010_041|p31,7.80,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-19|G12|meas|NCAMP_CAM_2010_041|p31,0.55,work/img/checks/NCAMP_MR60H-NB4708_CAM-RP-2010-041_MPDR_p31.png,2026-12-10T17:33:43,"Table 2-1 RTD Measured column (full page render); Xt = 'from UNT0* Eq 2.4.2.1 (e)' row, Xc = 'from UNC0* Eq 2.4.2.1 (e)' row (footnote: equations from MIL-HDBK-17-1F)"
+BASE-23|E2|meas|NCAMP_CAM_2023_002|p33,1.330,work/img/checks/NCAMP_T1100G-3960_CAM-RP-2023-002_MPDR_p33.png,2026-12-10T17:33:48,"Table 2-1 RTA (70F) Measured column (sample check); G12 is the '(IPS) G12s' row (IPS per ASTM D3518, table footnote)"
+BASE-23|G12|meas|NCAMP_CAM_2023_002|p33,0.7338,work/img/checks/NCAMP_T1100G-3960_CAM-RP-2023-002_MPDR_p33.png,2026-12-10T17:33:48,"Table 2-1 RTA (70F) Measured column (sample check); G12 is the '(IPS) G12s' row (IPS per ASTM D3518, table footnote)"
+BASE-24|Vf|first|NCAMP_CAM_2025_021|p39,55.96,work/img/checks/NCAMP_T1100GC-TC380_CAM-RP-2025-021_MPDR_p39.png,2026-12-10T17:33:52,LT test summary header 'Fiber volume: 55.96 %vol'
+BASE-21|E1|meas|NCAMP_CAM_2010_048|p24,21.82,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|nu12|meas|NCAMP_CAM_2010_048|p24,0.16,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|Xt|meas|NCAMP_CAM_2010_048|p24,358.66,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|Xc|meas|NCAMP_CAM_2010_048|p24,206.41,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|Yc|meas|NCAMP_CAM_2010_048|p24,29.67,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|G12|meas|NCAMP_CAM_2010_048|p24,0.542,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|CPT|first|NCAMP_CAM_2010_048|p24,0.0057,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:32,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; nu12 row label 'v12' after E (UNT0)
+BASE-21|E2|meas|NCAMP_CAM_2010_048|p24,1.13,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:33,Table 2-1 RTD Measured 'of TT' cell partly under the DISCONTINUED watermark ('.13' and part of the leading '1' visible on the 4x crop); TT test summary p.27 (image ..._MPDR_p27.png) RTD Measured minimum 1.10 / maximum 1.15 (its mean cell is under the watermark)
+BASE-21|Yt|meas|NCAMP_CAM_2010_048|p24,6.09,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p24.png,2026-12-10T17:34:33,"Table 2-1 RTD Measured F2tu cell fully under the DISCONTINUED watermark; read on the TT test summary p.27 (image NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p27.png): RTD Measured Mean 6.09 ksi, same test group"
+BASE-21|density|first|NCAMP_CAM_2010_048|p26,1.54,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p26.png,2026-12-10T17:34:38,"LT test summary header 'Comp. density: 1.54 [g/cc]', 'Fiber volume: 56.68 % vol' (docling found no table on this page)"
+BASE-21|Vf|first|NCAMP_CAM_2010_048|p26,56.68,work/img/checks/NCAMP_T40-800-5215_CAM-RP-2010-048_MPDR_p26.png,2026-12-10T17:34:38,"LT test summary header 'Comp. density: 1.54 [g/cc]', 'Fiber volume: 56.68 % vol' (docling found no table on this page)"
+BASE-22|E1|meas|NCAMP_CAM_2010_079|p23,20.48,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|nu12|meas|NCAMP_CAM_2010_079|p23,0.304,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|Xt|meas|NCAMP_CAM_2010_079|p23,301.53,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|Xc|meas|NCAMP_CAM_2010_079|p23,249.41,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|Yt|meas|NCAMP_CAM_2010_079|p23,11.00,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|Yc|meas|NCAMP_CAM_2010_079|p23,39.21,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|G12|meas|NCAMP_CAM_2010_079|p23,0.72,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|CPT|first|NCAMP_CAM_2010_079|p23,0.0055,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,Table 2-1 RTD Measured column (full page render and 4x crop); the page carries a 'DISCONTINUED' watermark; Xt = 'from UNT0*' row; RTD F12 5% strain printed '---'
+BASE-22|E2|meas|NCAMP_CAM_2010_079|p23,1.35,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p23.png,2026-12-10T17:34:58,"Table 2-1 RTD Measured E2t cell: '1.3' visible, last digit under the DISCONTINUED watermark; read on the TT test summary p.27 (image NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p27.png): RTD Measured Mean 1.35 Msi, same test group"
+BASE-22|density|first|NCAMP_CAM_2010_079|p26,1.58,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p26.png,2026-12-10T17:35:04,"LT test summary header 'Comp. densit 1.58 [g/cc]', 'Fiber volume: 59.91 % vol' (docling found no table on this page)"
+BASE-22|Vf|first|NCAMP_CAM_2010_079|p26,59.91,work/img/checks/NCAMP_T650-5250-5_CAM-RP-2010-079_MPDR_p26.png,2026-12-10T17:35:04,"LT test summary header 'Comp. densit 1.58 [g/cc]', 'Fiber volume: 59.91 % vol' (docling found no table on this page)"
+BASE-14|Vf|first|NCAMP_CAM_2013_002|p24,61.88,work/img/checks/NCAMP_T650-5320-1_CAM-RP-2013-002_MPDR_p24.png,2026-12-10T17:35:10,LT test summary header 'Fiber volume: 61.88 % vol'; docling read 30.66 = resin content (% wt)
+BASE-23|Xt|meas|NCAMP_CAM_2023_002|p33,528.7,work/img/checks/NCAMP_T1100G-3960_CAM-RP-2023-002_MPDR_p33.png,2026-12-10T17:49:46,"additional sample check of an agreed value (MPDR agreed values: the hash sample gave 10 of 127, below 10 %); read on the full page render"
+BASE-23|E1|meas|NCAMP_CAM_2023_002|p33,24.73,work/img/checks/NCAMP_T1100G-3960_CAM-RP-2023-002_MPDR_p33.png,2026-12-10T17:49:46,"additional sample check of an agreed value (MPDR agreed values: the hash sample gave 10 of 127, below 10 %); read on the full page render"
+NCAMP-IMS65-EP2190|Xt|meas|NCAMP_CAM_2022_001|p33,415.8,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:49:46,"additional sample check of an agreed value (MPDR agreed values: the hash sample gave 10 of 127, below 10 %); read on the full page render"
+NCAMP-IMS65-EP2190|Xt|norm|NCAMP_CAM_2022_001|p33,430.6,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:49:46,"additional sample check of an agreed value (MPDR agreed values: the hash sample gave 10 of 127, below 10 %); read on the full page render"
+NCAMP-IMS65-EP2190|E1|norm|NCAMP_CAM_2022_001|p33,22.81,work/img/checks/NCAMP_IMS65-EP2190_CAM-RP-2022-001_MPDR_p33.png,2026-12-10T17:49:46,"additional sample check of an agreed value (MPDR agreed values: the hash sample gave 10 of 127, below 10 %); read on the full page render"
+BASE-26|E1|meas|NCAMP_CAM_2015_038|p19,22.603,work/img/checks/NCAMP_IM7-BT250E-6_CAM-RP-2015-038_MPDR_p19.png,2026-12-10T17:49:46,"additional sample check of an agreed value (MPDR agreed values: the hash sample gave 10 of 127, below 10 %); read on the full page render"

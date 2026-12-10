@@ -35,3 +35,12 @@ deliverables/*.pdf
 # Figure tools: node packages (KaTeX, Iconify icon sets; `npm install` in tools/figures) and figure build files
 tools/figures/node_modules/
 docs/figures/src/build/
+
+# Data v2 work: local Python environment, downloaded source PDFs, experiment models, intermediate files,
+# the task prompt and the research report (kept outside the repository)
+venv_data/
+deliverables/data_v2/sources/
+deliverables/data_v2/models/
+deliverables/data_v2/work/
+deliverables/data_v2/PROMPT.md
+deliverables/data_v2/Mở rộng dữ liệu vật liệu composite.md
