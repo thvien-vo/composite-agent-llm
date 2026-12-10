@@ -199,12 +199,12 @@ def milhdbk_rows():
 
 
 # ---- NCAMP reports: CPT of the base rows -------------------------------------------------------------------------
-SAR_CPT = [  # base id, source, summary page, kind, pattern
-    (11, "NCAMP_2009_028", 37), (12, "NCAMP_2010_008", 37), (13, "NCAMP_2008_004", 35), (14, "NCAMP_2013_001", 35),
-    (18, "NCAMP_2009_008", 35), (19, "NCAMP_2010_074", 35), (20, "NCAMP_2014_006", 35), (21, "NCAMP_2010_037", 36),
-    (22, "NCAMP_2010_068", 36), (23, "NCAMP_2023_002", 34), (24, "NCAMP_2025_010", 38), (25, "NCAMP_2019_011", 33),
-    (26, "NCAMP_2015_019", 31), (27, "NCAMP_2015_021", 31),
+SAR_CPT = [  # base id, source, summary page
+    (11, "NCAMP_2009_028", 37), (14, "NCAMP_2013_001", 35), (20, "NCAMP_2014_006", 35), (23, "NCAMP_2023_002", 34),
+    (24, "NCAMP_2025_010", 38), (25, "NCAMP_2019_011", 33), (26, "NCAMP_2015_019", 31), (27, "NCAMP_2015_021", 31),
 ]
+# Base rows 12, 13, 18, 19, 21 and 22 took their CPT from reports without a Distribution Statement A label; those
+# reports left the source list (user decision 11, 2026-12-10; config/removed_sources.csv), so these rows have no CPT.
 
 
 def base_rows():
