@@ -6,7 +6,16 @@ long file (new materials) and from python/composite_lamina_dataset_v4.csv (the 2
 
 Units: GPa for moduli, MPa for strengths, g/cm^3 for density, mm for cured ply thickness. Conversions use pint with
 1 ksi = 6.894757 MPa and 1 Msi = 6.894757 GPa.
+
+In-plane shear strength is stored as separate properties, one per definition, never merged (user decision 6,
+2026-12-10): S_5pct (stress at 5 % shear strain), S_pm45_max (maximum stress of the +-45 tension test), S_vnotch_max
+(maximum stress of the V-notched beam test, ASTM D5379) and S_unknown (the source does not state the definition).
+
+usable_for_training (user decisions 2, 4 and 5, 2026-12-10) is false for typical data-sheet values, for values flagged
+suspect_normalisation and for MIL-HDBK-17 values of data class Screening; such values are kept for lookup only.
 """
+import re
+
 import pandas as pd
 import pandera.pandas as pa
 import pint
@@ -15,11 +24,30 @@ UREG = pint.UnitRegistry()
 UREG.define("ksi = 1000 * psi")
 UREG.define("Msi = 1000000 * psi")
 
+SHEAR_PROPERTIES = ["S_5pct", "S_pm45_max", "S_vnotch_max", "S_unknown"]
 TARGET_UNIT = {  # property -> unit stored in the data
     "E1": "GPa", "E2": "GPa", "G12": "GPa", "nu12": "-", "nu21": "-",
-    "Xt": "MPa", "Xc": "MPa", "Yt": "MPa", "Yc": "MPa", "S": "MPa",
+    "Xt": "MPa", "Xc": "MPa", "Yt": "MPa", "Yc": "MPa", **{p: "MPa" for p in SHEAR_PROPERTIES},
     "density": "g/cm^3", "CPT": "mm", "Vf": "-",
 }
+# The extraction spec names every shear strength "S"; its property_definition (quoted from the source page) decides
+# the stored property. Checked in order; a definition that matches none of them stops the build.
+SHEAR_BY_DEFINITION = [
+    (r"5\s*% strain", "S_5pct"),                                  # 'F12 @ 5% strain, ASTM D5379 (V-notch)'
+    (r"^Fsu12 ultimate, in-plane shear \(\+-45 tension", "S_pm45_max"),  # MIL-HDBK-17: D3518-76/-82, SRM 7-88
+    (r"ultimate, ASTM D5379", "S_vnotch_max"),                    # 'F12 @ ultimate, ASTM D5379 (V-notch)'
+    (r"not stated", "S_unknown"),                                 # data sheets that do not state offset/ultimate
+]
+
+
+def shear_property(definition):
+    """Stored property name of a shear strength from its source definition."""
+    for rx, name in SHEAR_BY_DEFINITION:
+        if re.search(rx, definition):
+            return name
+    raise ValueError(f"shear strength definition not classified: {definition!r}")
+
+
 PINT_NAME = {"GPa": "gigapascal", "MPa": "megapascal", "ksi": "ksi", "Msi": "Msi", "g/cm^3": "g/cm**3",
              "g/cc": "g/cm**3", "mm": "millimeter", "in": "inch", "lb/in^3": "pound/inch**3", "-": None, "%": None}
 
@@ -48,13 +76,21 @@ LONG_COLUMNS = [
     "norm_basis", "vf_nominal", "vf_measured", "cpt_nominal", "cpt_measured",
     "derived", "derivation_formula", "uncertainty_pct",
     "source_type", "source_title", "source_id_revision", "url_or_doi", "page", "table", "source_sha256",
-    "distribution_statement", "dist_statement_A", "quality_flag",
+    "distribution_statement", "dist_statement_A", "quality_flag", "data_class", "usable_for_training",
     "extractor_a", "extractor_b", "value_extractor_a", "value_extractor_b", "extractors_agree",
     "verified_by_image", "use", "notes",
 ]
 
 PROPERTIES = list(TARGET_UNIT)
-QUALITY = ["primary_report", "typical_datasheet", "literature"]
+QUALITY = ["primary_report", "typical_datasheet", "literature", "suspect_normalisation"]
+NOT_FOR_TRAINING_QUALITY = ["typical_datasheet", "suspect_normalisation"]
+# MIL-HDBK-17 data classes as printed on the tables (lower case); not_applicable for other sources and header values
+DATA_CLASSES = ["screening", "interim", "b18", "b30", "mean", "not_applicable"]
+
+
+def usable_for_training(quality_flag, data_class):
+    """Rule of user decisions 2, 4 and 5 (2026-12-10)."""
+    return quality_flag not in NOT_FOR_TRAINING_QUALITY and data_class != "screening"
 FIBRE_CLASSES = ["carbon", "glass", "aramid", "boron"]
 
 
@@ -89,6 +125,8 @@ LONG_SCHEMA = pa.DataFrameSchema(
         "distribution_statement": pa.Column(str, pa.Check(_nonempty)),
         "dist_statement_A": pa.Column(bool),
         "quality_flag": pa.Column(str, pa.Check.isin(QUALITY)),
+        "data_class": pa.Column(str, pa.Check.isin(DATA_CLASSES)),
+        "usable_for_training": pa.Column(bool),
         "extractor_a": pa.Column(str, pa.Check(_nonempty)),
         "extractor_b": pa.Column(str, pa.Check(_nonempty)),
         "extractors_agree": pa.Column(bool),
@@ -108,6 +146,13 @@ LONG_SCHEMA = pa.DataFrameSchema(
         pa.Check(lambda d: ((d["property"] != "density") | ~d["derived"] |
                             (pd.to_numeric(d["uncertainty_pct"], errors="coerce") == 3)).all(),
                  error="derived density without the 3 % uncertainty"),
+        # usable_for_training follows the rule of the user decisions exactly
+        pa.Check(lambda d: (d["usable_for_training"] == [usable_for_training(q, c) for q, c in
+                                                         zip(d["quality_flag"], d["data_class"])]).all(),
+                 error="usable_for_training does not follow the quality_flag / data_class rule"),
+        # data classes exist only on MIL-HDBK-17 tables
+        pa.Check(lambda d: ((d["data_class"] == "not_applicable") | (d["source_type"] == "government_handbook")).all(),
+                 error="data_class set on a value that is not from MIL-HDBK-17"),
     ],
     strict=False,
     coerce=True,

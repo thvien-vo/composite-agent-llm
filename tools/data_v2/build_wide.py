@@ -2,7 +2,17 @@
 
 Rows 1-27 (25 base materials): the values of python/composite_lamina_dataset_v4.csv, unchanged, plus density and
 CPT from the long file (use = base:<id>) where a source gives them. New materials (id 101+): the long-file values
-with use = wide, kept only if they carry at least 6 of the 9 lamina properties including E1 and E2.
+with use = wide, kept only if the source carries at least 6 of the 9 lamina properties including E1 and E2 (values
+removed later by a user decision in config/decisions.csv still count for this admission rule).
+
+Shear strength (user decision 6, 2026-12-10): there is no merged S column. S_5pct_MPa, S_pm45_max_MPa,
+S_vnotch_max_MPa and S_unknown_MPa hold one definition each; the S_MPa value of a base row moves, unchanged, to the
+column of its definition (config/base_s_definition.csv, read on the source page; 'unknown' when the source is not
+accessible).
+
+Training flags (user decisions 2, 4, 5): usable_for_training is false for a typical data-sheet row (lookup only,
+value_label 'typical'); train_excluded lists the other values of a row that a model must not train on
+(Screening data class, suspect normalisation, nu12 of base row 21 as in python/ml.py).
 
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
@@ -18,19 +28,41 @@ LONG = os.path.join(ROOT, "data", "materials_v2_long.csv")
 WIDE = os.path.join(ROOT, "data", "materials_v2.csv")
 MATS = os.path.join(HERE, "config", "materials.csv")
 LAMINA = ["E1", "E2", "G12", "nu12", "Xt", "Xc", "Yt", "Yc", "S"]
+DECISIONS = os.path.join(HERE, "config", "decisions.csv")
+BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
+SHEAR = ["S_5pct", "S_pm45_max", "S_vnotch_max", "S_unknown"]
 COL = {"E1": "E1_GPa", "E2": "E2_GPa", "G12": "G12_GPa", "nu12": "nu12", "Xt": "Xt_MPa", "Xc": "Xc_MPa",
-       "Yt": "Yt_MPa", "Yc": "Yc_MPa", "S": "S_MPa"}
+       "Yt": "Yt_MPa", "Yc": "Yc_MPa", **{p: f"{p}_MPa" for p in SHEAR},
+       "density": "density_gcm3", "CPT": "CPT_mm", "Vf": "Vf"}
 MIN_PROPS = 6
+EXCLUDE_ML = {"nu12": [21]}  # python/ml.py EXCLUDE (rows the current model does not train on)
 
 
 def basis(r):
     return f"{r['statistic']} ({r['source_id_revision']}, p.{r['page']})"
 
 
+def why_not(r):
+    """Reason a long-file value is not usable for training (schema.usable_for_training)."""
+    if r["quality_flag"] in ("typical_datasheet", "suspect_normalisation"):
+        return r["quality_flag"]
+    if r["data_class"] == "screening":
+        return "MIL-HDBK-17 data class Screening"
+    raise SystemExit(f"{r['record_id']}: not usable for training without a known reason")
+
+
+def lamina_have(val):
+    """The 9 lamina properties present (a shear strength of any definition counts as S)."""
+    have = [p for p in LAMINA[:-1] if len(val[p])]
+    return have + (["S"] if any(len(val[p]) for p in SHEAR) else [])
+
+
 def main():
     base = pd.read_csv(BASE_CSV)
     long = pd.read_csv(LONG, dtype={"page": str})
     mats = pd.read_csv(MATS).set_index("material_id")
+    dec = pd.read_csv(DECISIONS)
+    base_s = pd.read_csv(BASE_S).set_index("base_id")
     out = []
     # ---- base rows: values unchanged; density / CPT added from sources ----------------------------------------
     for _, b in base.iterrows():
@@ -38,6 +70,15 @@ def main():
         r["material_id"] = f"BASE-{b['id']}"
         r["origin"] = "base_v4 (values unchanged)"
         r["quality_flag"] = "primary_report" if b["data_type"] == "ncamp_mean" else "literature"
+        # shear strength: the v4 value, unchanged, in the column of its definition
+        sd = base_s.loc[b["id"]]
+        sval = r.pop("S_MPa")
+        for p in SHEAR:
+            r[COL[p]] = sval if sd["s_property"] == p else None
+        if pd.notna(sval) and sd["s_property"] not in SHEAR:
+            raise SystemExit(f"base row {b['id']}: S = {sval} without a definition class")
+        r["S_definition_source"] = sd["evidence"]
+        excl = [f"{COL[p]}: excluded in python/ml.py" for p, ids in EXCLUDE_ML.items() if b["id"] in ids]
         for prop, col in (("density", "density_gcm3"), ("CPT", "CPT_mm")):
             hit = long[(long["use"] == f"base:{b['id']}") & (long["property"] == prop)]
             if len(hit) > 1:
@@ -47,9 +88,14 @@ def main():
                 r[col] = h["value"]
                 r[col.split("_")[0] + "_basis"] = basis(h) + ("; same system, different data set"
                                                               if h["material_id"] != f"BASE-{b['id']}" else "")
+                if not h["usable_for_training"]:
+                    excl.append(f"{col}: {why_not(h)}")
             else:
                 r[col] = None
                 r[col.split("_")[0] + "_basis"] = "not found in an accessible source"
+        r["usable_for_training"] = True
+        r["train_excluded"] = "; ".join(excl)
+        r["value_label"] = "mean" if b["data_type"] == "ncamp_mean" else "as reported"
         out.append(r)
     # ---- new materials -------------------------------------------------------------------------------------------
     new_id = 101
@@ -58,25 +104,32 @@ def main():
         g = long[(long["material_id"] == mid) & (long["use"] == "wide")]
         if m["role"] != "new" or g.empty:
             continue
-        val = {p: g[g.property == p] for p in LAMINA + ["Vf", "density", "CPT"]}
+        val = {p: g[g.property == p] for p in LAMINA[:-1] + SHEAR + ["Vf", "density", "CPT"]}
         for p, d in val.items():
             if len(d) > 1:
                 raise SystemExit(f"{mid}: {len(d)} wide values for {p}")
-        have = [p for p in LAMINA if len(val[p])]
-        if len(have) < MIN_PROPS or not {"E1", "E2"} <= set(have):
+        if sum(len(val[p]) for p in SHEAR) > 1:
+            raise SystemExit(f"{mid}: more than one shear definition in the wide values")
+        have = lamina_have(val)
+        md = dec[dec["material_id"] == mid]
+        removed = md[md["action"] == "drop"]["property"].tolist()
+        admitted = set(have) | set(removed)  # the admission rule counts what the source carries
+        if len(admitted) < MIN_PROPS or not {"E1", "E2"} <= admitted:
             excluded.append(f"{mid}: {len(have)}/9 lamina properties {have}")
             continue
         first = g.iloc[0]
         r = dict(id=new_id, material_id=mid, material=m["name"], fiber_class=m["fibre_class"], fiber=m["fibre"],
                  matrix=m["matrix"], matrix_family=m["matrix_family"])
-        for p in LAMINA:
+        for p in LAMINA[:-1] + SHEAR:
             r[COL[p]] = val[p].iloc[0]["value"] if len(val[p]) else None
         vf = val["Vf"]
         r["Vf"] = round(vf.iloc[0]["value"], 4) if len(vf) else None
         r["Vf_note"] = (f"{vf.iloc[0]['statistic']} Vf: {vf.iloc[0]['property_definition']}" if len(vf)
                         else "not given by the source")
-        s = val["S"]
+        s = pd.concat([val[p] for p in SHEAR])
         r["S_definition"] = s.iloc[0]["property_definition"] if len(s) else ""
+        r["S_definition_source"] = (f"{s.iloc[0]['source_id_revision']} p.{s.iloc[0]['page']} "
+                                    f"({s.iloc[0]['property']})" if len(s) else "")
         fdom = g[g.property.isin(["E1", "Xt", "Xc"])]["norm_basis"].unique()
         r["data_type"] = "milhdbk17_mean" if first["source_type"] == "government_handbook" else "datasheet_typical"
         pages = sorted(g["page"].unique(), key=int)
@@ -84,6 +137,10 @@ def main():
         r["source_url"] = first["url_or_doi"]
         r["verify_status"] = "two extractors agree or page image checked (see materials_v2_long.csv)"
         r["note"] = (f"E1/Xt/Xc basis: {'; '.join(fdom)}. " + (m["notes"] if isinstance(m["notes"], str) else "")).strip()
+        for (action, decision, reason), d in md.groupby(["action", "decision", "reason"]):
+            props = ", ".join(sorted(d["property"]))
+            what = "left empty" if action == "drop" else f"flagged {d['set_quality_flag'].iloc[0]}"
+            r["note"] += f" {props} {what}, {decision}: {reason}."
         r["Xt_method"] = "direct (0 deg tension)"
         for prop, col in (("density", "density_gcm3"), ("CPT", "CPT_mm")):
             d = val[prop]
@@ -91,12 +148,26 @@ def main():
             r[col.split("_")[0] + "_basis"] = basis(d.iloc[0]) if len(d) else "not given by the source"
         r["origin"] = "new_v2"
         r["quality_flag"] = first["quality_flag"]
+        r["usable_for_training"] = first["quality_flag"] != "typical_datasheet"
+        if r["usable_for_training"]:
+            r["train_excluded"] = "; ".join(f"{COL[p]}: {why_not(val[p].iloc[0])}" for p in COL
+                                            if p in val and len(val[p]) and not val[p].iloc[0]["usable_for_training"])
+            r["value_label"] = "mean"
+        else:
+            r["train_excluded"] = "all values: typical data sheet (lookup only)"
+            r["value_label"] = "typical"
         out.append(r)
         new_id += 1
     wide = pd.DataFrame(out)
-    wide["n_lamina_props"] = wide[[COL[p] for p in LAMINA]].notna().sum(axis=1)
-    cols = list(base.columns) + ["material_id", "density_gcm3", "density_basis", "CPT_mm", "CPT_basis",
-                                 "quality_flag", "origin", "n_lamina_props"]
+    shear_cols = [COL[p] for p in SHEAR]
+    wide["n_lamina_props"] = (wide[[COL[p] for p in LAMINA[:-1]]].notna().sum(axis=1)
+                              + wide[shear_cols].notna().any(axis=1).astype(int))
+    v4 = list(base.columns)
+    i = v4.index("S_MPa")
+    cols = v4[:i] + shear_cols + v4[i + 1:v4.index("S_definition") + 1] + ["S_definition_source"] + \
+        v4[v4.index("S_definition") + 1:] + ["material_id", "density_gcm3", "density_basis", "CPT_mm", "CPT_basis",
+                                             "quality_flag", "value_label", "usable_for_training", "train_excluded",
+                                             "origin", "n_lamina_props"]
     wide = wide[cols]
     wide.to_csv(WIDE, index=False, encoding="utf-8")
     print(f"{len(wide)} rows ({(wide.origin == 'new_v2').sum()} new); excluded: {excluded or 'none'}")

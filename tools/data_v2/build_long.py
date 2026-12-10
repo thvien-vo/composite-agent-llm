@@ -5,6 +5,12 @@ page-image checks (deliverables/data_v2/visual_checks.csv), convert the unit wit
 other unit printed in the same cell. A value enters the file only if both extractors agree or the page image settled
 it. A deterministic 10 % sample of the agreed values must also have been looked at on the page image.
 
+User decisions of 2026-12-10 applied here: a shear strength is stored under the property of its definition
+(schema.shear_property: S_5pct, S_pm45_max, S_vnotch_max, S_unknown); tools/data_v2/config/decisions.csv removes
+values (action drop: the value is left out and the reason goes to the notes of the material's other values and to
+changes.csv) or overrides their quality_flag (action flag); data_class is the MIL-HDBK-17 data class of the table;
+usable_for_training follows schema.usable_for_training.
+
 Outputs: data/materials_v2_long.csv, deliverables/data_v2/work/pending_visual.csv (values still to look at),
 deliverables/data_v2/work/build_long_report.txt, and new lines appended to deliverables/data_v2/changes.csv.
 
@@ -23,7 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lookup  # noqa: E402
 import mh17  # noqa: E402
-from schema import LONG_COLUMNS, LONG_SCHEMA, TARGET_UNIT, convert  # noqa: E402
+from schema import (LONG_COLUMNS, LONG_SCHEMA, TARGET_UNIT, convert, shear_property,  # noqa: E402
+                    usable_for_training)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CFG = os.path.join(HERE, "config")
@@ -34,6 +41,7 @@ BASE_CSV = os.path.join(ROOT, "python", "composite_lamina_dataset_v4.csv")
 LONG_OUT = os.path.join(ROOT, "data", "materials_v2_long.csv")
 VISUAL = os.path.join(DV2, "visual_checks.csv")
 CHANGES = os.path.join(DV2, "changes.csv")
+DECISIONS = os.path.join(CFG, "decisions.csv")
 SAMPLE_MOD = 10  # one agreed value in ten is looked at on the page image
 
 
@@ -94,6 +102,8 @@ def main():
     spec = read_csv(os.path.join(CFG, "spec.csv"))
     mats = material_info()
     visual = {v["key"]: v for v in read_csv(VISUAL)} if os.path.exists(VISUAL) else {}
+    decisions = {(d["material_id"], d["property"]): d for d in read_csv(DECISIONS)}
+    used_decisions, dropped, flagged = set(), {}, {}  # dropped: record_id -> (material_id, property, reason)
     rows, pending, absent, warnings = [], [], [], []
     used_visual = set()
 
@@ -102,7 +112,8 @@ def main():
         pdf = os.path.join(SRC, src["file"].replace("/", os.sep))
         stem = os.path.splitext(os.path.basename(pdf))[0]
         page = int(s["page"])
-        prop = s["property"]
+        prop = s["property"]  # extraction key of the spec
+        out_prop = shear_property(s["property_definition"]) if prop == "S" else prop  # stored property
         vers = extractor_versions(stem, page)
         meta, table_txt = {}, ""
         if s["kind"] == "mh17":
@@ -142,8 +153,8 @@ def main():
         if vis and agree and not same(vis["value_seen"], va):
             raise SystemExit(f"{key}: page image shows {vis['value_seen']} but both extractors read {va}")
         value_raw = float(raw)
-        value, unit = convert(value_raw, s["unit_raw"].replace("g/cc", "g/cm^3"), prop)
-        if s["unit_raw"] not in (TARGET_UNIT[prop], "g/cc", "%", "-"):
+        value, unit = convert(value_raw, s["unit_raw"].replace("g/cc", "g/cm^3"), out_prop)
+        if s["unit_raw"] not in (TARGET_UNIT[out_prop], "g/cc", "%", "-"):
             value = sig(value)
         notes = [s["notes"]] if s["notes"] else []
         # cross-check against the other unit printed in the same cell
@@ -151,7 +162,7 @@ def main():
             cell = cb or ca
             alt = lookup.pick_number(cell, s["alt_pick"]) if cell else None
             if alt is not None:
-                alt_si, _ = convert(float(alt), s["alt_unit"], prop) if s["alt_unit"] != "lb/in^3" else \
+                alt_si, _ = convert(float(alt), s["alt_unit"], out_prop) if s["alt_unit"] != "lb/in^3" else \
                     (float(alt) * 27.6799047, "g/cm^3")
                 d = abs(alt_si - value) / value * 100
                 notes.append(f"cell also prints {alt} {s['alt_unit']} = {alt_si:.4g} {unit} ({d:.1f}% apart)")
@@ -167,31 +178,57 @@ def main():
             col = wb.split("column ")[-1].split(",")[0] if "column " in wb else ""
             cond = f"{col} (MIL-HDBK-17 condition column)" if col else cond
         m = mats[s["material_id"]]
+        record_id = f"{s['material_id']}|{out_prop}|{s['statistic']}|{s['pick']}|{s['source_key']}|p{page}"
+        quality = src["quality_flag"]
+        dec = decisions.get((s["material_id"], out_prop))
+        if dec:
+            used_decisions.add((s["material_id"], out_prop))
+            if dec["action"] == "drop":
+                dropped[record_id] = (s["material_id"], out_prop, f"{dec['reason']}; {dec['decision']}")
+                continue
+            if dec["action"] != "flag" or not dec["set_quality_flag"]:
+                raise SystemExit(f"decisions.csv: unknown action for {s['material_id']} {out_prop}: {dec}")
+            quality = dec["set_quality_flag"]
+            flagged[record_id] = f"{dec['reason']}; {dec['decision']}"
+            notes.append(f"quality_flag {quality} ({dec['decision']}): {dec['reason']}")
+        data_class = (meta.get("data_class") or "not_applicable").strip().lower()
         rows.append(dict(
-            record_id=f"{s['material_id']}|{prop}|{s['statistic']}|{s['pick']}|{s['source_key']}|p{page}",
+            record_id=record_id,
             material_id=s["material_id"], fibre=m["fibre"], fibre_class=m["fibre_class"], matrix=m["matrix"],
             matrix_family=m["matrix_family"], product_form=m.get("product_form") or "UD tape",
-            property=prop, value=value, unit=unit, value_raw=raw, unit_raw=s["unit_raw"],
+            property=out_prop, value=value, unit=unit, value_raw=raw, unit_raw=s["unit_raw"],
             property_definition=s["property_definition"], condition_original=cond,
-            condition_mapped="not_applicable" if prop in ("density", "CPT", "Vf") else "RTD",
+            condition_mapped="not_applicable" if out_prop in ("density", "CPT", "Vf") else "RTD",
             statistic=s["statistic"], n_specimens=meta.get("n_specimens", ""), n_batches=meta.get("n_batches", ""),
             norm_basis=norm, derived=False, derivation_formula="", uncertainty_pct="",
             source_type=src["source_type"], source_title=src["title"], source_id_revision=src["source_id_revision"],
             url_or_doi=src["url_or_doi"], page=str(page), table=table_txt, source_sha256=sha256(pdf),
             distribution_statement=src["distribution_statement"],
-            dist_statement_A=src["dist_statement_A"].lower() == "true", quality_flag=src["quality_flag"],
+            dist_statement_A=src["dist_statement_A"].lower() == "true", quality_flag=quality,
+            data_class=data_class, usable_for_training=usable_for_training(quality, data_class),
             extractor_a=vers["docling"] or "docling: not run on this page (stopped for low memory)",
             extractor_b=vers["pdfplumber"] or "pdfplumber: no output",
             value_extractor_a="" if va is None else va, value_extractor_b="" if vb is None else vb,
             extractors_agree=agree, verified_by_image=bool(vis), use=s["use"],
             notes="; ".join(n for n in notes if n)))
 
+    unused_dec = set(decisions) - used_decisions
+    if unused_dec:
+        raise SystemExit(f"decisions.csv rows that match no value: {sorted(unused_dec)}")
+    # the reason of a removed value goes to the notes of the material's remaining values
+    for mid in sorted({v[0] for v in dropped.values()}):
+        gone = sorted({v[1] for v in dropped.values() if v[0] == mid})
+        why = sorted({v[2] for v in dropped.values() if v[0] == mid})
+        msg = f"{', '.join(gone)} removed: " + " | ".join(why)
+        for r in rows:
+            if r["material_id"] == mid:
+                r["notes"] = f"{r['notes']}; {msg}" if r["notes"] else msg
     df = pd.DataFrame(rows, columns=LONG_COLUMNS)
     fill_context(df)
     df = LONG_SCHEMA.validate(df)  # hard fail on a schema error
     if not pending:  # the data file (and its change log) is written only once every check is settled
         os.makedirs(os.path.dirname(LONG_OUT), exist_ok=True)
-        log_changes(df)
+        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged)
         df.to_csv(LONG_OUT, index=False, encoding="utf-8")
     else:
         df.to_csv(os.path.join(WORK, "long_draft.csv"), index=False, encoding="utf-8")
@@ -204,7 +241,8 @@ def main():
         f.write("\n".join(f"{a['key']}: {a['reason']}" for a in absent) + "\n\nUNUSED VISUAL KEYS\n")
         f.write("\n".join(unused) + "\n")
     print(f"rows {len(df)}, pending {len(pending)}, absent {len(absent)}, warnings {len(warnings)}, "
-          f"agree {int(df['extractors_agree'].sum())}, image-verified {int(df['verified_by_image'].sum())}")
+          f"agree {int(df['extractors_agree'].sum())}, image-verified {int(df['verified_by_image'].sum())}, "
+          f"dropped by decision {len(dropped)}, usable_for_training {int(df['usable_for_training'].sum())}")
 
 
 def fill_context(df):
@@ -222,27 +260,60 @@ def fill_context(df):
             df.loc[df.material_id == mid, k] = v
 
 
-def log_changes(df):
-    """Append one line per new or changed value to changes.csv (never rewrites it)."""
+RULE_TEXT = {  # why a value is not usable for training (schema.usable_for_training)
+    "typical_datasheet": "typical data-sheet value: lookup only, labelled typical (user decision 2, 2026-12-10)",
+    "suspect_normalisation": "quality_flag suspect_normalisation (user decision 4, 2026-12-10)",
+    "screening": "MIL-HDBK-17 data class Screening (user decision 5, 2026-12-10)",
+}
+
+
+def log_changes(df, drop_reasons, flag_reasons):
+    """Append one line per new, changed, renamed or removed value to changes.csv (never rewrites it)."""
     old = {}
     if os.path.exists(LONG_OUT):
         for r in read_csv(LONG_OUT):
-            old[r["record_id"]] = r["value"]
+            old[r["record_id"]] = r
     new_file = not os.path.exists(CHANGES)
     now = dt.datetime.now().isoformat(timespec="seconds")
+    f_long = "data/materials_v2_long.csv"
     with open(CHANGES, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new_file:
             w.writerow(["timestamp", "file", "record_id", "field", "old", "new", "reason", "who"])
+        if old and "usable_for_training" not in next(iter(old.values())):
+            w.writerow([now, f_long, "*", "columns", "", "data_class; usable_for_training",
+                        "columns added (user decisions 2, 4, 5, 2026-12-10)", "build_long.py"])
+        matched = set()
         for r in df.itertuples():
-            if r.record_id not in old:
-                w.writerow([now, "data/materials_v2_long.csv", r.record_id, "value", "", r.value,
+            rid = r.record_id
+            prev = old.get(rid)
+            if prev is None and r.property.startswith("S_"):  # same value, stored before as property S
+                cand = rid.replace(f"|{r.property}|", "|S|", 1)
+                if cand in old:
+                    prev = old[cand]
+                    w.writerow([now, f_long, f"{cand} -> {rid}", "property", "S", r.property,
+                                f"shear strength stored by its definition ({r.property_definition}); "
+                                "user decision 6, 2026-12-10", "build_long.py"])
+                    matched.add(cand)
+            if prev is None:
+                w.writerow([now, f_long, rid, "value", "", r.value,
                             "added from source (two extractors / page image)", "build_long.py"])
-            elif float(old[r.record_id]) != float(r.value):
-                w.writerow([now, "data/materials_v2_long.csv", r.record_id, "value", old[r.record_id], r.value,
-                            "re-extracted", "build_long.py"])
-        for rid in sorted(set(old) - set(df.record_id)):
-            w.writerow([now, "data/materials_v2_long.csv", rid, "value", old[rid], "", "removed", "build_long.py"])
+                continue
+            matched.add(prev["record_id"])
+            if float(prev["value"]) != float(r.value):
+                w.writerow([now, f_long, rid, "value", prev["value"], r.value, "re-extracted", "build_long.py"])
+            if prev["quality_flag"] != r.quality_flag:
+                w.writerow([now, f_long, rid, "quality_flag", prev["quality_flag"], r.quality_flag,
+                            flag_reasons.get(rid, "source quality flag changed"), "build_long.py"])
+            prev_use = prev.get("usable_for_training", "")
+            if str(prev_use) != str(r.usable_for_training):
+                why = RULE_TEXT["screening"] if r.data_class == "screening" else RULE_TEXT.get(r.quality_flag, "")
+                if prev_use or not r.usable_for_training:  # a first True is the default and is not logged
+                    w.writerow([now, f_long, rid, "usable_for_training", prev_use, r.usable_for_training, why,
+                                "build_long.py"])
+        for rid in sorted(set(old) - matched):
+            w.writerow([now, f_long, rid, "value", old[rid]["value"], "", drop_reasons.get(rid, "removed"),
+                        "build_long.py"])
 
 
 if __name__ == "__main__":
