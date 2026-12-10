@@ -218,13 +218,8 @@ def base_rows():
                        condition_original="laminate", statistic="nominal", norm_basis="none",
                        property_definition="normalizing cured ply thickness of the lamina summary table ('as measured "
                        "followed by normalized values in parentheses')", use=f"base:{bid}"))
-    out.append(row(material_id="BASE-17", property="CPT", source_key="NMS_451_6", kind="text", page=5,
-                   table_index="section text (normalization)",
-                   row_regex=r"cured ply thickness \(CPT\) value of (0\.\d+) inch", pick="first", unit_raw="in",
-                   condition_original="laminate", statistic="nominal", norm_basis="none",
-                   property_definition="nominal CPT used to normalize the properties (material specification)",
-                   use="base:17", notes="report NCP-RP-2008-006 of base row 17 carries no distribution statement; "
-                                        "the CPT is taken from the public material specification of the same system"))
+    # BASE-17: no CPT. Its report NCP-RP-2008-006 has no distribution statement (user decision 13, 2026-12-10)
+    # and NMS 451/6, which gave the CPT, has no Distribution Statement A (user decision 14, 2026-12-10).
     return out
 
 
