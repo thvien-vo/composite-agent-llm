@@ -444,3 +444,74 @@ Prompt nguyên văn đã chép vào PROMPT.md (không commit). Đã đọc lại
   14/14 bước giống baseline 2026-12-09 (bỏ cột thời gian). `rag_index.json` và `python/model/` không bị ghi.
 - 00_TONG_KET.md: mục 6 thay các đoạn còn số của lần trước (số dòng mới, grouped CV, train trên dòng mới) bằng số
   của lần chạy này.
+
+## 2026-12-10 — phiên 6: quyết định 17–22 và chuẩn bị merge
+
+Đã đọc lại PROMPT.md và log này trước khi làm. Không merge, không mở PR.
+
+**17. AS4/LMPAEK: E2 → E2c.**
+- Cách làm:
+  - `config/decisions.csv` có action mới `rename` và cột mới `set_property`;
+  - build_long lưu giá trị dưới `E2c` với `use = long_only`;
+  - `schema.usable_for_training` thêm quy tắc: E2c không phải đầu ra của mô hình, nên false.
+- **Tự quyết:** đưa quyết định vào decisions.csv chứ không sửa spec. Lý do: decisions.csv là nơi ghi mọi quyết định
+  làm đổi giá trị, có lý do; khoá ảnh trang (theo spec, vẫn là E2) không đổi, nên không cần kiểm ảnh lại.
+- **Tự quyết:** quy tắc nhận dòng vẫn đếm giá trị đã đổi tên, như giá trị M46J bị bỏ (quyết định 3). Nếu không, dòng
+  121 mất E2 và bị loại khỏi file rộng, trái với ý quyết định 17 (chỉ để trống E2 và Yt).
+- Phép kiểm 5a (nu21) nay bỏ qua dòng không có E2; nếu không, dòng 121 sinh cảnh báo giả "nu21 = nan".
+- Lần build_wide đầu ghi note thiếu dấu chấm giữa hai câu. Tôi sửa cách ghép câu và đổi chữ "(E2 is E2c)" trong
+  `materials.csv`, rồi bỏ 5 dòng changes.csv chưa commit của lần chạy đó và build lại. Các dòng đã commit không bị
+  đụng tới.
+
+**18. EP2190.**
+- Tìm trang sản phẩm / datasheet công khai của Syensqo. Kết quả:
+  - https://www.syensqo.com/en/product/cycom-ep2190;
+  - thông cáo PDF 2025-10 trên syensqo.com;
+  - thông cáo PDF 2021-10 trên solvay.com.
+- Cả ba trả HTTP 403 (trang chặn bot) cho curl. Tôi không lách: không giả trình duyệt, không thử công cụ tải khác.
+  Các trang lỗi đã xoá.
+- Bản datasheet trên trang một nhà phân phối (bên thứ ba) không dùng, vì không phải của hãng.
+- Kết quả: giữ unknown. Lý do ghi ở `materials.csv` (cột `matrix_family_source`) và, qua build_wide, ở note của
+  file rộng.
+
+**19. Cột status.**
+- `config/material_status.csv` liệt kê dòng 21, 22 kèm bằng chứng. Dấu "DISCONTINUED" là hình vẽ, không có trong lớp
+  chữ, nên tôi render trang 1 và trang tóm tắt (24 / 23) của hai MPDR và xem trên ảnh.
+- **Tự quyết:** các dòng khác là `active`, với `status_basis` "no source used for this row marks the material
+  discontinued". Tôi không điền "discontinued" từ trí nhớ cho các hệ MIL-HDBK cũ.
+- **Tự quyết:** cột status chỉ ở file rộng, vì đây là thuộc tính của vật liệu và "dòng 21, 22" là dòng của file rộng.
+  File dài không đổi.
+- Hai dòng vẫn `usable_for_training`; checks.py kiểm cứng.
+
+**20–21.** Không đổi gì; checks.py kiểm cứng cả hai.
+
+**22.**
+- PR_DESCRIPTION.md viết lại thành mô tả PR merge: câu mở đầu đúng yêu cầu, bảng 40 nguồn kèm `distribution_basis`,
+  trang và số giá trị, các nguồn không dùng, quyết định 1–22, kiểm tra, RF, commit. File không commit.
+- `main` vẫn ở 2710454 (đã `git fetch`), data-v2 đi trước, không đi sau, nên merge không xung đột.
+
+**Kết quả.**
+- build_long: 493 giá trị, 322 usable (trước 323). changes.csv thêm 3 dòng (file dài) và 5 dòng (file rộng).
+- checks.py: 0 lỗi cứng, 5 cảnh báo; `checks_warnings.csv` không đổi.
+- RF: chỉ E2 đổi. B 33 → 32 dòng, R² −0.033 → −0.008; B_base −0.043 → −0.019. A vẫn tái lập 9/9.
+- run_checks: chạy ba đợt, vì bộ giám sát RAM dừng lúc `demo_design` khởi động MATLAB khi gemma3 còn nạp. 14/14 bước
+  giống baseline.
+
+**Sửa lỗi của phiên 5.** Đoạn run_checks của phiên 5 trong `00_TONG_KET.md` (commit d06070b) chứa ký tự CR lạc: chữ
+"tests\run_checks.py" bị ghi thành "tests" + CR + "un_checks.py", do một chuỗi Python hiểu `\r` là ký tự điều khiển.
+Tôi sửa cả hai chỗ (cùng hai chỗ mới của phiên này) theo mã byte. Sau đó quét mọi file văn bản trong dải: không còn
+CR lạc hay ký tự điều khiển.
+
+**Quét dải main..data-v2** (nội dung mọi bản vá của từng commit và message, không chỉ trạng thái cuối):
+- tác giả và người commit: chỉ địa chỉ noreply của GitHub;
+- tên công cụ AI đã dùng hay công ty làm ra nó: 0; dòng đồng tác giả: 0;
+- e-mail trong nội dung: 0;
+- đường dẫn tới thư mục người dùng (ổ đĩa Windows hay /home): 0;
+- token hoặc khoá bí mật: 0;
+- PDF, .joblib, ảnh hay tệp nhị phân: 0; tệp prompt, mô tả PR hay tệp cấu hình của công cụ AI: 0.
+- Dải chỉ thêm file (0 dòng xoá); không file nào trong `python/` đổi.
+- **Lỗi của tôi khi ghi kết quả quét:** lần ghi đầu của mục này (commit 2e09742, đã push) chép nguyên các từ
+  khoá cần tránh vào câu báo "0 kết quả", nên lần quét lại phát hiện chúng. Commit sau viết lại các dòng đó.
+  Vì không được force push, bản vá của 2e09742 vẫn còn các từ này trong lịch sử nhánh. Nếu merge PR kiểu "Squash
+  and merge" thì main chỉ nhận trạng thái cuối, không mang các từ đó; nếu merge thường thì chúng nằm trong lịch
+  sử của main.
