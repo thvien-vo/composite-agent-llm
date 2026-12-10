@@ -10,8 +10,8 @@ Evaluations
   B0. reference: LOOCV on the v2 rows with every value (data sheets, Screening data, the flagged AS4/938 E1) and the
       shear definitions merged into one S, i.e. the setup of the first v2 run, on the current data
   B.  after: LOOCV on the v2 rows with usable_for_training values only (user decisions 2, 4, 5 of 2026-12-10) and one
-      model per shear definition (S_5pct, S_pm45_max, S_unknown; decision 6); scored on all rows (B_all) and on the
-      25 base rows (B_base)
+      model per shear definition (S_5pct, S_pm45_max, S_unknown; decision 6); S_5pct only with S_test_method pm45
+      (decision 10); scored on all rows (B_all) and on the 25 base rows (B_base)
   C.  grouped CV (leave one matrix family out) on the usable values: base rows (C_base) and v2 rows (C_v2)
   D.  train on the usable new rows only, test on the base rows
 
@@ -78,9 +78,12 @@ def rows_all(df, col):
 
 
 def rows_usable(df, col):
-    """Values a model may train on: usable row, value not listed in train_excluded, a Vf to predict from."""
+    """Values a model may train on: usable row, value not listed in train_excluded, a Vf to predict from; for
+    S_5pct also test_method pm45 (user decision 10; train_excluded lists the others too)."""
     listed = df["train_excluded"].fillna("").str.contains(f"{col}:", regex=False)
     m = df[col].notna() & df["Vf"].notna() & df["usable_for_training"].astype(bool) & ~listed
+    if col == "S_5pct_MPa":
+        m &= df["S_test_method"].eq("pm45")
     return df[m].reset_index(drop=True)
 
 
@@ -171,8 +174,9 @@ def write_report(res, no_vf, shear_b):
          "unknown definition.",
          "- **B0 (reference):** v2 rows, every value (data sheets, Screening, the flagged E1), shear definitions "
          "merged into one S: the setup of the first v2 run, on the current data.",
-         "- **B (after):** v2 rows, usable_for_training values only, one model per shear definition. B_base scores "
-         "the same LOOCV predictions on the base rows only.", "",
+         "- **B (after):** v2 rows, usable_for_training values only, one model per shear definition; S_5pct only "
+         "with S_test_method pm45 (user decision 10). B_base scores the same LOOCV predictions on the base rows "
+         "only.", "",
          "## LOOCV before and after", "",
          "| property | A n | A R2 | A MAE | B0 n | B0 R2 | B0 MAE | B n | B R2 | B MAE | B_base n | B_base R2 | "
          "B_base MAE |", "|---|" + "---|" * 12]
