@@ -1,15 +1,15 @@
 # Checks of the v2 lamina data
 
-long file: 293 values; wide file: 44 rows (19 new, 25 base).
+long file: 287 values; wide file: 44 rows (19 new, 25 base).
 
 Base rows of the wide file are identical to python/composite_lamina_dataset_v4.csv (all 22 other columns); each base S_MPa value sits, unchanged, in the column of its definition (S_5pct: 14, S_unknown: 10, none: 1).
 
 ## Checks 1-3: source, page, table / extractor agreement / units (pandera, hard)
 
-- pandera LONG_SCHEMA: pass on 293 values (source, page, table and SHA-256 non-empty; unit fixed by property; disagreement settled on the page image; derived values carry a formula).
-- extractor agreement: 201 values agree (of which 29 also in the 10 % image sample); 92 disagree or one extractor had no reading, all 92 settled on the page image.
+- pandera LONG_SCHEMA: pass on 287 values (source, page, table and SHA-256 non-empty; unit fixed by property; disagreement settled on the page image; derived values carry a formula).
+- extractor agreement: 195 values agree (of which 28 also in the 10 % image sample); 92 disagree or one extractor had no reading, all 92 settled on the page image.
 - units: every stored value re-derives from value_raw/unit_raw with pint (1 ksi = 6.894757 MPa, 1 Msi = 6.894757 GPa; imperial conversions kept at 4 significant digits).
-- raw units by property: CPT [in] 35; CPT [mm] 8; E1 [GPa] 9; E1 [Msi] 29; E2 [GPa] 8; E2 [Msi] 15; G12 [GPa] 6; G12 [Msi] 7; S_5pct [MPa] 5; S_pm45_max [ksi] 12; S_unknown [MPa] 3; S_vnotch_max [MPa] 1; Vf [%] 28; Xc [MPa] 9; Xc [ksi] 27; Xt [MPa] 9; Xt [ksi] 29; Yc [MPa] 4; Yc [ksi] 5; Yt [MPa] 8; Yt [ksi] 15; density [g/cc] 6; density [g/cm^3] 7; nu12 [-] 8
+- raw units by property: CPT [in] 29; CPT [mm] 8; E1 [GPa] 9; E1 [Msi] 29; E2 [GPa] 8; E2 [Msi] 15; G12 [GPa] 6; G12 [Msi] 7; S_5pct [MPa] 5; S_pm45_max [ksi] 12; S_unknown [MPa] 3; S_vnotch_max [MPa] 1; Vf [%] 28; Xc [MPa] 9; Xc [ksi] 27; Xt [MPa] 9; Xt [ksi] 29; Yc [MPa] 4; Yc [ksi] 5; Yt [MPa] 8; Yt [ksi] 15; density [g/cc] 6; density [g/cm^3] 7; nu12 [-] 8
 
 ## Check 4: soft physical bounds (engineering judgement, warnings only)
 
@@ -103,13 +103,28 @@ Values of a data sheet (typical, lot averages) or of another data set of the sam
 
 | quality_flag | usable | not usable | total |
 |---|---|---|---|
-| primary_report | 123 | 82 | 205 |
+| primary_report | 117 | 82 | 199 |
 | suspect_normalisation | 0 | 2 | 2 |
 | typical_datasheet | 0 | 86 | 86 |
-| **all** | 123 | 170 | 293 |
+| **all** | 117 | 170 | 287 |
 
 MIL-HDBK-17 data classes (long file): screening 82, interim 31, b30 16, mean 13, b18 4; Screening values are kept and marked usable_for_training false.
 - wide file: data-sheet rows are usable_for_training false with value_label 'typical'; for the other new rows, train_excluded lists exactly the values that are not usable in the long file.
+
+## User decisions 10-12 of 2026-12-10 (hard)
+
+- **10. test_method** (long file, shear strengths):
+
+| property | pm45 | vnotch | unknown |
+|---|---|---|---|
+| S_5pct | 0 | 4 | 1 |
+| S_pm45_max | 12 | 0 | 0 |
+| S_vnotch_max | 0 | 1 | 0 |
+| S_unknown | 1 | 0 | 2 |
+
+  Wide file, rows with a shear value: S_5pct_MPa pm45: 1, S_5pct_MPa vnotch: 3, S_5pct_MPa unknown: 14, S_pm45_max_MPa pm45: 12, S_vnotch_max_MPa vnotch: 1, S_unknown_MPa pm45: 1, S_unknown_MPa unknown: 10. S_5pct rows a model may train on: 1 (BASE-23), all pm45.
+- **11. sources without Distribution Statement A:** 6 reports out of the source list and read by no value (NCP-RP-2010-008, NCP-RP-2008-004, NCP-RP-2009-008, NCP-RP-2010-074, NCP-RP-2010-037, NCP-RP-2010-068); base rows 12, 13, 18, 19, 21, 22 have no CPT, with the reason in CPT_basis. Base rows with a CPT: 10 of 25.
+- **12. cure_process** (Toray 2510 = OOA): wide file unknown 26, autoclave 16, OOA 2; long file autoclave 248, unknown 26, OOA 13 values. OOA rows: BASE-17, TCMA-2510-T700G.
 
 ## Summary
 
