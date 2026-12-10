@@ -1,39 +1,40 @@
 {
- "when": "2026-12-10 02:17",
+ "when": "2026-12-10 12:48 to 2026-12-10 12:56",
+ "note": "three invocations of tests/run_checks.py (same code, same output folder): steps 1-7 at 2026-12-10 12:48 (run_guarded stopped the run at demo_design: available RAM fell to 0.72 GB while MATLAB started); the six light steps with --only at 2026-12-10 12:55; demo_design alone with --only at 2026-12-10 12:56",
  "steps": {
   "test_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 12.2,
+   "seconds": 11.5,
    "kind": "unit"
   },
   "test_explain_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 3.7,
+   "seconds": 3.8,
    "kind": "unit"
   },
   "test_design_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 32.6,
+   "seconds": 17.2,
    "kind": "unit"
   },
   "test_ml": {
    "exit": 0,
    "ALL_PASS": false,
    "PASS_marker": false,
-   "seconds": 3.1,
+   "seconds": 3.4,
    "kind": "unit"
   },
   "demo_reference": {
    "exit": 0,
    "ALL_PASS": false,
    "PASS_marker": true,
-   "seconds": 45.3,
+   "seconds": 42.2,
    "kind": "unit"
   },
   "pytest_optimization": {
@@ -41,7 +42,7 @@
    "passed": 154,
    "ALL_PASS": false,
    "PASS_marker": false,
-   "seconds": 176.2,
+   "seconds": 158.4,
    "kind": "unit"
   },
   "demo_analysis": {
@@ -54,7 +55,7 @@
    "safety_factor": "2.937",
    "explanation_source": "llm",
    "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)",
-   "seconds": 30.8,
+   "seconds": 33.5,
    "kind": "demo"
   },
   "demo_design": {
@@ -66,7 +67,7 @@
    "status": "proven optimum",
    "matlab": "PASS",
    "explanation_source": "llm",
-   "seconds": 16.0,
+   "seconds": 26.3,
    "kind": "demo"
   },
   "guardrail_compare": {
@@ -80,14 +81,14 @@
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 5.2,
+   "seconds": 5.5,
    "kind": "unit"
   },
   "rag_guarantee": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 6.7,
+   "seconds": 6.8,
    "kind": "unit"
   },
   "benchmarks_classic": {
@@ -97,7 +98,7 @@
    "scores": [
     "60/60"
    ],
-   "seconds": 23.9,
+   "seconds": 25.4,
    "kind": "unit"
   },
   "fsdt_plate_mode": {
@@ -107,7 +108,7 @@
    "scores": [
     "47/47"
    ],
-   "seconds": 4.5,
+   "seconds": 4.8,
    "kind": "unit"
   },
   "fsdt_validation": {
@@ -117,7 +118,7 @@
    "scores": [
     "37/37"
    ],
-   "seconds": 30.6,
+   "seconds": 33.1,
    "kind": "unit"
   }
  }

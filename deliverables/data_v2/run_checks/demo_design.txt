@@ -1,11 +1,11 @@
 $ python design.py --backend ollama Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m.
-(free RAM before: 4.54 GB)
+(free RAM before: 3.41 GB)
 
 ===== DESIGN REQUEST =====
 Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m.
 
 [1/4] LLM reads the design request ...
-  (Ollama (gemma3:4b), 3.3 s)
+  (Ollama (gemma3:4b), 11.2 s)
   material : IM7/8552 -> measured: NCAMP NCP-RP-2009-028 Rev B, p.37
   loads    : Nx=0  Ny=0  Nxy=40000 N/m   (shear checked for +Nxy and -Nxy)
   objective: lightest (fewest plies); plies 8-64; safety factor 1.5
@@ -18,8 +18,8 @@ Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m.
 [3/4] Checks: MATLAB strength, polynomial Ritz buckling, quasi-isotropic comparison ...
 Starting MATLAB engine (this takes 10-30 seconds)...
 MATLAB engine is ready.
-  (7.3 s, of which search 1.2 s)
-  search   : exact search optimal (1.2 s)
+  (9.4 s, of which search 1.4 s)
+  search   : exact search optimal (1.4 s)
   RESULT   : [-45/45_2/-45/45/-45_2/45/90/0_2/90]s   24 plies (3 mm)  ->  proven optimum (exact search)
   plies per angle: 0: 4   +45: 8   -45: 8   90: 4
   reserve factors: Max Stress 42.66   Tsai-Wu 26.03   buckling 1.699
@@ -32,7 +32,7 @@ MATLAB engine is ready.
 [4/4] LLM explains the design ...
   (Ollama (gemma3:4b), 2.7 s)
 
-Total time: 13.2 s
+Total time: 23.4 s
 
 ===== EXPLANATION (LLM) =====
 The composite laminate design, with a stacking sequence of [-45/45_2/-45/45/-45_2/45/90/0_2/90]s and **24 plies**, has been proven optimum through an exact search. The governing criterion for this design is buckling, with a buckling reserve factor of **1.6988** and a safety margin of **1.6988**, which meets the required safety factor of **1.5**. The Max Stress reserve factor is **42.6595** and the Tsai-Wu reserve factor is **26.0279**. This design has **25.0 %** fewer plies than the smallest quasi-isotropic laminate needed, which is **32 plies**.

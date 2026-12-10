@@ -1,5 +1,5 @@
 $ python D:\CompositeAgent\tests\guardrail\run_compare_cases.py
-(free RAM before: 4.05 GB)
+(free RAM before: 1.5 GB)
 
 ## Development set (written with the rule)
 
