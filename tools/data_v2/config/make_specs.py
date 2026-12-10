@@ -10,7 +10,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 COLS = ["material_id", "property", "source_key", "kind", "page", "table_index", "table_index_b", "row_regex",
         "col_regex", "col_occ", "merged", "pick", "unit_raw", "alt_pick", "alt_unit", "condition_original",
-        "statistic", "norm_basis", "property_definition", "use", "notes"]
+        "statistic", "norm_basis", "property_definition", "use", "notes", "row_tokens"]
 
 
 def row(**kw):
@@ -66,7 +66,10 @@ def toray_rows():
             rx, pick, unit, apick, aunit = TORAY_ROWS[prop]
             use, notes = "wide", []
             if mid == "TCMA-3960-T1100G-GR192":  # same product as base row 23 (NCAMP T1100G/3960 Gr 192)
-                use = "base:23" if prop in ("density",) else "comparison:23"
+                use = "comparison:23"  # density of base row 23: its MPDR (same data set), user decision 16
+                if prop == "density":
+                    use = "long_only"
+                    notes.append("base row 23 takes its density from MPDR CAM-RP-2023-002 (same data set)")
             if mid == "TCMA-2511-M46J" and prop in ("Yt", "E2", "Yc", "G12"):
                 notes.append("value identical to the T800S-24K UD table (P211AS-200) of the same data sheet: "
                              "possibly not measured on the M46J product")
@@ -93,7 +96,7 @@ def toray_rows():
 def hexcel_rows():
     out = []
     for mid, col, base in (("HEX-8552-AS4-134", r"^AS4$", 12), ("HEX-8552-IM7-134", r"^IM7$", 11)):
-        phys = {"density": (r"^Nominal Laminate Density", "g/cm^3", f"base:{base}",
+        phys = {"density": (r"^Nominal Laminate Density", "g/cm^3", "long_only",
                             "nominal laminate density (8552/35%/134 product)", "paren", "lb/in^3"),
                 "CPT": (r"^Nominal Cured Ply Thickness", "mm", f"comparison:{base}",
                         "nominal CPT of the 134 g/m2 product (not the 190 g/m2 NCAMP product)", "paren", "in"),
@@ -102,7 +105,9 @@ def hexcel_rows():
             out.append(row(material_id=mid, property=prop, source_key="HEXCEL_8552_EU", kind="table", page=2,
                            table_index=0, table_index_b=0, row_regex=rx, col_regex=col, col_occ=1, pick="first",
                            unit_raw=unit, alt_pick=apick, alt_unit=aunit, condition_original="laminate",
-                           statistic="nominal", norm_basis="none", property_definition=d, use=use))
+                           statistic="nominal", norm_basis="none", property_definition=d, use=use,
+                           notes=f"base row {base} takes its density from its MPDR (same data set), user decision 16"
+                           if prop == "density" else ""))
         # the mechanical table is mis-structured by both extractors; its lines are intact in the page text
         g = r"(\S+) \(\S+\) \S+ \(\S+\)" if col == r"^AS4$" else r"\S+ \(\S+\) (\S+) \(\S+\)"
         mech = {"Xt": r"0 ?Tensile Strength MPa \(ksi\) 25 \(77\) Dry " + g,
@@ -202,9 +207,11 @@ def milhdbk_rows():
 SAR_CPT = [  # base id, source, summary page
     (11, "NCAMP_2009_028", 37), (14, "NCAMP_2013_001", 35), (20, "NCAMP_2014_006", 35), (23, "NCAMP_2023_002", 34),
     (24, "NCAMP_2025_010", 38), (25, "NCAMP_2019_011", 33), (26, "NCAMP_2015_019", 31), (27, "NCAMP_2015_021", 31),
+    # restored by user decision 16 (2026-12-10): these reports carry the 'intended for general distribution to the
+    # public' sentence, which the new source rule accepts (config/removed_sources.csv, status restored)
+    (12, "NCAMP_2010_008", 37), (13, "NCAMP_2008_004", 35), (18, "NCAMP_2009_008", 35), (19, "NCAMP_2010_074", 35),
+    (21, "NCAMP_2010_037", 36), (22, "NCAMP_2010_068", 36),
 ]
-# Base rows 12, 13, 18, 19, 21 and 22 took their CPT from reports without a Distribution Statement A label; those
-# reports left the source list (user decision 11, 2026-12-10; config/removed_sources.csv), so these rows have no CPT.
 
 
 def base_rows():
@@ -218,13 +225,139 @@ def base_rows():
                        condition_original="laminate", statistic="nominal", norm_basis="none",
                        property_definition="normalizing cured ply thickness of the lamina summary table ('as measured "
                        "followed by normalized values in parentheses')", use=f"base:{bid}"))
-    # BASE-17: no CPT. Its report NCP-RP-2008-006 has no distribution statement (user decision 13, 2026-12-10)
-    # and NMS 451/6, which gave the CPT, has no Distribution Statement A (user decision 14, 2026-12-10).
+    # BASE-17: its report NCP-RP-2008-006 has no distribution sentence (stays removed) and its MPDR CAM-RP-2008-007
+    # neither (rejected); NMS 451/6 carries the 'general distribution' sentence and is restored (user decision 16)
+    out.append(row(material_id="BASE-17", property="CPT", source_key="NMS_451_6", kind="text", page=5,
+                   table_index="section text (normalization)",
+                   row_regex=r"cured ply thickness \(CPT\) value of (0\.\d+) inch", pick="first", unit_raw="in",
+                   condition_original="laminate", statistic="nominal", norm_basis="none",
+                   property_definition="nominal CPT used to normalize the properties (material specification)",
+                   use="base:17", notes="report NCP-RP-2008-006 of base row 17 carries no distribution sentence; "
+                                        "the CPT is taken from the public material specification of the same system"))
+    return out
+
+
+# ---- NCAMP Material Property Data Reports (hand-downloaded, user decision 16) ---------------------------------------
+# One lamina summary table per report ('LAMINA MECHANICAL PROPERTY SUMMARY', Table 2-1), read at the RTD / RTA mean.
+# Extractor A: docling table (row_regex on the label cells, col_regex/col_occ on the header rows: occurrence 1 is the
+# Normalized column, 2 the Measured one). Extractor B: word positions (tools/data_v2/ncamp_grid.py; row_tokens: label
+# tokens such as F1tu = F, subscript 1, superscript tu; '!' excludes, '@n' takes the n-th match from the top).
+# Base rows: the measured values are compared with the v4 values (use comparison:<id>, check 6; v4 unchanged); the
+# v4 NCAMP rows are RTD means as measured. New materials: measured values in the wide file, as the v4 NCAMP rows;
+# the normalized E1, Xt, Xc go to the long file only. CPT: the normalization CPT printed above the table. Density and
+# Vf: 'Comp. density' and 'Fiber volume' printed in the header of the longitudinal tension (LT) test summary.
+MPDR_DEF = {
+    "E1": "E1t, longitudinal tension (LT)",
+    "E2": "E2t, transverse tension (TT)",
+    "nu12": "nu12t, longitudinal tension (LT)",
+    "Xt": "F1tu, longitudinal tension (LT)",
+    "Xc": "F1cu derived from the cross-ply UNC0 laminate (back-out factor)",
+    "Yt": "F2tu, transverse tension (TT)",
+    "Yc": "F2cu, transverse compression (TC)",
+    "S": "F12 @ 5% strain, in-plane shear (IPS, +-45 tension, {ips})",
+    "G12": "G12s, in-plane shear (IPS, +-45 tension, {ips})",
+}
+MPDR_ROWS = {  # property: (docling row regex, word-position row tokens)
+    "E1": (r"^E1 ?t\b", "E1t"), "E2": (r"^E2 ?t\b", "E2t"), "nu12": (r"^ν ?1 ?2 ?t\b|^ν νν12 t", r"\D*(?:12|)t"),
+    "Xt": (r"^F1 ?tu", "F1tu"), "Xc": (r"^F1 ?cu", "F1cu"), "Yt": (r"^F2 ?tu", "F2tu"), "Yc": (r"^F2 ?cu", "F2cu"),
+    "S": (r"F12 ?s ?5% ?strain", "F12s5%strain"), "G12": (r"G12 ?s\b", "G12s"),
+}
+NU12 = r"\D*(?:12|)?"  # 'ν12' printed without 't'; some reports map '12' and a space to private glyphs
+MPDR = [  # source key, material id, summary page, LT test page, docling table, RT column, IPS test page and its
+    # 'Test method' text, overrides {prop: (A regex, B tokens, definition) or None to skip}
+    ("NCAMP_CAM_2009_015", "BASE-11", 28, 30, 0, "RTD", (34, "ASTM D3518-94"), {
+        "Xt": (r"^from UNT0", r"F1tu&UNT0\*?", "F1tu back-out from the UNT0 laminate (v4 Xt_method)"),
+        "E2": (r"^E2 ?t\b", "E2t&!UNT0", None)}),  # the 'UNT0 Strength' lines below E2t are other rows
+    ("NCAMP_CAM_2010_002", "BASE-12", 30, 32, 0, "RTD", (38, "ASTM D3518-94"), {
+        "Xt": (r"^F1 ?tu", r"F1tu&UNT0\*?", "F1tu back-out from the UNT0 laminate (v4 Xt_method)")}),
+    ("NCAMP_CAM_2013_002", "BASE-14", 22, 24, 0, "RTD", (28, "ASTM D 3518-07"), {
+        "nu12": (r"^ν ?12$", NU12,"nu12, row after E1t (label 'ν12', tension group)")}),
+    ("NCAMP_CAM_2009_010", "BASE-18", 24, 26, 0, "RTD", (30, "ASTM D3518-94"), {
+        "Xt": (r"^F1 ?tu", "F1tu", "F1tu back-out from the UNT0 laminate (row label 'from UNT0')"),
+        "E1": (r"^E1 ?t.*from LT", "E1t&LT", None),
+        # no nu12 tension row in Table 2-1 (only nu12c); the LT page p.26 prints 'n21t' 0.318: not relabelled
+        "nu12": None}),
+    ("NCAMP_CAM_2010_041", "BASE-19", 31, 33, 0, "RTD", (37, "ASTM D3518-94"), {
+        "Xt": (r"^from UNT0", r"Eq&\(e\)@1", "F1tu back-out from UNT0, equation 2.4.2.1 (e) of MIL-HDBK-17-1F "
+               "(row '(e)'; v4 Xt_method)"),
+        "Xc": (r"^F1 ?cu", r"Eq&\(e\)@2", "F1cu back-out from UNC0, equation 2.4.2.1 (e) of MIL-HDBK-17-1F (row '(e)')")}),
+    ("NCAMP_CAM_2014_017", "BASE-20", 24, 26, 0, "RTD", (30, "ASTM D 3518-07"), {
+        "nu12": (r"^ν ?12$", NU12,"nu12, row after E1t (label 'ν12', tension group)")}),
+    ("NCAMP_CAM_2010_048", "BASE-21", 24, 26, 0, "RTD", (30, "ASTM D3518-94"), {
+        "Xt": (r"^from UNT0", r"F1tu&UNT0\*?", "F1tu back-out from the UNT0 laminate (v4 Xt_method)"),
+        "nu12": (r"^ν ?12", NU12, "nu12, row after E1t (label 'ν12', tension group)"),
+        "S": None}),  # RTD F12 at 5 % strain printed '---' in the MPDR; base row 21 takes S from NCP-RP-2010-037
+    ("NCAMP_CAM_2010_079", "BASE-22", 23, 26, 0, "RTD", (30, "ASTM D3518-94"), {
+        "Xt": (r"^from UNT0", r"F1tu&UNT0\*?", "F1tu back-out from the UNT0 laminate (v4 Xt_method)"),
+        "S": None}),  # base row 22 has no S (RTD 'NA'/'---' in the reports)
+    ("NCAMP_CAM_2023_002", "BASE-23", 33, 37, 0, "RTA", (41, "ASTM D3518-18"), {
+        "S": (r"^\(IPS\) F12 ?s ?5%", r"F12s5%strain&\(IPS\)", None),
+        "G12": (r"^\(IPS\) G12", r"G12s&\(IPS\)", None)}),
+    ("NCAMP_CAM_2025_021", "BASE-24", 32, 39, 0, "RTD", (43, "ASTM D3518-18"), {}),
+    ("NCAMP_CAM_2019_036", "BASE-25", 27, 29, 0, "RTA", (34, "ASTM D3518-18"), {
+        "G12": (r"G12 ?s\b", "G12s&!0FLEX", None)}),  # the 0FLEX lines below G12s are other rows
+    ("NCAMP_CAM_2015_038", "BASE-26", 19, 20, 0, "RTD", (24, "ASTM D 3518-07"), {}),
+    ("NCAMP_CAM_2022_001", "NCAMP-IMS65-EP2190", 33, 39, 0, "RTA", (45, "ASTM D3518-18"), {
+        "Xc": (r"^F1 ?cu", "F1cu", "F1cu, longitudinal compression (row 'F1cu', no back-out mark on the page)")}),
+    ("NCAMP_CAM_2021_025", "NCAMP-AS4-LMPAEK", 27, 29, 1, "RTA", (33, "ASTM D3518-18"), {
+        "E2": (r"^E2 ?c\b", "E2c", "E2c, transverse compression (TC); the report has no transverse tension test"),
+        "Yt": None,
+        "S": (r"^F12 ?5% ?strain", "F125%strain", None),  # the 'F12s5%strain 2' row is ASTM D7078 V-notched rail
+        "G12": (r"^G12 ?s", "G12s@1", None)}),
+    ("NCAMP_CAM_2025_009", "NCAMP-AS7-LMPAEK", 26, 28, 0, "RTA", (33, "ASTM D3518-18"), {}),
+    ("NCAMP_CAM_2025_016", "NCAMP-T700GC-TC1225-SLIT", 29, 33, 0, "RTA", (37, "ASTM D3518-18"), {}),
+]
+# density, Vf and CPT are read as 'textns' (white space removed): docling writes the LT header block as a table
+# ('|Fibervolume:|59.31%vol|'), and on letter-spaced pages pdfplumber loses the first letter of a line ('ibervolume:')
+
+
+def mpdr_rows():
+    out = []
+    for src, mid, sp, ltp, dt, rt, (ips_p, ips_m), over in MPDR:
+        base = mid.startswith("BASE-")
+        bid = mid.split("-")[1] if base else ""
+        for prop, (ra, rb) in MPDR_ROWS.items():
+            o = over.get(prop, ())
+            if o is None:
+                continue
+            ra, rb, d = (o[0], o[1], o[2]) if o else (ra, rb, None)
+            d = d or MPDR_DEF[prop]
+            d = d.format(ips=f"{ips_m}, IPS test summary p.{ips_p}")
+            picks = ["meas"] if base or prop not in ("E1", "Xt", "Xc") else ["meas", "norm"]
+            for pick in picks:
+                use = (f"comparison:{bid}" if base else ("wide" if pick == "meas" else "long_only"))
+                unit = "Msi" if prop in ("E1", "E2", "G12") else ("-" if prop == "nu12" else "ksi")
+                out.append(row(material_id=mid, property=prop, source_key=src, kind="grid", page=sp, table_index=dt,
+                               row_regex=ra, row_tokens=rb, col_regex=f"^{rt}", col_occ=2 if pick == "meas" else 1,
+                               pick=pick, unit_raw=unit,
+                               condition_original=f"{rt} mean, {'Measured' if pick == 'meas' else 'Normalized'} column "
+                                                  "of the lamina summary table",
+                               statistic="mean",
+                               norm_basis="as measured" if pick == "meas" else "normalized to the CPT of the table "
+                                                                               "header ('Normalized by CPT=')",
+                               property_definition=d, use=use,
+                               notes="MPDR lamina summary table (Table 2-1)"))
+        cpt_use = "long_only" if base else "wide"
+        out.append(row(material_id=mid, property="CPT", source_key=src, kind="textns", page=sp,
+                       table_index="lamina summary table header", row_regex=r"NormalizedbyCPT=?(0?\.\d+)in",
+                       pick="first", unit_raw="in", condition_original="laminate", statistic="nominal",
+                       norm_basis="none", use=cpt_use,
+                       property_definition="normalization CPT of the lamina summary table ('Normalized by CPT=')",
+                       notes="cross-check of the CPT of the statistical analysis report" if base else ""))
+        for prop, rx, unit, d in (
+                ("density", r"Comp\.?\|?densi?t?y?:?\|?(\d\.\d+)", "g/cc",
+                 "composite density of the longitudinal tension (LT) specimens ('Comp. density', LT test summary)"),
+                ("Vf", r"ibervolume:?\|?(\d+\.\d+)", "%",
+                 "fibre volume of the longitudinal tension (LT) specimens ('Fiber volume', LT test summary)")):
+            out.append(row(material_id=mid, property=prop, source_key=src, kind="textns", page=ltp,
+                           table_index="LT test summary header", row_regex=rx, pick="first", unit_raw=unit,
+                           condition_original="LT test group, as measured", statistic="mean", norm_basis="none",
+                           property_definition=d, use=f"base:{bid}" if base else "wide"))
     return out
 
 
 if __name__ == "__main__":
-    rows = toray_rows() + hexcel_rows() + milhdbk_rows() + base_rows()
+    rows = toray_rows() + hexcel_rows() + milhdbk_rows() + base_rows() + mpdr_rows()
     with open(os.path.join(HERE, "spec.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
