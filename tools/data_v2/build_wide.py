@@ -39,6 +39,9 @@ User decision 19 (2026-12-10): columns status (active / discontinued) and status
 lists the discontinued materials with their evidence (base rows 21 and 22); every other row is active. A discontinued
 material stays usable for training.
 
+User decision 18 (2026-12-10): the note of a new row whose matrix family is unknown gives the reason
+(config/materials.csv, column matrix_family_source).
+
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
 import csv
@@ -205,6 +208,8 @@ def main():
         r["source_url"] = first["url_or_doi"]
         r["verify_status"] = "two extractors agree or page image checked (see materials_v2_long.csv)"
         r["note"] = (f"E1/Xt/Xc basis: {'; '.join(fdom)}. " + (m["notes"] if isinstance(m["notes"], str) else "")).strip()
+        if m["matrix_family"] == "unknown" and isinstance(m.get("matrix_family_source"), str):  # decision 18
+            r["note"] = r["note"].rstrip(".") + f". Matrix family unknown: {m['matrix_family_source']}."
         for (action, decision, reason), d in md.groupby(["action", "decision", "reason"]):
             props = ", ".join(sorted(d["property"]))
             what = ("left empty" if action == "drop" else
@@ -303,12 +308,13 @@ def log_changes(new):
 
 
 def reason_of(col):
-    """Reason of a changed cell (the decisions that change cells in this run: user decision 17, 2026-12-10)."""
+    """Reason of a changed cell (the decisions that change cells in this run: user decisions 17 and 18, 2026-12-10)."""
     d17 = "user decision 17, 2026-12-10"
     return {"E2_GPa": f"the transverse modulus of CAM-RP-2021-025 is the compression modulus: stored as E2c in the "
                       f"long file only, not for training; E2 (tension) left empty ({d17})",
             "n_lamina_props": f"count without E2, now stored as E2c in the long file only ({d17})",
-            "note": f"reason of the empty E2 and Yt added ({d17})"}.get(col, "rebuilt from the long file and the config")
+            "note": "reason of the empty E2 and Yt (user decision 17) or of the unknown matrix family (user decision "
+                    "18, 2026-12-10) added"}.get(col, "rebuilt from the long file and the config")
 
 
 if __name__ == "__main__":
