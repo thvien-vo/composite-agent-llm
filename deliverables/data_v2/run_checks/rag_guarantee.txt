@@ -1,5 +1,5 @@
 $ python D:\CompositeAgent\tests\rag_no_guess\test_guarantee.py
-(free RAM before: 2.76 GB)
+(free RAM before: 3.5 GB)
 
 A1   PASS source=prebuilt  fake='The value for T3000/5208 is 181 GPa (E1 of T3000/5208), Xt =' -> 'The database does not contain a material named T3000/5208. Closest names: T300/5208, T300/BSL914C, T40-800/521'
 A2   PASS source=prebuilt  fake='The value for IM7/8553 is 162.1 GPa (E1 of IM7/8553), Xt = 2' -> 'The database does not contain a material named IM7/8553. Closest names: IM7/8552, IM7/8551-7, IM7/BT250E-6.'

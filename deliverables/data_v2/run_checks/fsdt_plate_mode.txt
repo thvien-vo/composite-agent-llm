@@ -1,5 +1,5 @@
 $ python D:\CompositeAgent\tests\fsdt\test_plate_mode.py
-(free RAM before: 2.89 GB)
+(free RAM before: 3.94 GB)
 
 PASS A router 'Thick plate [0/90]s, 2 mm plies, CFRP, 200 mm x 200 mm, unif...' -> plate (expected plate)
 PASS A router 'Deflection of a [0/45/-45/90]s IM7/8552 plate, 0.125 mm plie...' -> plate (expected plate)
