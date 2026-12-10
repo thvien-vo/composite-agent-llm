@@ -20,6 +20,9 @@ Base rows whose CPT came from a report that left the source list (config/removed
 CPT_basis says why. cure_process and cure_process_basis come from config/cure_process.csv. Every changed cell of
 the wide file is appended to deliverables/data_v2/changes.csv (new columns as one line).
 
+Third set (13-15): NCP-RP-2008-006 and NMS 451/6 left the source list, so base row 17 has no CPT and its
+cure_process is unknown. Only the removed sources marked cpt_withdrawn = yes explain a missing CPT.
+
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
 import csv
@@ -79,7 +82,10 @@ def main():
     dec = pd.read_csv(DECISIONS)
     base_s = pd.read_csv(BASE_S).set_index("base_id")
     cure = pd.read_csv(CURE).set_index("material_id")
-    gone = pd.read_csv(REMOVED_SOURCES).set_index("base_id")
+    gone = pd.read_csv(REMOVED_SOURCES)
+    gone = gone[gone["cpt_withdrawn"] == "yes"].set_index("base_id")
+    if gone.index.duplicated().any():
+        raise SystemExit("two removed CPT sources for one base row")
     out = []
     # ---- base rows: values unchanged; density / CPT added from sources ----------------------------------------
     for _, b in base.iterrows():
@@ -225,12 +231,11 @@ def log_changes(new):
     now = dt.datetime.now().isoformat(timespec="seconds")
     f_wide = "data/materials_v2.csv"
     lines = []
-    added = [c for c in new.columns if c not in old.columns]
-    dropped = [c for c in old.columns if c not in new.columns and c != "material_id"]
+    added = [c for c in new.columns if c not in old.columns and c != "material_id"]  # old is indexed by it
+    dropped = [c for c in old.columns if c not in new.columns]
     if added or dropped:
         lines.append([now, f_wide, "*", "columns", "; ".join(dropped), "; ".join(added),
-                      "columns of user decisions 10 (S_test_method) and 12 (cure_process, cure_process_basis), "
-                      "2026-12-10", "build_wide.py"])
+                      "columns of the user decisions of 2026-12-10", "build_wide.py"])
     for _, r in new.iterrows():
         mid = r["material_id"]
         if mid not in old.index:
@@ -248,13 +253,18 @@ def log_changes(new):
 
 
 def reason_of(col):
-    return {"CPT_mm": "the report that gave this CPT left the source list (user decision 11, 2026-12-10); see "
-                      "CPT_basis",
-            "CPT_basis": "user decision 11 (2026-12-10)",
-            "S_definition_source": "page check on a report that left the source list withdrawn (user decision 11, "
-                                   "2026-12-10)",
+    return {"CPT_mm": "the source that gave this CPT left the source list (user decisions 11 and 14, 2026-12-10); "
+                      "see CPT_basis",
+            "CPT_basis": "user decisions 11 and 14 (2026-12-10)",
+            "S_definition_source": "no page of a report that left the source list is cited (user decisions 11 and "
+                                   "13, 2026-12-10)",
             "train_excluded": "S_5pct value without test_method pm45 not used for training (user decision 10, "
-                              "2026-12-10)"}.get(col, "rebuilt from the long file and the config")
+                              "2026-12-10)",
+            "cure_process": "the evidence came from NMS 451/6, which left the source list (user decision 14, "
+                            "2026-12-10); see cure_process_basis",
+            "cure_process_basis": "evidence rewritten: no source that left the source list is cited (user decisions "
+                                  "13 and 14), cure kept unknown (user decision 15, 2026-12-10)"}.get(
+        col, "rebuilt from the long file and the config")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,9 @@ config/removed_sources.csv are out of the source list (a spec row that still use
 they gave are logged as removed, with the reason); every value carries the cure_process of its material
 (config/cure_process.csv, with the evidence).
 
+Third set (13-15): NCP-RP-2008-006 and NMS 451/6 joined config/removed_sources.csv; the file where a removed source
+was listed (column listed_in) is the file of its line in changes.csv.
+
 Outputs: data/materials_v2_long.csv, deliverables/data_v2/work/pending_visual.csv (values still to look at),
 deliverables/data_v2/work/build_long_report.txt, and new lines appended to deliverables/data_v2/changes.csv.
 
@@ -316,9 +319,9 @@ def log_changes(df, drop_reasons, flag_reasons, removed, cure):
         w = csv.writer(f)
         if new_file:
             w.writerow(["timestamp", "file", "record_id", "field", "old", "new", "reason", "who"])
-        for key, r in sorted(removed.items()):  # decision 11: the source list itself
-            if (f_src, key, "source") not in logged:
-                w.writerow([now, f_src, key, "source", r["source_id_revision"], "",
+        for key, r in sorted(removed.items()):  # decisions 11, 13, 14: the source list itself
+            if (r["listed_in"], key, "source") not in logged:
+                w.writerow([now, r["listed_in"], key, "source", r["source_id_revision"], "",
                             f"removed from the source list: {r['reason']}; {r['decision']}", "build_long.py"])
         if old and "usable_for_training" not in old_cols:
             w.writerow([now, f_long, "*", "columns", "", "data_class; usable_for_training",
