@@ -8,7 +8,9 @@
   6. comparison with the 25 base rows (differences reported, base rows never edited)
 plus the user decisions of 2026-12-10 (hard): shear strength split by definition, no merged S column; the four
 M46J values removed; AS4/938 E1 flagged; usable_for_training of the long file and train_excluded of the wide
-file consistent with each other.
+file consistent with each other; test_method on every shear strength and S_5pct trainable only when pm45 (10);
+no value from the six reports without Distribution Statement A, their base rows without CPT and with the reason
+(11); cure_process on every value and row, Toray 2510 OOA (12).
 
 Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 1 on a hard failure.
 
@@ -22,7 +24,8 @@ import pandas as pd
 import pandera.pandas as pa
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import LONG_SCHEMA, SHEAR_PROPERTIES, TARGET_UNIT, convert, usable_for_training  # noqa: E402
+from schema import (CURE_PROCESSES, LONG_SCHEMA, SHEAR_PROPERTIES, SHEAR_TEST_METHODS, TARGET_UNIT,  # noqa: E402
+                    convert, usable_for_training)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -32,6 +35,8 @@ BASE_CSV = os.path.join(ROOT, "python", "composite_lamina_dataset_v4.csv")
 INPUTS = os.path.join(HERE, "config", "consistency_inputs.csv")
 DECISIONS = os.path.join(HERE, "config", "decisions.csv")
 BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
+REMOVED_SOURCES = os.path.join(HERE, "config", "removed_sources.csv")
+SOURCES = os.path.join(HERE, "config", "sources.csv")
 OUT_DIR = os.path.join(ROOT, "deliverables", "data_v2")
 COL = {"E1": "E1_GPa", "E2": "E2_GPa", "G12": "G12_GPa", "nu12": "nu12", "Xt": "Xt_MPa", "Xc": "Xc_MPa",
        "Yt": "Yt_MPa", "Yc": "Yc_MPa", **{p: f"{p}_MPa" for p in SHEAR_PROPERTIES},
@@ -243,8 +248,9 @@ def check_decisions(long, wide, rep):
                   f"usable_for_training false: {'yes' if ok else 'NO'}")
         if not ok:
             rep.fail(f"decision not applied: {d['material_id']} {d['property']} {d['action']}")
-    # 2, 4, 5: usable_for_training of the long file
-    rule = [usable_for_training(q, c) for q, c in zip(long["quality_flag"], long["data_class"])]
+    # 2, 4, 5, 10: usable_for_training of the long file
+    rule = [usable_for_training(q, c, p, t) for q, c, p, t in
+            zip(long["quality_flag"], long["data_class"], long["property"], long["test_method"])]
     if (long["usable_for_training"].astype(bool) != rule).any():
         rep.fail("usable_for_training does not follow the rule")
     rep.p("")
@@ -279,6 +285,74 @@ def check_decisions(long, wide, rep):
     else:
         rep.p("- wide file: data-sheet rows are usable_for_training false with value_label 'typical'; for the other "
               "new rows, train_excluded lists exactly the values that are not usable in the long file.")
+    check_decisions_10_12(long, wide, rep)
+
+
+def trainable(wide, col):
+    """Rows of the wide file a model may train on for `col` (as tools/data_v2/rf_experiment.py selects them)."""
+    listed = wide["train_excluded"].fillna("").str.contains(f"{col}:", regex=False)
+    return wide[wide[col].notna() & wide["usable_for_training"].astype(bool) & ~listed]
+
+
+def check_decisions_10_12(long, wide, rep):
+    rep.h("User decisions 10-12 of 2026-12-10 (hard)")
+    # 10: test_method of every shear strength; S_5pct trains on pm45 only
+    sh = long[long["property"].isin(SHEAR_PROPERTIES)]
+    if not sh["test_method"].isin(SHEAR_TEST_METHODS).all() or \
+            (long.loc[~long["property"].isin(SHEAR_PROPERTIES), "test_method"] != "not_applicable").any():
+        rep.fail("long file: test_method missing on a shear strength or set on another property")
+    has_s = wide[[COL[p] for p in SHEAR_PROPERTIES]].notna().any(axis=1)
+    if (has_s != wide["S_test_method"].isin(SHEAR_TEST_METHODS)).any():
+        rep.fail("wide file: S_test_method missing on a row with a shear value, or set on a row without one")
+    for _, r in wide[(wide["origin"] == "new_v2") & has_s].iterrows():
+        lt = set(long[(long["material_id"] == r["material_id"]) & (long["use"] == "wide") &
+                      long["property"].isin(SHEAR_PROPERTIES)]["test_method"])
+        if lt != {r["S_test_method"]}:
+            rep.fail(f"{r['material_id']}: S_test_method {r['S_test_method']} differs from the long file {lt}")
+    t5 = trainable(wide, COL["S_5pct"])
+    if (t5["S_test_method"] != "pm45").any():
+        rep.fail(f"S_5pct values without test_method pm45 are trainable: {t5['material_id'].tolist()}")
+    rep.p("- **10. test_method** (long file, shear strengths):")
+    rep.p("")
+    rep.p("| property | pm45 | vnotch | unknown |")
+    rep.p("|---|---|---|---|")
+    for p in SHEAR_PROPERTIES:
+        g = sh[sh["property"] == p]["test_method"]
+        rep.p(f"| {p} | " + " | ".join(str(int((g == m).sum())) for m in SHEAR_TEST_METHODS) + " |")
+    rep.p("")
+    rep.p("  Wide file, rows with a shear value: " + ", ".join(
+        f"{c} {m}: {int(((wide[c].notna()) & (wide['S_test_method'] == m)).sum())}"
+        for c in (COL[p] for p in SHEAR_PROPERTIES) for m in SHEAR_TEST_METHODS
+        if ((wide[c].notna()) & (wide["S_test_method"] == m)).any()) +
+        f". S_5pct rows a model may train on: {len(t5)} ({', '.join(t5['material_id']) or 'none'}), all pm45.")
+    # 11: the removed sources
+    removed = pd.read_csv(REMOVED_SOURCES)
+    src_keys = set(pd.read_csv(SOURCES)["source_key"])
+    used = long["record_id"].str.split("|").str[4]
+    left = sorted(set(removed["source_key"]) & (src_keys | set(used)))
+    if left:
+        rep.fail(f"removed sources still listed or used: {left}")
+    for _, g in removed.iterrows():
+        w = wide[wide["material_id"] == f"BASE-{g['base_id']}"]
+        if len(w) != 1 or pd.notna(w["CPT_mm"].iloc[0]) or "left the source list" not in str(w["CPT_basis"].iloc[0]):
+            rep.fail(f"base row {g['base_id']}: CPT still set, or CPT_basis without the reason")
+    base = wide[wide["origin"] != "new_v2"]
+    rep.p(f"- **11. sources without Distribution Statement A:** {len(removed)} reports out of the source list and "
+          f"read by no value ({', '.join(removed['source_id_revision'].str.split(' ').str[0])}); base rows "
+          f"{', '.join(str(b) for b in removed['base_id'])} have no CPT, with the reason in CPT_basis. Base rows with "
+          f"a CPT: {int(base['CPT_mm'].notna().sum())} of {len(base)}.")
+    # 12: cure_process
+    if not (long["cure_process"].isin(CURE_PROCESSES).all() and wide["cure_process"].isin(CURE_PROCESSES).all()):
+        rep.fail("cure_process outside autoclave / OOA / unknown")
+    per_mat = long.groupby("material_id")["cure_process"].nunique()
+    if (per_mat > 1).any():
+        rep.fail(f"materials with two cure_process values: {per_mat[per_mat > 1].index.tolist()}")
+    if set(wide.loc[wide["material_id"] == "TCMA-2510-T700G", "cure_process"]) != {"OOA"}:
+        rep.fail("Toray 2510 is not OOA")
+    rep.p("- **12. cure_process** (Toray 2510 = OOA): wide file " + ", ".join(
+        f"{k} {v}" for k, v in wide["cure_process"].value_counts().items()) + "; long file " + ", ".join(
+        f"{k} {v}" for k, v in long["cure_process"].value_counts().items()) +
+        " values. OOA rows: " + ", ".join(wide.loc[wide["cure_process"] == "OOA", "material_id"]) + ".")
 
 
 def main():
