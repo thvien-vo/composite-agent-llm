@@ -6,6 +6,9 @@
   4. soft physical bounds                                         (warnings; engineering judgement, not a source)
   5. nu21 = nu12*E2/E1 reciprocity; density / CPT / Vf consistency                    (warnings)
   6. comparison with the 25 base rows (differences reported, base rows never edited)
+plus the user decisions of 2026-12-10 (hard): shear strength split by definition, no merged S column; the four
+M46J values removed; AS4/938 E1 flagged; usable_for_training of the long file and train_excluded of the wide
+file consistent with each other.
 
 Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 1 on a hard failure.
 
@@ -19,7 +22,7 @@ import pandas as pd
 import pandera.pandas as pa
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import LONG_SCHEMA, TARGET_UNIT, convert  # noqa: E402
+from schema import LONG_SCHEMA, SHEAR_PROPERTIES, TARGET_UNIT, convert, usable_for_training  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -27,10 +30,13 @@ LONG = os.path.join(ROOT, "data", "materials_v2_long.csv")
 WIDE = os.path.join(ROOT, "data", "materials_v2.csv")
 BASE_CSV = os.path.join(ROOT, "python", "composite_lamina_dataset_v4.csv")
 INPUTS = os.path.join(HERE, "config", "consistency_inputs.csv")
+DECISIONS = os.path.join(HERE, "config", "decisions.csv")
+BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
 OUT_DIR = os.path.join(ROOT, "deliverables", "data_v2")
 COL = {"E1": "E1_GPa", "E2": "E2_GPa", "G12": "G12_GPa", "nu12": "nu12", "Xt": "Xt_MPa", "Xc": "Xc_MPa",
-       "Yt": "Yt_MPa", "Yc": "Yc_MPa", "S": "S_MPa", "density": "density_gcm3", "CPT": "CPT_mm", "Vf": "Vf"}
-LAMINA = ["E1", "E2", "G12", "nu12", "Xt", "Xc", "Yt", "Yc", "S"]
+       "Yt": "Yt_MPa", "Yc": "Yc_MPa", **{p: f"{p}_MPa" for p in SHEAR_PROPERTIES},
+       "density": "density_gcm3", "CPT": "CPT_mm", "Vf": "Vf"}
+LAMINA = ["E1", "E2", "G12", "nu12", "Xt", "Xc", "Yt", "Yc"] + SHEAR_PROPERTIES
 
 # Check 4 bounds: engineering judgement for RT dry UD prepreg laminae (not taken from a source). Outside = warning.
 BOUNDS = {
@@ -100,7 +106,8 @@ def check_1_2_3(long, rep):
 
 def check_4(wide, rep):
     rep.h("Check 4: soft physical bounds (engineering judgement, warnings only)")
-    rep.p("Bounds are my engineering judgement for RT dry UD prepreg laminae, not values from a source:")
+    rep.p("Bounds are my engineering judgement for RT dry UD prepreg laminae, not values from a source (the S "
+          "bound applies to each shear definition):")
     for fc, b in BOUNDS.items():
         rep.p(f"- {fc}: " + ", ".join(f"{k} {lo}-{hi}" for k, (lo, hi) in b.items()))
     n = 0
@@ -108,11 +115,12 @@ def check_4(wide, rep):
         b = BOUNDS.get(r["fiber_class"])
         if b is None:
             continue
-        for p, (lo, hi) in b.items():
-            v = r[COL[p]]
-            if pd.notna(v) and not lo <= v <= hi:
-                n += 1
-                rep.w(4, r["material_id"], p, f"{v:g} outside {lo}-{hi} ({r['fiber_class']}; {r['origin']})")
+        for p0, (lo, hi) in b.items():
+            for p in (SHEAR_PROPERTIES if p0 == "S" else [p0]):  # the S bound covers every shear definition
+                v = r[COL[p]]
+                if pd.notna(v) and not lo <= v <= hi:
+                    n += 1
+                    rep.w(4, r["material_id"], p, f"{v:g} outside {lo}-{hi} ({r['fiber_class']}; {r['origin']})")
     rep.p(f"\n{n} values outside the bounds (listed below; base rows are reported, not edited). "
           "Rows of other fibre classes (boron, aramid) are not bounded.")
     rep.p("")
@@ -173,26 +181,104 @@ def check_5(wide, inputs, rep):
             rep.p(f"| {mid} | {name} | {val} | {frm} | {d:+.1f} | {'ok' if ok else 'FLAG'} |")
 
 
-def check_6(long, base, rep):
+def check_6(long, base, base_s, rep):
     rep.h("Check 6: comparison with the base rows (differences reported; base rows unchanged)")
+    rep.p("A shear strength is compared with the base S only when both have the same definition (base definitions in "
+          "`tools/data_v2/config/base_s_definition.csv`); other pairs are listed below the table, without a difference.")
+    rep.p("")
     rep.p("| base id | base material | v2 material | property | base value | v2 value | diff % | v2 source, page |")
     rep.p("|---|---|---|---|---|---|---|---|")
     b = base.set_index("id")
     cmp = long[long["use"].str.match(r"^(comparison|base):")].copy()
     cmp["bid"] = cmp["use"].str.split(":").str[1].astype(int)
+    not_compared = []
     for _, r in cmp.sort_values(["bid", "material_id", "property"]).iterrows():
-        col = COL.get(r["property"])
+        prop = r["property"]
+        col = "S_MPa" if prop in SHEAR_PROPERTIES else COL.get(prop)
         if col not in b.columns:
             continue
         bv = b.loc[r["bid"], col]
         if pd.isna(bv):
             continue
+        if prop in SHEAR_PROPERTIES and base_s.loc[r["bid"], "s_property"] != prop:
+            not_compared.append(f"base {r['bid']} S ({base_s.loc[r['bid'], 's_property']}) = {bv:g} vs "
+                                f"{r['material_id']} {prop} = {r['value']:g} ({r['source_id_revision']} p.{r['page']})")
+            continue
         d = 100 * (r["value"] - bv) / bv
-        rep.p(f"| {r['bid']} | {b.loc[r['bid'], 'material']} | {r['material_id']} | {r['property']} | {bv:g} | "
+        rep.p(f"| {r['bid']} | {b.loc[r['bid'], 'material']} | {r['material_id']} | {prop} | {bv:g} | "
               f"{r['value']:g} | {d:+.1f} | {r['source_id_revision']} p.{r['page']} |")
+    rep.p("")
+    rep.p("Shear strengths not compared (different or unknown definition):")
+    for x in not_compared:
+        rep.p(f"- {x}")
     rep.p("")
     rep.p("Values of a data sheet (typical, lot averages) or of another data set of the same system are expected to "
           "differ from the base values by several percent; the base rows are kept as they are.")
+
+
+def check_decisions(long, wide, rep):
+    rep.h("User decisions of 2026-12-10 (hard)")
+    # 6: shear strength split by definition
+    if "S" in set(long["property"]) or "S_MPa" in wide.columns:
+        rep.fail("a merged shear strength (property S or column S_MPa) is still present")
+    multi = wide[wide[[COL[p] for p in SHEAR_PROPERTIES]].notna().sum(axis=1) > 1]
+    if len(multi):
+        rep.fail(f"rows with more than one shear definition: {multi['material_id'].tolist()}")
+    rep.p("- **6. shear strength:** no merged S; values by definition (long file: " +
+          ", ".join(f"{p} {int((long['property'] == p).sum())}" for p in SHEAR_PROPERTIES) + "; wide file: " +
+          ", ".join(f"{COL[p]} {int(wide[COL[p]].notna().sum())}" for p in SHEAR_PROPERTIES) + ").")
+    # 3 and 4: decisions file
+    dec = pd.read_csv(DECISIONS)
+    for _, d in dec.iterrows():
+        hit = long[(long["material_id"] == d["material_id"]) & (long["property"] == d["property"])]
+        wrow = wide[wide["material_id"] == d["material_id"]]
+        if d["action"] == "drop":
+            ok = hit.empty and (wrow.empty or wrow[COL[d["property"]]].isna().all())
+            rep.p(f"- **drop** {d['material_id']} {d['property']}: {'absent from both files' if ok else 'STILL PRESENT'}")
+        else:
+            ok = (len(hit) > 0 and (hit["quality_flag"] == d["set_quality_flag"]).all()
+                  and (~hit["usable_for_training"].astype(bool)).all())
+            rep.p(f"- **flag** {d['material_id']} {d['property']}: {len(hit)} values "
+                  f"(picks {', '.join(hit['record_id'].str.split('|').str[3])}) with quality_flag {d['set_quality_flag']}, "
+                  f"usable_for_training false: {'yes' if ok else 'NO'}")
+        if not ok:
+            rep.fail(f"decision not applied: {d['material_id']} {d['property']} {d['action']}")
+    # 2, 4, 5: usable_for_training of the long file
+    rule = [usable_for_training(q, c) for q, c in zip(long["quality_flag"], long["data_class"])]
+    if (long["usable_for_training"].astype(bool) != rule).any():
+        rep.fail("usable_for_training does not follow the rule")
+    rep.p("")
+    rep.p("**Values by quality_flag and usable_for_training (long file):**")
+    rep.p("")
+    rep.p("| quality_flag | usable | not usable | total |")
+    rep.p("|---|---|---|---|")
+    for q, g in long.groupby("quality_flag"):
+        u = int(g["usable_for_training"].astype(bool).sum())
+        rep.p(f"| {q} | {u} | {len(g) - u} | {len(g)} |")
+    rep.p(f"| **all** | {int(long['usable_for_training'].astype(bool).sum())} | "
+          f"{int((~long['usable_for_training'].astype(bool)).sum())} | {len(long)} |")
+    rep.p("")
+    rep.p("MIL-HDBK-17 data classes (long file): " + ", ".join(
+        f"{c} {n}" for c, n in long[long["data_class"] != "not_applicable"]["data_class"].value_counts().items()) +
+        "; Screening values are kept and marked usable_for_training false.")
+    # wide file flags consistent with the long file
+    bad = []
+    for _, r in wide[wide["origin"] == "new_v2"].iterrows():
+        g = long[(long["material_id"] == r["material_id"]) & (long["use"] == "wide")]
+        excl = str(r["train_excluded"]) if pd.notna(r["train_excluded"]) else ""
+        if r["quality_flag"] == "typical_datasheet":
+            if bool(r["usable_for_training"]) or r["value_label"] != "typical":
+                bad.append(f"{r['material_id']}: data-sheet row not marked lookup-only / typical")
+            continue
+        for _, v in g.iterrows():
+            listed = f"{COL[v['property']]}:" in excl
+            if listed == bool(v["usable_for_training"]):
+                bad.append(f"{r['material_id']} {v['property']}: train_excluded disagrees with the long file")
+    if bad:
+        rep.fail(f"wide training flags inconsistent: {bad[:5]}")
+    else:
+        rep.p("- wide file: data-sheet rows are usable_for_training false with value_label 'typical'; for the other "
+              "new rows, train_excluded lists exactly the values that are not usable in the long file.")
 
 
 def main():
@@ -214,16 +300,25 @@ def main():
         if isinstance(a, numbers.Number) and isinstance(b, numbers.Number):
             return float(a) == float(b)
         return str(a) == str(b)
-    diff = [(i, c) for i in bb.index for c in bb.columns if not same(bb.loc[i, c], w.loc[i, c])]
+    base_s = pd.read_csv(BASE_S).set_index("base_id")
+    diff = [(i, c) for i in bb.index for c in bb.columns if c != "S_MPa" and not same(bb.loc[i, c], w.loc[i, c])]
+    for i in bb.index:  # S_MPa: unchanged, in the column of its definition, and nowhere else
+        cls = base_s.loc[i, "s_property"]
+        for p in SHEAR_PROPERTIES:
+            want = bb.loc[i, "S_MPa"] if p == cls else float("nan")
+            if not same(want, w.loc[i, COL[p]]):
+                diff.append((i, COL[p]))
     if diff:
         rep.fail(f"base rows differ from composite_lamina_dataset_v4.csv: {diff[:5]}")
     else:
         rep.p("\nBase rows of the wide file are identical to python/composite_lamina_dataset_v4.csv (all "
-              f"{len(bb.columns)} columns).")
+              f"{len(bb.columns) - 1} other columns); each base S_MPa value sits, unchanged, in the column of its "
+              "definition (" + ", ".join(f"{k}: {v}" for k, v in base_s["s_property"].value_counts().items()) + ").")
     check_1_2_3(long, rep)
     check_4(wide, rep)
     check_5(wide, inputs, rep)
-    check_6(long, base, rep)
+    check_6(long, base, base_s, rep)
+    check_decisions(long, wide, rep)
     rep.h("Summary")
     rep.p(f"- hard failures: {len(rep.hard)}")
     for c in (4, 5):
