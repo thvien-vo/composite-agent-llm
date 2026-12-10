@@ -35,6 +35,10 @@ User decision 17 (2026-12-10): a value renamed by decisions.csv (action rename: 
 long file only, its wide column is empty and the note gives the reason; the admission rule still counts it, as it
 counts a dropped value.
 
+User decision 19 (2026-12-10): columns status (active / discontinued) and status_basis. config/material_status.csv
+lists the discontinued materials with their evidence (base rows 21 and 22); every other row is active. A discontinued
+material stays usable for training.
+
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
 import csv
@@ -55,6 +59,9 @@ LAMINA = ["E1", "E2", "G12", "nu12", "Xt", "Xc", "Yt", "Yc", "S"]
 DECISIONS = os.path.join(HERE, "config", "decisions.csv")
 BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
 CURE = os.path.join(HERE, "config", "cure_process.csv")
+STATUS = os.path.join(HERE, "config", "material_status.csv")
+STATUSES = ["active", "discontinued"]
+ACTIVE_BASIS = "no source used for this row marks the material discontinued (user decision 19, 2026-12-10)"
 REMOVED_SOURCES = os.path.join(HERE, "config", "removed_sources.csv")
 CHANGES = os.path.join(ROOT, "deliverables", "data_v2", "changes.csv")
 S5_RULE = "test_method {tm} (S_5pct trains on pm45 only, user decision 10, 2026-12-10)"
@@ -227,6 +234,13 @@ def main():
         out.append(r)
         new_id += 1
     wide = pd.DataFrame(out)
+    st = pd.read_csv(STATUS).set_index("material_id")  # decision 19: the discontinued materials and their evidence
+    bad = sorted(set(st.index) - set(wide["material_id"])) + sorted(set(st["status"]) - set(STATUSES))
+    if bad or (st["evidence"].fillna("").str.strip() == "").any():
+        raise SystemExit(f"config/material_status.csv: unknown material or status, or no evidence: {bad}")
+    wide["status"] = wide["material_id"].map(st["status"]).fillna("active")
+    wide["status_basis"] = wide["material_id"].map(
+        st["evidence"] + " (user decision 19, 2026-12-10)").fillna(ACTIVE_BASIS)
     shear_cols = [COL[p] for p in SHEAR]
     wide["n_lamina_props"] = (wide[[COL[p] for p in LAMINA[:-1]]].notna().sum(axis=1)
                               + wide[shear_cols].notna().any(axis=1).astype(int))
@@ -234,7 +248,8 @@ def main():
     i = v4.index("S_MPa")
     cols = v4[:i] + shear_cols + v4[i + 1:v4.index("S_definition") + 1] + ["S_definition_source", "S_test_method"] + \
         v4[v4.index("S_definition") + 1:] + ["material_id", "density_gcm3", "density_basis", "CPT_mm", "CPT_basis",
-                                             "Vf_measured", "Vf_measured_basis", "cure_process", "cure_process_basis", "quality_flag", "value_label",
+                                             "Vf_measured", "Vf_measured_basis", "cure_process", "cure_process_basis",
+                                             "status", "status_basis", "quality_flag", "value_label",
                                              "usable_for_training", "train_excluded", "origin", "n_lamina_props"]
     wide = wide[cols]
     log_changes(wide)
@@ -267,6 +282,9 @@ def log_changes(new):
         lines.append([now, f_wide, "*", "columns", "; ".join(dropped), "; ".join(added),
                       "measured fibre volume of the MPDR LT test group of the base row and its basis (user decision "
                       "16, 2026-12-10)" if added == ["Vf_measured", "Vf_measured_basis"] and not dropped
+                      else "status of the material (active / discontinued) and its evidence; a discontinued material "
+                      "stays usable for training (user decision 19, 2026-12-10; config/material_status.csv)"
+                      if added == ["status", "status_basis"] and not dropped
                       else "columns of the user decisions of 2026-12-10", "build_wide.py"])
     for _, r in new.iterrows():
         mid = r["material_id"]
