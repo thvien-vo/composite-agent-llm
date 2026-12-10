@@ -9,7 +9,7 @@ Base rows of the wide file are identical to python/composite_lamina_dataset_v4.c
 - pandera LONG_SCHEMA: pass on 493 values (source, page, table and SHA-256 non-empty; unit fixed by property; disagreement settled on the page image; derived values carry a formula).
 - extractor agreement: 328 values agree (of which 45 also in the 10 % image sample); 165 disagree or one extractor had no reading, all 165 settled on the page image.
 - units: every stored value re-derives from value_raw/unit_raw with pint (1 ksi = 6.894757 MPa, 1 Msi = 6.894757 GPa; imperial conversions kept at 4 significant digits).
-- raw units by property: CPT [in] 51; CPT [mm] 8; E1 [GPa] 9; E1 [Msi] 49; E2 [GPa] 8; E2 [Msi] 31; G12 [GPa] 6; G12 [Msi] 23; S_5pct [MPa] 5; S_5pct [ksi] 14; S_pm45_max [ksi] 12; S_unknown [MPa] 3; S_vnotch_max [MPa] 1; Vf [%] 44; Xc [MPa] 9; Xc [ksi] 47; Xt [MPa] 9; Xt [ksi] 49; Yc [MPa] 4; Yc [ksi] 21; Yt [MPa] 8; Yt [ksi] 30; density [g/cc] 22; density [g/cm^3] 7; nu12 [-] 23
+- raw units by property: CPT [in] 51; CPT [mm] 8; E1 [GPa] 9; E1 [Msi] 49; E2 [GPa] 8; E2 [Msi] 30; E2c [Msi] 1; G12 [GPa] 6; G12 [Msi] 23; S_5pct [MPa] 5; S_5pct [ksi] 14; S_pm45_max [ksi] 12; S_unknown [MPa] 3; S_vnotch_max [MPa] 1; Vf [%] 44; Xc [MPa] 9; Xc [ksi] 47; Xt [MPa] 9; Xt [ksi] 49; Yc [MPa] 4; Yc [ksi] 21; Yt [MPa] 8; Yt [ksi] 30; density [g/cc] 22; density [g/cm^3] 7; nu12 [-] 23
 
 ## Check 4: soft physical bounds (engineering judgement, warnings only)
 
@@ -24,7 +24,7 @@ Bounds are my engineering judgement for RT dry UD prepreg laminae, not values fr
 ## Check 5: reciprocity and density / CPT / Vf consistency (warnings)
 
 **5a. nu21 = nu12 * E2 / E1.** No source used here prints a measured nu21 (the MIL-HDBK-17 nu21 rows of the transverse tables are empty, and the data sheets give none), so nu21 is computed for each row and two physical conditions are checked: 0 < nu21 < nu12, and nu12^2 < E1/E2 (positive definite compliance).
-Computed for 37 rows with nu12; failures: 0.
+Computed for 36 rows with nu12, E1 and E2; failures: 0.
 
 **5b. Density, CPT and Vf.** Inputs (FAW, fibre and resin density) are read from the cited pages of `tools/data_v2/config/consistency_inputs.csv`. With FAW in g/m^2 and CPT in mm, FAW/CPT/1000 is the fibre mass per volume of composite (= Vf * rho_f, in g/cm^3). Tolerance +-3 % (rule of mixtures, prompt). Data sheet values may mix statistics (typical CPT with mean Vf), so a difference is a flag, not an error.
 
@@ -215,15 +215,16 @@ Values of a data sheet (typical, lot averages) or of another data set of the sam
 - **drop** TCMA-2511-M46J Yc: absent from both files
 - **drop** TCMA-2511-M46J G12: absent from both files
 - **flag** MH17-AS4-938 E1: 2 values (picks norm, meas) with quality_flag suspect_normalisation, usable_for_training false: yes
+- **rename** NCAMP-AS4-LMPAEK E2 -> E2c: 1 value(s) in the long file only, usable_for_training false, wide E2_GPa empty: yes
 
 **Values by quality_flag and usable_for_training (long file):**
 
 | quality_flag | usable | not usable | total |
 |---|---|---|---|
-| primary_report | 323 | 82 | 405 |
+| primary_report | 322 | 83 | 405 |
 | suspect_normalisation | 0 | 2 | 2 |
 | typical_datasheet | 0 | 86 | 86 |
-| **all** | 323 | 170 | 493 |
+| **all** | 322 | 171 | 493 |
 
 MIL-HDBK-17 data classes (long file): screening 82, interim 31, b30 16, mean 13, b18 4; Screening values are kept and marked usable_for_training false.
 - wide file: data-sheet rows are usable_for_training false with value_label 'typical'; for the other new rows, train_excluded lists exactly the values that are not usable in the long file.
@@ -268,6 +269,15 @@ MIL-HDBK-17 data classes (long file): screening 82, interim 31, b30 16, mean 13,
 | 27 | 0.0092 in (NCP-RP-2015-021 N/C) | - | - |
 
 - **base rows** with CPT 16, density 13, measured Vf 12 of 25. **New MPDR materials:** 4 (NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT), data_type ncamp_mean, primary_report, usable for training.
+
+## User decisions 17-22 of 2026-12-10 (hard)
+
+- **17. AS4/LMPAEK E2c:** 1 value(s) of property E2c, long file only (use long_only), usable_for_training false; wide E2_GPa and Yt_MPa empty, the note gives the reason: yes.
+- **18. IMS65/EP2190 matrix family:** unknown; the reason is in config/materials.csv (matrix_family_source) and in the wide note: yes.
+- **19. status:** active 46, discontinued 2; discontinued: BASE-21, BASE-22, each with its evidence in status_basis and still usable_for_training: yes.
+- **20. base row 17 source:** identical to v4 ('NCAMP NCP-RP-2008-006 Rev B, lamina summary table p.36, RTD mean as-measured'): yes.
+- **21. Toray 3900 S test method:** unknown in both files: yes.
+- **22.** The Agent, RAG, RF and demo still read the v1 files; nothing under python/ is written (tests/run_checks.py results, deliverables/data_v2/run_checks).
 
 ## Summary
 
