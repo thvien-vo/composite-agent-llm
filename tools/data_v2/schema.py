@@ -13,6 +13,15 @@ In-plane shear strength is stored as separate properties, one per definition, ne
 
 usable_for_training (user decisions 2, 4 and 5, 2026-12-10) is false for typical data-sheet values, for values flagged
 suspect_normalisation and for MIL-HDBK-17 values of data class Screening; such values are kept for lookup only.
+
+Second set of decisions of 2026-12-10, numbered 10-12 after the first nine:
+  10. every shear strength carries test_method (pm45: +-45 tension, ASTM D3518 / SRM 7-88; vnotch: V-notched beam,
+      ASTM D5379; unknown: not stated or not readable); the property names stay. S_5pct trains on pm45 only, so an
+      S_5pct value of another test method is usable_for_training false.
+  11. the six NCAMP statistical analysis reports without a Distribution Statement A label are out of the source list
+      (tools/data_v2/config/removed_sources.csv).
+  12. every value carries cure_process (autoclave / OOA / unknown) of its material (config/cure_process.csv);
+      OOA and autoclave data stay in the same files.
 """
 import re
 
@@ -48,6 +57,27 @@ def shear_property(definition):
     raise ValueError(f"shear strength definition not classified: {definition!r}")
 
 
+# Test method of a shear strength (user decision 10), from the same quoted definition. Checked in order.
+SHEAR_TEST_METHODS = ["pm45", "vnotch", "unknown"]
+TEST_METHOD_BY_DEFINITION = [
+    # Toray 3900 p.2 prints 'ASTM D5329' (not an in-plane shear standard) on the strength row: not guessed
+    (r"printed 'ASTM D5329'", "unknown"),
+    (r"D ?5379|V-notch", "vnotch"),                               # Toray data sheets
+    (r"\+-45 tension|D ?3518|SRM 7-88", "pm45"),                  # MIL-HDBK-17 tables, HexPly F655 'Shear (+-45)'
+    (r"definition not stated", "unknown"),                        # HexPly 8552 p.2 'In-plane Shear'
+]
+
+
+def shear_test_method(definition):
+    """pm45 / vnotch / unknown for a shear strength, from its source definition."""
+    for rx, method in TEST_METHOD_BY_DEFINITION:
+        if re.search(rx, definition):
+            return method
+    raise ValueError(f"shear test method not classified: {definition!r}")
+
+
+CURE_PROCESSES = ["autoclave", "OOA", "unknown"]
+
 PINT_NAME = {"GPa": "gigapascal", "MPa": "megapascal", "ksi": "ksi", "Msi": "Msi", "g/cm^3": "g/cm**3",
              "g/cc": "g/cm**3", "mm": "millimeter", "in": "inch", "lb/in^3": "pound/inch**3", "-": None, "%": None}
 
@@ -70,8 +100,8 @@ assert abs(convert(1.0, "ksi", "Xt")[0] - 6.894757) < 1e-6
 assert abs(convert(1.0, "Msi", "E1")[0] - 6.894757) < 1e-6
 
 LONG_COLUMNS = [
-    "record_id", "material_id", "fibre", "fibre_class", "matrix", "matrix_family", "product_form",
-    "property", "value", "unit", "value_raw", "unit_raw", "property_definition",
+    "record_id", "material_id", "fibre", "fibre_class", "matrix", "matrix_family", "product_form", "cure_process",
+    "property", "value", "unit", "value_raw", "unit_raw", "property_definition", "test_method",
     "condition_original", "condition_mapped", "statistic", "n_specimens", "n_batches",
     "norm_basis", "vf_nominal", "vf_measured", "cpt_nominal", "cpt_measured",
     "derived", "derivation_formula", "uncertainty_pct",
@@ -88,9 +118,12 @@ NOT_FOR_TRAINING_QUALITY = ["typical_datasheet", "suspect_normalisation"]
 DATA_CLASSES = ["screening", "interim", "b18", "b30", "mean", "not_applicable"]
 
 
-def usable_for_training(quality_flag, data_class):
-    """Rule of user decisions 2, 4 and 5 (2026-12-10)."""
-    return quality_flag not in NOT_FOR_TRAINING_QUALITY and data_class != "screening"
+def usable_for_training(quality_flag, data_class, prop=None, test_method=None):
+    """Rule of user decisions 2, 4, 5 and 10 (2026-12-10)."""
+    return (quality_flag not in NOT_FOR_TRAINING_QUALITY and data_class != "screening"
+            and not (prop == "S_5pct" and test_method != "pm45"))
+
+
 FIBRE_CLASSES = ["carbon", "glass", "aramid", "boron"]
 
 
@@ -107,7 +140,9 @@ LONG_SCHEMA = pa.DataFrameSchema(
         "matrix": pa.Column(str, pa.Check(_nonempty)),
         "matrix_family": pa.Column(str, pa.Check(_nonempty)),
         "product_form": pa.Column(str, pa.Check.isin(["UD tape"])),
+        "cure_process": pa.Column(str, pa.Check.isin(CURE_PROCESSES)),
         "property": pa.Column(str, pa.Check.isin(PROPERTIES)),
+        "test_method": pa.Column(str, pa.Check.isin(SHEAR_TEST_METHODS + ["not_applicable"])),
         "value": pa.Column(float, pa.Check.gt(0)),
         "unit": pa.Column(str),
         "condition_original": pa.Column(str, pa.Check(_nonempty)),
@@ -147,9 +182,13 @@ LONG_SCHEMA = pa.DataFrameSchema(
                             (pd.to_numeric(d["uncertainty_pct"], errors="coerce") == 3)).all(),
                  error="derived density without the 3 % uncertainty"),
         # usable_for_training follows the rule of the user decisions exactly
-        pa.Check(lambda d: (d["usable_for_training"] == [usable_for_training(q, c) for q, c in
-                                                         zip(d["quality_flag"], d["data_class"])]).all(),
-                 error="usable_for_training does not follow the quality_flag / data_class rule"),
+        pa.Check(lambda d: (d["usable_for_training"] == [usable_for_training(q, c, p, t) for q, c, p, t in
+                                                         zip(d["quality_flag"], d["data_class"], d["property"],
+                                                             d["test_method"])]).all(),
+                 error="usable_for_training does not follow the quality_flag / data_class / test_method rule"),
+        # every shear strength has a test method, and only shear strengths have one
+        pa.Check(lambda d: (d["property"].isin(SHEAR_PROPERTIES) == d["test_method"].isin(SHEAR_TEST_METHODS)).all(),
+                 error="test_method missing on a shear strength or set on another property"),
         # data classes exist only on MIL-HDBK-17 tables
         pa.Check(lambda d: ((d["data_class"] == "not_applicable") | (d["source_type"] == "government_handbook")).all(),
                  error="data_class set on a value that is not from MIL-HDBK-17"),

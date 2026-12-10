@@ -11,6 +11,12 @@ values (action drop: the value is left out and the reason goes to the notes of t
 changes.csv) or overrides their quality_flag (action flag); data_class is the MIL-HDBK-17 data class of the table;
 usable_for_training follows schema.usable_for_training.
 
+Second set of decisions of 2026-12-10 (numbered 10-12): every shear strength carries test_method
+(schema.shear_test_method; an S_5pct value that is not pm45 is not usable for training); the sources listed in
+config/removed_sources.csv are out of the source list (a spec row that still uses one stops the build; the values
+they gave are logged as removed, with the reason); every value carries the cure_process of its material
+(config/cure_process.csv, with the evidence).
+
 Outputs: data/materials_v2_long.csv, deliverables/data_v2/work/pending_visual.csv (values still to look at),
 deliverables/data_v2/work/build_long_report.txt, and new lines appended to deliverables/data_v2/changes.csv.
 
@@ -29,8 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lookup  # noqa: E402
 import mh17  # noqa: E402
-from schema import (LONG_COLUMNS, LONG_SCHEMA, TARGET_UNIT, convert, shear_property,  # noqa: E402
-                    usable_for_training)
+from schema import (LONG_COLUMNS, LONG_SCHEMA, SHEAR_PROPERTIES, TARGET_UNIT, convert,  # noqa: E402
+                    shear_property, shear_test_method, usable_for_training)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CFG = os.path.join(HERE, "config")
@@ -42,6 +48,8 @@ LONG_OUT = os.path.join(ROOT, "data", "materials_v2_long.csv")
 VISUAL = os.path.join(DV2, "visual_checks.csv")
 CHANGES = os.path.join(DV2, "changes.csv")
 DECISIONS = os.path.join(CFG, "decisions.csv")
+REMOVED_SOURCES = os.path.join(CFG, "removed_sources.csv")
+CURE = os.path.join(CFG, "cure_process.csv")
 SAMPLE_MOD = 10  # one agreed value in ten is looked at on the page image
 
 
@@ -103,6 +111,14 @@ def main():
     mats = material_info()
     visual = {v["key"]: v for v in read_csv(VISUAL)} if os.path.exists(VISUAL) else {}
     decisions = {(d["material_id"], d["property"]): d for d in read_csv(DECISIONS)}
+    removed = {r["source_key"]: r for r in read_csv(REMOVED_SOURCES)}
+    cure = {c["material_id"]: c for c in read_csv(CURE)}
+    still = sorted(set(removed) & set(sources))
+    if still:
+        raise SystemExit(f"sources.csv still lists removed sources: {still}")
+    still = sorted({s["source_key"] for s in spec} & set(removed))
+    if still:
+        raise SystemExit(f"spec.csv still reads removed sources: {still}")
     used_decisions, dropped, flagged = set(), {}, {}  # dropped: record_id -> (material_id, property, reason)
     rows, pending, absent, warnings = [], [], [], []
     used_visual = set()
@@ -192,12 +208,16 @@ def main():
             flagged[record_id] = f"{dec['reason']}; {dec['decision']}"
             notes.append(f"quality_flag {quality} ({dec['decision']}): {dec['reason']}")
         data_class = (meta.get("data_class") or "not_applicable").strip().lower()
+        test_method = shear_test_method(s["property_definition"]) if out_prop in SHEAR_PROPERTIES else "not_applicable"
+        if s["material_id"] not in cure:
+            raise SystemExit(f"cure_process.csv has no row for {s['material_id']}")
         rows.append(dict(
             record_id=record_id,
             material_id=s["material_id"], fibre=m["fibre"], fibre_class=m["fibre_class"], matrix=m["matrix"],
             matrix_family=m["matrix_family"], product_form=m.get("product_form") or "UD tape",
+            cure_process=cure[s["material_id"]]["cure_process"],
             property=out_prop, value=value, unit=unit, value_raw=raw, unit_raw=s["unit_raw"],
-            property_definition=s["property_definition"], condition_original=cond,
+            property_definition=s["property_definition"], test_method=test_method, condition_original=cond,
             condition_mapped="not_applicable" if out_prop in ("density", "CPT", "Vf") else "RTD",
             statistic=s["statistic"], n_specimens=meta.get("n_specimens", ""), n_batches=meta.get("n_batches", ""),
             norm_basis=norm, derived=False, derivation_formula="", uncertainty_pct="",
@@ -205,7 +225,7 @@ def main():
             url_or_doi=src["url_or_doi"], page=str(page), table=table_txt, source_sha256=sha256(pdf),
             distribution_statement=src["distribution_statement"],
             dist_statement_A=src["dist_statement_A"].lower() == "true", quality_flag=quality,
-            data_class=data_class, usable_for_training=usable_for_training(quality, data_class),
+            data_class=data_class, usable_for_training=usable_for_training(quality, data_class, out_prop, test_method),
             extractor_a=vers["docling"] or "docling: not run on this page (stopped for low memory)",
             extractor_b=vers["pdfplumber"] or "pdfplumber: no output",
             value_extractor_a="" if va is None else va, value_extractor_b="" if vb is None else vb,
@@ -228,7 +248,7 @@ def main():
     df = LONG_SCHEMA.validate(df)  # hard fail on a schema error
     if not pending:  # the data file (and its change log) is written only once every check is settled
         os.makedirs(os.path.dirname(LONG_OUT), exist_ok=True)
-        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged)
+        log_changes(df, {rid: v[2] for rid, v in dropped.items()}, flagged, removed, cure)
         df.to_csv(LONG_OUT, index=False, encoding="utf-8")
     else:
         df.to_csv(os.path.join(WORK, "long_draft.csv"), index=False, encoding="utf-8")
@@ -264,25 +284,54 @@ RULE_TEXT = {  # why a value is not usable for training (schema.usable_for_train
     "typical_datasheet": "typical data-sheet value: lookup only, labelled typical (user decision 2, 2026-12-10)",
     "suspect_normalisation": "quality_flag suspect_normalisation (user decision 4, 2026-12-10)",
     "screening": "MIL-HDBK-17 data class Screening (user decision 5, 2026-12-10)",
+    "s5": "S_5pct with test_method {tm}: S_5pct trains on pm45 only (user decision 10, 2026-12-10)",
 }
 
 
-def log_changes(df, drop_reasons, flag_reasons):
+def removed_reason(rid, removed):
+    """Reason for a value whose source left the source list (user decision 11), or None."""
+    r = removed.get(rid.split("|")[4]) if rid.count("|") >= 5 else None
+    if r is None:
+        return None
+    return (f"source {r['source_id_revision']} removed from the source list: {r['reason']}; {r['decision']}. "
+            f"{r['replacement_search']}")
+
+
+def log_changes(df, drop_reasons, flag_reasons, removed, cure):
     """Append one line per new, changed, renamed or removed value to changes.csv (never rewrites it)."""
     old = {}
     if os.path.exists(LONG_OUT):
         for r in read_csv(LONG_OUT):
             old[r["record_id"]] = r
     new_file = not os.path.exists(CHANGES)
+    logged = set()  # (file, record_id, field) already in changes.csv, for the one-off lines below
+    if not new_file:
+        for c in read_csv(CHANGES):
+            logged.add((c["file"], c["record_id"], c["field"]))
     now = dt.datetime.now().isoformat(timespec="seconds")
     f_long = "data/materials_v2_long.csv"
+    f_src = "tools/data_v2/config/sources.csv"
+    old_cols = set(next(iter(old.values()))) if old else set()
     with open(CHANGES, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new_file:
             w.writerow(["timestamp", "file", "record_id", "field", "old", "new", "reason", "who"])
-        if old and "usable_for_training" not in next(iter(old.values())):
+        for key, r in sorted(removed.items()):  # decision 11: the source list itself
+            if (f_src, key, "source") not in logged:
+                w.writerow([now, f_src, key, "source", r["source_id_revision"], "",
+                            f"removed from the source list: {r['reason']}; {r['decision']}", "build_long.py"])
+        if old and "usable_for_training" not in old_cols:
             w.writerow([now, f_long, "*", "columns", "", "data_class; usable_for_training",
                         "columns added (user decisions 2, 4, 5, 2026-12-10)", "build_long.py"])
+        if old and "test_method" not in old_cols:
+            w.writerow([now, f_long, "*", "columns", "", "cure_process; test_method",
+                        "columns added: cure_process of every value (user decision 12, 2026-12-10; evidence in "
+                        "tools/data_v2/config/cure_process.csv), test_method of every shear strength, "
+                        "not_applicable for other properties (user decision 10, 2026-12-10)", "build_long.py"])
+        if old and "cure_process" not in old_cols:  # one line per material: the value is a material attribute
+            for mid, g in df.groupby("material_id"):
+                w.writerow([now, f_long, f"{mid}|*", "cure_process", "", g["cure_process"].iloc[0],
+                            f"{cure[mid]['evidence']} (user decision 12, 2026-12-10)", "build_long.py"])
         matched = set()
         for r in df.itertuples():
             rid = r.record_id
@@ -302,18 +351,27 @@ def log_changes(df, drop_reasons, flag_reasons):
             matched.add(prev["record_id"])
             if float(prev["value"]) != float(r.value):
                 w.writerow([now, f_long, rid, "value", prev["value"], r.value, "re-extracted", "build_long.py"])
+            if r.test_method != "not_applicable" and prev.get("test_method", "") != r.test_method:
+                w.writerow([now, f_long, rid, "test_method", prev.get("test_method", ""), r.test_method,
+                            f"from the source definition '{r.property_definition}' (user decision 10, 2026-12-10)",
+                            "build_long.py"])
+            if "cure_process" in prev and prev["cure_process"] != r.cure_process:
+                w.writerow([now, f_long, rid, "cure_process", prev["cure_process"], r.cure_process,
+                            f"{cure[r.material_id]['evidence']} (user decision 12, 2026-12-10)", "build_long.py"])
             if prev["quality_flag"] != r.quality_flag:
                 w.writerow([now, f_long, rid, "quality_flag", prev["quality_flag"], r.quality_flag,
                             flag_reasons.get(rid, "source quality flag changed"), "build_long.py"])
             prev_use = prev.get("usable_for_training", "")
             if str(prev_use) != str(r.usable_for_training):
-                why = RULE_TEXT["screening"] if r.data_class == "screening" else RULE_TEXT.get(r.quality_flag, "")
+                why = (RULE_TEXT["screening"] if r.data_class == "screening" else
+                       RULE_TEXT.get(r.quality_flag) or
+                       (RULE_TEXT["s5"].format(tm=r.test_method) if r.property == "S_5pct" else ""))
                 if prev_use or not r.usable_for_training:  # a first True is the default and is not logged
                     w.writerow([now, f_long, rid, "usable_for_training", prev_use, r.usable_for_training, why,
                                 "build_long.py"])
         for rid in sorted(set(old) - matched):
-            w.writerow([now, f_long, rid, "value", old[rid]["value"], "", drop_reasons.get(rid, "removed"),
-                        "build_long.py"])
+            why = drop_reasons.get(rid) or removed_reason(rid, removed) or "removed"
+            w.writerow([now, f_long, rid, "value", old[rid]["value"], "", why, "build_long.py"])
 
 
 if __name__ == "__main__":

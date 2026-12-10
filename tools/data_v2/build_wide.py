@@ -14,8 +14,17 @@ Training flags (user decisions 2, 4, 5): usable_for_training is false for a typi
 value_label 'typical'); train_excluded lists the other values of a row that a model must not train on
 (Screening data class, suspect normalisation, nu12 of base row 21 as in python/ml.py).
 
+Second set of decisions of 2026-12-10 (10-12): S_test_method (pm45 / vnotch / unknown) of the shear value of each
+row (base rows: config/base_s_definition.csv); an S_5pct value that is not pm45 is listed in train_excluded.
+Base rows whose CPT came from a report that left the source list (config/removed_sources.csv) have no CPT, and
+CPT_basis says why. cure_process and cure_process_basis come from config/cure_process.csv. Every changed cell of
+the wide file is appended to deliverables/data_v2/changes.csv (new columns as one line).
+
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
+import csv
+import datetime as dt
+import numbers
 import os
 import sys
 
@@ -30,6 +39,10 @@ MATS = os.path.join(HERE, "config", "materials.csv")
 LAMINA = ["E1", "E2", "G12", "nu12", "Xt", "Xc", "Yt", "Yc", "S"]
 DECISIONS = os.path.join(HERE, "config", "decisions.csv")
 BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
+CURE = os.path.join(HERE, "config", "cure_process.csv")
+REMOVED_SOURCES = os.path.join(HERE, "config", "removed_sources.csv")
+CHANGES = os.path.join(ROOT, "deliverables", "data_v2", "changes.csv")
+S5_RULE = "test_method {tm} (S_5pct trains on pm45 only, user decision 10, 2026-12-10)"
 SHEAR = ["S_5pct", "S_pm45_max", "S_vnotch_max", "S_unknown"]
 COL = {"E1": "E1_GPa", "E2": "E2_GPa", "G12": "G12_GPa", "nu12": "nu12", "Xt": "Xt_MPa", "Xc": "Xc_MPa",
        "Yt": "Yt_MPa", "Yc": "Yc_MPa", **{p: f"{p}_MPa" for p in SHEAR},
@@ -48,6 +61,8 @@ def why_not(r):
         return r["quality_flag"]
     if r["data_class"] == "screening":
         return "MIL-HDBK-17 data class Screening"
+    if r["property"] == "S_5pct" and r["test_method"] != "pm45":
+        return S5_RULE.format(tm=r["test_method"])
     raise SystemExit(f"{r['record_id']}: not usable for training without a known reason")
 
 
@@ -63,6 +78,8 @@ def main():
     mats = pd.read_csv(MATS).set_index("material_id")
     dec = pd.read_csv(DECISIONS)
     base_s = pd.read_csv(BASE_S).set_index("base_id")
+    cure = pd.read_csv(CURE).set_index("material_id")
+    gone = pd.read_csv(REMOVED_SOURCES).set_index("base_id")
     out = []
     # ---- base rows: values unchanged; density / CPT added from sources ----------------------------------------
     for _, b in base.iterrows():
@@ -78,7 +95,10 @@ def main():
         if pd.notna(sval) and sd["s_property"] not in SHEAR:
             raise SystemExit(f"base row {b['id']}: S = {sval} without a definition class")
         r["S_definition_source"] = sd["evidence"]
+        r["S_test_method"] = sd["test_method"] if pd.notna(sval) else None
         excl = [f"{COL[p]}: excluded in python/ml.py" for p, ids in EXCLUDE_ML.items() if b["id"] in ids]
+        if pd.notna(sval) and sd["s_property"] == "S_5pct" and sd["test_method"] != "pm45":
+            excl.append(f"{COL['S_5pct']}: {S5_RULE.format(tm=sd['test_method'])}")
         for prop, col in (("density", "density_gcm3"), ("CPT", "CPT_mm")):
             hit = long[(long["use"] == f"base:{b['id']}") & (long["property"] == prop)]
             if len(hit) > 1:
@@ -90,9 +110,16 @@ def main():
                                                               if h["material_id"] != f"BASE-{b['id']}" else "")
                 if not h["usable_for_training"]:
                     excl.append(f"{col}: {why_not(h)}")
+            elif prop == "CPT" and b["id"] in gone.index:
+                g = gone.loc[b["id"]]
+                r[col] = None
+                r["CPT_basis"] = (f"not available: the CPT was read from {g['source_id_revision']}, which left the "
+                                  f"source list ({g['decision']}: {g['reason']}). {g['replacement_search']}")
             else:
                 r[col] = None
                 r[col.split("_")[0] + "_basis"] = "not found in an accessible source"
+        r["cure_process"] = cure.loc[r["material_id"], "cure_process"]
+        r["cure_process_basis"] = cure.loc[r["material_id"], "evidence"]
         r["usable_for_training"] = True
         r["train_excluded"] = "; ".join(excl)
         r["value_label"] = "mean" if b["data_type"] == "ncamp_mean" else "as reported"
@@ -130,6 +157,11 @@ def main():
         r["S_definition"] = s.iloc[0]["property_definition"] if len(s) else ""
         r["S_definition_source"] = (f"{s.iloc[0]['source_id_revision']} p.{s.iloc[0]['page']} "
                                     f"({s.iloc[0]['property']})" if len(s) else "")
+        r["S_test_method"] = s.iloc[0]["test_method"] if len(s) else None
+        r["cure_process"] = cure.loc[mid, "cure_process"]
+        r["cure_process_basis"] = cure.loc[mid, "evidence"]
+        if set(g["cure_process"]) != {r["cure_process"]}:
+            raise SystemExit(f"{mid}: cure_process of the long file differs from config/cure_process.csv")
         fdom = g[g.property.isin(["E1", "Xt", "Xc"])]["norm_basis"].unique()
         r["data_type"] = "milhdbk17_mean" if first["source_type"] == "government_handbook" else "datasheet_typical"
         pages = sorted(g["page"].unique(), key=int)
@@ -164,13 +196,65 @@ def main():
                               + wide[shear_cols].notna().any(axis=1).astype(int))
     v4 = list(base.columns)
     i = v4.index("S_MPa")
-    cols = v4[:i] + shear_cols + v4[i + 1:v4.index("S_definition") + 1] + ["S_definition_source"] + \
+    cols = v4[:i] + shear_cols + v4[i + 1:v4.index("S_definition") + 1] + ["S_definition_source", "S_test_method"] + \
         v4[v4.index("S_definition") + 1:] + ["material_id", "density_gcm3", "density_basis", "CPT_mm", "CPT_basis",
-                                             "quality_flag", "value_label", "usable_for_training", "train_excluded",
-                                             "origin", "n_lamina_props"]
+                                             "cure_process", "cure_process_basis", "quality_flag", "value_label",
+                                             "usable_for_training", "train_excluded", "origin", "n_lamina_props"]
     wide = wide[cols]
+    log_changes(wide)
     wide.to_csv(WIDE, index=False, encoding="utf-8")
     print(f"{len(wide)} rows ({(wide.origin == 'new_v2').sum()} new); excluded: {excluded or 'none'}")
+
+
+def same(a, b):
+    a, b = (None if isinstance(x, str) and x == "" else x for x in (a, b))  # an empty cell reads back as NaN
+    if pd.isna(a) and pd.isna(b):
+        return True
+    if pd.isna(a) or pd.isna(b):
+        return False
+    if isinstance(a, (numbers.Number, bool)) and isinstance(b, (numbers.Number, bool)):
+        return float(a) == float(b)
+    return str(a) == str(b)
+
+
+def log_changes(new):
+    """Append the changed cells of the wide file to changes.csv (by material_id; new columns as one line)."""
+    if not os.path.exists(WIDE):
+        return
+    old = pd.read_csv(WIDE).set_index("material_id")
+    now = dt.datetime.now().isoformat(timespec="seconds")
+    f_wide = "data/materials_v2.csv"
+    lines = []
+    added = [c for c in new.columns if c not in old.columns]
+    dropped = [c for c in old.columns if c not in new.columns and c != "material_id"]
+    if added or dropped:
+        lines.append([now, f_wide, "*", "columns", "; ".join(dropped), "; ".join(added),
+                      "columns of user decisions 10 (S_test_method) and 12 (cure_process, cure_process_basis), "
+                      "2026-12-10", "build_wide.py"])
+    for _, r in new.iterrows():
+        mid = r["material_id"]
+        if mid not in old.index:
+            lines.append([now, f_wide, mid, "row", "", "added", "new row", "build_wide.py"])
+            continue
+        for c in new.columns:
+            if c in old.columns and c != "material_id" and not same(old.loc[mid, c], r[c]):
+                lines.append([now, f_wide, mid, c, "" if pd.isna(old.loc[mid, c]) else old.loc[mid, c],
+                              "" if pd.isna(r[c]) else r[c], reason_of(c), "build_wide.py"])
+    for mid in old.index.difference(new["material_id"]):
+        lines.append([now, f_wide, mid, "row", "present", "", "row removed", "build_wide.py"])
+    with open(CHANGES, "a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(lines)
+    print(f"changes.csv: {len(lines)} lines for the wide file")
+
+
+def reason_of(col):
+    return {"CPT_mm": "the report that gave this CPT left the source list (user decision 11, 2026-12-10); see "
+                      "CPT_basis",
+            "CPT_basis": "user decision 11 (2026-12-10)",
+            "S_definition_source": "page check on a report that left the source list withdrawn (user decision 11, "
+                                   "2026-12-10)",
+            "train_excluded": "S_5pct value without test_method pm45 not used for training (user decision 10, "
+                              "2026-12-10)"}.get(col, "rebuilt from the long file and the config")
 
 
 if __name__ == "__main__":
