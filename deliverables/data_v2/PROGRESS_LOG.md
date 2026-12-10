@@ -182,3 +182,84 @@
   trong 00_TONG_KET.md → đã sửa, đã quét không còn CR lẻ.
 - **Commit** trên data-v2 theo từng phần, rồi push `origin data-v2` (không force), không merge.
   PR_DESCRIPTION.md (tiếng Anh) viết sau khi push, không commit (giống PR_DESCRIPTION của autorun).
+
+## 2026-12-10 — phiên 3: quyết định 10–12 (ba câu còn lại của mục 9)
+
+Prompt nguyên văn đã chép vào PROMPT.md (không commit). Đã đọc lại PROMPT.md và PROGRESS_LOG.md trước khi làm.
+Đánh số tiếp theo đợt 1: 10 = test_method, 11 = bỏ 6 SAR không có nhãn A, 12 = cure_process.
+
+### Quyết định 10 — test_method
+- File dài: cột `test_method`, phân loại từ `property_definition` (trích ở trang nguồn) bằng
+  `schema.shear_test_method`. Không khớp mẫu thì build dừng. Tính chất khác ghi `not_applicable`.
+- **Chọn:** Toray 3900 in "ASTM D5329" ở hàng độ bền cắt. D5329 không phải tiêu chuẩn thử cắt; hàng G12 cùng bảng in
+  D5379. Lý do chọn: không đoán, nên ghi `unknown`.
+- **Chọn:** F655 "Shear (±45°)": thử ±45, nên ghi pm45. Tính chất vẫn là `S_unknown` vì không rõ offset hay ultimate.
+- Dòng cũ:
+  - Đã quét toàn văn các SAR có nhãn A, kể cả bản bỏ khoảng trắng, tìm D3518, D5379, ±45, V-notch.
+  - Chỉ NCP-RP-2023-002 trang 34 ghi "In-Plane Shear (IPS) data was calculated per ASTM D3518", nên dòng 23 là pm45.
+  - Các dòng NCAMP còn lại là `unknown`. Văn liệu cũng `unknown`.
+- `usable_for_training`: thêm điều kiện `S_5pct` phải là pm45 (schema). `train_excluded` của file rộng ghi lý do cho
+  13 dòng cũ. `rf_experiment.py` lọc `S_test_method == pm45` thêm một lần.
+
+### Quyết định 11 — bỏ 6 SAR không có nhãn A
+- Bỏ khỏi `sources.csv` 6 báo cáo: NCP-RP-2010-008, 2008-004, 2009-008, 2010-074, 2010-037, 2010-068.
+- Bỏ 6 hàng spec CPT tương ứng (make_specs.py → spec.csv: −6 dòng, không đổi gì khác).
+- `config/removed_sources.csv` ghi nguồn, lý do và kết quả tìm thay thế. build_long dừng nếu spec còn đọc chúng.
+- **Tìm MPDR có nhãn A:**
+  - wichita.edu vẫn trả trang Incapsula (thử 1 lần mỗi URL, không lách).
+  - Tìm web (2 lần, chặn wichita.edu): chỉ ornl.gov có MPDR, mà là MPDR của IM7/8552 (dòng 11, không thuộc nhóm bị
+    bỏ).
+  - docplayer/businessdocbox có bản sao nhưng nguồn không rõ gốc, nên không dùng.
+  - Kết quả: **6 dòng cũ (12, 13, 18, 19, 21, 22) mất CPT danh nghĩa**, `CPT_basis` ghi lý do.
+- **Chọn (S của 5 dòng 12, 13, 18, 19, 21):** định nghĩa `S_5pct` vẫn giữ, vì cột `S_definition` của file v4 đã ghi
+  "F12s at 5% strain". Lần đọc trang trên báo cáo đã bỏ thì rút lại và ghi trong bằng chứng. Lý do chọn: không còn
+  dẫn báo cáo đã bỏ, và giá trị dòng cũ không đổi.
+- Cột `source` của dòng cũ (file v4) vẫn ghi tên các báo cáo đó, vì không được sửa dòng cũ.
+- `build_wide.py` nay ghi mọi ô thay đổi của file rộng vào changes.csv.
+  - Lần chạy đầu ghi nhầm 16 ô (chuỗi rỗng so với NaN). Đã xoá 48 dòng chưa commit đó, sửa phép so sánh, dựng lại.
+
+### Quyết định 12 — cure_process
+- `config/cure_process.csv`: một giá trị cho mỗi vật liệu (cả BASE-n), kèm bằng chứng. Cột `cure_process` ở hai
+  file, `cure_process_basis` ở file rộng.
+- **Quy tắc chọn:** autoclave/OOA chỉ khi bảng số liệu ghi rõ, hoặc tài liệu chỉ nêu một cách đóng rắn; còn lại
+  unknown. Lý do: không suy từ tên nhựa hay trí nhớ.
+- **OOA:**
+  - Toray 2510: theo quyết định của bạn; datasheet p.1 "out-of-autoclave (OOA)", bảng p.2 "(OVEN CURE)".
+  - Dòng cũ 17: NMS 451/6 p.1 "Out-of-Autoclave, Oven-Vacuum-Bag Cure Epoxy Resin".
+- **autoclave:**
+  - 13 bộ MIL-HDBK ("Processing: Autoclave cure" ở trang mô tả).
+  - Toray 3960 (nhóm cột AUTOCLAVE CURE), 4000 (header AUTOCLAVE CURE), 3900 (chỉ có chu trình autoclave).
+  - Hexcel 8552 (chu trình p.5 đều dùng áp suất autoclave), F655 (header "Autoclave Cured").
+- **unknown:**
+  - Toray 2511: datasheet nói "autoclave or oven cure", bảng không ghi.
+  - Các SAR nhãn A chỉ ghi tên quy trình NPS.
+  - Dòng 13 và 18 (MTM45-1): SAR đã bỏ, và NMS 451/6 chỉ cho băng IM7.
+  - Văn liệu.
+- **Đã sửa trước khi chốt:** bằng chứng của dòng 17 lúc đầu có dẫn NCP-RP-2008-006. Báo cáo này không có câu phân
+  phối nào và không nằm trong danh sách nguồn. Đã đổi sang chỉ dẫn NMS 451/6, rồi dựng lại từ bản sao lưu để
+  changes.csv không chứa dòng cũ.
+
+### Kết quả
+- File dài 287 giá trị (bớt 6 CPT); 117 usable. File rộng 44 dòng.
+- changes.csv thêm 99 dòng (496 → 595):
+  - 6 dòng bỏ nguồn;
+  - 1 dòng báo cột mới ở file dài;
+  - 33 dòng cure_process theo vật liệu;
+  - 21 dòng test_method;
+  - 6 giá trị CPT bị bỏ;
+  - 32 dòng file rộng.
+- checks.py (pandera + 6 phép kiểm + kiểm quyết định 10–12, cứng): 0 lỗi cứng, 5 cảnh báo mềm;
+  checks_warnings.csv giống hệt trước.
+- RF (qua run_guarded, đỉnh 0.15 GB):
+  - A tái lập 9/9.
+  - Chỉ S_5pct đổi: 14 dòng (R² −0.169) → 1 dòng pm45, không dựng mô hình. Mọi tính chất khác giống hệt.
+- Kiểu xuống dòng theo git: LF cho schema.py, build_long.py, build_wide.py, base_s_definition.csv, decisions.csv và
+  hai file cấu hình mới. CRLF cho phần còn lại.
+  - Ghi chú phiên 2 nói decisions.csv và base_s_definition.csv là CRLF; thực tế git lưu LF, đã theo git.
+- run_checks (không --llm), 13:48–13:57, qua run_guarded (ngưỡng 0.9 GB):
+  - Chạy trọn một lượt, RAM khả dụng thấp nhất 1.33 GB.
+  - 14/14 bước giống hệt baseline 2026-12-09, lần chạy 02:17 và lần chạy sau quyết định 1–9.
+  - python/ không đổi. MATLAB đã đóng.
+  - Kết quả chép vào `run_checks/`; console ở work/ (không commit).
+- **Commit** trên data-v2 theo từng phần, rồi push `origin data-v2` (không force). Không merge, không mở PR.
+  PR_DESCRIPTION.md cập nhật, không commit.

@@ -1,19 +1,28 @@
 # TỔNG KẾT — mở rộng dữ liệu lamina (data v2)
 
 Nhánh `data-v2` (tách từ `main` 2710454). Đã push lên origin ngày 2026-12-10, chưa merge vào main. Agent, RAG, Random
-Forest và demo **vẫn dùng dữ liệu 25 dòng cũ**. Chỉ chuyển sang dữ liệu mới khi bạn duyệt. Quyết định ngày 2026-12-10
-cho các điểm mở đã áp dụng (mục 9).
+Forest và demo **vẫn dùng dữ liệu 25 dòng cũ**. Chỉ chuyển sang dữ liệu mới khi bạn duyệt. Hai đợt quyết định ngày
+2026-12-10 đã áp dụng (mục 9). Đợt 1 gồm các quyết định 1–9. Đợt 2 gồm 10–12:
+- test_method;
+- bỏ 6 SAR không có nhãn A;
+- cure_process.
 
 ## 0. Tóm tắt
 
-- **Bước 1 (25 dòng cũ):** 16/25 dòng có CPT (đều là CPT danh nghĩa của nguồn), 4/25 dòng có density. Không suy ra
-  giá trị nào bằng công thức. Giá trị số của 25 dòng cũ giữ nguyên 100 % (kiểm bằng máy): 22 cột như cũ; S_MPa
-  chuyển nguyên vẹn sang cột S_* đúng định nghĩa.
+- **Bước 1 (25 dòng cũ):** 10/25 dòng có CPT, đều là CPT danh nghĩa của nguồn.
+  - Trước là 16/25. Sáu dòng 12, 13, 18, 19, 21, 22 mất CPT vì SAR của chúng không có nhãn Distribution Statement A
+    (quyết định 11). Không lấy được MPDR có nhãn A thay thế (mục 9).
+  - 4/25 dòng có density.
+  - Không suy ra giá trị nào bằng công thức.
+  - Giá trị số của 25 dòng cũ giữ nguyên 100 % (kiểm bằng máy): 22 cột như cũ; S_MPa chuyển nguyên vẹn sang cột S_*
+    đúng định nghĩa.
 - **Bước 2:** thêm **19 vật liệu UD mới** (id 101–119). 13 dòng lấy từ MIL-HDBK-17-2F (`primary_report`), 6 dòng từ
   datasheet Toray/Hexcel (`typical_datasheet`). Không đạt mục tiêu 60–100 dòng: tôi chọn ít mà sạch, đúng như prompt.
-- **Truy vết:** 293 giá trị trong `data/materials_v2_long.csv` (297 trước, bỏ 4 giá trị M46J theo quyết định 3), mỗi
-  giá trị có nguồn, trang, bảng và SHA-256. 201 giá trị hai bộ trích xuất (docling, pdfplumber) đọc khớp nhau.
-  92 giá trị không khớp hoặc chỉ một bộ đọc được; cả 92 đã chốt bằng ảnh trang. Ngoài ra kiểm ảnh mẫu ngẫu nhiên 10 % (29 giá trị) trong số đã khớp: khớp 29/29.
+- **Truy vết:** 287 giá trị trong `data/materials_v2_long.csv`, mỗi giá trị có nguồn, trang, bảng và SHA-256.
+  - Con số này là 297 ban đầu, bỏ 4 giá trị M46J (quyết định 3) và 6 CPT từ SAR không có nhãn A (quyết định 11).
+  - 195 giá trị hai bộ trích xuất (docling, pdfplumber) đọc khớp nhau.
+  - 92 giá trị không khớp hoặc chỉ một bộ đọc được; cả 92 đã chốt bằng ảnh trang.
+  - Ngoài ra kiểm ảnh mẫu ngẫu nhiên 10 % (28 giá trị) trong số đã khớp: khớp 28/28.
 - **Sáu phép kiểm tra + kiểm các quyết định:** 0 lỗi cứng, 5 cảnh báo mềm (giống trước) (mục 4).
 - **Quyết định 2026-12-10 (mục 9) đã áp dụng:**
   - Datasheet: chỉ tra cứu.
@@ -21,28 +30,42 @@ cho các điểm mở đã áp dụng (mục 9).
   - E1 của AS4/938: gắn cờ `suspect_normalisation`.
   - Dữ liệu Screening: giữ, nhưng `usable_for_training = false`.
   - S tách theo định nghĩa.
-  - Tổng: 123/293 giá trị dùng được để huấn luyện.
+  - Mọi giá trị độ bền cắt có `test_method` (pm45 / vnotch / unknown). `S_5pct` chỉ huấn luyện với pm45.
+  - Bỏ 6 SAR không có nhãn A khỏi danh sách nguồn.
+  - Mọi giá trị và mọi dòng có `cure_process` (autoclave / OOA / unknown); Toray 2510 = OOA.
+  - Tổng: 117/287 giá trị dùng được để huấn luyện.
 - **RF (chỉ giá trị usable, mỗi định nghĩa S riêng):** tái lập đúng `loocv_results.json` (9/9).
   - Chấm trên đúng 25 dòng cũ, R² đổi rất ít so với mô hình đang dùng (−0.05 đến +0.05). Lý do: mỗi tính chất chỉ thêm
-    1–7 dòng mới dùng được.
-  - S: tách định nghĩa thì hết cảnh kém đi do trộn (S gộp R² −0.48). Nhưng từng định nghĩa vẫn có R² âm: S_5pct −0.17
-    (14 dòng), S_unknown −0.13 (10 dòng). S_pm45_max chỉ có 4 dòng, không dựng mô hình.
+    1–7 dòng mới dùng được. CPT không phải đầu vào của RF, nên việc bỏ 6 SAR không đổi kết quả nào.
+  - S: tách định nghĩa thì hết cảnh kém đi do trộn (S gộp R² −0.48).
+    - S_5pct: chỉ còn 1 dòng pm45 (dòng cũ 23), nên không dựng mô hình. Lần trước dùng 14 dòng trộn ±45 và chưa rõ
+      phương pháp, R² −0.17.
+    - S_unknown: R² −0.13 (10 dòng).
+    - S_pm45_max: chỉ có 4 dòng, không dựng mô hình.
   - Grouped CV theo họ nhựa vẫn âm. Giới hạn chính vẫn là ba đầu vào thô (mục 6).
-- **run_checks (không --llm):** chạy lại sau các quyết định: 14/14 bước giống hệt baseline 2026-12-09 và lần chạy
-  data-v2 đầu (mục 7).
+- **run_checks (không --llm):** chạy lại sau quyết định 10–12: 14/14 bước giống hệt baseline 2026-12-09 và các lần
+  chạy data-v2 trước (mục 7).
 
 ## 1. Bước 1 — density và CPT cho 25 dòng cũ
 
 | đại lượng | có giá trị | trong đó: đo (mean) | danh nghĩa / typical | suy ra | không tìm thấy |
 |---|---|---|---|---|---|
-| CPT | 16 dòng | 0 | 16 (nominal) | 0 | 9 dòng (1–6, 8–10) |
+| CPT | 10 dòng | 0 | 10 (nominal) | 0 | 15 dòng (1–6, 8–10; 12, 13, 18, 19, 21, 22 bỏ theo quyết định 11) |
 | density | 4 dòng | 1 (dòng 23) | 3 (dòng 7 typical; 11, 12 nominal) | 0 | 21 dòng |
 
 - **CPT:**
-  - 14 dòng NCAMP lấy "normalizing tply" in trên bảng tóm tắt lamina của SAR (dòng 11–14, 18–27).
+  - 8 dòng NCAMP lấy "normalizing tply" in trên bảng tóm tắt lamina của SAR có nhãn A (dòng 11, 14, 20, 23–27).
   - Dòng 17 lấy từ NMS 451/6 trang 5 ("cured ply thickness (CPT) value of 0.0055 inch").
   - Dòng 7 (AS4/3501-6) lấy CPT chuẩn hoá của MIL-HDBK-17-2F trang 184.
   - SAR không in CPT đo, nên cột `CPT_basis` ghi rõ là `nominal`.
+  - **Sáu dòng mất CPT danh nghĩa (quyết định 11):** dòng 12, 13, 18, 19, 21, 22.
+    - CPT của các dòng này đọc từ SAR chỉ ghi "general distribution to the public", không có nhãn Distribution
+      Statement A.
+    - Không có MPDR mang nhãn A thay thế. wichita.edu trả trang kiểm tra bot cho truy cập tự động, và tôi không lách.
+      Tìm web không thấy bản chính thức nào khác: ornl.gov chỉ có MPDR của IM7/8552, tức dòng 11, vốn có SAR nhãn A.
+      MPDR duy nhất trên máy là bản quét Hexcel M91, vật liệu khác.
+    - Vì vậy `CPT_mm` để trống, `CPT_basis` ghi lý do. changes.csv ghi 6 giá trị bị bỏ ở file dài, cộng 12 ô CPT ở
+      file rộng.
 - **Density:**
   - Dòng 23 (T1100G/3960): 1.573 g/cm³, ASTM D792, datasheet Toray 3960 trang 3. Đây là trung bình lô, cùng sản
     phẩm nhưng khác bộ dữ liệu NCAMP.
@@ -64,27 +87,27 @@ cho các điểm mở đã áp dụng (mục 9).
 | Hexcel datasheet (F655/IM7) | typical_datasheet | 1 |
 | **tổng** | | **19** |
 
-| id | material_id | vật liệu | họ nhựa | Vf | số tính chất (/9) | thiếu | S (định nghĩa) | giá trị lamina dùng huấn luyện | nguồn (trang) | quality_flag |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 101 | TCMA-2510-T700G | Toray 2510 / T700G UD 150 gsm (P707AG-15) | epoxy | 0.544 | 9 | - | S_vnotch_max | 0 (typical, chỉ tra cứu) | 2510 Prepreg System_Rev.6.5.2025 (2) | typical_datasheet |
-| 102 | TCMA-2511-T800S | Toray 2511 / T800SC-24K UD 200 gsm (P211AS-200) | epoxy | 0.549 | 8 | nu12 | S_5pct | 0 (typical, chỉ tra cứu) | 2511 Prepreg System_Rev.7.15.2023 (3) | typical_datasheet |
-| 103 | TCMA-2511-M46J | Toray 2511 / M46JB-12K UD 200 gsm (P6111-200) | epoxy | 0.510 | 4 | E2, G12, nu12, Yt, Yc | S_5pct | 0 (typical, chỉ tra cứu) | 2511 Prepreg System_Rev.7.15.2023 (4) | typical_datasheet |
-| 104 | TCMA-3900-T800S | Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L) | epoxy |  | 8 | nu12 | S_5pct | 0 (typical, chỉ tra cứu) | 3900 Prepreg System_Rev.7.30.2020 (2) | typical_datasheet |
-| 105 | TCMA-4000-T1100G | Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-145) | bismaleimide | 0.550 | 7 | nu12, Yc | S_5pct | 0 (typical, chỉ tra cứu) | 4000 Prepreg System_Rev.8.30.2026 (2) | typical_datasheet |
-| 106 | HEX-F655-IM7 | HexPly F655 / IM7 12K carbon tape | bismaleimide |  | 7 | nu12, Yc | S_unknown | 0 (typical, chỉ tra cứu) | HexPly F655 US data sheet (4) | typical_datasheet |
-| 107 | MH17-HITEX33-E7K8 | 4.2.2 HITEX 33 6k/E7K8 UD tape | epoxy | 0.600 | 7 | G12, Yc | S_pm45_max | 0/7 | MIL-HDBK-17-2F (80, 82, 83, 85) | primary_report |
-| 108 | MH17-AS4-E7K8 | 4.2.3 AS4 12k/E7K8 UD tape | epoxy | 0.600 | 7 | G12, Yc | S_pm45_max | 0/7 | MIL-HDBK-17-2F (89, 91, 92, 94) | primary_report |
-| 109 | MH17-CELION-E7K8 | 4.2.4 Celion 12k/E7K8 UD tape | epoxy | 0.600 | 7 | G12, Yc | S_pm45_max | 0/7 | MIL-HDBK-17-2F (98, 100, 101, 103) | primary_report |
-| 110 | MH17-AS4-938 | 4.2.5 AS4 12k/938 UD tape | epoxy | 0.600 | 7 | G12, nu12 | S_pm45_max | 4/7 (E2, Xt, Xc, Yt) | MIL-HDBK-17-2F (107, 108, 109, 110, 111) | primary_report |
-| 111 | MH17-CELION-938 | 4.2.7 Celion 12k/938 UD tape | epoxy | 0.600 | 7 | G12, Yc | S_pm45_max | 7/7 (E1, E2, nu12, Xt, Xc, Yt, S_pm45_max) | MIL-HDBK-17-2F (127, 129, 130, 132) | primary_report |
-| 112 | MH17-AS4-3502 | 4.2.8 AS4 12k/3502 UD tape | epoxy | 0.600 | 8 | nu12 | S_pm45_max | 8/8 (E1, E2, G12, Xt, Xc, Yt, Yc, S_pm45_max) | MIL-HDBK-17-2F (137, 139, 140, 142, 143) | primary_report |
-| 113 | MH17-T300-976 | 4.2.17 T300 15k/976 UD tape | epoxy | 0.600 | 9 | - | S_pm45_max | 0/9 | MIL-HDBK-17-2F (226, 228, 229, 231, 232) | primary_report |
-| 114 | MH17-AS4-997 | 4.2.28 AS4 12k/997 UD tape | epoxy | 0.600 | 6 | G12, nu12, S | - | 6/6 (E1, E2, Xt, Xc, Yt, Yc) | MIL-HDBK-17-2F (289, 290, 291, 292) | primary_report |
-| 115 | MH17-T650-976 | 4.2.29 T650-35 12k/976 UD tape | epoxy | 0.600 | 7 | nu12, Xc | S_pm45_max | 6/7 (E1, G12, Xt, Yt, Yc, S_pm45_max) | MIL-HDBK-17-2F (301, 302, 303, 304) | primary_report |
-| 116 | MH17-AS4-5250-3 | 4.4.4 AS4/5250-3 UD tape | bismaleimide | 0.600 | 8 | Yc | S_pm45_max | 0/8 | MIL-HDBK-17-2F (353, 356, 357, 360) | primary_report |
-| 117 | MH17-IM6-APC2 | 4.9.1 IM6/APC-2 UD tape | PAEK | 0.600 | 8 | Yc | S_pm45_max | 0/8 | MIL-HDBK-17-2F (376, 379, 380, 383) | primary_report |
-| 118 | MH17-S2-SP381-284 | 6.2.1 S2-449 43.5k/SP381 UD tape (284 g/m2) | epoxy | 0.500 | 7 | nu12, Yc | S_pm45_max | 2/7 (E1, Xt) | MIL-HDBK-17-2F (397, 399, 400, 402) | primary_report |
-| 119 | MH17-S2-SP381-111 | 6.2.2 S2-449 17k/SP381 UD tape (111 g/m2) | epoxy | 0.500 | 7 | nu12, Yc | S_pm45_max | 3/7 (E1, Xt, S_pm45_max) | MIL-HDBK-17-2F (411, 413, 414, 416) | primary_report |
+| id | material_id | vật liệu | họ nhựa | cure_process | Vf | số tính chất (/9) | thiếu | S (định nghĩa / test_method) | giá trị lamina dùng huấn luyện | nguồn (trang) | quality_flag |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 101 | TCMA-2510-T700G | Toray 2510 / T700G UD 150 gsm (P707AG-15) | epoxy | OOA | 0.544 | 9 | - | S_vnotch_max / vnotch | 0 (typical, chỉ tra cứu) | 2510 Prepreg System_Rev.6.5.2025 (2) | typical_datasheet |
+| 102 | TCMA-2511-T800S | Toray 2511 / T800SC-24K UD 200 gsm (P211AS-200) | epoxy | unknown | 0.549 | 8 | nu12 | S_5pct / vnotch | 0 (typical, chỉ tra cứu) | 2511 Prepreg System_Rev.7.15.2023 (3) | typical_datasheet |
+| 103 | TCMA-2511-M46J | Toray 2511 / M46JB-12K UD 200 gsm (P6111-200) | epoxy | unknown | 0.510 | 4 | E2, G12, nu12, Yt, Yc | S_5pct / vnotch | 0 (typical, chỉ tra cứu) | 2511 Prepreg System_Rev.7.15.2023 (4) | typical_datasheet |
+| 104 | TCMA-3900-T800S | Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L) | epoxy | autoclave |  | 8 | nu12 | S_5pct / unknown | 0 (typical, chỉ tra cứu) | 3900 Prepreg System_Rev.7.30.2020 (2) | typical_datasheet |
+| 105 | TCMA-4000-T1100G | Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-145) | bismaleimide | autoclave | 0.550 | 7 | nu12, Yc | S_5pct / vnotch | 0 (typical, chỉ tra cứu) | 4000 Prepreg System_Rev.8.30.2026 (2) | typical_datasheet |
+| 106 | HEX-F655-IM7 | HexPly F655 / IM7 12K carbon tape | bismaleimide | autoclave |  | 7 | nu12, Yc | S_unknown / pm45 | 0 (typical, chỉ tra cứu) | HexPly F655 US data sheet (4) | typical_datasheet |
+| 107 | MH17-HITEX33-E7K8 | 4.2.2 HITEX 33 6k/E7K8 UD tape | epoxy | autoclave | 0.600 | 7 | G12, Yc | S_pm45_max / pm45 | 0/7 | MIL-HDBK-17-2F (80, 82, 83, 85) | primary_report |
+| 108 | MH17-AS4-E7K8 | 4.2.3 AS4 12k/E7K8 UD tape | epoxy | autoclave | 0.600 | 7 | G12, Yc | S_pm45_max / pm45 | 0/7 | MIL-HDBK-17-2F (89, 91, 92, 94) | primary_report |
+| 109 | MH17-CELION-E7K8 | 4.2.4 Celion 12k/E7K8 UD tape | epoxy | autoclave | 0.600 | 7 | G12, Yc | S_pm45_max / pm45 | 0/7 | MIL-HDBK-17-2F (98, 100, 101, 103) | primary_report |
+| 110 | MH17-AS4-938 | 4.2.5 AS4 12k/938 UD tape | epoxy | autoclave | 0.600 | 7 | G12, nu12 | S_pm45_max / pm45 | 4/7 (E2, Xt, Xc, Yt) | MIL-HDBK-17-2F (107, 108, 109, 110, 111) | primary_report |
+| 111 | MH17-CELION-938 | 4.2.7 Celion 12k/938 UD tape | epoxy | autoclave | 0.600 | 7 | G12, Yc | S_pm45_max / pm45 | 7/7 (E1, E2, nu12, Xt, Xc, Yt, S_pm45_max) | MIL-HDBK-17-2F (127, 129, 130, 132) | primary_report |
+| 112 | MH17-AS4-3502 | 4.2.8 AS4 12k/3502 UD tape | epoxy | autoclave | 0.600 | 8 | nu12 | S_pm45_max / pm45 | 8/8 (E1, E2, G12, Xt, Xc, Yt, Yc, S_pm45_max) | MIL-HDBK-17-2F (137, 139, 140, 142, 143) | primary_report |
+| 113 | MH17-T300-976 | 4.2.17 T300 15k/976 UD tape | epoxy | autoclave | 0.600 | 9 | - | S_pm45_max / pm45 | 0/9 | MIL-HDBK-17-2F (226, 228, 229, 231, 232) | primary_report |
+| 114 | MH17-AS4-997 | 4.2.28 AS4 12k/997 UD tape | epoxy | autoclave | 0.600 | 6 | G12, nu12, S | - | 6/6 (E1, E2, Xt, Xc, Yt, Yc) | MIL-HDBK-17-2F (289, 290, 291, 292) | primary_report |
+| 115 | MH17-T650-976 | 4.2.29 T650-35 12k/976 UD tape | epoxy | autoclave | 0.600 | 7 | nu12, Xc | S_pm45_max / pm45 | 6/7 (E1, G12, Xt, Yt, Yc, S_pm45_max) | MIL-HDBK-17-2F (301, 302, 303, 304) | primary_report |
+| 116 | MH17-AS4-5250-3 | 4.4.4 AS4/5250-3 UD tape | bismaleimide | autoclave | 0.600 | 8 | Yc | S_pm45_max / pm45 | 0/8 | MIL-HDBK-17-2F (353, 356, 357, 360) | primary_report |
+| 117 | MH17-IM6-APC2 | 4.9.1 IM6/APC-2 UD tape | PAEK | autoclave | 0.600 | 8 | Yc | S_pm45_max / pm45 | 0/8 | MIL-HDBK-17-2F (376, 379, 380, 383) | primary_report |
+| 118 | MH17-S2-SP381-284 | 6.2.1 S2-449 43.5k/SP381 UD tape (284 g/m2) | epoxy | autoclave | 0.500 | 7 | nu12, Yc | S_pm45_max / pm45 | 2/7 (E1, Xt) | MIL-HDBK-17-2F (397, 399, 400, 402) | primary_report |
+| 119 | MH17-S2-SP381-111 | 6.2.2 S2-449 17k/SP381 UD tape (111 g/m2) | epoxy | autoclave | 0.500 | 7 | nu12, Yc | S_pm45_max / pm45 | 3/7 (E1, Xt, S_pm45_max) | MIL-HDBK-17-2F (411, 413, 414, 416) | primary_report |
 
 - **Tiêu chí nhận:**
   - UD tape/prepreg.
@@ -103,6 +126,12 @@ cho các điểm mở đã áp dụng (mục 9).
     2026-12-10: `usable_for_training = False`, `value_label = typical`, chỉ dùng để tra cứu.
   - **Độ bền cắt (từ 2026-12-10):** không có cột `S_MPa` gộp. Bốn cột `S_5pct_MPa`, `S_pm45_max_MPa`,
     `S_vnotch_max_MPa`, `S_unknown_MPa`, mỗi cột một định nghĩa (mục 9).
+    - Cột `S_test_method` ghi phương pháp thử của giá trị cắt: pm45, vnotch hoặc unknown (quyết định 10).
+    - File dài có cột `test_method`; các tính chất khác ghi `not_applicable`.
+  - **`cure_process` (quyết định 12):** autoclave / OOA / unknown, có ở cả hai file.
+    - Bằng chứng từng vật liệu nằm ở `config/cure_process.csv` và cột `cure_process_basis` của file rộng.
+    - Chỉ ghi autoclave hoặc OOA khi nguồn nói rõ cho đúng bảng số liệu, hoặc khi tài liệu chỉ nêu một cách đóng rắn.
+      Ngược lại ghi unknown.
   - **Cột "giá trị lamina dùng huấn luyện":** số giá trị lamina không bị loại (Screening, suspect_normalisation,
     datasheet) trên số giá trị có.
 
@@ -112,18 +141,12 @@ Các nguồn có ít nhất một giá trị trong file dài:
 
 | nguồn | ID / bản | distribution statement | Dist. A | số giá trị | SHA-256 |
 |---|---|---|---|---|---|
-| Cytec Cycom 5215 T40-800 Unitape Qualification Statistical Analysis Report | NCP-RP-2010-037 | This report is intended for general distribution to the public, either freely or at a price that does not exceed the ... | không | 1 | `8bbba4215d978a70b073a152a8e3e0f6c172972bb7a870c316cce82d6aed33d0` |
-| Cytec Cycom 5250-5 T650 Unitape Qualification Statistical Analysis Report | NCP-RP-2010-068 | This report is intended for general distribution to the public, either freely or at a price that does not exceed the ... | không | 1 | `6cbdb570652f84acd278cc2cf05d051ec080e18f4d606550c98117491b02e4e0` |
 | Cytec Cycom 5320-1 T650 Unitape Qualification Statistical Analysis Report | NCP-RP-2013-001 Rev A | Distribution Statement A. Approved for public release; distribution is unlimited. | có | 1 | `1f90f7f2520da6c4fd8e192b95b0f0f1baca86e42ef02a480038ed5e26896686` |
-| Cytec MTM45-1/AS4-145gsm-32%RW Qualification Statistical Analysis Report | NCP-RP-2008-004 Rev B (October 20 2023) | This report is intended for general distribution to the public, either freely or at a price that does not exceed the ... | không | 1 | `bc7514281d16c1f9cf2c55f79af478590436de0e8432d72d4e283ce5a3b9431a` |
-| Cytec MTM45-1/HTS40 145gsm Unidirectional Qualification Statistical Analysis Report | NCP-RP-2009-008 N/C (March 25 2016) | This report is intended for general distribution to the public, either freely or at a price that does not exceed the ... | không | 1 | `af63413d5acb0991a9247d3988068e0cab11ac8be9c13ef7ff7f36fd5485d865` |
 | HexPly 8552 Product Data Sheet (EU) | HexPly 8552 EU data sheet (c) 2023 | Public web data sheet, no distribution statement | không | 18 | `be8db3daa2ebc662842c09385a754995a4c2fcf5560d5c08c51120187fd51b14` |
 | HexPly F655 Product Data Sheet (US) | HexPly F655 US data sheet (c) 2020 | Public web data sheet, no distribution statement | không | 7 | `a259a25b30ec23a96304cfb0b08dbb8542395d9817426f3774c0ffb936f5ab41` |
-| Hexcel 8552 AS4 Unidirectional Prepreg Qualification Statistical Analysis Report | NCP-RP-2010-008 Rev D (October 26 2011) | This report is intended for general distribution to the public, either freely or at a price that does not exceed the ... | không | 1 | `f92977f3427210121cf6e667fe1c6cfd021931f42d4cab6c0516fab510150123` |
 | Hexcel 8552 IM7 Unidirectional Prepreg Qualification Statistical Analysis Report | NCP-RP-2009-028 Rev B (April 16 2019) | Distribution Statement A. Approved for public release; distribution is unlimited. | có | 1 | `6313ba07cc0205aa0677f0a1f6233952f847fc4f0b093acc98f2d2a1bcd9628d` |
 | MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties | MIL-HDBK-17-2F (17 June 2002) | DISTRIBUTION STATEMENT A. Approved for public release; distribution is unlimited. | có | 192 | `2030c588ffe0f66bab1b0a9a75ad71546531cee372b4e2c9fc1a384a5dc83779` |
 | NCAMP Material Specification NMS 451/6 - Solvay MTM45-1/IM7 Unitape | NMS 451/6 Rev A (April 22 2024) | The specification is intended for general distribution to the public, either freely or at a price that does not excee... | không | 1 | `c38bf2c0e21549e7d56c75e7ac0d85425df53a853f7a5f11995cda080526dce6` |
-| Newport NCT4708 MR60H 300gsm 38%RC Unidirectional Material Qualification Statistical Analysis Report | NCP-RP-2010-074 N/C (November 22 2011) | This report is intended for general distribution to the public, either freely or at a price that does not exceed the ... | không | 1 | `cd46c254c7dcf8769870770755dc163f38f860e6cbe1c7d6c9b3a0246ff98735` |
 | Solvay Cytec Cycom EP 2202 IM7G Unidirectional Qualification Statistical Analysis Report | NCP-RP-2014-006 Rev N/C (August 23 2017) | Distribution Statement A. Approved for public release; distribution is unlimited. | có | 1 | `4f42474a2cb8a191f79ec649ecc0559cf93c269de86740bd6f5e032c7c533454` |
 | TenCate BT250E-6 IM7 GP Unitape Qualification Statistical Analysis Report | NCP-RP-2015-019 N/C (October 20 2017) | Distribution Statement A. Approved for public release; distribution is unlimited. | có | 1 | `d0b9b3db52540d28da64d51ae3a8542612d70995896063c4a54771bca65cddbf` |
 | TenCate BT250E-6 S2 Unitape Qualification Statistical Analysis Report | NCP-RP-2015-021 N/C (October 20 2017) | Distribution Statement A. Approved for public release; distribution is unlimited. | có | 1 | `b170aef0eb0882913b6bfba05f1237863be6825671e86120095fc64cebc5df6c` |
@@ -139,6 +162,27 @@ Các nguồn có ít nhất một giá trị trong file dài:
 **Nguồn đã tải nhưng không lấy giá trị nào:**
 - MPDR NCAMP M91/IM8-GS (hexcel.com), SHA-256 `d398231f1efa775017588620844181add02b3217ede52e26c0677cf03e8b6ddc`: bản quét cần OCR, không chạy được vì thiếu RAM.
 - SAR 2008-006 (IM7/MTM45-1): không có câu phân phối nào.
+  - Không nằm trong danh sách nguồn.
+  - Từ phiên trước, `base_s_definition.csv` dẫn trang 36 của nó làm bằng chứng định nghĩa S của dòng 17 (mục 9).
+
+**Đã bỏ khỏi danh sách nguồn (quyết định 11, `config/removed_sources.csv`).** Sáu SAR chỉ ghi "This report is
+intended for general distribution to the public…", không có nhãn Distribution Statement A:
+- NCP-RP-2010-008 (AS4/8552, dòng 12)
+- NCP-RP-2008-004 (AS4/MTM45-1, dòng 13)
+- NCP-RP-2009-008 (HTS40/MTM45-1, dòng 18)
+- NCP-RP-2010-074 (MR60H/NB4708, dòng 19)
+- NCP-RP-2010-037 (T40-800/5215, dòng 21)
+- NCP-RP-2010-068 (T650/5250-5, dòng 22)
+
+Mỗi báo cáo trước chỉ cho 1 giá trị (CPT danh nghĩa của dòng cũ), nay không còn giá trị nào.
+
+Các mục khác ở dòng cũ:
+- Giá trị gốc của sáu dòng cũ và cột `source` của file v4 giữ nguyên vì không được sửa dòng cũ. Cột này vẫn ghi tên
+  các báo cáo đó như nguồn gốc của v1.
+- Bằng chứng định nghĩa S của các dòng này nay dựa vào cột `S_definition` của file v4 ("F12s at 5% strain"). Lần đọc
+  trang trên các báo cáo đó đã được rút lại.
+
+PDF vẫn nằm trên máy, không commit.
 
 Mọi PDF nằm trong `deliverables/data_v2/sources/` và không commit.
 
@@ -148,13 +192,14 @@ Chi tiết trong `checks_report.md` và `checks_warnings.csv`. Chạy lại bằ
 
 | # | phép kiểm | kết quả |
 |---|---|---|
-| 1 | mọi giá trị có nguồn, trang, bảng, SHA-256 (pandera) | đạt, 293/293 |
-| 2 | hai bộ trích khớp, hoặc đã chốt bằng ảnh (pandera) | đạt: 201 khớp, 92 chốt bằng ảnh; mẫu 10 % khớp 29/29 |
+| 1 | mọi giá trị có nguồn, trang, bảng, SHA-256 (pandera) | đạt, 287/287 |
+| 2 | hai bộ trích khớp, hoặc đã chốt bằng ảnh (pandera) | đạt: 195 khớp, 92 chốt bằng ảnh; mẫu 10 % khớp 28/28 |
 | 3 | đơn vị: cố định theo tính chất; tính lại mọi giá trị SI từ giá trị thô bằng pint | đạt |
 | 4 | khoảng vật lý mềm (phán đoán kỹ thuật, không phải nguồn) | 1 cảnh báo: dòng cũ 21 nu12 = 0.164 (đã bị loại khỏi RF trong ml.py) |
 | 5 | nu21 = nu12·E2/E1; nhất quán density/CPT/Vf | nu21: 0 lỗi trên 33 dòng có nu12. Density/CPT/Vf: 4 cờ (bên dưới) |
 | 6 | so với 25 dòng cũ | báo khác biệt, không sửa dòng cũ (mục 5); S chỉ so khi cùng định nghĩa |
 | + | quyết định 2026-12-10 (pandera + checks.py, cứng) | đạt: `usable_for_training` đúng quy tắc; `data_class` chỉ ở MIL-HDBK; không còn S gộp; 4 giá trị M46J vắng ở cả hai file; 2 giá trị E1 AS4/938 gắn cờ; `train_excluded` của file rộng khớp file dài; dòng cũ: 22 cột khác giữ nguyên, S_MPa nằm nguyên vẹn ở đúng một cột S_* |
+| + | quyết định 10–12 (pandera + checks.py, cứng) | đạt: mọi giá trị cắt có `test_method`, tính chất khác `not_applicable`; `S_test_method` của file rộng khớp file dài; dòng `S_5pct` được huấn luyện chỉ có pm45 (1 dòng: cũ 23); không giá trị nào đến từ 6 SAR đã bỏ, 6 SAR không còn trong `sources.csv`; dòng 12, 13, 18, 19, 21, 22 trống CPT và có lý do; `cure_process` chỉ nhận autoclave / OOA / unknown, mỗi vật liệu một giá trị, Toray 2510 = OOA |
 
 **Cờ của phép kiểm 5b** (±3 %; với FAW tính bằng g/m² và CPT bằng mm, FAW/CPT/1000 = Vf·ρf):
 - **Toray 2510, 2511/T800S, 2511/M46J:** ρm suy ra từ (ρc − FAW/CPT)/(1−Vf) thấp hơn ρ nhựa của datasheet 4.6–8.2 %.
@@ -196,8 +241,11 @@ hình cũ. Chạy lại bằng `tools/data_v2/rf_experiment.py`; chi tiết ở 
   Tái lập đúng `loocv_results.json` (9/9).
 - **B0 (tham chiếu):** dòng v2 với mọi giá trị (datasheet, Screening, E1 bị gắn cờ) và S gộp mọi định nghĩa. Đây là
   cách chạy của lần đầu, trên dữ liệu hiện tại (khác lần đầu chỉ ở 4 giá trị M46J đã bỏ).
-- **B (sau, quyết định 7):** chỉ giá trị `usable_for_training`, mỗi định nghĩa S một mô hình. B_base chấm cùng các dự
-  đoán LOOCV đó, nhưng chỉ trên 25 dòng cũ (so sánh công bằng với A).
+- **B (sau, quyết định 7 và 10):** chỉ giá trị `usable_for_training`, mỗi định nghĩa S một mô hình. `S_5pct` chỉ lấy
+  giá trị có `S_test_method = pm45`. B_base chấm cùng các dự đoán LOOCV đó, nhưng chỉ trên 25 dòng cũ (so sánh công
+  bằng với A).
+- Chạy lại sau quyết định 10–12. Chỉ dòng `S_5pct` đổi; mọi tính chất khác giống hệt lần trước, vì CPT và
+  cure_process không phải đầu vào.
 - Tính chất có ít hơn 5 dòng thì không dựng mô hình.
 - Hai dòng không có Vf (Toray 3900, F655) không vào RF. Cả hai đều là datasheet.
 
@@ -213,7 +261,8 @@ hình cũ. Chạy lại bằng `tools/data_v2/rf_experiment.py`; chi tiết ở 
 | Yc_MPa | 25 | 0.128 | 41.72 | 32 | 0.115 | 37.50 | 28 | 0.107 | 40.99 | 0.078 | 42.93 |
 | S_MPa (v1, trộn) | 24 | -0.229 | 12.60 | | | | | | | | |
 | S gộp mọi định nghĩa | | | | 40 | -0.484 | 22.20 | | | | | |
-| S_5pct_MPa | | | | | | | 14 | -0.169 | 12.41 | -0.169 | 12.41 |
+| S_5pct_MPa (chỉ pm45) | | | | | | | 1 | - | - | - | - |
+| S_5pct_MPa (lần trước, mọi phương pháp) | | | | | | | 14 | -0.169 | 12.41 | -0.169 | 12.41 |
 | S_pm45_max_MPa | | | | | | | 4 | - | - | (không có dòng cũ) | |
 | S_unknown_MPa | | | | | | | 10 | -0.126 | 11.33 | -0.126 | 11.33 |
 
@@ -229,7 +278,7 @@ hình cũ. Chạy lại bằng `tools/data_v2/rf_experiment.py`; chi tiết ở 
 | Xc | 4 | AS4-938, CELION-938, AS4-3502, AS4-997 |
 | Yt | 5 | AS4-938, CELION-938, AS4-3502, AS4-997, T650-976 |
 | Yc | 3 | AS4-3502, AS4-997, T650-976 |
-| S_5pct | 0 | (mọi S_5pct mới là datasheet) |
+| S_5pct | 0 | (mọi S_5pct mới là datasheet; dòng cũ chỉ còn dòng 23 là pm45) |
 | S_pm45_max | 4 | CELION-938, AS4-3502, T650-976, S2-SP381-111 |
 
 Sáu bộ MIL-HDBK không góp giá trị nào vì mọi bảng của chúng là Screening: HITEX33-E7K8, AS4-E7K8, CELION-E7K8,
@@ -237,7 +286,8 @@ T300-976, AS4/5250-3, IM6/APC-2. Hệ quả là BMI và PAEK chỉ còn một d�
 
 **Grouped CV theo họ nhựa (giá trị usable):**
 - R² vẫn âm ở mọi tính chất, cả với 25 dòng cũ và với v2. Ví dụ E1 −0.01 / −0.05, Yt −3.15 / −3.20.
-- S_5pct: −0.70. S_pm45_max và S_unknown chỉ có một họ nhựa (epoxy), nên không chạy grouped CV được.
+- S_5pct: không chạy được, chỉ còn 1 dòng pm45 (lần trước −0.70 với 14 dòng). S_pm45_max và S_unknown chỉ có một họ
+  nhựa (epoxy), nên không chạy grouped CV được.
 
 **Train chỉ trên dòng mới usable, test trên 25 dòng cũ:**
 - E1: R² 0.45 với 6 dòng train. Lần đầu đạt 0.63, nhưng khi đó train trên 17 dòng gồm cả datasheet và Screening.
@@ -251,13 +301,23 @@ T300-976, AS4/5250-3, IM6/APC-2. Hệ quả là BMI và PAEK chỉ còn một d�
   - Không có thay đổi nào đủ lớn để nói là tốt hơn.
 - **Tách S** loại bỏ được nguyên nhân làm S kém đi ở lần đầu (S gộp R² −0.48). Nhưng R² của từng định nghĩa vẫn âm,
   nên ba đầu vào thô không dự đoán được S.
-- **Lọc theo `usable_for_training`** bỏ 170/293 giá trị: 86 datasheet, 82 Screening và 2 giá trị E1 của AS4/938 bị
+- **`S_5pct` chỉ pm45:** trong 14 giá trị S_5pct của dòng cũ, chỉ dòng 23 có nguồn ghi rõ D3518. 13 dòng kia là
+  `unknown`: SAR ghi "In-Plane Shear (IPS)" mà không in tiêu chuẩn thử, hoặc báo cáo đã bị bỏ. Vì vậy hiện không dựng
+  được mô hình `S_5pct`.
+- **Lọc theo `usable_for_training`** bỏ 170/287 giá trị: 86 datasheet, 82 Screening và 2 giá trị E1 của AS4/938 bị
   gắn cờ. Số dòng mới cho huấn luyện vì thế rất ít.
 - **Kết luận giữ nguyên:** giới hạn là ba đầu vào thô, không phải số dòng. Không thay mô hình đang dùng.
 
 ## 7. run_checks (không --llm)
 
-**Lần chạy sau quyết định (2026-12-10 12:48–12:56):**
+**Lần chạy sau quyết định 10–12 (2026-12-10 13:48–13:57):**
+- Lệnh: `venv\Scripts\python.exe tests\run_checks.py`, qua `run_guarded.py` (ngưỡng 0.9 GB). Ghi ra thư mục tạm rồi
+  chép vào `deliverables\data_v2\run_checks`.
+- Chạy trọn một lượt: RAM khả dụng thấp nhất 1.33 GB, đỉnh tiến trình 2.19 GB.
+- **14/14 bước giống hệt** baseline 2026-12-09, lần chạy data-v2 lúc 02:17 và lần chạy sau quyết định 1–9.
+- `python/` không đổi: `rag_index.json` và `python/model/` vẫn mang ngày 10/2026. MATLAB đã đóng.
+
+**Lần chạy sau quyết định 1–9 (2026-12-10 12:48–12:56):**
 - Lệnh: `venv\Scripts\python.exe tests\run_checks.py --out deliverables\data_v2\run_checks`, qua `run_guarded.py`.
 - Chạy ba đợt:
   - Đợt 1 chạy 7 bước đầu. Bộ giám sát dừng an toàn ở `demo_design` vì RAM khả dụng xuống 0.72 GB khi MATLAB khởi
@@ -277,7 +337,7 @@ T300-976, AS4/5250-3, IM6/APC-2. Hệ quả là BMI và PAEK chỉ còn một d�
 
 Bảng dưới đúng cho cả hai lần chạy:
 - `test_ml` và `demo_reference` có `ALL_PASS=False` ở mọi lần chạy, vì hai script này không in dấu ALL_PASS (exit 0).
-- "bây giờ" ở bảng là kết quả lần chạy sau quyết định.
+- "bây giờ" ở bảng là kết quả lần chạy sau quyết định 10–12; lần chạy sau quyết định 1–9 cho đúng các giá trị đó.
 
 | bước | trước (2026-12-09) | bây giờ | giống? |
 |---|---|---|---|
@@ -321,44 +381,63 @@ Bảng dưới đúng cho cả hai lần chạy:
 | 3 | M46J: xoá 4 giá trị do nhựa chi phối trùng T800S, giữ giá trị do sợi chi phối | Đã so lại: E2 9.0, Yt 51, Yc 221, G12 3.79 trùng hệt bảng T800S. Bốn giá trị bị bỏ (`config/decisions.csv`, action `drop`). Lý do ghi trong `notes` của 7 giá trị còn lại, trong `note` của file rộng và bằng 4 dòng trong changes.csv. Còn giữ E1, Xt, Xc, S_5pct, density, Vf, CPT. |
 | 4 | AS4/938: lưu cả E1 chuẩn hoá và E1 đo, `suspect_normalisation`, không huấn luyện | Cả hai giá trị (22.4 Msi = 154.4 GPa và 19.4 Msi = 133.8 GPa) đều trong file dài, `quality_flag = suspect_normalisation`, `usable_for_training = false`. File rộng vẫn hiện E1 chuẩn hoá như in, kèm `train_excluded`. |
 | 5 | MIL-HDBK Screening: giữ, `data_class = screening`, không huấn luyện | Cột `data_class` đọc từ bảng (screening 82, interim 31, b30 16, mean 13, b18 4). 82 giá trị Screening có `usable_for_training = false`. |
-| 6 | Tách độ bền cắt theo định nghĩa, không gộp; ghi định nghĩa của 25 dòng cũ | Bốn tính chất (bảng dưới). File rộng bỏ cột `S_MPa`. Định nghĩa dòng cũ ở `config/base_s_definition.csv`: 14 dòng NCAMP là `S_5pct` (đọc lại hàng "F12 s5%" trên trang nguồn, RTD mean khớp); 10 dòng văn liệu là `unknown`; dòng 22 không có S (RTD = NA). |
+| 6 | Tách độ bền cắt theo định nghĩa, không gộp; ghi định nghĩa của 25 dòng cũ | Bốn tính chất (bảng dưới). File rộng bỏ cột `S_MPa`. Định nghĩa dòng cũ ở `config/base_s_definition.csv`: 14 dòng NCAMP là `S_5pct`. Trong đó 8 dòng đọc lại hàng "F12 s5%" trên trang SAR nhãn A (RTD mean khớp); dòng 17 đọc trên trang NCP-RP-2008-006; 5 dòng (12, 13, 18, 19, 21) nay chỉ dựa vào cột `S_definition` của v4, vì báo cáo của chúng đã bị bỏ (quyết định 11). 10 dòng văn liệu là `unknown`; dòng 22 không có S. |
 | 7 | LOOCV chỉ với giá trị usable và từng định nghĩa S | Mục 6. Mô hình đang dùng không đổi. |
 | 8 | pandera, 6 phép kiểm, run_checks | Mục 4 và mục 7: 0 lỗi cứng, cảnh báo giống trước, run_checks giống trước. |
 | 9 | Commit, push data-v2, viết PR_DESCRIPTION.md, không merge | Xem cuối mục 10. |
+| 10 | `test_method` (pm45 / vnotch / unknown) cho mọi giá trị độ bền cắt, giữ tên tính chất; `S_5pct` chỉ huấn luyện với pm45 | File dài: cột `test_method`, phân loại từ định nghĩa trích ở trang nguồn (`schema.shear_test_method`); không khớp mẫu thì build dừng. File rộng: cột `S_test_method`; dòng cũ lấy từ `base_s_definition.csv` (cột `test_method` và bằng chứng). `usable_for_training` (file dài) và `train_excluded` (file rộng) loại mọi `S_5pct` không phải pm45; `rf_experiment.py` lọc thêm lần nữa. Kết quả: chỉ dòng cũ 23 là `S_5pct` pm45, nên không dựng mô hình S_5pct (mục 6). |
+| 11 | Bỏ 6 SAR không có nhãn A khỏi danh sách nguồn; lấy lại CPT danh nghĩa từ MPDR có nhãn A nếu có, không thì để trống và ghi lý do; ghi mọi thay đổi vào changes.csv | 6 dòng bỏ khỏi `sources.csv`; nguồn và lý do ở `config/removed_sources.csv`. build dừng nếu spec còn đọc chúng. Không lấy được MPDR nhãn A nào (mục 1), nên **6 dòng cũ mất CPT danh nghĩa** (12, 13, 18, 19, 21, 22): `CPT_mm` trống, `CPT_basis` ghi lý do. changes.csv thêm: 6 dòng bỏ nguồn, 6 giá trị CPT bị bỏ (file dài), và 6 CPT_mm + 6 CPT_basis + 6 S_definition_source (file rộng). |
+| 12 | `cure_process` (autoclave / OOA / unknown); Toray 2510 = OOA; giữ chung trong dữ liệu | Cột `cure_process` ở cả hai file, kèm `cure_process_basis` ở file rộng; bằng chứng ở `config/cure_process.csv`. File rộng: autoclave 16, OOA 2 (Toray 2510; dòng cũ 17 IM7/MTM45-1 theo tên NMS 451/6 "Out-of-Autoclave, Oven-Vacuum-Bag Cure"), unknown 26. Toàn bộ 13 bộ MIL-HDBK là autoclave ("Processing: Autoclave cure" ở trang mô tả vật liệu). SAR NCAMP chỉ ghi tên quy trình (NPS … cure cycle C), không nói autoclave hay oven, nên các dòng cũ khác là unknown. |
 
 **Bốn tính chất độ bền cắt.** Hai tên bạn đưa không đủ để không gộp, nên tôi thêm hai tên:
 
-| tính chất | định nghĩa | file dài | file rộng |
-|---|---|---|---|
-| `S_5pct` | ứng suất tại biến dạng cắt 5 % | 5 (Toray 2511 ×2, 3900, 3960, 4000) | 18 (14 NCAMP cũ + 4 Toray) |
-| `S_pm45_max` | ứng suất cực đại khi thử kéo ±45 | 12 (MIL-HDBK: D3518-76/-82, SRM 7-88) | 12 |
-| `S_vnotch_max` | ứng suất cực đại, V-notch D5379 | 1 (Toray 2510 "F12 @ ultimate") | 1 |
-| `S_unknown` | nguồn không ghi định nghĩa | 3 (Hexcel 8552 ×2, F655) | 11 (10 dòng văn liệu cũ + F655) |
+| tính chất | định nghĩa | file dài | file rộng | test_method (file rộng) |
+|---|---|---|---|---|
+| `S_5pct` | ứng suất tại biến dạng cắt 5 % | 5 (Toray 2511 ×2, 3900, 3960, 4000) | 18 (14 NCAMP cũ + 4 Toray) | pm45 1 (dòng cũ 23), vnotch 3 (Toray 2511 ×2, 4000), unknown 14 (13 NCAMP cũ; Toray 3900 in "ASTM D5329", không phải tiêu chuẩn thử cắt) |
+| `S_pm45_max` | ứng suất cực đại khi thử kéo ±45 | 12 (MIL-HDBK: D3518-76/-82, SRM 7-88) | 12 | pm45 12 |
+| `S_vnotch_max` | ứng suất cực đại, V-notch D5379 | 1 (Toray 2510 "F12 @ ultimate") | 1 | vnotch 1 |
+| `S_unknown` | nguồn không ghi định nghĩa | 3 (Hexcel 8552 ×2, F655) | 11 (10 dòng văn liệu cũ + F655) | pm45 1 (F655 "Shear (±45°)"), unknown 10 |
 
 Phân loại tự động từ `property_definition` (trích từ trang nguồn). Định nghĩa không khớp mẫu nào thì build dừng.
+Trong file dài, Toray 3960 (`S_5pct`, vnotch) và Hexcel 8552 ×2 (`S_unknown`, unknown) chỉ để đối chiếu, không lên
+file rộng.
+
+**Ba câu hỏi đợt trước đã có quyết định 10–12** (bảng trên).
 
 **Còn chờ bạn quyết định:**
-1. **`S_5pct` gồm hai phương pháp thử:** ±45 D3518 (NCAMP) và V-notch D5379 (Toray). Cùng vật liệu T1100G/3960, trang
-   34 của NCP-RP-2023-002 in F12s5% RTD mean 13.43 ksi (±45) và 15.35 ksi (V-notch), lệch 14 %.
-   - Hiện mọi giá trị V-notch là datasheet, nên không vào huấn luyện. Phương pháp ghi ở `S_definition`.
-   - Có muốn tách thêm (ví dụ `S_5pct_vnotch`) không?
-2. **Sáu SAR chỉ ghi "general distribution to the public"** (`dist_statement_A = false`), không có nhãn A. Chúng chỉ
-   dùng cho CPT danh nghĩa của dòng cũ. Bạn có đồng ý không?
-3. **Toray 2510 là hệ đóng rắn trong lò (oven cure, OOA).** Giữ chung với các hệ autoclave? Hiện dòng này là
-   datasheet, không vào huấn luyện.
-4. **Chuyển Agent/RAG/RF sang v2:** vẫn chưa. Đề xuất:
-   - RF: giữ mô hình cũ. Số liệu mục 6 không tốt hơn.
+1. **NCP-RP-2008-006 (dòng 17, IM7/MTM45-1) không có câu phân phối nào.**
+   - Báo cáo này không nằm trong danh sách nguồn và không cho giá trị nào.
+   - `base_s_definition.csv` vẫn dẫn trang 36 của nó làm bằng chứng định nghĩa S của dòng 17.
+   - Có xử lý như 6 SAR không? Nếu có, bằng chứng chuyển sang cột `S_definition` của v4, không giá trị nào đổi.
+2. **NMS 451/6 cũng không có nhãn A** ("general distribution to the public").
+   - Đây là đặc tả vật liệu, không phải SAR, nên tôi giữ.
+   - Nó cho CPT của dòng 17 và là bằng chứng OOA của dòng này. Giữ không?
+3. **cure_process đang để unknown dù có manh mối:**
+   - Toray 2511: datasheet nói "autoclave or oven cure" và chỉ in chu trình lò.
+   - Dòng cũ 13, 18: cùng nhựa MTM45-1 với dòng 17. Nhưng NMS 451/6 chỉ cho băng IM7, và SAR của hai dòng này đã bị
+     bỏ.
+   - Các SAR có nhãn A chỉ ghi tên quy trình NPS.
+   - Nếu bạn có nguồn cho các hệ này thì tôi điền.
+4. **Toray 3900:** hàng S in "ASTM D5329", không phải tiêu chuẩn thử cắt (hàng G12 in D5379). Tôi để test_method
+   unknown, không đoán.
+5. **Chuyển Agent/RAG/RF sang v2:** vẫn chưa. Đề xuất:
+   - RF: giữ mô hình cũ. Số liệu mục 6 không tốt hơn, và S_5pct pm45 chỉ có 1 dòng.
    - Tra cứu theo tên: có thể chuyển khi bạn duyệt. Giá trị "typical" phải hiện kèm nhãn.
-5. **Merge PR vào main:** tôi không merge. Bạn xem PR rồi quyết định.
+6. **Merge PR vào main:** tôi không merge và không mở PR. Bạn xem rồi quyết định.
 
 ## 10. File và cách tạo lại
 
-- `data/materials_v2_long.csv`: 293 giá trị, mỗi giá trị một dòng. Có cột `data_class` và `usable_for_training`.
+- `data/materials_v2_long.csv`: 287 giá trị, mỗi giá trị một dòng. Có cột `data_class`, `usable_for_training`,
+  `test_method` và `cure_process`.
 - `data/materials_v2.csv`: 44 dòng, gồm 25 dòng cũ giữ nguyên cộng 19 dòng mới.
   - Độ bền cắt nằm ở bốn cột `S_*_MPa`, không có `S_MPa`.
-  - Cột mới: `S_definition_source`, `value_label`, `usable_for_training`, `train_excluded`.
+  - Cột mới: `S_definition_source`, `S_test_method`, `cure_process`, `cure_process_basis`, `value_label`,
+    `usable_for_training`, `train_excluded`.
 - `tools/data_v2/config/decisions.csv`: các quyết định bỏ giá trị / gắn cờ (2026-12-10).
-- `tools/data_v2/config/base_s_definition.csv`: định nghĩa S của 25 dòng cũ, kèm bằng chứng trang nguồn.
+- `tools/data_v2/config/base_s_definition.csv`: định nghĩa S và test_method của 25 dòng cũ, kèm bằng chứng.
+- `tools/data_v2/config/removed_sources.csv`: 6 SAR đã bỏ, lý do và kết quả tìm MPDR thay thế (quyết định 11).
+- `tools/data_v2/config/cure_process.csv`: cure_process của từng vật liệu, kèm bằng chứng (quyết định 12).
+- changes.csv nay ghi cả thay đổi của file rộng, do `build_wide.py` ghi theo từng ô.
 - `deliverables/data_v2/`:
   - `changes.csv` (chỉ ghi thêm)
   - `visual_checks.csv` (kết quả xem ảnh trang)
