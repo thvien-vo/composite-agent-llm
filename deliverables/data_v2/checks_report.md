@@ -1,19 +1,19 @@
 # Checks of the v2 lamina data
 
-long file: 297 values; wide file: 44 rows (19 new, 25 base).
+long file: 293 values; wide file: 44 rows (19 new, 25 base).
 
-Base rows of the wide file are identical to python/composite_lamina_dataset_v4.csv (all 23 columns).
+Base rows of the wide file are identical to python/composite_lamina_dataset_v4.csv (all 22 other columns); each base S_MPa value sits, unchanged, in the column of its definition (S_5pct: 14, S_unknown: 10, none: 1).
 
 ## Checks 1-3: source, page, table / extractor agreement / units (pandera, hard)
 
-- pandera LONG_SCHEMA: pass on 297 values (source, page, table and SHA-256 non-empty; unit fixed by property; disagreement settled on the page image; derived values carry a formula).
-- extractor agreement: 205 values agree (of which 29 also in the 10 % image sample); 92 disagree or one extractor had no reading, all 92 settled on the page image.
+- pandera LONG_SCHEMA: pass on 293 values (source, page, table and SHA-256 non-empty; unit fixed by property; disagreement settled on the page image; derived values carry a formula).
+- extractor agreement: 201 values agree (of which 29 also in the 10 % image sample); 92 disagree or one extractor had no reading, all 92 settled on the page image.
 - units: every stored value re-derives from value_raw/unit_raw with pint (1 ksi = 6.894757 MPa, 1 Msi = 6.894757 GPa; imperial conversions kept at 4 significant digits).
-- raw units by property: CPT [in] 35; CPT [mm] 8; E1 [GPa] 9; E1 [Msi] 29; E2 [GPa] 9; E2 [Msi] 15; G12 [GPa] 7; G12 [Msi] 7; S [MPa] 9; S [ksi] 12; Vf [%] 28; Xc [MPa] 9; Xc [ksi] 27; Xt [MPa] 9; Xt [ksi] 29; Yc [MPa] 5; Yc [ksi] 5; Yt [MPa] 9; Yt [ksi] 15; density [g/cc] 6; density [g/cm^3] 7; nu12 [-] 8
+- raw units by property: CPT [in] 35; CPT [mm] 8; E1 [GPa] 9; E1 [Msi] 29; E2 [GPa] 8; E2 [Msi] 15; G12 [GPa] 6; G12 [Msi] 7; S_5pct [MPa] 5; S_pm45_max [ksi] 12; S_unknown [MPa] 3; S_vnotch_max [MPa] 1; Vf [%] 28; Xc [MPa] 9; Xc [ksi] 27; Xt [MPa] 9; Xt [ksi] 29; Yc [MPa] 4; Yc [ksi] 5; Yt [MPa] 8; Yt [ksi] 15; density [g/cc] 6; density [g/cm^3] 7; nu12 [-] 8
 
 ## Check 4: soft physical bounds (engineering judgement, warnings only)
 
-Bounds are my engineering judgement for RT dry UD prepreg laminae, not values from a source:
+Bounds are my engineering judgement for RT dry UD prepreg laminae, not values from a source (the S bound applies to each shear definition):
 - carbon: E1 90-350, E2 5-13, G12 2.5-8, nu12 0.2-0.42, Xt 900-4000, Xc 700-2500, Yt 20-120, Yc 100-350, S 40-200, density 1.45-1.7, CPT 0.05-0.4, Vf 0.45-0.7
 - glass: E1 30-65, E2 7-20, G12 2.5-8, nu12 0.2-0.35, Xt 700-2200, Xc 500-1600, Yt 20-100, Yc 80-250, S 40-150, density 1.8-2.2, CPT 0.05-0.4, Vf 0.4-0.7
 
@@ -46,6 +46,8 @@ Computed for 33 rows with nu12; failures: 0.
 
 ## Check 6: comparison with the base rows (differences reported; base rows unchanged)
 
+A shear strength is compared with the base S only when both have the same definition (base definitions in `tools/data_v2/config/base_s_definition.csv`); other pairs are listed below the table, without a difference.
+
 | base id | base material | v2 material | property | base value | v2 value | diff % | v2 source, page |
 |---|---|---|---|---|---|---|---|
 | 7 | AS4/3501-6 | MH17-AS4-3501-6-BLEED | E1 | 126 | 135.1 | +7.2 | MIL-HDBK-17-2F (17 June 2002) p.184 |
@@ -62,14 +64,12 @@ Computed for 33 rows with nu12; failures: 0.
 | 7 | AS4/3501-6 | MH17-AS4-3501-6-NOBLEED | Yt | 48 | 55.16 | +14.9 | MIL-HDBK-17-2F (17 June 2002) p.195 |
 | 11 | IM7/8552 | HEX-8552-IM7-134 | E1 | 162.1 | 164 | +1.2 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 11 | IM7/8552 | HEX-8552-IM7-134 | E2 | 8.96 | 12 | +33.9 | HexPly 8552 EU data sheet (c) 2023 p.2 |
-| 11 | IM7/8552 | HEX-8552-IM7-134 | S | 91.1 | 120 | +31.7 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 11 | IM7/8552 | HEX-8552-IM7-134 | Vf | 0.584 | 0.577 | -1.2 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 11 | IM7/8552 | HEX-8552-IM7-134 | Xc | 1731 | 1690 | -2.4 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 11 | IM7/8552 | HEX-8552-IM7-134 | Xt | 2212 | 2724 | +23.1 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 11 | IM7/8552 | HEX-8552-IM7-134 | Yt | 64.1 | 64 | -0.2 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 12 | AS4/8552 | HEX-8552-AS4-134 | E1 | 131.6 | 141 | +7.1 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 12 | AS4/8552 | HEX-8552-AS4-134 | E2 | 9.24 | 10 | +8.2 | HexPly 8552 EU data sheet (c) 2023 p.2 |
-| 12 | AS4/8552 | HEX-8552-AS4-134 | S | 91.6 | 114 | +24.5 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 12 | AS4/8552 | HEX-8552-AS4-134 | Vf | 0.565 | 0.5742 | +1.6 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 12 | AS4/8552 | HEX-8552-AS4-134 | Xc | 1484 | 1531 | +3.2 | HexPly 8552 EU data sheet (c) 2023 p.2 |
 | 12 | AS4/8552 | HEX-8552-AS4-134 | Xt | 1928 | 2207 | +14.5 | HexPly 8552 EU data sheet (c) 2023 p.2 |
@@ -77,14 +77,39 @@ Computed for 33 rows with nu12; failures: 0.
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | E1 | 170.5 | 172 | +0.9 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | E2 | 9.17 | 9.24 | +0.8 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | G12 | 5.06 | 5.38 | +6.3 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
-| 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | S | 92.6 | 107 | +15.6 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
+| 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | S_5pct | 92.6 | 107 | +15.6 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | Vf | 0.603 | 0.579 | -4.0 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | Xc | 1936 | 2062 | +6.5 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | Xt | 3645 | 3778 | +3.6 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | Yc | 262 | 259 | -1.1 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 | 23 | T1100G/3960 | TCMA-3960-T1100G-GR192 | Yt | 64.8 | 68.3 | +5.4 | 3960 Prepreg System_Rev. 6.29.2026 p.3 |
 
+Shear strengths not compared (different or unknown definition):
+- base 11 S (S_5pct) = 91.1 vs HEX-8552-IM7-134 S_unknown = 120 (HexPly 8552 EU data sheet (c) 2023 p.2)
+- base 12 S (S_5pct) = 91.6 vs HEX-8552-AS4-134 S_unknown = 114 (HexPly 8552 EU data sheet (c) 2023 p.2)
+
 Values of a data sheet (typical, lot averages) or of another data set of the same system are expected to differ from the base values by several percent; the base rows are kept as they are.
+
+## User decisions of 2026-12-10 (hard)
+
+- **6. shear strength:** no merged S; values by definition (long file: S_5pct 5, S_pm45_max 12, S_vnotch_max 1, S_unknown 3; wide file: S_5pct_MPa 18, S_pm45_max_MPa 12, S_vnotch_max_MPa 1, S_unknown_MPa 11).
+- **drop** TCMA-2511-M46J E2: absent from both files
+- **drop** TCMA-2511-M46J Yt: absent from both files
+- **drop** TCMA-2511-M46J Yc: absent from both files
+- **drop** TCMA-2511-M46J G12: absent from both files
+- **flag** MH17-AS4-938 E1: 2 values (picks norm, meas) with quality_flag suspect_normalisation, usable_for_training false: yes
+
+**Values by quality_flag and usable_for_training (long file):**
+
+| quality_flag | usable | not usable | total |
+|---|---|---|---|
+| primary_report | 123 | 82 | 205 |
+| suspect_normalisation | 0 | 2 | 2 |
+| typical_datasheet | 0 | 86 | 86 |
+| **all** | 123 | 170 | 293 |
+
+MIL-HDBK-17 data classes (long file): screening 82, interim 31, b30 16, mean 13, b18 4; Screening values are kept and marked usable_for_training false.
+- wide file: data-sheet rows are usable_for_training false with value_label 'typical'; for the other new rows, train_excluded lists exactly the values that are not usable in the long file.
 
 ## Summary
 
