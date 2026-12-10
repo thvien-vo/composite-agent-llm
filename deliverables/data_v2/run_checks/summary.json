@@ -1,40 +1,39 @@
 {
- "when": "2026-12-10 14:58 to 2026-12-10 15:00",
- "note": "three invocations of tests/run_checks.py (same code): the first 13 steps, 14:53 to 2026-12-10 14:58 (run_guarded stopped the run at fsdt_validation: available RAM fell to 0.58 GB while the Ollama models of the two demos were still loaded); a first --only run of fsdt_validation was stopped too (lowest 0.85 GB) and left no result; fsdt_validation alone with --only at 2026-12-10 15:00, after the two Ollama models were unloaded (lowest 4.05 GB)",
+ "when": "2026-12-10 17:58",
  "steps": {
   "test_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 3.9,
+   "seconds": 3.3,
    "kind": "unit"
   },
   "test_explain_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 4.0,
+   "seconds": 3.5,
    "kind": "unit"
   },
   "test_design_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 17.3,
+   "seconds": 30.6,
    "kind": "unit"
   },
   "test_ml": {
    "exit": 0,
    "ALL_PASS": false,
    "PASS_marker": false,
-   "seconds": 3.3,
+   "seconds": 3.1,
    "kind": "unit"
   },
   "demo_reference": {
    "exit": 0,
    "ALL_PASS": false,
    "PASS_marker": true,
-   "seconds": 11.4,
+   "seconds": 9.0,
    "kind": "unit"
   },
   "pytest_optimization": {
@@ -42,7 +41,7 @@
    "passed": 154,
    "ALL_PASS": false,
    "PASS_marker": false,
-   "seconds": 155.0,
+   "seconds": 348.6,
    "kind": "unit"
   },
   "demo_analysis": {
@@ -55,7 +54,7 @@
    "safety_factor": "2.937",
    "explanation_source": "llm",
    "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)",
-   "seconds": 30.5,
+   "seconds": 28.5,
    "kind": "demo"
   },
   "demo_design": {
@@ -67,7 +66,7 @@
    "status": "proven optimum",
    "matlab": "PASS",
    "explanation_source": "llm",
-   "seconds": 18.4,
+   "seconds": 19.9,
    "kind": "demo"
   },
   "guardrail_compare": {
@@ -81,14 +80,14 @@
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 5.7,
+   "seconds": 5.5,
    "kind": "unit"
   },
   "rag_guarantee": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 6.6,
+   "seconds": 7.3,
    "kind": "unit"
   },
   "benchmarks_classic": {
@@ -98,7 +97,7 @@
    "scores": [
     "60/60"
    ],
-   "seconds": 27.3,
+   "seconds": 39.7,
    "kind": "unit"
   },
   "fsdt_plate_mode": {
@@ -108,7 +107,7 @@
    "scores": [
     "47/47"
    ],
-   "seconds": 5.5,
+   "seconds": 4.7,
    "kind": "unit"
   },
   "fsdt_validation": {
@@ -118,7 +117,7 @@
    "scores": [
     "37/37"
    ],
-   "seconds": 33.0,
+   "seconds": 80.0,
    "kind": "unit"
   }
  }

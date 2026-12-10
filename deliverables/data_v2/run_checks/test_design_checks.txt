@@ -1,5 +1,5 @@
 $ python test_design_checks.py
-(free RAM before: 4.78 GB)
+(free RAM before: 5.1 GB)
 
 classifier: 84 requests checked
 reading: design requests read by Python alone
