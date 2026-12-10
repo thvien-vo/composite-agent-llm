@@ -1,5 +1,5 @@
 $ python demo.py
-(free RAM before: 2.69 GB)
+(free RAM before: 5.33 GB)
 
 Input: material='CFRP' plies=[Ply(angle=0.0, thickness=0.000125), Ply(angle=45.0, thickness=0.000125), Ply(angle=-45.0, thickness=0.000125), Ply(angle=90.0, thickness=0.000125), Ply(angle=90.0, thickness=0.000125), Ply(angle=-45.0, thickness=0.000125), Ply(angle=45.0, thickness=0.000125), Ply(angle=0.0, thickness=0.000125)] loads=Loads(Nx=1000.0, Ny=500.0, Nxy=100.0, Mx=0.0, My=0.0, Mxy=0.0) material_name='' material_note=''
 Material (ML): {'E1': 140526000000.0, 'E2': 8947760000.0, 'G12': 4515250000.0, 'nu12': 0.32019, 'Xt': 2194450000.0, 'Xc': 1445880000.0, 'Yt': 63756300.0, 'Yc': 218012000.0, 'S': 81338100.0}

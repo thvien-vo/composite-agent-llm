@@ -1,5 +1,5 @@
 $ python D:\CompositeAgent\tests\guardrail\test_wiring.py
-(free RAM before: 1.51 GB)
+(free RAM before: 3.23 GB)
 
 PASS analysis: false comparison flagged: ["the comparison '0.1518 ... exceeds ... 63.76' is false (0.1518 is smaller than 63.76)"]
 PASS analysis: true comparison passes: []

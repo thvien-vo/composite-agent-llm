@@ -1,26 +1,25 @@
 {
- "when": "2026-12-10 12:48 to 2026-12-10 12:56",
- "note": "three invocations of tests/run_checks.py (same code, same output folder): steps 1-7 at 2026-12-10 12:48 (run_guarded stopped the run at demo_design: available RAM fell to 0.72 GB while MATLAB started); the six light steps with --only at 2026-12-10 12:55; demo_design alone with --only at 2026-12-10 12:56",
+ "when": "2026-12-10 13:57",
  "steps": {
   "test_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 11.5,
+   "seconds": 3.4,
    "kind": "unit"
   },
   "test_explain_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 3.8,
+   "seconds": 3.7,
    "kind": "unit"
   },
   "test_design_checks": {
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 17.2,
+   "seconds": 17.3,
    "kind": "unit"
   },
   "test_ml": {
@@ -34,7 +33,7 @@
    "exit": 0,
    "ALL_PASS": false,
    "PASS_marker": true,
-   "seconds": 42.2,
+   "seconds": 9.1,
    "kind": "unit"
   },
   "pytest_optimization": {
@@ -42,7 +41,7 @@
    "passed": 154,
    "ALL_PASS": false,
    "PASS_marker": false,
-   "seconds": 158.4,
+   "seconds": 156.2,
    "kind": "unit"
   },
   "demo_analysis": {
@@ -55,7 +54,7 @@
    "safety_factor": "2.937",
    "explanation_source": "llm",
    "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is (after one retry)",
-   "seconds": 33.5,
+   "seconds": 28.6,
    "kind": "demo"
   },
   "demo_design": {
@@ -67,7 +66,7 @@
    "status": "proven optimum",
    "matlab": "PASS",
    "explanation_source": "llm",
-   "seconds": 26.3,
+   "seconds": 18.0,
    "kind": "demo"
   },
   "guardrail_compare": {
@@ -88,7 +87,7 @@
    "exit": 0,
    "ALL_PASS": true,
    "PASS_marker": false,
-   "seconds": 6.8,
+   "seconds": 6.7,
    "kind": "unit"
   },
   "benchmarks_classic": {
@@ -98,7 +97,7 @@
    "scores": [
     "60/60"
    ],
-   "seconds": 25.4,
+   "seconds": 26.7,
    "kind": "unit"
   },
   "fsdt_plate_mode": {
@@ -108,7 +107,7 @@
    "scores": [
     "47/47"
    ],
-   "seconds": 4.8,
+   "seconds": 5.0,
    "kind": "unit"
   },
   "fsdt_validation": {
@@ -118,7 +117,7 @@
    "scores": [
     "37/37"
    ],
-   "seconds": 33.1,
+   "seconds": 34.0,
    "kind": "unit"
   }
  }

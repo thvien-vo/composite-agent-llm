@@ -1,5 +1,5 @@
 $ python test_ml.py
-(free RAM before: 2.8 GB)
+(free RAM before: 5.32 GB)
 
 CFRP: {'E1': 140526000000.0, 'E2': 8947760000.0, 'G12': 4515250000.0, 'nu12': 0.32019, 'Xt': 2194450000.0, 'Xc': 1445880000.0, 'Yt': 63756300.0, 'Yc': 218012000.0, 'S': 81338100.0}
 So khop alias? True
