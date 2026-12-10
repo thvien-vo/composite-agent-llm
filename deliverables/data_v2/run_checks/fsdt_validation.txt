@@ -1,5 +1,5 @@
 $ python D:\CompositeAgent\tests\fsdt\run_validation.py --quick
-(free RAM before: 2.86 GB)
+(free RAM before: 5.68 GB)
 
 PASS 1 a/h=10 w: Navier 0.6627 vs published 0.6628 (-0.013 %)
 PASS 1 a/h=10 sxx: Navier 0.4989 vs published 0.4989 (-0.004 %)
@@ -63,5 +63,5 @@ PASS 3 FSDT tends to CLT as a/h grows (a/h = 10000: +0.00006 %)
 PASS 4 [0/90] (B != 0): FEM w within 0.5 % of Navier (-0.001 %)
   [0/45/-45/90]s a/h=20 uniform: w per mesh ['4.876457e-05', '4.769121e-05', '4.742348e-05', '4.735666e-05'], changes ['2.201%', '0.561%', '0.141%']
 PASS 4 [0/45/-45/90]s (no Navier): mesh convergence, last change 0.141 %
-37/37 checks passed (34 s)
+37/37 checks passed (33 s)
 ALL PASS

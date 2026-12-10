@@ -1,5 +1,5 @@
 $ python test_checks.py
-(free RAM before: 5.36 GB)
+(free RAM before: 4.81 GB)
 
 lengths_as_numbers correct              38
 lengths_as_numbers refused              4
