@@ -19,6 +19,13 @@ sheets, which stay lookup-only), the SHA-256 of every source file matches source
 statistical analysis report equals the normalization CPT of the MPDR of the same data set, and the new MPDR
 materials are primary-report means usable for training.
 
+User decisions 17-22 (2026-12-10): a value renamed by decisions.csv (AS4/LMPAEK E2 -> E2c) is in the long file only,
+not usable for training, and the wide E2 and Yt of that row are empty with the reason in the note; the wide status
+column is active / discontinued, discontinued exactly for the rows of config/material_status.csv (base rows 21 and
+22), each with its evidence, and a discontinued row stays usable for training; the matrix family of IMS65/EP2190 is
+unknown unless a listed source names it; the v4 source text of base row 17 is unchanged (covered by the base-row
+identity check); the shear test method of Toray 3900 stays unknown.
+
 Writes deliverables/data_v2/checks_report.md and checks_warnings.csv. Exit code 1 on a hard failure.
 
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\checks.py
@@ -47,6 +54,8 @@ BASE_S = os.path.join(HERE, "config", "base_s_definition.csv")
 CURE = os.path.join(HERE, "config", "cure_process.csv")
 REMOVED_SOURCES = os.path.join(HERE, "config", "removed_sources.csv")
 SOURCES = os.path.join(HERE, "config", "sources.csv")
+MATERIAL_STATUS = os.path.join(HERE, "config", "material_status.csv")
+MATERIALS = os.path.join(HERE, "config", "materials.csv")
 OUT_DIR = os.path.join(ROOT, "deliverables", "data_v2")
 COL = {"E1": "E1_GPa", "E2": "E2_GPa", "G12": "G12_GPa", "nu12": "nu12", "Xt": "Xt_MPa", "Xc": "Xc_MPa",
        "Yt": "Yt_MPa", "Yc": "Yc_MPa", **{p: f"{p}_MPa" for p in SHEAR_PROPERTIES},
@@ -151,13 +160,13 @@ def check_5(wide, inputs, rep):
           "compliance).")
     k = 0
     for _, r in wide.iterrows():
-        if pd.isna(r["nu12"]):
+        if pd.isna(r["nu12"]) or pd.isna(r["E1_GPa"]) or pd.isna(r["E2_GPa"]):  # E2 empty: AS4/LMPAEK (decision 17)
             continue
         nu21 = r["nu12"] * r["E2_GPa"] / r["E1_GPa"]
         k += 1
         if not 0 < nu21 < r["nu12"] or r["nu12"] ** 2 >= r["E1_GPa"] / r["E2_GPa"]:
             rep.w(5, r["material_id"], "nu21", f"nu21 = {nu21:.4f} fails a reciprocity condition")
-    rep.p(f"Computed for {k} rows with nu12; failures: {sum(1 for w in rep.warn if w['property'] == 'nu21')}.")
+    rep.p(f"Computed for {k} rows with nu12, E1 and E2; failures: {sum(1 for w in rep.warn if w['property'] == 'nu21')}.")
     rep.p("")
     rep.p("**5b. Density, CPT and Vf.** Inputs (FAW, fibre and resin density) are read from the cited pages of "
           "`tools/data_v2/config/consistency_inputs.csv`. With FAW in g/m^2 and CPT in mm, FAW/CPT/1000 is the fibre "
@@ -250,6 +259,13 @@ def check_decisions(long, wide, rep):
         if d["action"] == "drop":
             ok = hit.empty and (wrow.empty or wrow[COL[d["property"]]].isna().all())
             rep.p(f"- **drop** {d['material_id']} {d['property']}: {'absent from both files' if ok else 'STILL PRESENT'}")
+        elif d["action"] == "rename":  # decision 17
+            new = long[(long["material_id"] == d["material_id"]) & (long["property"] == d["set_property"])]
+            ok = (hit.empty and len(new) > 0 and (new["use"] == "long_only").all()
+                  and (~new["usable_for_training"].astype(bool)).all()
+                  and (wrow.empty or wrow[COL[d["property"]]].isna().all()))
+            rep.p(f"- **rename** {d['material_id']} {d['property']} -> {d['set_property']}: {len(new)} value(s) in the "
+                  f"long file only, usable_for_training false, wide {COL[d['property']]} empty: {'yes' if ok else 'NO'}")
         else:
             ok = (len(hit) > 0 and (hit["quality_flag"] == d["set_quality_flag"]).all()
                   and (~hit["usable_for_training"].astype(bool)).all())
@@ -465,6 +481,65 @@ def check_decision_16(long, wide, rep):
           "ncamp_mean, primary_report, usable for training.")
 
 
+def check_decisions_17_22(long, wide, base, rep):
+    rep.h("User decisions 17-22 of 2026-12-10 (hard)")
+    # 17: AS4/LMPAEK transverse modulus is E2c (compression): long file only, not for training; wide E2 and Yt empty
+    e2c = long[long["property"] == "E2c"]
+    row = wide[wide["material_id"] == "NCAMP-AS4-LMPAEK"]
+    note = str(row["note"].iloc[0]) if len(row) else ""
+    ok17 = (len(e2c) > 0 and set(e2c["material_id"]) == {"NCAMP-AS4-LMPAEK"} and (e2c["use"] == "long_only").all()
+            and (~e2c["usable_for_training"].astype(bool)).all() and len(row) == 1
+            and row[["E2_GPa", "Yt_MPa"]].isna().all(axis=None) and "E2c" in note and "decision 17" in note)
+    if not ok17:
+        rep.fail("decision 17: E2c of AS4/LMPAEK not stored as decided")
+    rep.p(f"- **17. AS4/LMPAEK E2c:** {len(e2c)} value(s) of property E2c, long file only (use long_only), "
+          f"usable_for_training false; wide E2_GPa and Yt_MPa empty, the note gives the reason: "
+          f"{'yes' if ok17 else 'NO'}.")
+    # 18: matrix family of IMS65/EP2190
+    mats = pd.read_csv(MATERIALS).set_index("material_id")
+    fam = mats.loc["NCAMP-IMS65-EP2190", "matrix_family"]
+    src_note = str(mats.loc["NCAMP-IMS65-EP2190", "matrix_family_source"])
+    ep = wide[wide["material_id"] == "NCAMP-IMS65-EP2190"]
+    ep_note = str(ep["note"].iloc[0]) if len(ep) else ""
+    ok18 = (len(ep) == 1 and ep["matrix_family"].iloc[0] == fam
+            and (fam != "unknown" or ("decision 18" in src_note and "decision 18" in ep_note)))
+    if fam != "unknown":
+        cited = pd.read_csv(SOURCES, dtype=str, keep_default_na=False)
+        ok18 = ok18 and any(k in src_note for k in cited["source_key"])
+    if not ok18:
+        rep.fail("decision 18: matrix family of IMS65/EP2190 without its evidence")
+    rep.p(f"- **18. IMS65/EP2190 matrix family:** {fam}; the reason is in config/materials.csv "
+          f"(matrix_family_source) and in the wide note: {'yes' if ok18 else 'NO'}.")
+    # 19: status column
+    st = pd.read_csv(MATERIAL_STATUS).set_index("material_id")
+    want = wide["material_id"].map(st["status"]).fillna("active")
+    ok19 = ("status" in wide.columns and "status_basis" in wide.columns
+            and set(wide["status"]) <= {"active", "discontinued"} and (wide["status"] == want).all()
+            and wide["status_basis"].fillna("").str.strip().ne("").all())
+    disc = wide[wide["status"] == "discontinued"] if "status" in wide.columns else wide.iloc[0:0]
+    usable = all(bool(v) for v in disc["usable_for_training"]) if len(disc) else True
+    if not ok19 or not usable or sorted(disc["material_id"]) != ["BASE-21", "BASE-22"]:
+        rep.fail("decision 19: status column wrong, or a discontinued row is excluded from training")
+    rep.p(f"- **19. status:** " + ", ".join(f"{k} {v}" for k, v in wide["status"].value_counts().items()) +
+          f"; discontinued: {', '.join(disc['material_id'])}, each with its evidence in status_basis and still "
+          f"usable_for_training: {'yes' if ok19 and usable else 'NO'}.")
+    # 20: source text of base row 17 copied from v4 (also part of the base-row identity check above)
+    w17 = wide.loc[wide["material_id"] == "BASE-17", "source"].iloc[0]
+    b17 = base.loc[base["id"] == 17, "source"].iloc[0]
+    if w17 != b17:
+        rep.fail("decision 20: source text of base row 17 differs from v4")
+    rep.p(f"- **20. base row 17 source:** identical to v4 ('{b17}'): {'yes' if w17 == b17 else 'NO'}.")
+    # 21: Toray 3900 shear test method stays unknown
+    t = long[(long["material_id"] == "TCMA-3900-T800S") & long["property"].isin(SHEAR_PROPERTIES)]
+    tw = wide.loc[wide["material_id"] == "TCMA-3900-T800S", "S_test_method"]
+    ok21 = len(t) == 1 and (t["test_method"] == "unknown").all() and (tw == "unknown").all()
+    if not ok21:
+        rep.fail("decision 21: Toray 3900 shear test method is not unknown")
+    rep.p(f"- **21. Toray 3900 S test method:** unknown in both files: {'yes' if ok21 else 'NO'}.")
+    rep.p("- **22.** The Agent, RAG, RF and demo still read the v1 files; nothing under python/ is written "
+          "(tests/run_checks.py results, deliverables/data_v2/run_checks).")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     long = pd.read_csv(LONG, dtype={"page": str}, keep_default_na=False, na_values=[""])
@@ -504,6 +579,7 @@ def main():
     check_6(long, base, base_s, rep)
     check_decisions(long, wide, rep)
     check_decision_16(long, wide, rep)
+    check_decisions_17_22(long, wide, base, rep)
     rep.h("Summary")
     rep.p(f"- hard failures: {len(rep.hard)}")
     for c in (4, 5):
