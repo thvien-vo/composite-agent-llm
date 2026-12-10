@@ -23,6 +23,14 @@ the wide file is appended to deliverables/data_v2/changes.csv (new columns as on
 Third set (13-15): NCP-RP-2008-006 and NMS 451/6 left the source list, so base row 17 has no CPT and its
 cure_process is unknown. Only the removed sources marked cpt_withdrawn = yes explain a missing CPT.
 
+User decision 16 (2026-12-10) replaces 11-14 on distribution labels: the six statistical analysis reports and
+NMS 451/6 carry the 'intended for general distribution to the public' sentence and are back (removed_sources.csv,
+status restored), so base rows 12, 13, 17, 18, 19, 21 and 22 have their nominal CPT again; only sources with status
+'removed' and cpt_withdrawn = yes explain a missing CPT. The hand-downloaded NCAMP Material Property Data Reports
+(MPDR) give the density of the LT test group of their base row (use base:<id>, preferred to a data sheet of the
+same system) and its measured fibre volume (new columns Vf_measured / Vf_measured_basis; the v4 Vf column is
+unchanged). New MPDR materials take data_type ncamp_mean, as the v4 NCAMP rows.
+
   venv_data\\Scripts\\python.exe -I tools\\data_v2\\build_wide.py
 """
 import csv
@@ -83,7 +91,7 @@ def main():
     base_s = pd.read_csv(BASE_S).set_index("base_id")
     cure = pd.read_csv(CURE).set_index("material_id")
     gone = pd.read_csv(REMOVED_SOURCES)
-    gone = gone[gone["cpt_withdrawn"] == "yes"].set_index("base_id")
+    gone = gone[(gone["status"] == "removed") & (gone["cpt_withdrawn"] == "yes")].set_index("base_id")
     if gone.index.duplicated().any():
         raise SystemExit("two removed CPT sources for one base row")
     out = []
@@ -124,6 +132,12 @@ def main():
             else:
                 r[col] = None
                 r[col.split("_")[0] + "_basis"] = "not found in an accessible source"
+        hit = long[(long["use"] == f"base:{b['id']}") & (long["property"] == "Vf")]
+        if len(hit) > 1:
+            raise SystemExit(f"two Vf sources for base row {b['id']}")
+        r["Vf_measured"] = hit.iloc[0]["value"] if len(hit) else None
+        r["Vf_measured_basis"] = (f"{basis(hit.iloc[0])}: {hit.iloc[0]['property_definition']}" if len(hit)
+                                  else "not found in an accessible source")
         r["cure_process"] = cure.loc[r["material_id"], "cure_process"]
         r["cure_process_basis"] = cure.loc[r["material_id"], "evidence"]
         r["usable_for_training"] = True
@@ -159,6 +173,10 @@ def main():
         r["Vf"] = round(vf.iloc[0]["value"], 4) if len(vf) else None
         r["Vf_note"] = (f"{vf.iloc[0]['statistic']} Vf: {vf.iloc[0]['property_definition']}" if len(vf)
                         else "not given by the source")
+        measured = len(vf) and vf.iloc[0]["statistic"] == "mean"
+        r["Vf_measured"] = r["Vf"] if measured else None
+        r["Vf_measured_basis"] = (f"{basis(vf.iloc[0])}: {vf.iloc[0]['property_definition']}" if measured
+                                  else "not given by the source")
         s = pd.concat([val[p] for p in SHEAR])
         r["S_definition"] = s.iloc[0]["property_definition"] if len(s) else ""
         r["S_definition_source"] = (f"{s.iloc[0]['source_id_revision']} p.{s.iloc[0]['page']} "
@@ -169,7 +187,8 @@ def main():
         if set(g["cure_process"]) != {r["cure_process"]}:
             raise SystemExit(f"{mid}: cure_process of the long file differs from config/cure_process.csv")
         fdom = g[g.property.isin(["E1", "Xt", "Xc"])]["norm_basis"].unique()
-        r["data_type"] = "milhdbk17_mean" if first["source_type"] == "government_handbook" else "datasheet_typical"
+        r["data_type"] = {"government_handbook": "milhdbk17_mean", "ncamp_mpdr": "ncamp_mean"}.get(
+            first["source_type"], "datasheet_typical")
         pages = sorted(g["page"].unique(), key=int)
         r["source"] = f"{first['source_title']} ({first['source_id_revision']}), pp. {', '.join(pages)}"
         r["source_url"] = first["url_or_doi"]
@@ -179,6 +198,9 @@ def main():
             props = ", ".join(sorted(d["property"]))
             what = "left empty" if action == "drop" else f"flagged {d['set_quality_flag'].iloc[0]}"
             r["note"] += f" {props} {what}, {decision}: {reason}."
+        xt = val["Xt"]
+        if len(xt) and "back-out" in str(xt.iloc[0]["property_definition"]):
+            raise SystemExit(f"{mid}: Xt is a back-out value; give it an Xt_method")
         r["Xt_method"] = "direct (0 deg tension)"
         for prop, col in (("density", "density_gcm3"), ("CPT", "CPT_mm")):
             d = val[prop]
@@ -204,7 +226,7 @@ def main():
     i = v4.index("S_MPa")
     cols = v4[:i] + shear_cols + v4[i + 1:v4.index("S_definition") + 1] + ["S_definition_source", "S_test_method"] + \
         v4[v4.index("S_definition") + 1:] + ["material_id", "density_gcm3", "density_basis", "CPT_mm", "CPT_basis",
-                                             "cure_process", "cure_process_basis", "quality_flag", "value_label",
+                                             "Vf_measured", "Vf_measured_basis", "cure_process", "cure_process_basis", "quality_flag", "value_label",
                                              "usable_for_training", "train_excluded", "origin", "n_lamina_props"]
     wide = wide[cols]
     log_changes(wide)
@@ -235,7 +257,9 @@ def log_changes(new):
     dropped = [c for c in old.columns if c not in new.columns]
     if added or dropped:
         lines.append([now, f_wide, "*", "columns", "; ".join(dropped), "; ".join(added),
-                      "columns of the user decisions of 2026-12-10", "build_wide.py"])
+                      "measured fibre volume of the MPDR LT test group of the base row and its basis (user decision "
+                      "16, 2026-12-10)" if added == ["Vf_measured", "Vf_measured_basis"] and not dropped
+                      else "columns of the user decisions of 2026-12-10", "build_wide.py"])
     for _, r in new.iterrows():
         mid = r["material_id"]
         if mid not in old.index:
@@ -253,17 +277,17 @@ def log_changes(new):
 
 
 def reason_of(col):
-    return {"CPT_mm": "the source that gave this CPT left the source list (user decisions 11 and 14, 2026-12-10); "
-                      "see CPT_basis",
-            "CPT_basis": "user decisions 11 and 14 (2026-12-10)",
-            "S_definition_source": "no page of a report that left the source list is cited (user decisions 11 and "
-                                   "13, 2026-12-10)",
-            "train_excluded": "S_5pct value without test_method pm45 not used for training (user decision 10, "
-                              "2026-12-10)",
-            "cure_process": "the evidence came from NMS 451/6, which left the source list (user decision 14, "
-                            "2026-12-10); see cure_process_basis",
-            "cure_process_basis": "evidence rewritten: no source that left the source list is cited (user decisions "
-                                  "13 and 14), cure kept unknown (user decision 15, 2026-12-10)"}.get(
+    """Reason of a changed cell (the decision that changed it in this run: user decision 16, 2026-12-10)."""
+    d16 = "user decision 16, 2026-12-10"
+    return {"CPT_mm": f"nominal CPT of a source back in the source list ({d16}); see CPT_basis",
+            "CPT_basis": f"source back in the source list ({d16})",
+            "density_gcm3": f"density of the LT test group of the MPDR of the same data set ({d16}); see density_basis",
+            "density_basis": f"MPDR of the same data set preferred to a data sheet of the same system ({d16})",
+            "S_definition_source": f"page check of a report back in the source list cited again ({d16})",
+            "S_test_method": f"'Test method' of the in-plane shear test page of the MPDR of the same data set ({d16})",
+            "train_excluded": f"S_5pct test method now known (pm45) from the MPDR ({d16}); see S_test_method",
+            "cure_process": f"NMS 451/6 back in the source list ({d16}); see cure_process_basis",
+            "cure_process_basis": f"evidence: restored reports and MPDR pages cited ({d16})"}.get(
         col, "rebuilt from the long file and the config")
 
 
