@@ -13,7 +13,7 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 | property | A n | A R2 | A MAE | B0 n | B0 R2 | B0 MAE | B n | B R2 | B MAE | B_base n | B_base R2 | B_base MAE |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | E1_GPa | 25 | 0.44 | 21.3263 | 46 | 0.514 | 17.2773 | 35 | 0.543 | 16.2302 | 25 | 0.41 | 20.3865 |
-| E2_GPa | 25 | -0.023 | 1.8501 | 45 | 0.099 | 1.1595 | 33 | -0.033 | 1.4561 | 25 | -0.043 | 1.8211 |
+| E2_GPa | 25 | -0.023 | 1.8501 | 44 | 0.084 | 1.1772 | 32 | -0.008 | 1.479 | 25 | -0.019 | 1.8088 |
 | G12_GPa | 25 | 0.302 | 0.6098 | 39 | 0.284 | 0.5827 | 31 | 0.239 | 0.6219 | 25 | 0.342 | 0.6118 |
 | nu12 | 24 | -0.406 | 0.0275 | 36 | -0.211 | 0.0221 | 29 | -0.326 | 0.0255 | 24 | -0.381 | 0.0271 |
 | Xt_MPa | 25 | 0.305 | 421.4855 | 46 | 0.305 | 363.9093 | 36 | 0.291 | 386.5982 | 25 | 0.288 | 426.6792 |
@@ -31,7 +31,7 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 | property | base rows | new rows | new materials |
 |---|---|---|---|
 | E1_GPa | 25 | 10 | MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, MH17-S2-SP381-284, MH17-S2-SP381-111, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
-| E2_GPa | 25 | 8 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
+| E2_GPa | 25 | 7 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, NCAMP-IMS65-EP2190, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
 | G12_GPa | 25 | 6 | MH17-AS4-3502, MH17-T650-976, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
 | nu12 | 24 | 5 | MH17-CELION-938, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
 | Xt_MPa | 25 | 11 | MH17-AS4-938, MH17-CELION-938, MH17-AS4-3502, MH17-AS4-997, MH17-T650-976, MH17-S2-SP381-284, MH17-S2-SP381-111, NCAMP-IMS65-EP2190, NCAMP-AS4-LMPAEK, NCAMP-AS7-LMPAEK, NCAMP-T700GC-TC1225-SLIT |
@@ -47,7 +47,7 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 | property | C_base n | C_base R2 | C_base MAE | C_v2 n | C_v2 R2 | C_v2 MAE | v2 groups |
 |---|---|---|---|---|---|---|---|
 | E1_GPa | 25 | -0.011 | 30.8004 | 35 | -0.111 | 28.3584 | {"epoxy": 29, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
-| E2_GPa | 25 | -0.051 | 1.9036 | 33 | -0.056 | 1.471 | {"epoxy": 27, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
+| E2_GPa | 25 | -0.051 | 1.9036 | 32 | -0.073 | 1.5274 | {"epoxy": 27, "PAEK": 3, "bismaleimide": 1, "unknown": 1} |
 | G12_GPa | 25 | -0.034 | 0.9099 | 31 | -0.151 | 0.8464 | {"epoxy": 25, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
 | nu12 | 24 | -0.289 | 0.0251 | 29 | -0.716 | 0.027 | {"epoxy": 23, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
 | Xt_MPa | 25 | -0.135 | 572.084 | 36 | -0.841 | 676.8608 | {"epoxy": 30, "PAEK": 4, "bismaleimide": 1, "unknown": 1} |
@@ -63,7 +63,7 @@ A reproduces python/model/loocv_results.json: yes, all 9 properties identical.
 | property | n train | n test | R2 | MAE |
 |---|---|---|---|---|
 | E1_GPa | 10 | 25 | 0.605 | 19.0774 |
-| E2_GPa | 8 | 25 | -0.048 | 1.9052 |
+| E2_GPa | 7 | 25 | -0.052 | 1.8704 |
 | G12_GPa | 6 | 25 | -0.11 | 0.9072 |
 | nu12 | 5 | 24 | -0.369 | 0.0257 |
 | Xt_MPa | 11 | 25 | 0.074 | 491.9437 |
