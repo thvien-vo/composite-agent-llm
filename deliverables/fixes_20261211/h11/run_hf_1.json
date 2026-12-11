@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "backend": "hf",
+  "run": "1",
+  "started": "2026-12-11 16:42:12",
+  "model": "Hugging Face (openai/gpt-oss-120b)",
+  "n_cases": 1,
+  "cases_module": "cases",
+  "ram_log": [
+   "16:42:12 free RAM 2.5 GB < 4.0 GB: unloading gemma3:4b",
+   "16:52:14 free RAM 2.8 GB -> continue"
+  ],
+  "finished": "2026-12-11 16:52:59",
+  "llm_calls": 2
+ },
+ "rows": [
+  {
+   "id": "H11",
+   "group": "hard",
+   "lang": "en",
+   "text": "Carbon/epoxy [0/±45/90]s laminate with 150 µm plies, Nx = 20 kN/m.",
+   "expected_route": "analysis",
+   "route": "analysis",
+   "route_reason": "stacking sequence in the text: [0/±45/90]s",
+   "read": {
+    "material": "CFRP",
+    "row": "",
+    "angles": [
+     0.0,
+     45.0,
+     -45.0,
+     90.0,
+     90.0,
+     -45.0,
+     45.0,
+     0.0
+    ],
+    "thickness": [
+     0.00015,
+     0.00015,
+     0.00015,
+     0.00015,
+     0.00015,
+     0.00015,
+     0.00015,
+     0.00015
+    ],
+    "loads": {
+     "Nx": 20000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    }
+   },
+   "result": {
+    "max_failure_index": 0.03957,
+    "critical_ply": 4,
+    "critical_plies": [
+     4,
+     5
+    ],
+    "safe": true
+   },
+   "answer": "The CLT analysis of the CFRP laminate under Nx = 20000 N/m gives a maximum failure index = 0.03957.  \nThe critical ply is ply 4 (angle_deg = 90 deg) where the governing stress = 2.523 MPa is the transverse tensile stress sigma2 compared with the transverse tensile strength Yt = 63.76 MPa.  \nThe failure index for that ply is calculated as |stress| / strength = 2.523 MPa / 63.76 MPa = 0.03957, which is the same as the maximum failure index.  \nBecause the maximum failure index = 0.03957 is below the failure criterion, the laminate is safe under the applied load.  \nThe safety factor = 25.27, meaning the loads could be multiplied by about 25.27 before any ply would reach failure.  \nABD(1,1) = 7.128e+07 N/m is the in-plane extensional stiffness of the laminate in x.",
+   "explanation_source": "llm",
+   "guardrail_first": [],
+   "guardrail_recheck": [],
+   "seconds": 45.4,
+   "llm_calls": [
+    {
+     "stage": "read",
+     "backend": "Hugging Face (openai/gpt-oss-120b)",
+     "prompt": "\nYou copy the data of a composite laminate problem into JSON for a Classical Laminate Theory (CLT) program.\nCopy numbers and units EXACTLY as written. Do NOT convert units and do NOT expand the stacking\nsequence: the program does that itself.\n\nTEXT:\nCarbon/epoxy [0/±45/90]s laminate with 150 µm plies, Nx = 20 kN/m.\n\nFields:\n- \"fibre_words\": the words of the text that name the fibre or material, e.g. \"Glass fibre / epoxy\".\n- \"material_name\": the specific material system (fibre grade / resin grade) copied exactly as written,\n  e.g. \"IM7/8552\", \"T300/5208\", \"Hexcel 8552 / IM7\". Use \"\" if the text only gives a generic name such as\n  \"carbon/epoxy\", \"CFRP\" or \"glass fibre\".\n- \"material\": one of CFRP, GFRP, KEVLAR. Carbon or graphite fibre (T300, AS4, IM7, \"sợi carbon\"...) -> CFRP;\n  glass fibre (E-glass, S-glass, fiberglass, \"sợi thủy tinh\") -> GFRP; aramid or Kevlar -> KEVLAR.\n- \"layup\": the stacking sequence copied exactly as written, e.g. \"[0/±45]s\", \"[0/90]2s\", \"[45/-45]\".\n  If the plies are listed one by one, write all their angles in order separated by \"/\", e.g. \"0/90/90/0\".\n- \"ply_thickness\": thickness of ONE ply when the text gives it, otherwise value 0.\n- \"total_thickness\": the total laminate thickness when the text gives it, otherwise value 0.\n- \"ply_thickness_list\": only if the plies have DIFFERENT thicknesses: one entry per ply, same order as\n  the layup. Otherwise [].\n- \"loads\": one entry for EACH load written in the text, with the symbol used in the text:\n  Nx, Ny, Nxy (force per unit length) or Mx, My, Mxy (moment per unit length).\n  Example: \"Nxy = 300 N/m\" -> {\"name\": \"Nxy\", \"value\": 300, \"unit\": \"N/m\"};\n           \"My = 5 N.m/m\" -> {\"name\": \"My\", \"value\": 5, \"unit\": \"N*m/m\"}.\n  Do not add loads that are not written. Keep the sign (-1.5 stays -1.5).\n  Loads may be described in words: \"a tensile load of 1000 N/m along x\" -> Nx = 1000;\n  \"a compressive force of 2 kN/m in the y direction\" -> Ny = -2 kN/m; \"shear force\" -> Nxy;\n  \"twisting moment\" -> Mxy. If the text does not say the direction of a load, do NOT guess: leave it out.\nWrite a decimal comma as a point (0,15 -> 0.15).\nUnit names: length \"m\", \"mm\", \"um\" (= µm), \"in\"; force per length \"N/m\", \"kN/m\", \"N/mm\", \"lbf/in\";\nmoment per length \"N*m/m\", \"N*mm/mm\", \"N*mm/m\", \"kN*m/m\", \"lbf*in/in\" (N.m/m and N·m/m are \"N*m/m\").\n\nAnswer only with JSON.\n",
+     "reply": "{\n  \"fibre_words\": \"Carbon/epoxy\",\n  \"material_name\": \"\",\n  \"material\": \"CFRP\",\n  \"layup\": \"[0/±45/90]s\",\n  \"ply_thickness\": {\n    \"value\": 150,\n    \"unit\": \"um\"\n  },\n  \"total_thickness\": {\n    \"value\": 0,\n    \"unit\": \"mm\"\n  },\n  \"ply_thickness_list\": [],\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"value\": 20,\n      \"unit\": \"kN/m\"\n    }\n  ]\n}",
+     "seconds": 3.3
+    },
+    {
+     "stage": "explain",
+     "backend": "Hugging Face (openai/gpt-oss-120b)",
+     "prompt": "\nBriefly explain the result of a Classical Laminate Theory (CLT) calculation for an engineer\n(5-8 sentences, plain text, no tables, no markdown, in English).\n\nLaminate: CFRP, 8 plies, total thickness 1.2 mm.\nApplied loads (name = value unit: meaning):\n- Nx = 20000 N/m: applied in-plane force per unit width (Nx)\nPly strengths used (name = value unit: meaning):\n- Xt = 2194 MPa: longitudinal tensile strength of the ply material\n- Xc = 1446 MPa: longitudinal compressive strength of the ply material\n- Yt = 63.76 MPa: transverse tensile strength of the ply material\n- Yc = 218 MPa: transverse compressive strength of the ply material\n- S = 81.34 MPa: in-plane shear strength of the ply material\nResults computed by the program (name = value unit: meaning):\n- maximum failure index = 0.03957: largest Max Stress failure index over all plies (= |stress| / strength of the governing component); >= 1 means the ply fails. It is a ratio, not a load and not a stress\n- critical ply = 4 (ply number): ply with the largest failure index, counted from the bottom; its fibre angle is 90 deg\n- governing stress = 2.523 MPa: stress component that governs failure of the critical ply: transverse (sigma2, tension)\n- strength it is compared with (Yt) = 63.76 MPa: Yt (transverse tensile strength) of the ply material; it is a strength of the material, not a stress\n- safety factor = 25.27: 1 / maximum failure index: all loads could be multiplied by this factor before the first ply fails (< 1 means the laminate already fails)\n- ABD(1,1) = 7.128e+07 N/m: A11 term of the ABD matrix = in-plane extensional (membrane) STIFFNESS of the laminate in x (a stiffness, not a load)\nPer-ply stresses in fibre axes (sigma1, sigma2, tau12 in MPa) and Max Stress failure index of each ply:\n[{\"ply\": 1, \"angle_deg\": 0.0, \"sigma1_MPa\": 43.78, \"sigma2_MPa\": 0.0145, \"tau12_MPa\": 1.43e-16, \"failure_index\": 0.01995}, {\"ply\": 2, \"angle_deg\": 45.0, \"sigma1_MPa\": 15.4, \"sigma2_MPa\": 1.269, \"tau12_MPa\": -1.85, \"failure_index\": 0.02274}, {\"ply\": 3, \"angle_deg\": -45.0, \"sigma1_MPa\": 15.4, \"sigma2_MPa\": 1.269, \"tau12_MPa\": 1.85, \"failure_index\": 0.02274}, {\"ply\": 4, \"angle_deg\": 90.0, \"sigma1_MPa\": -12.98, \"sigma2_MPa\": 2.523, \"tau12_MPa\": -8.343e-17, \"failure_index\": 0.03957}, {\"ply\": 5, \"angle_deg\": 90.0, \"sigma1_MPa\": -12.98, \"sigma2_MPa\": 2.523, \"tau12_MPa\": -6.358e-17, \"failure_index\": 0.03957}, {\"ply\": 6, \"angle_deg\": -45.0, \"sigma1_MPa\": 15.4, \"sigma2_MPa\": 1.269, \"tau12_MPa\": 1.85, \"failure_index\": 0.02274}, {\"ply\": 7, \"angle_deg\": 45.0, \"sigma1_MPa\": 15.4, \"sigma2_MPa\": 1.269, \"tau12_MPa\": -1.85, \"failure_index\": 0.02274}, {\"ply\": 8, \"angle_deg\": 0.0, \"sigma1_MPa\": 43.78, \"sigma2_MPa\": 0.0145, \"tau12_MPa\": 4.045e-18, \"failure_index\": 0.01995}]\n\nSay: the maximum failure index and which ply (number and angle) is critical, whether the laminate is safe\n(index < 1) and its safety factor, and why that ply is critical (governing stress compared with the strength;\nfailure index = |stress| / strength). Here the laminate is SAFE (maximum failure index < 1). Write natural sentences.\nRules: use only numbers given above; do not invent any number. Every number you write must be in the same sentence\nas its own name or symbol from the lists above, and must keep the meaning written there. ABD(1,1) is a stiffness, not a\nload: you may leave it out; if you mention it, use exactly this sentence:\n\"ABD(1,1) = 7.128e+07 N/m is the in-plane extensional stiffness of the laminate in x.\"\n",
+     "reply": "The CLT analysis of the CFRP laminate under Nx = 20000 N/m gives a maximum failure index = 0.03957.  \nThe critical ply is ply 4 (angle_deg = 90 deg) where the governing stress = 2.523 MPa is the transverse tensile stress sigma2 compared with the transverse tensile strength Yt = 63.76 MPa.  \nThe failure index for that ply is calculated as |stress| / strength = 2.523 MPa / 63.76 MPa = 0.03957, which is the same as the maximum failure index.  \nBecause the maximum failure index = 0.03957 is below the failure criterion, the laminate is safe under the applied load.  \nThe safety factor = 25.27, meaning the loads could be multiplied by about 25.27 before any ply would reach failure.  \nABD(1,1) = 7.128e+07 N/m is the in-plane extensional stiffness of the laminate in x.",
+     "seconds": 7.8
+    }
+   ],
+   "backends_used": [
+    "Hugging Face (openai/gpt-oss-120b)"
+   ],
+   "log": "\n[1/4] LLM reads the problem ...\n  (Hugging Face (openai/gpt-oss-120b), 3.3 s)\n  material : CFRP\n  plies    : 8  angles = [0.0, 45.0, -45.0, 90.0, 90.0, -45.0, 45.0, 0.0]\n  thickness: [0.15] mm per ply, total 1.2 mm\n  loads    : Nx=20000  Ny=0  Nxy=0 N/m   Mx=0  My=0  Mxy=0 N*m/m\n\n[2/4] Ply properties ...\n  source   : ML prediction (group CFRP)\n  E1=140.5 GPa  E2=8.948 GPa  G12=4.515 GPa  nu12=0.32\n  Xt=2194  Xc=1446  Yt=63.76  Yc=218  S=81.34 MPa\n\n[3/4] MATLAB computes CLT ...\nStarting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  (33.7 s)\n  ABD(1,1)          = 7.128e+07 N/m\n  max failure index = 0.03957   (Max Stress; >= 1 means failure)\n  critical ply      = 4 (angle 90 deg), same index in plies [4, 5]\n  governing mode    = transverse (sigma2, tension): 2.523 MPa vs Yt = 63.76 MPa\n  safety factor     = 25.27   -> SAFE\n\n[4/4] LLM explains the result ...\n  (Hugging Face (openai/gpt-oss-120b), 7.8 s)\n\nTotal time: 45.4 s\n"
+  }
+ ],
+ "stopped": null
+}

@@ -1,0 +1,74 @@
+{
+ "when": "2026-12-11 17:04",
+ "steps": {
+  "test_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 1.9,
+   "kind": "unit"
+  },
+  "test_explain_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 2.5,
+   "kind": "unit"
+  },
+  "test_design_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 17.0,
+   "kind": "unit"
+  },
+  "test_ml": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 2.1,
+   "kind": "unit"
+  },
+  "guardrail_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 0.1,
+   "kind": "unit"
+  },
+  "guardrail_wiring": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 5.3,
+   "kind": "unit"
+  },
+  "unit_reader": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "172/172"
+   ],
+   "seconds": 3.5,
+   "kind": "unit"
+  },
+  "rag_guarantee": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 5.6,
+   "kind": "unit"
+  },
+  "fsdt_plate_mode": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "47/47"
+   ],
+   "seconds": 3.5,
+   "kind": "unit"
+  }
+ }
+}

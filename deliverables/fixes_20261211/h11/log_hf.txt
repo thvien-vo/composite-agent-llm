@@ -1,0 +1,4 @@
+16:42:12 free RAM 2.5 GB < 4.0 GB: unloading gemma3:4b
+16:52:14 free RAM 2.8 GB -> continue
+H11 hard      expected analysis  got analysis    45.4 s explanation=llm calls=2 backends=['Hugging Face (openai/gpt-oss-120b)']
+saved deliverables/fixes_20261211/h11\run_hf_1.json; 1 requests; 2 LLM calls
