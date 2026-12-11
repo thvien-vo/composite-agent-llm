@@ -188,7 +188,10 @@ def task_problem(args) -> Dict:
     rec["analyze_design_margin"] = det["margin"]
     t = time.perf_counter()
     mm = optimize(None, problem=p, objective="max_margin", method="exhaustive", time_limit=300.0)
-    mm_rec = dict(mm.stiffness, runtime_s=time.perf_counter() - t, status=mm.status)
+    if mm.stiffness is None:
+        raise RuntimeError("max_margin: no design found within the time limit")
+    mm_rec = dict(mm.stiffness, runtime_s=time.perf_counter() - t,       # the result files keep the word "optimal"
+                  status="optimal" if mm.status == "proven_optimal" else mm.status)
     out = {"case": cid, "thickness": tk, "N": N, "group": group, "default": nd, "max_stiffness": rec,
            "max_margin": mm_rec, "top": ex["top"], "kind": ex["kind"], "exact": {k: ex.get(k) for k in (
                "status", "complete", "n_count_tuples", "n_tuples_strength_ok", "n_eigen", "n_leaves", "n_nodes",

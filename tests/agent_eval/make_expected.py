@@ -69,13 +69,15 @@ def design_case(e):
     d = benchmark_design.direct_optimize(e["spec"], True)
     out["exhaustive"] = {"notation": d.notation, "n": d.n_plies, "margin": d.margin, "status": d.status,
                          "seconds": round(time.time() - t0, 1)}
-    if e["spec"]["objective"] != "max_stiffness" and "optimal" not in str(d.status).lower() \
-            and "proven" not in str(d.status).lower() and "infeasible" not in str(d.status).lower():
+    best = d
+    # the exact search stopped without a proof: the agent answers with the GA + local search, so that is expected too
+    if e["spec"]["objective"] != "max_stiffness" and d.status in ("feasible_not_proven", "timeout_no_design"):
         t0 = time.time()
         g = benchmark_design.direct_optimize(e["spec"], False)
         out["ga"] = {"notation": g.notation, "n": g.n_plies, "margin": g.margin, "status": g.status,
                      "seconds": round(time.time() - t0, 1)}
-    out["feasible"] = bool(d.margin is not None and d.margin >= e["spec"]["safety_factor"]) \
+        best = g
+    out["feasible"] = bool(best.margin is not None and best.margin >= e["spec"]["safety_factor"]) \
         if e["spec"]["objective"] != "max_stiffness" else None
     return out
 
