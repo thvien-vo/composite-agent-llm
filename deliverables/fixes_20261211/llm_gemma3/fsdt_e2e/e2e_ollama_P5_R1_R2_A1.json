@@ -1,0 +1,142 @@
+{
+ "backend": "ollama",
+ "model": "gemma3:4b",
+ "n": 4,
+ "n_pass": 4,
+ "hf_calls": 0,
+ "rows": [
+  {
+   "id": "P5",
+   "lang": "vi",
+   "expected_kind": "plate",
+   "text": "Độ võng của tấm CFRP [45/-45]s, mỗi lớp 1 mm, kích thước 300 mm x 200 mm, áp suất đều 5 kPa, tựa đơn.",
+   "kind": "plate",
+   "why": "plate words: độ võng; pressure 5 kPa; stacking sequence in the text",
+   "read": {
+    "angles": [
+     45.0,
+     -45.0,
+     -45.0,
+     45.0
+    ],
+    "t": 0.001,
+    "a": 0.3,
+    "b": 0.2,
+    "q0": 5000.0,
+    "load": "uniform",
+    "material": "CFRP"
+   },
+   "read_wrong": [],
+   "uniform_thickness": true,
+   "w_max_mm": 0.20203565335002296,
+   "w_clt_mm": 0.200044667940069,
+   "shear_pct": 0.9952704215792751,
+   "shear_share_pct": 0.985462405739157,
+   "check": {
+    "method": "mesh",
+    "w_coarse": 0.000202658492235098,
+    "diff_pct": -0.1024447381414569,
+    "pass": true
+   },
+   "fi": 0.04404648889276243,
+   "safe": true,
+   "a_h": 50.0,
+   "g_sensitivity_pct": 1.1759520423290315,
+   "notes": [
+    "ply thickness x 4 != total thickness; the text speaks of each ply -> using ply"
+   ],
+   "defaults": [
+    "transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)"
+   ],
+   "llm_form": {
+    "fibre_words": "CFRP",
+    "material_name": "45/-45",
+    "material": "CFRP",
+    "layup": "[45/-45]s",
+    "ply_thickness": {
+     "value": 1,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 300,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "plate_a": {
+     "value": 300,
+     "unit": "mm"
+    },
+    "plate_b": {
+     "value": 200,
+     "unit": "mm"
+    },
+    "pressure": {
+     "value": 5,
+     "unit": "kPa"
+    },
+    "load_shape": "uniform",
+    "edges": "simply supported",
+    "G13": {
+     "value": 0,
+     "unit": "Pa"
+    },
+    "G23": {
+     "value": 0,
+     "unit": "Pa"
+    }
+   },
+   "form_attempts": 1,
+   "explanation": "Độ võng lớn nhất của tấm là 0.202 mm; nếu bỏ biến dạng cắt ngang (lý thuyết tấm cổ điển) độ võng là 0.2 mm: cắt ngang làm độ võng tăng 0.995 % so với giá trị cổ điển, tức chiếm 0.985 % độ võng FSDT. Chỉ số phá hủy Max Stress lớn nhất là 0.04405 ở lớp 4 (45°), không lớp nào bị phá hủy; hệ số an toàn 1/FI là 22.7. Lực cắt ngang lớn nhất là 0.6141 kN/m (ứng suất cắt ngang trung bình 0.1535 MPa), không được so với độ bền vì dữ liệu không có độ bền liên lớp. Kiểm tra: sai số rời rạc hoá ước tính của độ võng là 0.1 %. G13 và G23 là giá trị giả định; nếu chúng chỉ bằng một nửa thì độ võng tăng 1.18 %.",
+   "explanation_source": "prebuilt",
+   "first_issues": [
+    "'0.04405' is the largest failure index (a failure index), but the sentence calls it 'ứng suất' (a stress)"
+   ],
+   "final_issues": [
+    "'0.04405' is the largest failure index (a failure index), but the sentence calls it 'ứng suất' (a stress)"
+   ],
+   "prebuilt_self_check": [],
+   "rejected": [
+    "Dựa trên phân tích tấm composite bằng lý thuyết biến dạng cắt bậc nhất và phần tử hữu hạn, độ võng lớn nhất tại tâm của tấm là 0.202 mm. Sự gia tăng độ võng này chủ yếu đến từ biến dạng cắt, chiếm khoảng 0.985% tổng độ võng, trong khi độ võng tính toán theo lý thuyết tấm phẳng truyền thống chỉ đạt 0.2 mm.  Với chỉ số ứng suất phá vỡ lớn nhất là 0.04405, không có lớp sợi nào bị phá vỡ, và hệ số an toàn là 22.7, cho phép tăng áp lực lên gấp 22.7 lần trước khi lớp sợi đầu tiên bị phá vỡ theo ứng suất. Tuy nhiên, ứng suất cắt lớn nhất là 0.6141 kN/m, nhưng ứng suất cắt này không được kiểm tra so với cường độ chịu cắt của vật liệu do dữ liệu không cung cấp thông tin về cường độ giữa các lớp.  Phân tích phần tử hữu hạn đã được kiểm tra bằng cách sử dụng hai lưới khác nhau, với sai số ước tính về độ võng là 0.1%.",
+    "Dựa trên phân tích tấm composite sử dụng lý thuyết biến dạng cắt bậc nhất và phần tử hữu hạn, độ võng lớn nhất tại vị trí trung tâm của tấm là 0.202 mm. Sự gia tăng độ võng này chủ yếu đến từ biến dạng cắt, chiếm khoảng 0.985% tổng độ võng, trong khi độ võng tính toán theo lý thuyết tấm phẳng truyền thống chỉ đạt 0.2 mm. Chỉ số ứng suất phá vỡ lớn nhất là 0.04405, cho thấy không có lớp sợi nào bị phá vỡ, và hệ số an toàn đạt 22.7, cho phép tăng áp lực lên gấp 22.7 lần trước khi lớp sợi đầu tiên bị phá vỡ.  Ứng suất cắt lớn nhất đo được là 0.6141 kN/m, nhưng cần lưu ý rằng ứng suất cắt này không được kiểm tra so với cường độ chịu cắt của vật liệu, vì dữ liệu không cung cấp thông tin về cường độ giữa các lớp. Sai số ước tính của việc rời rạc hóa phần tử hữu hạn là 0.1%, và việc kiểm tra bằng hai lưới khác nhau đã đảm bảo độ tin cậy của kết quả.\n"
+   ],
+   "guardrail_now": [],
+   "solve_s": 11.148202180862427,
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n  (Ollama (gemma3:4b), 10.4 s)\n  material : CFRP -> ML prediction (group CFRP)\n  plies    : 4  angles = [45.0, -45.0, -45.0, 45.0]  thickness [1.0] mm, total 4 mm\n  plate    : 300 mm x 200 mm, all edges simply supported\n  pressure : 5 kPa, uniform\n  E1=140.5 GPa  E2=8.948 GPa  G12=4.515 GPa  nu12=0.32  G13=4.515 GPa (assumed)  G23=3.085 GPa (assumed)\n  [default] transverse shear moduli not in the data: G13 = G12, G23 = E2 / (2 (1 + 0.45)) (ASSUMED)\n  [note] ply thickness x 4 != total thickness; the text speaks of each ply -> using ply\n\n[2/4] MATLAB CS-DSG3 finite elements (FSDT) ...\n\n[3/4] Checks: Navier (cross-ply) or two meshes; plate without transverse shear ...\nStarting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  (11.1 s)\n  mesh     : 64 x 44 cells (2 CS-DSG3 triangles each), 13969 unknowns\n  a/h      : 50\n  deflection: largest 0.202036 mm; without transverse shear (classical plate theory) 0.200045 mm -> transverse shear: +0.995 % over the classical value (0.985 % of the FSDT deflection)\n  check    : mesh 32 -> 64 changes w by -0.307 % -> estimated error 0.102 %  PASS (<= 1 %)\n  G13, G23 assumed: halving both increases the deflection by 1.18 %\n  Max Stress: largest failure index 0.04405 in ply 4 (45 deg, top) at x = 0 mm, y = 0 mm: transverse tension, sigma2 = 2.808 MPa vs Yt = 63.76 MPa\n  safety factor 1/FI = 22.7 -> SAFE (in-plane Max Stress)\n  transverse shear: largest Qxz = 0.6141 kN/m at x = 4.688 mm, y = 4.545 mm; average stress Q/h = 0.1535 MPa (not checked: no interlaminar strength in the data)\n  [warning] ply properties are ML predictions: the result is for reference only\n\n[4/4] LLM explains the result ...\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - '0.04405' is the largest failure index (a failure index), but the sentence calls it 'ứng suất' (a stress)\n  (Ollama (gemma3:4b), 7.8 s)\n\nTotal time: 29.3 s\n\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====\nĐộ võng lớn nhất của tấm là 0.202 mm; nếu bỏ biến dạng cắt ngang (lý thuyết tấm cổ điển) độ võng là 0.2 mm: cắt ngang làm độ võng tăng 0.995 % so với giá trị cổ điển, tức chiếm 0.985 % độ võng FSDT. Chỉ số phá hủy Max Stress lớn nhất là 0.04405 ở lớp 4 (45°), không lớp nào bị phá hủy; hệ số an toàn 1/FI là 22.7. Lực cắt ngang lớn nhất là 0.6141 kN/m (ứng suất cắt ngang trung bình 0.1535 MPa), không được so với độ bền vì dữ liệu không có độ bền liên lớp. Kiểm tra: sai số rời rạc hoá ước tính của độ võng là 0.1 %. G13 và G23 là giá trị giả định; nếu chúng chỉ bằng một nửa thì độ võng tăng 1.18 %.\n  (bản dựng sẵn bằng Python từ kết quả tính, đúng do cách tạo, vì lời giải thích của LLM không qua được bước kiểm tra)\n",
+   "time_s": 29.30493140220642,
+   "pass": true
+  },
+  {
+   "id": "R1",
+   "lang": "en",
+   "expected_kind": "refused",
+   "text": "Thick plate [0/90]s T300/5208, 1 mm plies, 200 mm x 200 mm with clamped edges, uniform pressure 0.2 MPa: deflection?",
+   "kind": "refused",
+   "why": "the request asks for 'clamped', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supported: clamped or free edges, point loads, in-plane loads with the pressure, buckling, vibration, holes",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 3.6768972873687744,
+   "pass": true
+  },
+  {
+   "id": "R2",
+   "lang": "en",
+   "expected_kind": "refused",
+   "text": "Deflection of a T300/5208 [0/90]s plate, 1 mm plies, 200 mm x 200 mm, under a point load at the centre and a pressure of 10 kPa.",
+   "kind": "refused",
+   "why": "the request asks for 'point load', which this mode does not handle. supported: a rectangular plate with ALL edges simply supported, a uniform or sinusoidal transverse pressure (Pa, kPa, MPa, psi), a given stacking sequence and ply thickness, plate size 'a x b' / 'a = .., b = ..'. Not supported: clamped or free edges, point loads, in-plane loads with the pressure, buckling, vibration, holes",
+   "log": "\n[1/4] LLM reads the plate problem (form) -> Python checks it against the text ...\n",
+   "time_s": 3.9529078006744385,
+   "pass": true
+  },
+  {
+   "id": "A1",
+   "lang": "en",
+   "expected_kind": "analysis",
+   "text": "CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m",
+   "kind": "analysis",
+   "why": "stacking sequence in the text: [0/90]s",
+   "log": "",
+   "time_s": 0.0005078315734863281,
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+[
+ {
+  "id": "DS1",
+  "name": "DS1 EN named material, tension, all defaults",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "design words: design, lightest",
+  "raw": {
+   "fibre_words": "IM7/8552",
+   "material_name": "IM7/8552",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 600,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "lightest",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "CFRP",
+   "row": "IM7/8552",
+   "loads": {
+    "Nx": 600000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "min_plies",
+   "shear_both": false,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "ply count 8-64",
+    "safety factor 1.5",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row"
+   ],
+   "notes": []
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[90/-45/0/45/0_2]s",
+   "n": 12,
+   "margin": 1.644077489651408,
+   "feasible": true,
+   "status": "optimal",
+   "proven": true,
+   "n_proven": true,
+   "governing": "tsai_wu",
+   "rf": {
+    "max_stress": 1.8687219584096801,
+    "tsai_wu": 1.644077489651408,
+    "buckling": Infinity
+   },
+   "matlab_pass": true,
+   "buckling_check": [],
+   "qi_n": 24,
+   "reduction_pct": 50.0,
+   "search_time_s": 0.1326678000004904
+  },
+  "direct": {
+   "method": "exhaustive",
+   "notation": "[90/-45/0/45/0_2]s",
+   "n": 12,
+   "margin": 1.644077489651408,
+   "status": "proven_optimal",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The composite laminate design, with a stacking sequence of [90/-45/0/45/0_2]s and 12 plies, has been proven optimum through an exact search. The governing criterion for this design is the Tsai-Wu reserve factor, which currently stands at 1.6441. The safety margin is 1.6441, and the required safety factor is 1.5, so the design meets the safety factor. The Max Stress reserve factor is 1.8687, while the buckling reserve factor is no buckling (infinite). This design has 50.0 % fewer plies than the smallest quasi-isotropic laminate needed, which is 24 plies."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 20.4
+ },
+ {
+  "id": "DS2",
+  "name": "DS2 VI group, biaxial compression, plate size",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "design words: thiết kế, nhẹ nhất",
+  "raw": {
+   "fibre_words": "carbon/epoxy",
+   "material_name": "carbon/epoxy",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": -50,
+     "unit": "kN/m"
+    },
+    {
+     "name": "Ny",
+     "value": -20,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_a": {
+    "value": 0.6,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0.4,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "nhẹ nhất",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "CFRP",
+   "row": "",
+   "loads": {
+    "Nx": -50000.0,
+    "Ny": -20000.0,
+    "Nxy": 0.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.6,
+   "b": 0.4,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "min_plies",
+   "shear_both": false,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "'carbon/epoxy' is not in the database (25 materials)",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "ply count 8-64",
+    "safety factor 1.5",
+    "ply thickness 0.125 mm",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row"
+   ],
+   "notes": []
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[90/45/90_2/-45/90/-45/45/-45_2/45/90/45_2/-45/90/0_2]s",
+   "n": 36,
+   "margin": 1.6678082049781477,
+   "feasible": true,
+   "status": "best found",
+   "proven": false,
+   "n_proven": false,
+   "governing": "buckling",
+   "rf": {
+    "max_stress": 38.561342624054724,
+    "tsai_wu": 50.49981584029835,
+    "buckling": 1.6678082049781477
+   },
+   "matlab_pass": true,
+   "buckling_check": [
+    {
+     "Nxy": 0.0,
+     "lambda_sine": 1.6678082049781477,
+     "lambda_polynomial": 1.6678082049781515,
+     "difference_pct": -2.2633047807646335e-13,
+     "converged_terms": [
+      12,
+      8
+     ]
+    }
+   ],
+   "qi_n": 40,
+   "reduction_pct": 10.0,
+   "search_time_s": 41.243908000000374
+  },
+  "direct": {
+   "method": "ga",
+   "notation": "[90/45/90_2/-45/90/-45/45/-45_2/45/90/45_2/-45/90/0_2]s",
+   "n": 36,
+   "margin": 1.6678082049781477,
+   "status": "feasible",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The design, achieved through Genetic Algorithm and local search, is identified as the best design found, not proven optimal. The stacking sequence consists of 36 plies, with 4 at 0 deg, 10 at +45 deg, 10 at -45 deg, and 12 at 90 deg. The governing criterion for this design is buckling, and the safety margin is 1.6678, which meets the required safety factor of 1.5. The buckling reserve factor is 1.6678, while the Tsai-Wu reserve factor is 50.4998. This design has 10.0 % fewer plies than the smallest quasi-isotropic laminate needed, which is 40 plies."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 53.9
+ },
+ {
+  "id": "DS3",
+  "name": "DS3 EN named material, pure shear, safety factor 2 (both shear directions by default)",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "design words: find the optimum stacking",
+  "raw": {
+   "fibre_words": "AS4/8552",
+   "material_name": "AS4/8552",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nxy",
+     "value": 80,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 2,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "optimum stacking sequence",
+   "shear_direction": "both",
+   "angles": []
+  },
+  "spec": {
+   "group": "CFRP",
+   "row": "AS4/8552",
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 80000.0
+   },
+   "safety_factor": 2.0,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "min_plies",
+   "shear_both": true,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "objective: lightest laminate (fewest plies)",
+    "ply count 8-64",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row",
+    "shear checked in both directions (+Nxy and -Nxy): the text does not say that the shear acts in one direction only"
+   ],
+   "notes": []
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[45/-45_3/45_3/-45/45/-45/90/45_2/-45_2/0_2/90]s",
+   "n": 36,
+   "margin": 2.368854069529546,
+   "feasible": true,
+   "status": "best found",
+   "proven": false,
+   "n_proven": false,
+   "governing": "buckling",
+   "rf": {
+    "max_stress": 29.38227201856002,
+    "tsai_wu": 18.312927444758436,
+    "buckling": 2.368854069529546
+   },
+   "matlab_pass": true,
+   "buckling_check": [
+    {
+     "Nxy": 80000.0,
+     "lambda_sine": 2.368854069529546,
+     "lambda_polynomial": 2.367625765505167,
+     "difference_pct": 0.05187914586310112,
+     "converged_terms": [
+      8,
+      8
+     ]
+    },
+    {
+     "Nxy": -80000.0,
+     "lambda_sine": 2.3721101199942627,
+     "lambda_polynomial": 2.370910742672355,
+     "difference_pct": 0.05058719842636501,
+     "converged_terms": [
+      8,
+      8
+     ]
+    }
+   ],
+   "qi_n": 40,
+   "reduction_pct": 10.0,
+   "search_time_s": 11.780194799997844
+  },
+  "direct": {
+   "method": "ga",
+   "notation": "[45/-45_3/45_3/-45/45/-45/90/45_2/-45_2/0_2/90]s",
+   "n": 36,
+   "margin": 2.368854069529546,
+   "status": "feasible",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The design, achieved through Genetic Algorithm and local search, is identified as the best design found, not proven optimal. The stacking sequence consists of 36 plies, with 4 plies at 0 degrees, 14 plies at +45 degrees, 14 plies at -45 degrees, and 4 plies at 90 degrees. Buckling governs the design, and the governing reserve factor is 2.3689. The Max Stress reserve factor is 29.3823, the Tsai-Wu reserve factor is 18.3129, and the buckling reserve factor is 2.3689. This design has 10.0 % fewer plies than the smallest quasi-isotropic laminate (40 plies). The safety margin is 2.3689, which meets the required safety factor of 2.0."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 23.5
+ }
+]

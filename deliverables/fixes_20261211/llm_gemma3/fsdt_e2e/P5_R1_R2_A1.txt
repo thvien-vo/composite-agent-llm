@@ -1,0 +1,5 @@
+P5 vi expected plate    got plate    PASS  29 s  explanation=prebuilt
+R1 en expected refused  got refused  PASS  4 s
+R2 en expected refused  got refused  PASS  4 s
+A1 en expected analysis got analysis PASS  0 s
+4/4 requests passed (ollama, gemma3:4b); HF calls 0

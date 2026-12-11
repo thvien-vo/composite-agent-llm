@@ -1,0 +1,5 @@
+S3: PASS  mode=max_stiffness N=40 (given)  [45_2/-45_2/45/-45_2/45/-45/45/-45_3/45_3/0/90_2/0]s  lambda16=3.3169706 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  52.3 s
+S4: PASS  mode=max_stiffness N=32 (given)  [90_4/45/90_3/-45_3/45/0/45/0_2]s  lambda16=10.038938 status=optimal same_seq=True rel=4.954507531925084e-15 matlab=True expl=llm  32.7 s
+
+2/2 cases correct
+ALL PASS

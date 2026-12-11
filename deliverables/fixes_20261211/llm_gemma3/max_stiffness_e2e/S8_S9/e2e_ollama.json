@@ -1,0 +1,93 @@
+[
+ {
+  "id": "S8",
+  "text": "Thiết kế tấm IM7/8552 cứng nhất 16 lớp dày 0,18288 mm mỗi lớp chịu Nx = -10 kN/m và Nxy = 5 kN/m.",
+  "class": "design",
+  "backend": "Ollama (gemma3:4b)",
+  "mode": "max_stiffness",
+  "notes": [
+   "mode: stiffest laminate (objective max_stiffness), because the text says 'cứng nhất'"
+  ],
+  "ply_thickness_mm": 0.18288,
+  "n_fixed": 16,
+  "solve_s": 9.8,
+  "printed": "Starting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.3 s)\n  RESULT   : [45/-45_2/45/-45/45/0/90]s   16 plies (2.926 mm)  ->  proven optimum in the 8x8 Ritz model (exact search); also the best by the 16x16 value (top-k check)\n  plies per angle: 0: 2   +45: 6   -45: 6   90: 2\n  buckling factor (maximised): 2.69005 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 2.69002 (+0.001 %); optimisation model 8x8 2.69017\n  strength reserve factor: 103.245 (Max Stress 132.9, Tsai-Wu 103.2); MATLAB clt_engine.m 103.245 -> PASS\n  margin   : 2.69 (required 1.5) governed by buckling  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  buckling factor 2.04592  -> this design +31.5 %\n  [note] the stiffest-laminate formulation (fixed ply count rule, objective, tie-breaks) is awaiting the supervisor's approval\n",
+  "n": 16,
+  "n_source": "given",
+  "sequence": "[45/-45_2/45/-45/45/0/90]s",
+  "kind": "lambda",
+  "status": "optimal",
+  "proven": true,
+  "gap": null,
+  "lambda_16x16": 2.6900458668585734,
+  "lambda_poly16": 2.690022026812193,
+  "lambda_8x8": 2.690165815424778,
+  "compliance": 1.0704963924730189,
+  "strength_margin": 103.24466933057867,
+  "matlab": true,
+  "matlab_strength_margin": 103.24466933057863,
+  "qi": "[0/45/-45/90]_2s",
+  "vs_qi_pct": 31.483467876653883,
+  "exact_status": "optimal",
+  "exact_time_s": 0.2717685000025085,
+  "k_final": 20,
+  "k_rule_met": true,
+  "best_differs_8x8_16x16": false,
+  "ga_used": false,
+  "search_s": 1.5,
+  "feasible": true,
+  "margin": 2.6900458668585734,
+  "reference": {
+   "N": 16,
+   "sequence": "[45/-45_2/45/-45/45/0/90]s",
+   "lambda_16x16": 2.6900458668585734,
+   "c": 1.0704963924730189,
+   "strength_margin": 103.24466933057867,
+   "status": "proven optimum (proven in the 8x8 Ritz model)",
+   "vs_qi_1dp": "31.5",
+   "objective": "max lambda"
+  },
+  "same_sequence": true,
+  "rel_diff_objective": 0.0,
+  "same_n": true,
+  "vs_qi_1dp_ok": true,
+  "explain_backend": "Ollama (gemma3:4b)",
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The design represents the stiffest laminate achievable with 16 plies, as determined by a proven optimum in an 8x8 Ritz model. The stacking sequence is [45/-45_2/45/-45/45/0/90]s, featuring 2 plies at 0 degrees, 6 plies at +45 degrees, 6 plies at -45 degrees, and 2 plies at 90 degrees, with a fixed number of plies. The buckling load factor for this laminate is 2.69. The strength reserve factor is 103.2447, and the design meets the required safety factor of 1.5.  The buckling load factor is 31.5 % higher than that of the quasi-isotropic laminate [0/45/-45/90]_2s with the same number of plies (2.0459).",
+   "prebuilt_self_check": null
+  },
+  "correct": true,
+  "checks": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "total_s": 22.3
+ },
+ {
+  "id": "S9",
+  "text": "Design the lightest and stiffest IM7/8552 laminate for Nx = -10 kN/m.",
+  "class": "design",
+  "backend": "Ollama (gemma3:4b)",
+  "mode": "min_plies",
+  "notes": [
+   "the text asks for 'stiffest' and for 'lightest': two objectives -> mode used: 'lightest' (the default); for the stiffest laminate, remove 'lightest'"
+  ],
+  "ply_thickness_mm": 0.125,
+  "n_fixed": null,
+  "solve_s": 0.5,
+  "printed": "  search   : exact search optimal (0.3 s)\n  RESULT   : [45/-45/45/-45_3/45_2/0/90]s   20 plies (2.5 mm)  ->  proven optimum (exact search)\n  plies per angle: 0: 2   +45: 8   -45: 8   90: 2\n  reserve factors: Max Stress 101.8   Tsai-Wu 79.45   buckling 1.762\n  margin   : 1.762 (required 1.5) governed by buckling  -> MEETS the safety factor\n  check MATLAB clt_engine.m (strength): PASS  (largest relative difference Python/MATLAB 2.5e-15)\n  check buckling (Nxy=0): sine-series Ritz 1.762 vs independent polynomial Ritz 1.762 -> difference -0.00 %\n  quasi-isotropic: smallest [0/45/-45/90]ns meeting the same constraints = 24 plies -> this design has 16.7 % fewer plies\n",
+  "outcome": "mode min_plies",
+  "sequence": "[45/-45/45/-45_3/45_2/0/90]s",
+  "n": 20,
+  "correct": true,
+  "total_s": 3.9
+ }
+]

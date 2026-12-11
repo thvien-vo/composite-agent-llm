@@ -1,0 +1,5 @@
+S8: PASS  mode=max_stiffness N=16 (given)  [45/-45_2/45/-45/45/0/90]s  lambda16=2.6900459 status=optimal same_seq=True rel=0.0 matlab=True expl=llm  22.3 s
+S9: PASS  mode=min_plies N=20 (None)  [45/-45/45/-45_3/45_2/0/90]s  status=None same_seq=None rel=None matlab=None expl=None  3.9 s  [mode min_plies]
+
+2/2 cases correct
+ALL PASS
