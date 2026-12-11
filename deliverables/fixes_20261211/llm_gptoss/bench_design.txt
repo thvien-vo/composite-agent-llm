@@ -1,0 +1,61 @@
+DS1   design    designed     correct=True  9.8 s   direct=True
+DS2   design    designed     correct=True  47.4 s   direct=True
+DS3   design    designed     correct=True  19.3 s   direct=True
+DS4   design    designed     correct=True  5.1 s   direct=True
+DS5   design    designed     correct=True  4.3 s   direct=True
+DS6   design    designed     correct=True  5.5 s   direct=True
+DS7   design    designed     correct=True  4.5 s   direct=True
+DS8   design    designed     correct=True  13.9 s   direct=True
+DS9   design    designed     correct=True  3.6 s   direct=True
+DS10  design    designed     correct=True  3.6 s   direct=True
+DS11  design    designed     correct=True  3.6 s   direct=True
+DS12  design    designed     correct=True  13.5 s   direct=True
+DS13  design    designed     correct=True  4.6 s   direct=True
+DS20  design    designed     correct=True  5.7 s   direct=True
+DS21  design    designed     correct=True  4.4 s   direct=True
+DS15  design    designed     correct=True  2.7 s   direct=True
+DS14  design    refused      correct=True  4.6 s   the request has moment(s) Mx; the optimisation handles in-plane loads Nx, Ny, Nxy only (su
+DS22  design    refused      correct=True  4.8 s   objective 'highest natural frequency' is not supported; supported: in-plane loads Nx, Ny, 
+DS16  design    refused      correct=True  2.3 s   the text names no material or fibre type (e.g. 'IM7/8552', 'carbon/epoxy', 'glass/epoxy', 
+DS17  design    refused      correct=True  4.2 s   the request is ambiguous: the text gives the load '100 kN/m' (in 'Design a carbon/epoxy la
+DS18  design    refused      correct=True  3.4 s   ply angle(s) [30.0] deg: only 0, +45, -45 and 90 degree plies are supported
+DS19  refused   refused      correct=True  0.0 s   the text gives a stacking sequence ([0/90]2s) AND asks for a design ('optimis'): to check 
+# Design benchmark - backend hf - 2026-12-11 18:43
+
+LLM: Hugging Face (openai/gpt-oss-120b). Requests: 22 (16 to design, 6 to refuse).
+
+| measure | result |
+|---|---|
+| classified as design (design requests) | 16/16 |
+| specification read correctly | 16/16 |
+| agent result = direct optimize(...) call | 16/16 |
+| MATLAB re-check passed | 16/16 |
+| refused as they should be | 6/6 |
+| fully correct | 22/22 |
+
+| id | outcome | design | plies | margin | status | MATLAB | direct call | time (s) | note |
+|---|---|---|---|---|---|---|---|---|---|
+| DS1 | designed | [90/-45/0/45/0_2]s | 12 | 1.644 | optimal | True | True | 9.8 |  |
+| DS2 | designed | [90/45/90_2/-45/90/-45/45/-45_2/45/90/45_2/-45/90/0_2]s | 36 | 1.668 | best found | True | True | 47.4 |  |
+| DS3 | designed | [45/-45_3/45_3/-45/45/-45/90/45_2/-45_2/0_2/90]s | 36 | 2.369 | best found | True | True | 19.3 |  |
+| DS4 | designed | [-45_4/90/0_2/45_2/90/45_2]s | 24 | 1.518 | optimal | True | True | 5.1 |  |
+| DS5 | designed | [90/0/-45/0/45/0_2]s | 14 | 1.702 | optimal | True | True | 4.3 |  |
+| DS6 | designed | [-45/45_2/-45/45/-45_2/45/0_2/90_2]s | 24 | 0.2959 | infeasible | True | True | 5.5 |  |
+| DS7 | designed | [-45/45_2/-45/45/-45/0/90]s | 16 | 0.2622 | infeasible | True | True | 4.5 |  |
+| DS8 | designed | [-45/45_2/-45/45/-45_2/45/0_3/90_2]s | 26 | 1.64 | optimal | True | True | 13.9 |  |
+| DS9 | designed | [90/-45/0/45/0/90/0_2]s | 16 | 4.771 | optimal | True | True | 3.6 |  |
+| DS10 | designed | [-45/45_2/-45/45/-45/90/0]s | 16 | 1.618 | optimal | True | True | 3.6 |  |
+| DS11 | designed | [90/-45/0/45/0/90/0_3/90/0_2]s | 24 | 0.9471 | infeasible | True | True | 3.6 | expected infeasible -> feasible = False |
+| DS12 | designed | [-45/45/-45_2/45/-45_2/45_3/0_2/90_2]s | 28 | 2.501 | optimal | True | True | 13.5 |  |
+| DS13 | designed | [90/-45/45/0]s | 8 | 1.887 | optimal | True | True | 4.6 |  |
+| DS20 | designed | [90/-45/45/0]s | 8 | 1.76 | optimal | True | True | 5.7 |  |
+| DS21 | designed | [90/-45/45/0_2]s | 10 | 2.08 | optimal | True | True | 4.4 |  |
+| DS15 | designed | [0/45/-45/90]s | 8 | 4.23 | optimal | True | True | 2.7 |  |
+| DS14 | refused |  |  |  |  |  |  | 4.6 | the request has moment(s) Mx; the optimisation handles in-plane loads Nx, Ny, Nxy only (supported: in-plane loads Nx, Ny |
+| DS22 | refused |  |  |  |  |  |  | 4.8 | objective 'highest natural frequency' is not supported; supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (few |
+| DS16 | refused |  |  |  |  |  |  | 2.3 | the text names no material or fibre type (e.g. 'IM7/8552', 'carbon/epoxy', 'glass/epoxy', 'Kevlar/epoxy'); the program d |
+| DS17 | refused |  |  |  |  |  |  | 4.2 | the request is ambiguous: the text gives the load '100 kN/m' (in 'Design a carbon/epoxy laminate for a load of 100 kN/m' |
+| DS18 | refused |  |  |  |  |  |  | 3.4 | ply angle(s) [30.0] deg: only 0, +45, -45 and 90 degree plies are supported |
+| DS19 | refused |  |  |  |  |  |  | 0.0 | the text gives a stacking sequence ([0/90]2s) AND asks for a design ('optimis'): to check that laminate, remove the desi |
+
+Saved D:\CompositeAgent\deliverables\benchmark\design_benchmark_hf_20261211_1843.json / .md

@@ -1,0 +1,2 @@
+H11 hard      expected analysis  got analysis    18.9 s explanation=llm calls=2 backends=['Ollama (gemma3:4b)']
+saved deliverables/fixes_20261211/h11\run_ollama_1.json; 1 requests; 2 LLM calls
