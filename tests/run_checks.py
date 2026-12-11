@@ -46,6 +46,8 @@ LLM_STEPS = [  # existing LLM benchmarks (gemma3:4b only); run with --llm; each 
 EXTRA = [  # suites added by the autorun of 2026-12-09 (absolute paths; run from python/ like the others)
     ("guardrail_compare", [os.path.join(ROOT, "tests", "guardrail", "run_compare_cases.py")], "unit"),
     ("guardrail_wiring", [os.path.join(ROOT, "tests", "guardrail", "test_wiring.py")], "unit"),       # fake LLM
+    # quantities with units in the LLM answers ("150 um", "0.04 MN/m"), fake LLM
+    ("unit_reader", [os.path.join(ROOT, "tests", "units", "test_unit_reader.py")], "unit"),
     ("rag_guarantee", [os.path.join(ROOT, "tests", "rag_no_guess", "test_guarantee.py")], "unit"),    # fake LLM
     # classical benchmarks of Le Riche & Haftka (task 5), without the 64-ply enumeration and the Ritz re-ranking
     ("benchmarks_classic", [os.path.join(ROOT, "tests", "benchmarks", "run_benchmarks.py"), "--quick"], "unit"),
