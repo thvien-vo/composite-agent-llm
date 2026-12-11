@@ -7,31 +7,21 @@ Scope
 
 This licence applies to
 
-  - data/          the data set compiled by the project;
-  - docs/figures/  the figures drawn by the project;
+  - data/: the data set compiled by the project;
+  - python/composite_lamina_dataset_v4.csv: the data set used by the program;
+  - docs/figures/, except docs/figures/assets/: the figures drawn by the
+    project;
+  - deliverables/: the reports, results and tables.
 
-except what is listed below. The source code of the repository is under the
-MIT License: see LICENSE.
+The scripts in docs/figures/ and deliverables/ are source code, under the MIT
+License like the rest of the code: see LICENSE. The parts of other authors are
+listed in NOTICE.
 
-What it covers. The material values in data/ are facts taken from the original
-source given for each row (NCAMP reports, MIL-HDBK-17-2F, manufacturers' data
-sheets, ...). The licence covers the project's own work: the compilation, the
-checking and the presentation of these values. Anyone who reuses the data must
-still cite the original sources of the rows used, besides this project.
-
-Exceptions
-==========
-
-(a) CS-DSG3 element code. The files in matlab/fsdt/csdsg3_source/ and the code
-    based on them (matlab/fsdt/csdsg3_laminate_plate.m and python/fsdt.py) are
-    the work of Dr. Nguyễn Sỹ Ngọc or derive from it. They are used in this
-    project with the author's permission. They are NOT under this licence, nor
-    under the MIT License; reusing them needs the author's permission. See
-    matlab/fsdt/csdsg3_source/NOTICE.md.
-
-(b) Icons and logos. The files in docs/figures/assets/ keep the licence of the
-    set they come from, listed in docs/figures/assets/ATTRIBUTION.md,
-    also where a figure shows them. Logos are trademarks of their respective owners.
+What it covers. The material values are facts taken from the original source
+given for each row (NCAMP reports, MIL-HDBK-17-2F, manufacturers' data sheets,
+...). The licence covers the project's own work: the compilation, the checking
+and the presentation of these values. Anyone who reuses the data must still
+cite the original sources of the rows used, besides this project.
 
 ---------------------------------------------------------------------------
 
