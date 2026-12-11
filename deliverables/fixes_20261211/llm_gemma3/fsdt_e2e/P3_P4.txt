@@ -1,0 +1,3 @@
+P3 vi expected plate    got plate    PASS  31 s  explanation=prebuilt
+P4 en expected plate    got plate    PASS  15 s  explanation=llm-retry
+2/2 requests passed (ollama, gemma3:4b); HF calls 0

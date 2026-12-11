@@ -37,6 +37,8 @@ from .evaluate import Evaluator, Problem
 from .rules import FAMILY_OF_PLY, PLY, contiguity_ok_batch, full_laminate, satisfies
 
 CHUNK = 1 << 19
+STOP_TIME = "time limit"                                  # why a search ended without an answer ("stop_reason")
+STOP_CAP = "arrangement cap of exact_full"
 
 
 def _digits(start: int, stop: int, base: int, L: int) -> np.ndarray:
@@ -86,6 +88,7 @@ def exhaustive(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
     for more lengths (best margin per ply count, for Pareto-front comparisons).
     objective "max_margin": all allowed lengths are enumerated (use rules.n_min = n_max for a fixed thickness).
     n_start: skip ply counts below it (use only with a PROVEN lower bound, e.g. count_upper_bounds()).
+    A ply count that the time limit interrupts is not in per_n; its best design so far is "partial" (else None).
     """
     t0 = time.perf_counter()
     enc = problem.enc
@@ -98,6 +101,7 @@ def exhaustive(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
     complete = True
     rate = None  # strings per second, measured
     n_eval = 0
+    partial = None
     chunk = CHUNK if problem.buckling_model == "closed_form" else CHUNK // 32  # Ritz: ~0.3 ms per design
     for L in problem.rules.string_lengths(enc):
         n = L * enc.plies_per_symbol * problem.rules.multiplier()
@@ -143,6 +147,9 @@ def exhaustive(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
         n_eval += n_valid
         if aborted:
             complete = False
+            if best_plies is not None:
+                partial = {"n": n, "margin": best_m,
+                           "full": full_laminate(best_plies[None], problem.rules.symmetric)[0].tolist()}
             break
         rate = max(total / max(dt, 1e-3), 1.0)
         if best_plies is None:
@@ -164,7 +171,8 @@ def exhaustive(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
             if best_overall is None or best_m > best_overall["max_margin"]:
                 best_overall = rec
     out = {"objective": objective, "reduced_alphabet": reduced, "per_n": per_n, "complete": complete,
-           "time_s": time.perf_counter() - t0, "n_evaluated": n_eval}
+           "time_s": time.perf_counter() - t0, "n_evaluated": n_eval, "partial": partial,
+           "stop_reason": None if complete else STOP_TIME}
     if objective == "min_plies":
         out["feasible"] = best_overall is not None
         if best_overall is None:
@@ -510,10 +518,11 @@ def exact_full(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
     sf = problem.safety_factor
     per_n, bounds, best_overall, complete, n_lb = [], [], None, True, None
     n_eig = 0
+    stop = None
     for L in problem.rules.string_lengths(problem.enc):
         n = 2 * L
         if time.perf_counter() - t0 > time_limit:
-            complete = False
+            complete, stop = False, STOP_TIME
             break
         tL = time.perf_counter()
         fb, data = _tuple_data(problem, ev, L)
@@ -540,6 +549,7 @@ def exact_full(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
                     continue
             if _multinomial(d["counts"]) > FULL_ARRANGEMENT_CAP or time.perf_counter() - t0 > time_limit:
                 done_n = False
+                why = STOP_CAP if _multinomial(d["counts"]) > FULL_ARRANGEMENT_CAP else STOP_TIME
                 break
             arrs = _arrangements(d["counts"], rl)
             arrs = arrs[_valid_mask(problem, arrs)]
@@ -567,7 +577,7 @@ def exact_full(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
                 if best_m >= d["rf_strength"] * (1 - 1e-12):
                     break        # the strength RF of these counts is reached: no arrangement can do better
             if time.perf_counter() - t0 > time_limit:
-                done_n = False
+                done_n, why = False, STOP_TIME
                 break
         dt = time.perf_counter() - tL
         rec = {"n": n, "max_margin": best_m if best_arr is not None else None, "n_valid": n_valid,
@@ -585,7 +595,7 @@ def exact_full(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
         if not done_n:
             # still proven infeasible if no count tuple can reach the safety factor
             if ub_n >= sf:
-                complete = False
+                complete, stop = False, why
                 break
             continue
         if best_overall is None and best_m >= sf:
@@ -594,6 +604,7 @@ def exact_full(problem: Problem, time_limit: float = 600.0, front_to_n: Optional
             break
     out = {"objective": "min_plies", "per_n": per_n, "complete": complete, "time_s": time.perf_counter() - t0,
            "n_evaluated": sum(r.get("n_valid", 0) for r in per_n), "n_eigen_solved": n_eig,
+           "stop_reason": stop,
            "bounds": {"per_n": bounds, "n_lower_bound": n_lb}, "method": "branch and bound with proven bounds"}
     if best_overall is not None:
         out.update(status="optimal", feasible=True, best=best_overall)

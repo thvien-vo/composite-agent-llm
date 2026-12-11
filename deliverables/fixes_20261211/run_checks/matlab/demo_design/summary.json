@@ -1,0 +1,17 @@
+{
+ "when": "2026-12-11 18:16",
+ "steps": {
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 25.4,
+   "kind": "demo"
+  }
+ }
+}

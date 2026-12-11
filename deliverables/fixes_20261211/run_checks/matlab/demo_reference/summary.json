@@ -1,0 +1,12 @@
+{
+ "when": "2026-12-11 18:10",
+ "steps": {
+  "demo_reference": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": true,
+   "seconds": 9.5,
+   "kind": "unit"
+  }
+ }
+}

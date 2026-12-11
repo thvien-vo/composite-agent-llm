@@ -180,7 +180,8 @@ Các mục này nằm trong `.git/info/exclude`.
    - Ghi công ở `matlab/fsdt/csdsg3_source/NOTICE.md`, ở dòng đầu mỗi tệp CS-DSG3 và tệp chuyển thể
      (`csdsg3_laminate_plate.m`, `python/fsdt.py`), và trong README.
    - Phần mã này không thuộc giấy phép chung của repo; dùng lại nơi khác phải xin phép tác giả.
-2. **LICENSE:** repo chưa có tệp LICENSE. README không có mục License.
+2. **LICENSE:** đã giải quyết ngày 11/12/2026: `LICENSE` (MIT cho mã), `LICENSE-data` (CC BY 4.0 cho dữ liệu và hình),
+   README có mục License. (Lúc viết báo cáo này repo chưa có tệp LICENSE.)
 3. **Phát biểu bài toán "tấm cứng nhất"** (cách chọn N, hàm mục tiêu, ràng buộc, thứ tự phá hòa): chờ thầy duyệt.
    Nếu thầy đổi thì phải chạy lại Việc 4, R4 và bảng trong README.
 4. **Tên tác giả trong README:** đã bỏ theo quy tắc. Nếu muốn ghi lại thì anh tự thêm.

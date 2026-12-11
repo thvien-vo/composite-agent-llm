@@ -147,7 +147,7 @@ def test_default_ply_count_and_no_default(im7):
     assert d["lam"] >= 1.5 and d["rf_strength"] >= 1.5
     r = optimize(None, problem=p, objective="max_stiffness", method="exhaustive")
     assert r.n_plies == 24 and r.stiffness["ply_count"]["n"] == 24 and r.stiffness["proven"]
-    assert r.status == "optimal" and r.objective == "max_stiffness"
+    assert r.status == "proven_optimal" and r.objective == "max_stiffness"
     assert r.stiffness["lambda"] >= r.stiffness["qi"]["lambda"] and r.stiffness["improvement_vs_qi_pct"] >= 0
     big = _p(im7, (4e6, 2e6, 1e6))                                  # C8, t = 0.125 mm: no QI up to 64 plies
     assert not st.default_ply_count(big)["found"]
@@ -259,7 +259,7 @@ def test_min_plies_fallback_for_the_default_ply_count(im7):
     for loads, t in (((1e6, 5e5, 0), 0.18288e-3), ((1.5e6, 0, 0), 0.125e-3)):
         pp = _p(im7, loads, t=t)
         ref = optimize(None, problem=pp, objective="min_plies", method="exhaustive")
-        assert st.min_plies_count(pp)["n"] == ref.n_plies and ref.status == "optimal"
+        assert st.min_plies_count(pp)["n"] == ref.n_plies and ref.status == "proven_optimal"
     assert st.resolve_ply_count(_p(im7, (-1e4, 0, 0)), None)[1]["source"] == "QI_ks"
 
 

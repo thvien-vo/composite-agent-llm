@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-11 17:08",
+ "steps": {
+  "benchmarks_classic": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "60/60"
+   ],
+   "seconds": 40.9,
+   "kind": "unit"
+  }
+ }
+}

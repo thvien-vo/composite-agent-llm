@@ -1,0 +1,24 @@
+DS4   design    designed     correct=True  21.5 s   direct=True expl=llm
+DS5   design    designed     correct=True  7.7 s   direct=True expl=llm
+DS6   design    designed     correct=True  7.9 s   direct=True expl=llm
+# Design benchmark - backend ollama - 2026-12-11 19:14
+
+LLM: Ollama (gemma3:4b). Requests: 3 (3 to design, 0 to refuse).
+
+| measure | result |
+|---|---|
+| classified as design (design requests) | 3/3 |
+| specification read correctly | 3/3 |
+| agent result = direct optimize(...) call | 3/3 |
+| MATLAB re-check passed | 3/3 |
+| refused as they should be | 0/0 |
+| fully correct | 3/3 |
+| explanation: LLM / after one retry / pre-built | 3 / 0 / 0 |
+
+| id | outcome | design | plies | margin | status | MATLAB | direct call | time (s) | note |
+|---|---|---|---|---|---|---|---|---|---|
+| DS4 | designed | [-45_4/90/0_2/45_2/90/45_2]s | 24 | 1.518 | optimal | True | True | 21.5 |  |
+| DS5 | designed | [90/0/-45/0/45/0_2]s | 14 | 1.702 | optimal | True | True | 7.7 |  |
+| DS6 | designed | [-45/45_2/-45/45/-45_2/45/0_2/90_2]s | 24 | 0.2959 | infeasible | True | True | 7.9 |  |
+
+Saved D:\CompositeAgent\deliverables\benchmark\design_benchmark_ollama_20261211_1914.json / .md

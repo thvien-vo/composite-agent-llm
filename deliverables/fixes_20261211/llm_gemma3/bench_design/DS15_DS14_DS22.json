@@ -1,0 +1,195 @@
+[
+ {
+  "id": "DS15",
+  "name": "DS15 stiffest laminate, default ply count (objective max_stiffness; was a refusal before 09/12/2026)",
+  "expected": "design",
+  "class": "design",
+  "class_reason": "design words: design, stiffest im7/8552 laminate",
+  "raw": {
+   "fibre_words": "IM7/8552",
+   "material_name": "IM7/8552",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "stiffest",
+   "shear_direction": "",
+   "angles": []
+  },
+  "spec": {
+   "group": "CFRP",
+   "row": "IM7/8552",
+   "loads": {
+    "Nx": 100000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "safety_factor": 1.5,
+   "ply_thickness": 0.000125,
+   "a": 0.5,
+   "b": 0.5,
+   "n_min": 8,
+   "n_max": 64,
+   "objective": "max_stiffness",
+   "shear_both": false,
+   "max_contiguous": 4,
+   "min_fraction": 0.1,
+   "material_note": "",
+   "defaults": [
+    "ply angles 0, +45, -45, 90",
+    "safety factor 1.5",
+    "ply thickness 0.125 mm",
+    "plate length a 0.5 m",
+    "plate width b 0.5 m",
+    "ply count: the smallest quasi-isotropic laminate [0/45/-45/90]ns (8-64 plies) that meets the constraints, else the fewest plies (default rule of the stiffest-laminate formulation, awaiting approval)",
+    "design rules: symmetric, balanced, >= 10 % of the plies in each direction, <= 4 identical plies in a row"
+   ],
+   "notes": [
+    "mode: stiffest laminate (objective max_stiffness), because the text says 'stiffest'"
+   ]
+  },
+  "read_errors": [],
+  "result": {
+   "notation": "[0/45/-45/90]s",
+   "n": 8,
+   "margin": 4.230158385930978,
+   "feasible": true,
+   "status": "optimal",
+   "proven": true,
+   "n_proven": true,
+   "governing": "tsai_wu",
+   "rf": {
+    "max_stress": 4.808031969492597,
+    "tsai_wu": 4.230158385930978,
+    "buckling": Infinity
+   },
+   "matlab_pass": true,
+   "buckling_check": [],
+   "qi_n": null,
+   "reduction_pct": null,
+   "search_time_s": 0.0041168999996443745
+  },
+  "direct": {
+   "method": "exhaustive",
+   "notation": "[0/45/-45/90]s",
+   "n": 8,
+   "margin": 4.230158385930978,
+   "status": "optimal",
+   "same_as_agent": true
+  },
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "rejected": [],
+   "text": "The design represents the stiffest laminate for eight plies, utilizing a stacking sequence of [0/45/-45/90]s, with two plies at each angle. The number of plies was fixed at eight, reflecting the smallest quasi-isotropic [0/45/-45/90]ns laminate that satisfies the constraints. The objective was to minimize in-plane compliance, which resulted in a value of 164.3376 N/m. The strength reserve factor is 4.2302, and the design meets the required safety factor of 1.5.  This design is proven optimum, and its in-plane compliance is lower than the quasi-isotropic laminate with the same number of plies by 0.0 %."
+  },
+  "outcome": "designed",
+  "correct": true,
+  "seconds": 17.2
+ },
+ {
+  "id": "DS14",
+  "name": "DS14 moment in a design request",
+  "expected": "refuse",
+  "class": "design",
+  "class_reason": "design words: design, lightest",
+  "outcome": "refused",
+  "refusal": "the request has moment(s) Mx; the optimisation handles in-plane loads Nx, Ny, Nxy only (supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default), 'largest safety margin' for a given number of plies, or 'stiffest' (largest buckling factor for a fixed ply count); plies 0, +45, -45, 90; symmetric, balanced laminates)",
+  "correct": true,
+  "seconds": 3.4,
+  "raw": {
+   "fibre_words": "carbon/epoxy",
+   "material_name": "carbon/epoxy",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Mx",
+     "value": 50,
+     "unit": "N*m/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "lightest",
+   "shear_direction": "",
+   "angles": []
+  }
+ },
+ {
+  "id": "DS22",
+  "name": "DS22 unsupported objective (natural frequency)",
+  "expected": "refuse",
+  "class": "design",
+  "class_reason": "design words: design",
+  "outcome": "refused",
+  "refusal": "objective 'highest natural frequency' is not supported; supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (fewest plies, default), 'largest safety margin' for a given number of plies, or 'stiffest' (largest buckling factor for a fixed ply count); plies 0, +45, -45, 90; symmetric, balanced laminates",
+  "correct": true,
+  "seconds": 3.5,
+  "raw": {
+   "fibre_words": "IM7/8552",
+   "material_name": "IM7/8552",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "highest natural frequency",
+   "shear_direction": "",
+   "angles": []
+  }
+ }
+]

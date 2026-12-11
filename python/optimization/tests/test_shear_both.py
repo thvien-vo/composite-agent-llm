@@ -105,10 +105,10 @@ def test_design_for_both_directions_is_safe_for_both(im7):
     loads = (0, 0, 4e4)
     both = optimize(loads, material=im7, method="exhaustive", rules=Rules(n_max=32), shear_both_signs=True,
                     time_limit=120)
-    assert both.status == "optimal" and both.problem["shear_both_signs"]
+    assert both.status == "proven_optimal" and both.problem["shear_both_signs"]
     p1 = make_problem(loads, material=im7)
     codes = [{0.0: 0, 45.0: 1, -45.0: 2, 90.0: 3}[a] for a in both.stacking_deg]
     for s in (1, -1):
         assert analyze_design(replace(p1, loads=(0, 0, s * 4e4)), codes)["margin"] >= 1.5
     one = optimize(loads, material=im7, method="exhaustive", rules=Rules(n_max=32), time_limit=120)
-    assert one.status == "optimal" and one.n_plies <= both.n_plies   # one direction can never need more plies
+    assert one.status == "proven_optimal" and one.n_plies <= both.n_plies   # one direction can never need more plies

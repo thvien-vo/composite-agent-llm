@@ -7,16 +7,24 @@ api.py - entry point of Layer 1 (reused by Layer 2 / Layer 3).
 
 method: "exhaustive" (exact; count-level enumeration when there is no buckling, else full enumeration within
 time_limit), "ga" (single objective: fewest plies, then largest margin), "nsga2" (pymoo, plies vs margin).
-Never returns a rule-violating or infeasible design silently: status is "optimal" (proven by exhaustive search),
-"feasible" (found by a heuristic), "infeasible" (no design with margin >= safety factor in the ply range; the
-best design found is returned and flagged) or "unknown (time limit)".
+Never returns a rule-violating or infeasible design silently: see OptimizationResult.status.
+  method "exhaustive" (exact search):
+    "proven_optimal"       the design meets the safety factor and is proven to be the best one;
+    "feasible_not_proven"  the search stopped (time limit, arrangement cap) with a design that meets the safety factor:
+                           the best design found, with the gap to the proven bound when there is one;
+    "infeasible"           PROVEN: no design of the ply range meets the safety factor (the best one is returned);
+    "timeout_no_design"    the search stopped before it found a design that meets the safety factor. Not a proof that
+                           there is none; the best design found is returned (stacking_deg is empty if none was found).
+  methods "ga" / "nsga2" (heuristics, they prove nothing): "feasible" or "no feasible design found".
+The exact searches themselves (exhaustive.py, stiffness.py) and design_search keep their own status words ("optimal",
+"unknown (time limit)", "incomplete", "best found", ...); OptimizationResult.search_status keeps that word.
 
 objective: "min_plies" (default, fewest plies: the behaviour above), "max_margin" (largest safety margin for a
 fixed ply count) or "max_stiffness" (fixed ply count, stiffest laminate: largest buckling factor, or smallest
 in-plane compliance when the load cannot buckle the plate; see stiffness.py). fixed_plies = N fixes the ply count
 of the last two; max_stiffness without it uses the smallest quasi-isotropic laminate [0/45/-45/90]_ks that meets the
 constraints, else the fewest plies of the objective min_plies (stiffness.resolve_ply_count). For max_stiffness the
-exact search may stop at the time limit: status "incomplete" with the gap to the open bound, never "optimal"; it is
+exact search may stop at the time limit: search_status "incomplete" with the gap to the open bound, never proven; it is
 proven in the 8x8 Ritz model and the buckling factor reported is the 16 x 16 value (stiffness.solve_max_stiffness).
 """
 from __future__ import annotations
@@ -39,22 +47,22 @@ class OptimizationResult:
     """Structured result of one optimization run (SI units; angles in degrees, ply 1 = bottom)."""
     method: str
     seed: Optional[int]
-    status: str
+    status: str                             # see the module doc
     feasible: bool
-    stacking_deg: List[float]
+    stacking_deg: List[float]               # empty (n_plies 0, margin None) when the search found no design at all
     notation: str
     n_plies: int
     thickness_mm: float
-    margin: float
+    margin: Optional[float]
     safety_factor: float
     rf: Dict[str, float]
     governing_criterion: str
     critical_ply: Optional[int]
     critical_angle: Optional[float]
     buckling_mode: Optional[Tuple[int, int]]
-    buckling_ritz_with_shear: float
-    D16_over_D11: float
-    D26_over_D22: float
+    buckling_ritz_with_shear: Optional[float]
+    D16_over_D11: Optional[float]
+    D26_over_D22: Optional[float]
     rules_check: Dict[str, bool]
     n_evaluations: int
     n_calls: int
@@ -68,12 +76,23 @@ class OptimizationResult:
     problem: Dict = field(default_factory=dict)
     objective: str = "min_plies"
     stiffness: Optional[Dict] = None        # max_stiffness / max_margin with a fixed ply count: stiffness_record()
+    search_status: str = ""                 # the status word of the search itself, with the reason it stopped
+    n_lower_bound: Optional[int] = None     # min_plies, exact search not finished: proven lower bound of the ply count
+    gap: Optional[float] = None             # exact search not finished: distance to the proven bound, in gap_unit
+    gap_unit: str = ""                      # "plies" (min_plies) or "relative" ((bound - value) / |value|)
 
     def to_dict(self) -> Dict:
         return asdict(self)
 
     def summary(self) -> str:
-        lines = [f"[{self.method}{'' if self.seed is None else f' seed {self.seed}'}] status: {self.status}",
+        gap = ""
+        if self.gap is not None:
+            gap = f"   gap: {self.gap:g} plies" if self.gap_unit == "plies" else f"   gap: {100 * self.gap:.3g} %"
+        head = (f"[{self.method}{'' if self.seed is None else f' seed {self.seed}'}] status: {self.status}"
+                + (f" ({self.search_status})" if self.search_status.startswith("not proven") else "") + gap)
+        if not self.stacking_deg:
+            return "\n".join([head, "  no design found"] + [f"  [warning] {w}" for w in self.warnings])
+        lines = [head,
                  f"  stacking : {self.notation}   ({self.n_plies} plies, {self.thickness_mm:.4g} mm)",
                  f"  margin   : {self.margin:.4f}  (required >= {self.safety_factor})  governed by "
                  f"{self.governing_criterion}" + (f", ply {self.critical_ply} ({self.critical_angle:g} deg)"
@@ -146,10 +165,41 @@ def warnings_for(problem: Problem) -> List[str]:
     return w
 
 
+def result_status(search_status: str, feasible: bool) -> str:
+    """Status of a result (module doc) from the status word of the search and from the design it returned (feasible:
+    margin >= safety factor). "infeasible" is kept for a proof: a search that only stopped says nothing about it."""
+    if search_status in ("feasible", "infeasible (heuristic)"):          # GA, NSGA-II
+        return "feasible" if feasible else "no feasible design found"
+    if search_status.startswith("infeasible"):
+        return "infeasible"
+    if search_status == "optimal" and feasible:
+        return "proven_optimal"
+    # the search stopped; or it ended, but the reported margin (16 x 16 buckling terms) of its design is below the
+    # safety factor, which the search (8 x 8 terms) does not see: neither an optimum nor a proof that none exists
+    return "feasible_not_proven" if feasible else "timeout_no_design"
+
+
+def _no_design_result(problem: Problem, method: str, search_status: str, n_eval: int, runtime: float,
+                      **extra) -> OptimizationResult:
+    """Result of an exact search that has no design to show (stopped before the first one, or no design of the ply
+    range meets the design rules)."""
+    status = result_status(search_status, False)
+    reason = ("no design of the ply range meets the design rules" if status == "infeasible"
+              else f"search {search_status}: no design found yet; this is not a proof that there is none")
+    return OptimizationResult(
+        method=method, seed=None, status=status, feasible=False, stacking_deg=[], notation="", n_plies=0,
+        thickness_mm=0.0, margin=None, safety_factor=problem.safety_factor, rf={}, governing_criterion="",
+        critical_ply=None, critical_angle=None, buckling_mode=None, buckling_ritz_with_shear=None, D16_over_D11=None,
+        D26_over_D22=None, rules_check={}, n_evaluations=int(n_eval), n_calls=int(n_eval), runtime_s=float(runtime),
+        warnings=warnings_for(problem) + [reason], problem=problem.describe(), search_status=search_status, **extra)
+
+
 def result_from_design(problem: Problem, full: Sequence[int], method: str, seed: Optional[int], status: str,
                        n_eval: int, n_calls: int, runtime: float, verify_matlab: bool = False,
                        report_lambda: bool = False, **extra) -> OptimizationResult:
-    """report_lambda: rf["buckling"] and the margin use the reported 16 x 16 buckling factor (objective
+    """status: the status word of the search ("optimal", "infeasible" = proven, "feasible" = heuristic, anything else
+    = not proven); the status of the result follows from it and from the margin of the design (result_status).
+    report_lambda: rf["buckling"] and the margin use the reported 16 x 16 buckling factor (objective
     max_stiffness; see evaluate.analyze_design); False keeps the rule of the fewest-plies study."""
     det = analyze_design(problem, full, report_lambda=report_lambda)
     chk = check_rules(full, problem.rules)
@@ -157,12 +207,14 @@ def result_from_design(problem: Problem, full: Sequence[int], method: str, seed:
     warns = warnings_for(problem)
     if not all(chk.values()):
         warns.append(f"DESIGN RULES VIOLATED: {chk}")
+    final = result_status(status, bool(feasible))
     if not feasible:
-        warns.append(f"INFEASIBLE: no design with margin >= {problem.safety_factor} found in "
+        warns.append(("INFEASIBLE (proven)" if final == "infeasible" else "NOT PROVEN INFEASIBLE")
+                     + f": no design with margin >= {problem.safety_factor} found in "
                      f"{problem.rules.n_min}-{problem.rules.n_max} plies; best design found is reported "
                      f"(margin {det['margin']:.4f})")
     res = OptimizationResult(
-        method=method, seed=seed, status=status if feasible or status.startswith("infeasible") else "infeasible",
+        method=method, seed=seed, status=final, search_status=status,
         feasible=bool(feasible), stacking_deg=det["angles"], notation=notation(full, problem.rules.symmetric),
         n_plies=det["n_plies"], thickness_mm=det["thickness_mm"], margin=det["margin"],
         safety_factor=problem.safety_factor, rf=det["rf"], governing_criterion=det["governing"],
@@ -221,13 +273,17 @@ def optimize(loads, material: Union[str, Material, None] = "IM7/8552", rules: Op
             r = exact_full(p, time_limit=time_limit, verbose=verbose)
         else:
             r = exhaustive(p, time_limit=time_limit, verbose=verbose)
-        best = r["best"]
-        if best is None:
-            raise RuntimeError("exhaustive search could not complete any ply count within the time limit")
-        status = r["status"]
-        return result_from_design(p, best["full"], method, None, status, r.get("n_evaluated", 0),
-                                  r.get("n_evaluated", 0), time.perf_counter() - t0, verify_matlab,
-                                  per_n=[{k: v for k, v in x.items() if k != "full"} for x in r["per_n"]])
+        full, status = _best_of_search(p, r), _search_status(r)
+        extra = {"per_n": [{k: v for k, v in x.items() if k != "full"} for x in r["per_n"]]}
+        if status.startswith("not proven"):
+            extra["n_lower_bound"] = _open_ply_count(p, r)
+        n_eval, runtime = r.get("n_evaluated", 0), time.perf_counter() - t0
+        if full is None:
+            return _no_design_result(p, method, status, n_eval, runtime, **extra)
+        res = result_from_design(p, full, method, None, status, n_eval, n_eval, runtime, verify_matlab, **extra)
+        if res.status == "feasible_not_proven" and res.n_lower_bound is not None:
+            res.gap, res.gap_unit = res.n_plies - res.n_lower_bound, "plies"
+        return res
     if method == "ga":
         cfg = ga_config or GAConfig(budget=budget, pop_size=pop_size or GAConfig.pop_size)
         r = GeneticAlgorithm(p, cfg, seed).run(target=target, verbose=verbose)
@@ -242,13 +298,48 @@ def optimize(loads, material: Union[str, Material, None] = "IM7/8552", rules: Op
     else:
         raise ValueError("method must be 'exhaustive', 'ga' or 'nsga2'")
     full = full_laminate(p.enc.decode(r["best_genes"][None]), p.rules.symmetric)[0]
-    status = "feasible" if r["feasible"] else "infeasible"
+    status = "feasible" if r["feasible"] else "infeasible (heuristic)"
     return result_from_design(p, full, method, seed, status, r["n_evaluations"], r["n_calls"],
                               time.perf_counter() - t0, verify_matlab, history=r["history"], pareto=pareto,
                               hit_evals=r["hit_evals"])
 
 
 OBJECTIVES = ("min_plies", "max_margin", "max_stiffness")
+
+
+def _search_status(r: Dict) -> str:
+    """Status word of an exact search: "optimal", "infeasible" (both proven) or "not proven (<why it stopped>)"."""
+    if r["status"] in ("optimal", "infeasible"):
+        return r["status"]
+    return f"not proven ({r.get('stop_reason') or r['status']})"
+
+
+def _best_of_search(problem: Problem, r: Dict) -> Optional[List[int]]:
+    """Design of an exact search of the fewest plies: its optimum; when it stopped, the best of the designs it found,
+    those of an unfinished ply count included: fewest plies that meet the safety factor, else the largest margin."""
+    if r["status"] == "optimal":
+        return r["best"]["full"]
+    found = [(x["n"], x["max_margin"] if x.get("max_margin") is not None else x["max_margin_lower"], x["full"])
+             for x in r["per_n"] if x.get("full") is not None]
+    if r.get("partial"):
+        found.append((r["partial"]["n"], r["partial"]["margin"], r["partial"]["full"]))
+    if not found:
+        return None
+    ok = [x for x in found if x[1] >= problem.safety_factor]
+    return min(ok, key=lambda x: (x[0], -x[1]))[2] if ok else max(found, key=lambda x: x[1])[2]
+
+
+def _open_ply_count(problem: Problem, r: Dict) -> Optional[int]:
+    """Proven lower bound of the ply count when an exact search stopped: the first ply count that it did not prove
+    infeasible (largest margin, or bound of the margin, below the safety factor; or no valid design)."""
+    sf = problem.safety_factor
+    out = {x["n"] for x in r["per_n"] if (x.get("max_margin") is not None and x["max_margin"] < sf)
+           or x.get("n_valid") == 0 and x.get("complete", True) and x.get("full") is None}
+    out |= {x["n"] for x in (r.get("bounds") or {}).get("per_n", []) if x["margin_upper_bound"] < sf}
+    for n in problem.rules.allowed_ply_counts(problem.enc):
+        if n not in out:
+            return n
+    return None
 
 
 def _optimize_fixed(p: Problem, objective: str, fixed_plies: Optional[int], method: str, seed: int, budget: int,
@@ -271,6 +362,10 @@ def _optimize_fixed(p: Problem, objective: str, fixed_plies: Optional[int], meth
         if objective == "max_stiffness":
             r = solve_max_stiffness(p, time_limit=time_limit, verbose=verbose)
             full, status, proven = r["full"], r["status"], r["proven"]
+            gap, search_status = r.get("gap"), _search_status(dict(r, stop_reason="time limit"))
+            # the largest reported (16 x 16) buckling factor is proven to be below the safety factor (k rule met)
+            if status == "optimal" and r.get("k_rule_met") and r["lam16"] < sf:
+                search_status = "infeasible"
             n_eval = r.get("n_eigen", r["n_count_tuples"])
             extra.update(gap=r.get("gap"), upper_bound=r.get("upper_bound"), exact_method=r["method"],
                          max_rf_strength=r["max_rf_strength"], infeasible_reason=r["infeasible_reason"],
@@ -285,14 +380,22 @@ def _optimize_fixed(p: Problem, objective: str, fixed_plies: Optional[int], meth
             else:
                 ex = exhaustive(p, time_limit=time_limit, objective="max_margin", verbose=verbose)
             rec = ex["per_n"][0] if ex["per_n"] else None
+            n_eval = ex.get("n_evaluated", 0)
+            if (rec is None or rec.get("full") is None) and ex.get("partial"):      # exhaustive() stopped
+                rec = {"max_margin_lower": ex["partial"]["margin"], "full": ex["partial"]["full"], "complete": False}
             if rec is None or rec.get("full") is None:
-                raise RuntimeError("exact search: no design of this ply count within the time limit")
+                return _no_design_result(p, method, "infeasible" if ex["complete"] else _search_status(ex), n_eval,
+                                         time.perf_counter() - t0, objective=objective)
             proven = rec.get("max_margin") is not None and bool(rec.get("complete", True))
             m = rec["max_margin"] if proven else rec.get("max_margin_lower")
             stopped = ("time limit" if time.perf_counter() - t0 >= time_limit
                        else "arrangement cap of exact_full (a ply-count combination has > 3 000 000 arrangements)")
             status = ("optimal" if m >= sf else "infeasible") if proven else f"not proven ({stopped})"
-            full, n_eval = rec["full"], ex.get("n_evaluated", 0)
+            ub = rec.get("margin_upper_bound")
+            gap = (ub - m) / abs(m) if not proven and ub is not None and m else None
+            # not finished, but the bound of every design of this ply count is below the safety factor
+            search_status = "infeasible" if not proven and ub is not None and ub < sf else status
+            full = rec["full"]
         n_calls, run_seed = n_eval, None
     elif method == "ga":
         cfg = _replace(ga_config or GAConfig(budget=budget, pop_size=pop_size or GAConfig.pop_size),
@@ -300,6 +403,7 @@ def _optimize_fixed(p: Problem, objective: str, fixed_plies: Optional[int], meth
         r = GeneticAlgorithm(p, cfg, seed).run(target=target, verbose=verbose)
         full = full_laminate(p.enc.decode(r["best_genes"][None]), True)[0]
         status, proven = ("feasible" if r["feasible"] else "infeasible"), False
+        search_status, gap = ("feasible" if r["feasible"] else "infeasible (heuristic)"), None
         n_eval, n_calls, run_seed = r["n_evaluations"], r["n_calls"], seed
         kw = {"history": r["history"], "hit_evals": r["hit_evals"]}
     else:
@@ -308,8 +412,11 @@ def _optimize_fixed(p: Problem, objective: str, fixed_plies: Optional[int], meth
     runtime = time.perf_counter() - t0
     rec = stiffness_record(p, full[:len(full) // 2], status=status, proven=proven, runtime_s=runtime,
                            objective=objective, **extra)
-    return result_from_design(p, full, method, run_seed, status, n_eval, n_calls, runtime, verify_matlab,
-                              report_lambda=objective == "max_stiffness", objective=objective, stiffness=rec, **kw)
+    res = result_from_design(p, full, method, run_seed, search_status, n_eval, n_calls, runtime, verify_matlab,
+                             report_lambda=objective == "max_stiffness", objective=objective, stiffness=rec, **kw)
+    if gap is not None and search_status.startswith("not proven"):
+        res.gap, res.gap_unit = float(gap), "relative"
+    return res
 
 
 def quasi_isotropic(problem: Problem, n_max: int = 128, n_min: int = 8) -> Dict:

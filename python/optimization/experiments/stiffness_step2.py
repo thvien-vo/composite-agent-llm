@@ -119,7 +119,10 @@ def task_problem(args) -> Dict:
     rec["lambda_analyze_design"] = analyze_design(p, r["full"])["lambda"]      # the same number as rec["lambda"]
     t = time.perf_counter()
     mm = optimize(None, problem=p, objective="max_margin", method="exhaustive", time_limit=MM_TIME)
-    mm_rec = dict(mm.stiffness, runtime_s=time.perf_counter() - t, status=mm.status)
+    if mm.stiffness is None:
+        raise RuntimeError("max_margin: no design found within the time limit")
+    mm_rec = dict(mm.stiffness, runtime_s=time.perf_counter() - t,       # the result files keep the word "optimal"
+                  status="optimal" if mm.status == "proven_optimal" else mm.status)
     return {"case": cid, "thickness": tk, "N": n, "max_stiffness": rec, "max_margin": mm_rec,
             "top_table": r.get("top_table"), "kind": r["kind"]}
 

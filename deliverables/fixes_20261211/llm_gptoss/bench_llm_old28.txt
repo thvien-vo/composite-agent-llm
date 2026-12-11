@@ -1,0 +1,277 @@
+[current/hf    ] OK      4.5s  D1 en, 4 plies list, mm   (LLM alone: OK)
+[current/hf    ] OK      4.6s  D2 en, [..]s 8 plies (= demo.py case)   (LLM alone: OK)
+[current/hf    ] OK      2.6s  D3 en, [..]2s, kN/m, negative load   (LLM alone: OK)
+[current/hf    ] OK      3.0s  D4 en, Kevlar, thickness in m, moment   (LLM alone: OK)
+[current/hf    ] OK      4.3s  D5 vi, [0/±45]s, decimal comma, moment   (LLM alone: OK)
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/hf    ] OK      4.0s  D6 en, total thickness, N/mm   (LLM alone: OK)
+[current/hf    ] OK      4.7s  D7 en, different ply thickness, µm, pure bending   (LLM alone: OK)
+[current/hf    ] OK      2.4s  D8 en, T300/5208, [±30]2s, negative shear   (LLM alone: OK)
+[current/hf    ] OK      3.4s  D9 vi, 5 plies list, kN/m, N·mm/m   (LLM alone: OK)
+[llm.py] note: number written in words 'two' read as 2
+[current/hf    ] OK      3.5s  D10 en, aramid 2 plies, all 6 loads   (LLM alone: OK)
+[current/hf    ] OK      3.0s  H1 en, IM7/8552 [45/0/-45/90]2s 16 plies, kN/m, Mxy   (LLM alone: OK)
+[llm.py] note: ply thickness = total thickness / 4 plies
+[current/hf    ] OK      4.0s  H2 vi, Kevlar, total thickness 0,8 mm   (LLM alone: OK)
+[current/hf    ] OK      3.2s  H3 en, imperial units (in, lbf/in)   (LLM alone: OK)
+[current/hf    ] OK      4.6s  H4 en, compact style, compression + moment   (LLM alone: OK)
+[current/hf    ] OK      1.8s  H5 vi, [0/90]s, only moment in N·mm/mm   (LLM alone: wrong)
+[current/hf    ] OK      5.6s  H6 en, fiberglass 5 plies different thickness   (LLM alone: OK)
+[current/hf    ] OK      3.1s  N1 en, [..]T notation, kN/m   (LLM alone: OK)
+[llm.py] note: ply thickness = total thickness / 6 plies
+[current/hf    ] OK      3.7s  N2 vi, 6 plies listed, total thickness, moment   (LLM alone: OK)
+[current/hf    ] OK      3.0s  N3 en, Kevlar [0/90]s, shear + twisting moment   (LLM alone: OK)
+[current/hf    ] OK      2.6s  N4 en, graphite, load in words (no symbol)   (LLM alone: OK)
+[current/hf    ] OK      3.1s  N5 vi, 3 plies, thickness per ply   (LLM alone: OK)
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/hf    ] OK      3.5s  N6 en, [0/±45/90]s, total thickness, 4 loads   (LLM alone: OK)
+[current/hf    ] FAIL   53.2s  T1 en, S2-glass [90/0/90], kN/m mixed, Mxy   (LLM alone: wrong)
+      -> ValueError: LLM did not return JSON:
+{
+  "fibre_words": "S2-glass/epoxy",
+  "material_name": "S2-glass/epoxy",
+  "material": "GFRP",
+  "layup": "90/0/90",
+  "ply_thickness":  
+
+ 
+
+{
+  "value": 
+  0
+
+
+
+  
+
+ 
+
+
+
+
+
+, 
+
+
+
+
+
+  
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[current/hf    ] OK      3.6s  T2 vi, [0/90/±45]s, kN/m + moment   (LLM alone: OK)
+[current/hf    ] OK      2.6s  T3 en, aramid [±60]s, negative shear   (LLM alone: OK)
+[current/hf    ] OK      2.9s  T4 en, imperial thickness + lbf·in/in moment   (LLM alone: OK)
+[current/hf    ] OK      2.2s  T5 vi, angles listed, µm   (LLM alone: OK)
+[current/hf    ] OK      4.3s  T6 en, 'Nx = Ny = 1.2 kN/m'   (LLM alone: OK)
+
+# LLM extraction benchmark (old28 set, 28 cases, repeat 1)
+Run: 2026-12-11 18:39. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | hf | **27/28** | 26/28 | 27/28 | 27/28 | 27/28 | 162/168 | 27/28 | 0/0 | 1 | 5.3 |
+
+## Failures
+
+- current/hf rep0 **T1 en, S2-glass [90/0/90], kN/m mixed, Mxy**: ValueError: LLM did not return JSON:
+{
+  "fibre_words": "S2-glass/epoxy",
+  "material_name": "S2-glass/epoxy",
+  "material": "GFRP",
+  "layup": "90/0/90",
+  "ply_thickness":  
+
+ 
+
+{
+  "value": 
+  0
+
+
+
+  
+
+ 
+
+
+
+
+
+, 
+
+
+
+
+
+  
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_old28_20261211_1839.md / .json

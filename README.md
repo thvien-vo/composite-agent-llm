@@ -248,8 +248,9 @@ ollama pull nomic-embed-text
 ```
 
 **Main LLM (optional).** `openai/gpt-oss-120b` is used through Hugging Face Inference Providers. The token is read
-from the environment variable `HF_TOKEN`; it is never stored in the repository. Without it, or when the service is
-unavailable, the agent uses `gemma3:4b` on Ollama.
+from the environment variable `HF_TOKEN`; it is never stored in the repository. Hugging Face chooses the inference
+provider (`auto`); set `HF_PROVIDER` to use a given one. Without a token, or when the service is unavailable, the agent
+uses `gemma3:4b` on Ollama.
 
 **Prebuilt files:**
 - the Random Forest models are included in `python/model/`;
@@ -370,8 +371,8 @@ deliverables/                 reports and result files (several reports are in V
     properties), so designs with predicted properties are for reference only;
   - retrieval needs the material name written in the order of the database.
 - **Code of others:** the CS-DSG3 element routines in `matlab/fsdt/csdsg3_source/` are by Dr. Nguyễn Sỹ Ngọc and
-  are used with the author's permission. They are not covered by the licence of this repository; reusing them needs
-  the author's permission (see `matlab/fsdt/csdsg3_source/NOTICE.md`).
+  are used with the author's permission. They are not under the licences of this repository; reusing them needs the
+  author's permission (see [License](#license) and `matlab/fsdt/csdsg3_source/NOTICE.md`).
 
 ## Supervisors
 
@@ -384,6 +385,15 @@ is used with the author's permission, see [`NOTICE.md`](matlab/fsdt/csdsg3_sourc
 ## Citation
 
 Coming soon.
+
+## License
+
+- **Code** (`python/`, `matlab/`, `tools/`, `tests/`, scripts): MIT, see [`LICENSE`](LICENSE).
+- **Data, figures and reports** (`data/`, `python/composite_lamina_dataset_v4.csv`, `docs/figures/`, `deliverables/`):
+  CC BY 4.0, see [`LICENSE-data`](LICENSE-data). The material values are facts from the original sources given in each
+  row; cite those sources too when you reuse the data.
+- **Not under these licences**, see [`NOTICE`](NOTICE): the CS-DSG3 element code by Dr. Nguyễn Sỹ Ngọc, and the icons
+  and logos in `docs/figures/assets/`.
 
 ## Data sources
 

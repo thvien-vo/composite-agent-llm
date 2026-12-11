@@ -1,0 +1,3 @@
+P1 en expected plate    got plate    PASS  25 s  explanation=prebuilt
+P2 en expected plate    got plate    PASS  13 s  explanation=prebuilt
+2/2 requests passed (ollama, gemma3:4b); HF calls 0

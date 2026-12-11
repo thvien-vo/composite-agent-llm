@@ -7,8 +7,8 @@ Dr. Nguyễn Sỹ Ngọc. It is used in CompositeAgent with the author's permiss
 
 ## Terms
 
-- This code is **not** covered by the licence of the CompositeAgent repository, including any LICENSE file added
-  later. It remains the work of its author.
+- This code is **not** covered by the licences of the CompositeAgent repository (`LICENSE`: MIT, `LICENSE-data`:
+  CC BY 4.0). It remains the work of its author.
 - To reuse, copy, modify or redistribute this code outside CompositeAgent, ask the author for permission first.
 
 ## Files copied from the original code

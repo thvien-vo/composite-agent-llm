@@ -33,6 +33,7 @@ from typing import Dict, List, Optional
 
 import llm
 import materials
+import unit_reader
 from compare_check import comparison_issues
 from numwords import convert as numbers_from_words
 
@@ -85,9 +86,9 @@ DESIGN_SCHEMA = {
         "material": {"type": "string", "enum": list(llm.MATERIAL_DB) + ["NONE"]},
         "loads": llm.EXTRACT_SCHEMA["properties"]["loads"],
         "safety_factor": {"type": "number"},
-        "ply_thickness": llm._qty(llm.LENGTH_UNITS),
-        "plate_a": llm._qty(llm.LENGTH_UNITS),
-        "plate_b": llm._qty(llm.LENGTH_UNITS),
+        "ply_thickness": llm._qty(llm.SCHEMA_LENGTHS),
+        "plate_a": llm._qty(llm.SCHEMA_LENGTHS),
+        "plate_b": llm._qty(llm.SCHEMA_LENGTHS),
         "ply_count": {"type": "integer"},
         "ply_count_min": {"type": "integer"},
         "ply_count_max": {"type": "integer"},
@@ -136,21 +137,23 @@ Answer only with JSON.
 """
 
 _N = r"(\d+(?:[.,]\d+)?)"
-_LEN = {"mm": 1e-3, "cm": 1e-2, "m": 1.0, "µm": 1e-6, "μm": 1e-6, "um": 1e-6, "in": 0.0254}
+_THIN = r"(mm|µm|μm|um|microns?|mils?|inch(?:es)?|in)"      # units of a ply thickness
+_SIDE = r"(mm|cm|m|inch(?:es)?|in|ft)"                        # units of a plate side
+_NOT_WORD_IN = r"(?!\s+(?:the|a|an|x|y|one|each|both)\b)"     # "4 in the x direction": not inches
 PLY = r"(?:plies|ply|lớp|layers?)"
 IN_A_ROW = (r"\s*(?:(?:of\s+the\s+)?same\s+(?:angle|orientation|direction)\s*)?(?:cùng\s+góc\s*)?"
             r"(?:in\s+a\s+row|contiguous|consecutive|liền\s+nhau|liên\s+tiếp)")
 SF_RE = r"(?:safety\s+factor|factor\s+of\s+safety|\bFoS\b|\bSF\b|hệ\s+số\s+an\s+toàn)\s*(?:of|=|:|is|là|bằng)?\s*" + _N
 PLY_T_RES = [
-    _N + r"\s*(mm|µm|μm|um|in)\s*(?:thick\s+)?(?:plies|ply)\b",
+    _N + r"\s*[-‑]?\s*" + _THIN + r"\s*(?:thick\s+)?(?:plies|ply)\b",
     r"(?:ply\s+thickness|thickness\s+of\s+(?:each|one|a)\s+ply|t_?ply|each\s+ply|per\s+ply|mỗi\s+lớp(?:\s+dày)?|"
-    r"(?:độ|chiều)\s+dày\s+(?:mỗi\s+)?lớp|dày\s+mỗi\s+lớp)\s*(?:is|of|=|:|là|bằng)?\s*" + _N + r"\s*(mm|µm|μm|um|in)\b",
-    _N + r"\s*(mm|µm|μm|um|in)\s*(?:per\s+ply|each|mỗi\s+lớp)",
-    r"\d+\s*(?:plies|layers)\s+(?:of|at)\s+" + _N + r"\s*(mm|µm|μm|um|in)\b(?!\s*(?:laminate|plate|panel|thick))",
+    r"(?:độ|chiều)\s+dày\s+(?:mỗi\s+)?lớp|dày\s+mỗi\s+lớp)\s*(?:is|of|=|:|là|bằng)?\s*" + _N + r"\s*" + _THIN + r"\b",
+    _N + r"\s*" + _THIN + r"\s*(?:per\s+ply|each|mỗi\s+lớp)",
+    r"\d+\s*(?:plies|layers)\s+(?:of|at)\s+" + _N + r"\s*" + _THIN + r"\b(?!\s*(?:laminate|plate|panel|thick))",
 ]
 PLATE_RES = [
-    _N + r"\s*(mm|cm|m)?\s*[x×*]\s*" + _N + r"\s*(mm|cm|m)\b",
-    r"\ba\s*=\s*" + _N + r"\s*(mm|cm|m)\b[^.;]*?\bb\s*=\s*" + _N + r"\s*(mm|cm|m)\b",
+    _N + r"\s*" + _SIDE + r"?\s*[x×*]\s*" + _N + r"\s*" + _SIDE + r"\b" + _NOT_WORD_IN,
+    r"\ba\s*=\s*" + _N + r"\s*" + _SIDE + r"\b[^.;]*?\bb\s*=\s*" + _N + r"\s*" + _SIDE + r"\b",
 ]
 RANGE_RE = r"(?:between|from|từ)\s*(\d+)\s*(?:and|to|đến|tới|-|–)\s*(\d+)\s*" + PLY
 MAX_RE = (r"(?:at\s+most|up\s+to|no\s+more\s+than|not\s+more\s+than|maximum\s+of|maximum|max\.?|tối\s+đa|"
@@ -204,6 +207,12 @@ def _f(s):
     return float(s.replace(",", "."))
 
 
+def _m(number, unit):
+    """A length written in the text -> m (the patterns above ignore the case: "0.2 MM")."""
+    return _f(number) * unit_reader.LENGTH[unit_reader.canonical_unit(unit, "length")
+                                           or unit_reader.canonical_unit(unit.lower(), "length")]
+
+
 def _first(patterns, text):
     for p in patterns:
         m = re.search(p, text, flags=re.IGNORECASE)
@@ -225,14 +234,14 @@ def read_text_values(text):
     m = take(re.search(SF_RE, text, flags=re.IGNORECASE))
     out["safety_factor"] = _f(m.group(1)) if m else None
     m = take(_first(PLY_T_RES, text))
-    out["ply_thickness"] = _f(m.group(1)) * _LEN[m.group(2)] if m else None
+    out["ply_thickness"] = _m(m.group(1), m.group(2)) if m else None
     ply_t_span = m.span(1) if m else None
     out["plate"] = None
     for p in PLATE_RES:
         m = re.search(p, text, flags=re.IGNORECASE)
         if m:
             u1 = m.group(2) or m.group(4)
-            a, b = _f(m.group(1)) * _LEN[u1], _f(m.group(3)) * _LEN[m.group(4)]
+            a, b = _m(m.group(1), u1), _m(m.group(3), m.group(4))
             if a >= 0.05 and b >= 0.05:   # plate sizes, not "8 x 0.125 mm"
                 out["plate"] = (a, b)
                 take(m)
@@ -276,7 +285,7 @@ def read_text_values(text):
         m = next((x for x in re.finditer(pat, text, flags=re.IGNORECASE) if x.span(1) != ply_t_span), None)
         if m:
             take(m)
-            out["laminate_thickness"] = _f(m.group(1)) * _LEN[m.group(2)]
+            out["laminate_thickness"] = _m(m.group(1), m.group(2))
             break
     out["one_direction"] = bool(re.search(ONE_DIRECTION, low))
     out["both_directions"] = bool(re.search(BOTH_DIRECTIONS, low)) and not out["one_direction"]
@@ -317,7 +326,8 @@ def build_spec(raw, text):
     nums, units = llm._text_numbers(text), llm._text_units(text)
     notes, defaults = [], []
     tv = read_text_values(text)
-    raw = llm.quantity_objects(raw, text, ("ply_thickness", "plate_a", "plate_b"), notes=notes)
+    unread = []   # lengths of the request that the LLM copied in a form that cannot be read
+    raw = llm.quantity_objects(raw, text, ("ply_thickness", "plate_a", "plate_b"), notes=notes, unread=unread)
 
     # --- material: a named CSV material (measured values) or the fibre group (ML prediction)
     row, note = materials.resolve(raw.get("material_name", ""), text)
@@ -475,6 +485,9 @@ def build_spec(raw, text):
         except ValueError:
             return 0.0
 
+    missing = [u for u in unread if (tv["ply_thickness"] if u[0] == "ply_thickness" else tv["plate"]) is None]
+    if missing:      # the request gives this length: the default value must not replace it silently
+        raise ValueError("a length of the request cannot be read" + llm.unread_hint(missing))
     t_llm = length(raw.get("ply_thickness"))
     lam_t = tv["laminate_thickness"]
     if lam_t is not None and t_llm and abs(t_llm - lam_t) <= 1e-9 * lam_t:
@@ -484,7 +497,8 @@ def build_spec(raw, text):
              bool(t_llm) and llm._grounded_si(t_llm, nums, units, llm.LENGTH_UNITS), lambda v: 0.02e-3 <= v <= 1e-3)
     a_llm, b_llm = length(raw.get("plate_a")), length(raw.get("plate_b"))
     pa, pb = tv["plate"] if tv["plate"] else (None, None)
-    ground = lambda v: bool(v) and llm._grounded_si(v, nums, units, {"m": 1.0, "mm": 1e-3})
+    sides = {u: llm.LENGTH_UNITS[u] for u in ("m", "mm", "cm", "in", "ft")}
+    ground = lambda v: bool(v) and llm._grounded_si(v, nums, units, sides)
     plate_ok = lambda v: 0.05 <= v <= 5.0
     a = pick("plate length a", pa, a_llm, DEFAULTS["a"], lambda v: f"{v:g} m", ground(a_llm), plate_ok)
     b = pick("plate width b", pb, b_llm, DEFAULTS["b"], lambda v: f"{v:g} m", ground(b_llm), plate_ok)

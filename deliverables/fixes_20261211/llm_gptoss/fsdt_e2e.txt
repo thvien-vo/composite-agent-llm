@@ -1,0 +1,9 @@
+P1 en expected plate    got plate    PASS  17 s  explanation=llm
+P2 en expected plate    got plate    PASS  13 s  explanation=llm
+P3 vi expected plate    got plate    PASS  12 s  explanation=llm
+P4 en expected plate    got plate    PASS  9 s  explanation=llm
+P5 vi expected plate    got plate    PASS  13 s  explanation=llm-retry
+R1 en expected refused  got refused  PASS  3 s
+R2 en expected refused  got refused  PASS  2 s
+A1 en expected analysis got analysis PASS  0 s
+8/8 requests passed (hf, openai/gpt-oss-120b); HF calls 13

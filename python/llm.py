@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 
 import materials
+import unit_reader
 from compare_check import comparison_issues
 from schemas import CLTInput
 from ml import MATERIAL_DB
@@ -33,8 +34,9 @@ from numwords import convert as numbers_from_words
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "gemma3:4b")          # local model (Ollama)
 HF_MODEL = os.environ.get("HF_MODEL", "openai/gpt-oss-120b")  # cloud model (Hugging Face)
-# Cerebras answered in ~1 s in our tests (27/10/2026); if it fails the retry lets Hugging Face choose.
-HF_PROVIDERS = [os.environ.get("HF_PROVIDER", "cerebras"), "auto"]
+# "auto": Hugging Face chooses the provider; HF_PROVIDER names another one (it may refuse the request: "cerebras" did in
+# 12/2026, which cost one failed call per question). A failed call is tried once more, with "auto".
+HF_PROVIDERS = [os.environ.get("HF_PROVIDER") or "auto", "auto"]
 HF_ROUTER = "https://router.huggingface.co/v1"   # OpenAI-compatible route of Hugging Face Inference Providers
 BACKEND = os.environ.get("LLM_BACKEND", "auto").lower()
 AUTO_ORDER = ["hf", "ollama"]  # chosen from benchmark_llm.py results (see PROGRESS.md)
@@ -46,11 +48,14 @@ HF_TIMEOUT = 45      # Hugging Face: fail fast so "auto" can switch to Ollama wh
 
 LOAD_KEYS = ["Nx", "Ny", "Nxy", "Mx", "My", "Mxy"]
 
-# ---- units the LLM may write, and their factor to SI (m, N/m, N*m/m = N) ----
-LENGTH_UNITS = {"m": 1.0, "mm": 1e-3, "um": 1e-6, "in": 0.0254}
-FORCE_UNITS = {"N/m": 1.0, "kN/m": 1e3, "N/mm": 1e3, "lbf/in": 4.4482216152605 / 0.0254}
-MOMENT_UNITS = {"N*m/m": 1.0, "N": 1.0, "N*mm/mm": 1.0, "N*mm/m": 1e-3, "kN*m/m": 1e3,
-                "lbf*in/in": 4.4482216152605}
+# ---- units Python can read, and their factor to SI (m, N/m, N*m/m = N): tables of unit_reader.py ----
+LENGTH_UNITS = unit_reader.LENGTH
+FORCE_UNITS = unit_reader.FORCE
+MOMENT_UNITS = unit_reader.MOMENT
+# ---- the units offered to the LLM in the JSON schema (Python accepts all the units above) ----
+SCHEMA_LENGTHS = ("m", "mm", "um", "in", "cm", "mil")
+SCHEMA_FORCES = ("N/m", "kN/m", "N/mm", "lbf/in", "MN/m")
+SCHEMA_MOMENTS = ("N*m/m", "N", "N*mm/mm", "N*mm/m", "kN*m/m", "lbf*in/in")
 
 
 def _qty(units):
@@ -66,16 +71,16 @@ EXTRACT_SCHEMA = {
         "material_name": {"type": "string"},
         "material": {"type": "string", "enum": list(MATERIAL_DB)},
         "layup": {"type": "string"},
-        "ply_thickness": _qty(LENGTH_UNITS),
-        "total_thickness": _qty(LENGTH_UNITS),
-        "ply_thickness_list": {"type": "array", "items": _qty(LENGTH_UNITS)},
+        "ply_thickness": _qty(SCHEMA_LENGTHS),
+        "total_thickness": _qty(SCHEMA_LENGTHS),
+        "ply_thickness_list": {"type": "array", "items": _qty(SCHEMA_LENGTHS)},
         "loads": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {"name": {"type": "string", "enum": LOAD_KEYS},
                                "value": {"type": "number"},
-                               "unit": {"type": "string", "enum": list(FORCE_UNITS) + list(MOMENT_UNITS)}},
+                               "unit": {"type": "string", "enum": list(SCHEMA_FORCES + SCHEMA_MOMENTS)}},
                 "required": ["name", "value", "unit"],
             },
         },
@@ -153,7 +158,7 @@ def _ask_hf(prompt, json_schema=None):
     if json_schema is not None:
         kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
     last_err = None
-    for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with another provider
+    for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with "auto"
         if provider == "auto":
             client, model = InferenceClient(provider="auto", timeout=HF_TIMEOUT), HF_MODEL  # reads HF_TOKEN
         else:   # a named provider through the router: the old route /<provider> is refused since 12/2026
@@ -282,11 +287,17 @@ def _text_numbers(text):
 _D = r"[·.*⋅]?\s*"
 _PER_M = r"\s+per\s+met(?:er|re)s?\b"
 UNIT_PATTERNS = {
-    "mm": r"mm(?![a-z])", "um": r"µm|μm|\bum\b|micron|micromet", "in": r"\d\s*(?:in\b|inch)",
+    "mm": r"mm(?![a-z])", "um": r"µm|μm|(?<![A-Za-z])um\b|micron|micromet", "in": r"\d\s*-?\s*(?:in\b|inch)|\d\s*[\"″]",
+    "cm": r"(?<![A-Za-z])cm(?![A-Za-z])", "mil": r"\d\s*-?\s*mils?\b", "ft": r"\d\s*-?\s*(?:ft\b|feet\b|foot\b)",
     "kN/m": rf"kN\s*/\s*m(?!m)|kilonewtons?{_PER_M}|kN{_PER_M}",
     "N/mm": r"(?<![kK])N\s*/\s*mm|(?<!kilo)newtons?\s+per\s+millimet(?:er|re)s?\b",
     "lbf/in": r"lbf?\s*/\s*in",
     "N/m": rf"(?<![kK])N\s*/\s*m(?!m)|(?<!kilo)newtons?{_PER_M}|(?<![kK])N{_PER_M}",
+    "MN/m": rf"MN\s*/\s*m(?!m)|meganewtons?{_PER_M}|MN{_PER_M}",
+    "kN/mm": r"kN\s*/\s*mm", "N/cm": r"(?<![A-Za-z])N\s*/\s*cm", "kN/cm": r"kN\s*/\s*cm",
+    "lbf/ft": r"lbf?\s*/\s*ft", "kip/in": r"kips?\s*/\s*in",
+    "MN*m/m": rf"MN\s*{_D}m\s*/\s*m(?!m)", "kN*mm/mm": rf"kN\s*{_D}mm\s*/\s*mm",
+    "lbf*ft/ft": rf"lbf?\s*{_D}-?\s*ft\s*/\s*ft",
     "kN*m/m": rf"kN\s*{_D}m\s*/\s*m(?!m)", "N*mm/mm": rf"(?<![kK])N\s*{_D}mm\s*/\s*mm",
     "N*mm/m": rf"(?<![kK])N\s*{_D}mm\s*/\s*m(?!m)",
     "N*m/m": rf"(?<![kK])N\s*{_D}m\s*/\s*m(?!m)|newton[- ]?met(?:er|re)s?{_PER_M}",
@@ -310,7 +321,8 @@ def _grounded_si(si_value, nums, units, table):
 
 def _loads_from_text(text):
     """Loads written explicitly as 'Nx = 5 kN/m', 'Mx=0,3 N.m/m' -> {name: SI value}. Only when the unit
-    is clear; everything else is left to the LLM."""
+    is clear; everything else is left to the LLM, except a unit that the program does not know ('Nx = 20 kgf/m'):
+    the LLM could only put another unit in its place, so the request is refused."""
     out = {}
     for m in re.finditer(_LOAD_SYMBOL + r"\s*(?:[=:]|\bof\b|\bis\b|là|bằng)\s*(" + _NUM + r")\s*([^\s,;)]*)", text):
         name = m.group(1) + m.group(2).replace("yx", "xy")
@@ -321,10 +333,17 @@ def _loads_from_text(text):
                      if u in table and re.fullmatch(r"(?:\d\s*)?(?:" + UNIT_PATTERNS[u] + r")", unit_txt)), None)
         if unit is None and unit_txt in ("N/m", "N·m/m", "N.m/m", "N*m/m", "Nm/m"):
             unit = "N/m" if name.startswith("N") else "N*m/m"
+        if unit is None:                                   # other spellings ("KN/m", "lb/in")
+            unit = unit_reader.canonical_unit(unit_txt, "force" if name.startswith("N") else "moment")
         if value == 0:
             out.setdefault(name, 0.0)
         elif unit is not None:
             out.setdefault(name, value * table[unit])
+        elif re.fullmatch(r"[A-Za-zµμ]+(?:[·.*⋅-][A-Za-z]+)?/[A-Za-z]+", unit_txt) and not any(
+                unit_reader.canonical_unit(unit_txt, kind) for kind in unit_reader.TABLES):
+            kind = "force" if name.startswith("N") else "moment"
+            raise AmbiguousTextError(f"the load '{m.group(0).strip()}' has a unit the program does not know "
+                                     f"('{unit_txt}') - please write it e.g. as {unit_reader.EXAMPLES[kind]}")
     return out
 
 
@@ -440,7 +459,8 @@ def _check_quantities(text, loads, warnings):
 
 
 _LENGTH_WORDS = {"mm": 1e-3, "µm": 1e-6, "μm": 1e-6, "um": 1e-6, "micron": 1e-6, "microns": 1e-6, "m": 1.0,
-                 "in": 0.0254, "inch": 0.0254, "inches": 0.0254}
+                 "in": 0.0254, "inch": 0.0254, "inches": 0.0254, "cm": 1e-2, "mil": 2.54e-5, "mils": 2.54e-5}
+_LENGTH_WORD = r"(mm|cm|µm|μm|um|microns?|mils?|m|inch(?:es)?|in)"
 
 
 def _unused_numbers(text, angles, thick, n, qs, name_text):
@@ -467,7 +487,7 @@ def _unused_numbers(text, angles, thick, n, qs, name_text):
             continue
         if re.search(r"(?:ply|lớp|layer)\s*$", before, re.I):
             continue
-        lm = re.match(r"\s*(mm|µm|μm|um|microns?|m|inch(?:es)?|in)\b", after)
+        lm = re.match(r"\s*-?\s*" + _LENGTH_WORD + r"\b", after)
         if lm and any(abs(v * _LENGTH_WORDS[lm.group(1)] - s) <= 1e-9 for s in sizes):
             continue
         unused.append(tok)
@@ -505,7 +525,7 @@ def _ply_thickness_from_text(text, n):
     out = []
     for i, m in enumerate(degs):
         seg = text[m.end():degs[i + 1].start() if i + 1 < n else len(text)]
-        lens = re.findall(r"(?<![\w.])(\d+(?:[.,]\d+)?)\s*(mm|µm|μm|um|microns?|inch(?:es)?|in|m)\b", seg)
+        lens = re.findall(r"(?<![\w.])(\d+(?:[.,]\d+)?)\s*(mm|µm|μm|um|microns?|mils?|inch(?:es)?|in|m)\b", seg)
         if len(lens) != 1:
             return None
         out.append(float(lens[0][0].replace(",", ".")) * _LENGTH_WORDS[lens[0][1]])
@@ -519,6 +539,36 @@ def _si(q, table, what):
     return float(q.get("value", 0) or 0) * table[unit]
 
 
+def load_items(raw_loads):
+    """The loads of the LLM answer as [{"name", "value", "unit"}] with a unit name of FORCE_UNITS / MOMENT_UNITS, and
+    the ones that cannot be read as [(name, text, why)]. Accepted besides the shape of the schema (providers that do
+    not enforce it): the unit inside the value ("40 kN/m"), {"Nx": "40 kN/m"} and "Nx = 40 kN/m". A unit of another
+    kind (a moment unit for Nx) is kept as it is: read_loads ignores it with a warning."""
+    if isinstance(raw_loads, dict):
+        raw_loads = ([raw_loads] if "name" in raw_loads else
+                     [dict(v, name=k) if isinstance(v, dict) else {"name": k, "value": v} for k, v in raw_loads.items()])
+    items, unread = [], []
+    for q in raw_loads if isinstance(raw_loads, list) else []:
+        if isinstance(q, str):
+            m = re.fullmatch(r"\s*([NM]_?\{?(?:xy|yx|x|y)\}?)\s*[=:]\s*(.+)", q, flags=re.DOTALL)
+            q = {"name": m.group(1), "value": m.group(2)} if m else {}
+        if not isinstance(q, dict):
+            continue
+        name = re.sub(r"[_{}\s]", "", str(q.get("name") or "")).replace("yx", "xy")
+        if name not in LOAD_KEYS:
+            continue
+        r = unit_reader.read(q, "force" if name.startswith("N") else "moment")
+        if r.problem == "":
+            items.append({"name": name, "value": r.value, "unit": r.unit})
+        elif r.problem != "blank":
+            other = unit_reader.read(q, "moment" if name.startswith("N") else "force")
+            if other.problem == "":
+                items.append({"name": name, "value": other.value, "unit": other.unit})
+            else:
+                unread.append((name, unit_reader.show(q), "it has no unit" if r.problem == "no unit" else r.problem))
+    return items, unread
+
+
 def read_loads(raw_loads, text, nums, units, warnings):
     """Loads of the LLM answer (list of {name, value, unit}) checked against the text: symbol, unit kind, value
     written in the text; loads written as 'Nx = 5 kN/m' and every 'number + force/moment unit' of the text are read
@@ -528,10 +578,11 @@ def read_loads(raw_loads, text, nums, units, warnings):
     symbols_in_text = None
     if text:
         symbols_in_text = {(a + b.replace("yx", "xy")) for a, b in re.findall(_LOAD_SYMBOL, text)}
-    for q in raw_loads or []:
-        k, v, unit = q.get("name"), float(q.get("value", 0) or 0), q.get("unit")
-        if k not in loads or v == 0:
-            continue
+    items, unread = load_items(raw_loads)
+    for k, shown, why in unread:
+        warnings.append(f"LLM gave {k} = '{shown}': {why} -> not used")
+    for q in items:
+        k, v, unit = q["name"], float(q["value"]), q["unit"]
         table = FORCE_UNITS if k.startswith("N") else MOMENT_UNITS
         if unit not in table:
             warnings.append(f"{k} = {v:g} has unit '{unit}', which is not a "
@@ -557,6 +608,12 @@ def read_loads(raw_loads, text, nums, units, warnings):
                 loads[k] = si
         # every load quantity of the text ("1000 N/m along x", "2 kN/m") must be in the right load
         qs = _check_quantities(text, loads, warnings)
+    # a load of the request that could not be read, neither from the answer nor from the text: never left out silently
+    for k, shown, why in unread:
+        if loads[k] == 0 and k not in explicit and (nums is None or unit_reader.numbers_in(shown) & nums) and (
+                not symbols_in_text or k in symbols_in_text):
+            example = unit_reader.EXAMPLES["force" if k.startswith("N") else "moment"]
+            raise ValueError(f"the load {k} = '{shown}' cannot be read ({why}); write it e.g. as {example}")
     if all(v == 0 for v in loads.values()):
         low = (text or "").lower()
         if text and (re.search(LOAD_WORDS, low) or re.search(_LOAD_SYMBOL, text)):
@@ -569,34 +626,50 @@ def read_loads(raw_loads, text, nums, units, warnings):
     return loads, qs
 
 
-def quantity_objects(raw, text, keys, list_keys=(), notes=None):
-    """Lengths must be {"value", "unit"} objects. Some providers do not enforce the JSON schema (gpt-oss through the
-    Hugging Face router, 09/12/2026: "ply_thickness": 0.18288 or "0.18288 mm"): a string "<number> <unit>" is split;
-    a bare number takes the unit written right after that number in the text, else it is not used (value 0)."""
+def quantity_objects(raw, text, keys, list_keys=(), notes=None, unread=None):
+    """Lengths as {"value", "unit"} objects with a unit name of LENGTH_UNITS. Some providers do not enforce the JSON
+    schema (gpt-oss through Hugging Face: "ply_thickness": "150 µm", 0.18288 or "0.18288 mm"): unit_reader.py reads
+    the strings; a bare number takes the unit written right after that number in the text. What cannot be read is not
+    used (value 0, reported in notes); if its number is written in the text, the request does give that quantity:
+    (key, text, why) is added to unread, and the caller refuses unless the text gives the value in another way."""
+    nums = _text_numbers(text) if text else None
+
     def one(key, v):
-        if isinstance(v, dict) or v is None:
-            return v
-        q = {"value": 0, "unit": "m"}
-        if isinstance(v, str):
-            m = re.fullmatch(r"\s*([-+]?\d+(?:[.,]\d+)?)\s*([a-zA-Zµμ]+)\s*", v)
+        q = unit_reader.read(v, "length")
+        if q.problem == "":
+            return {"value": q.value, "unit": q.unit}
+        zero = {"value": 0, "unit": "m"}
+        if q.problem == "blank":
+            return None if v is None else zero
+        if q.problem == "no unit":
+            m = re.search(r"(?<![\d.,])" + re.escape(f"{q.value:g}").replace(r"\.", r"[.,]") + r"\s*-?\s*" +
+                          _LENGTH_WORD + r"\b", text) if text else None
             if m:
-                q = {"value": float(m.group(1).replace(",", ".")), "unit": m.group(2)}
-        elif isinstance(v, (int, float)) and not isinstance(v, bool) and v and text:
-            m = re.search(r"(?<![\d.,])" + re.escape(f"{v:g}").replace(r"\.", r"[.,]") +
-                          r"\s*(mm|cm|m|µm|μm|um|in)\b", text)
-            if m:
-                q = {"value": float(v), "unit": m.group(1)}
-            elif notes is not None:
-                notes.append(f"LLM gave {key} = {v:g} without a unit -> not used")
-        return q
+                return {"value": float(q.value), "unit": unit_reader.canonical_unit(m.group(1), "length")}
+            if notes is not None:
+                notes.append(f"LLM gave {key} = {q.value:g} without a unit -> not used")
+            return zero
+        if notes is not None:
+            notes.append(f"LLM gave {key} = '{unit_reader.show(v)}': {q.problem} -> not used")
+        if unread is not None and (nums is None or unit_reader.numbers_in(v) & nums):
+            unread.append((key, unit_reader.show(v), q.problem))
+        return zero
     raw = dict(raw)
     for k in keys:
         if k in raw:
             raw[k] = one(k, raw[k])
     for k in list_keys:
-        if isinstance(raw.get(k), list):
-            raw[k] = [one(k, v) for v in raw[k]]
+        if raw.get(k) is not None:
+            raw[k] = [one(k, v) for v in (raw[k] if isinstance(raw[k], list) else [raw[k]])]
     return raw
+
+
+def unread_hint(unread):
+    """Text for a refusal: which quantities of the LLM answer could not be read, and how to write them."""
+    if not unread:
+        return ""
+    return (": " + "; ".join(f"{k.replace('_', ' ')} '{shown}' cannot be read ({why})" for k, shown, why in unread)
+            + f"; write it e.g. as {unit_reader.EXAMPLES['length']}")
 
 
 def build_problem(raw, text=None, plate=False):
@@ -611,7 +684,8 @@ def build_problem(raw, text=None, plate=False):
         text = numbers_from_words(text)[0]  # "two kN/m" -> "2 kN/m" so every number can be checked
     nums = _text_numbers(text) if text else None
     units = _text_units(text) if text else None
-    raw = quantity_objects(raw, text, ("ply_thickness", "total_thickness"), ("ply_thickness_list",), warnings)
+    unread = []   # lengths of the request that the LLM copied in a form that cannot be read
+    raw = quantity_objects(raw, text, ("ply_thickness", "total_thickness"), ("ply_thickness_list",), warnings, unread)
 
     # material group (CFRP / GFRP / KEVLAR) and, if named, the specific material system of the CSV
     material = raw.get("material")
@@ -688,6 +762,9 @@ def build_problem(raw, text=None, plate=False):
             warnings.append(f"the text gives the thickness of each ply {[round(t * 1e3, 6) for t in per_ply]} mm "
                             "-> using the text")
         lst = [{"value": t, "unit": "m"} for t in per_ply]
+    elif any(k == "ply_thickness_list" for k, _, _ in unread):
+        raise ValueError("the thickness of each ply cannot be read"
+                         + unread_hint([u for u in unread if u[0] == "ply_thickness_list"]))
     elif lst and len(lst) != n and (len({(q["value"], q["unit"]) for q in lst}) > 1 or
                                     (not from_text and len(lst) >= 2)):
         raise ValueError(f"{len(lst)} ply thicknesses were given but the layup '{layup}' has {n} plies")
@@ -718,10 +795,15 @@ def build_problem(raw, text=None, plate=False):
     elif lst:
         raise ValueError(f"{len(lst)} ply thicknesses given but the layup has {n} plies")
     else:
-        raise ValueError("no ply thickness or total thickness found in the text")
+        raise ValueError("no ply thickness or total thickness found in the text" + unread_hint(unread))
 
-    # safety net: a single ply is never thicker than 5 mm -> the value was probably in mm
+    # safety net: a single ply is never thicker than 5 mm -> the value was probably in mm (a thickness in another unit,
+    # "2 in" or "1 cm", was clearly not in mm: refused, not rescaled)
     if any(t > 0.005 for t in thick):
+        used = lst if (lst and len(lst) == n) else [ply_t if float(ply_t.get("value", 0) or 0) > 0 else tot_t]
+        odd = [f"{q['value']:g} {q['unit']}" for q in used if q.get("unit") not in ("m", "mm")]
+        if odd:
+            raise ValueError(f"a ply thicker than 5 mm ({odd[0]}) is not accepted: check the thickness and its unit")
         thick = [t / 1000.0 if t > 0.005 else t for t in thick]
         warnings.append("ply thickness > 5 mm looked like millimetres -> divided by 1000")
 
