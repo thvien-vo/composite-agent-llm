@@ -34,8 +34,9 @@ from numwords import convert as numbers_from_words
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "gemma3:4b")          # local model (Ollama)
 HF_MODEL = os.environ.get("HF_MODEL", "openai/gpt-oss-120b")  # cloud model (Hugging Face)
-# Cerebras answered in ~1 s in our tests (27/10/2026); if it fails the retry lets Hugging Face choose.
-HF_PROVIDERS = [os.environ.get("HF_PROVIDER", "cerebras"), "auto"]
+# "auto": Hugging Face chooses the provider; HF_PROVIDER names another one (it may refuse the request: "cerebras" did in
+# 12/2026, which cost one failed call per question). A failed call is tried once more, with "auto".
+HF_PROVIDERS = [os.environ.get("HF_PROVIDER") or "auto", "auto"]
 HF_ROUTER = "https://router.huggingface.co/v1"   # OpenAI-compatible route of Hugging Face Inference Providers
 BACKEND = os.environ.get("LLM_BACKEND", "auto").lower()
 AUTO_ORDER = ["hf", "ollama"]  # chosen from benchmark_llm.py results (see PROGRESS.md)
@@ -157,7 +158,7 @@ def _ask_hf(prompt, json_schema=None):
     if json_schema is not None:
         kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
     last_err = None
-    for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with another provider
+    for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with "auto"
         if provider == "auto":
             client, model = InferenceClient(provider="auto", timeout=HF_TIMEOUT), HF_MODEL  # reads HF_TOKEN
         else:   # a named provider through the router: the old route /<provider> is refused since 12/2026
