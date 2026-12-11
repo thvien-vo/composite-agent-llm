@@ -248,8 +248,9 @@ ollama pull nomic-embed-text
 ```
 
 **Main LLM (optional).** `openai/gpt-oss-120b` is used through Hugging Face Inference Providers. The token is read
-from the environment variable `HF_TOKEN`; it is never stored in the repository. Without it, or when the service is
-unavailable, the agent uses `gemma3:4b` on Ollama.
+from the environment variable `HF_TOKEN`; it is never stored in the repository. Hugging Face chooses the inference
+provider (`auto`); set `HF_PROVIDER` to use a given one. Without a token, or when the service is unavailable, the agent
+uses `gemma3:4b` on Ollama.
 
 **Prebuilt files:**
 - the Random Forest models are included in `python/model/`;
