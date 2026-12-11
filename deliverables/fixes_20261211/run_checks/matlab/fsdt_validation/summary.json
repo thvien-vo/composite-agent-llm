@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-11 18:11",
+ "steps": {
+  "fsdt_validation": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "37/37"
+   ],
+   "seconds": 34.8,
+   "kind": "unit"
+  }
+ }
+}
