@@ -21,8 +21,8 @@ comment added at the top of each file, nothing else changed):
   `e1cf21cc418c9feea402d0f4a34fa0e658893602f2aad04bf8bfe4ed357b5e2a`) is not copied here, because its header
   contains a personal e-mail address.
 - The package has no licence statement. The author has given permission to use the code in this project, and it is
-  credited in `csdsg3_source/NOTICE.md` and at the top of each file. The code is not covered by the licence of this
-  repository; reusing it elsewhere needs the author's permission.
+  credited in `csdsg3_source/NOTICE.md` and at the top of each file. The code is not covered by the licences of this
+  repository (`LICENSE`, `LICENSE-data`); reusing it elsewhere needs the author's permission.
 
 SHA-256 of the copies without the credit line added at the top (identical to the files they were copied from on
 09/12/2026):
