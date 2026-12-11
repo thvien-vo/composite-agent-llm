@@ -102,9 +102,9 @@ giống hệt 39/39 (mọi trường, trừ thời gian). Tệp: `design_search/
 |---|---|---|---|---|
 | đọc yêu cầu, old28 | 28/28 | 28/28 | 27/28 | 27/28 |
 | đọc yêu cầu, new | 16/16 | 16/16 | 16/16 | 16/16 |
-| benchmark Design | chưa chạy | 22/22 | 22/22 | 22/22 |
-| tấm cứng nhất (max_stiffness) | chưa chạy | 10/10 | không nằm trong kế hoạch | - |
-| tấm FSDT | chưa chạy | 8/8 | 8/8 | 8/8 |
+| benchmark Design | 22/22 | 22/22 | 22/22 | 22/22 |
+| tấm cứng nhất (max_stiffness) | 10/10 | 10/10 | không nằm trong kế hoạch | - |
+| tấm FSDT | 8/8 | 8/8 | 8/8 | 8/8 |
 
 - gemma3:4b, hai bộ đọc yêu cầu: từng câu giống hệt baseline (trừ thời gian), nên danh sách đơn vị mở rộng trong JSON
   schema không làm đổi cách đọc.
@@ -113,8 +113,39 @@ giống hệt 39/39 (mọi trường, trừ thời gian). Tệp: `design_search/
 - gpt-oss-120b, benchmark Design: chạy không có phần giải thích, để bớt lượt gọi (Việc 1 chỉ liên quan khâu đọc).
   Baseline 22/22 gồm câu DS20 được sửa riêng sau lượt đầu (21/22).
 
-CHƯA chạy: ba bộ gemma3:4b ở trên. Lượt chạy bị dừng ở benchmark Design vì máy hết RAM: tiến trình chạy mô hình của Ollama
-phình tới 12 GB. Gỡ mô hình ra thì RAM trống từ 0,9 GB lên 5,0 GB. Không tự chạy lại.
+- gemma3:4b, ba bộ chạy theo nhóm (Design 7 nhóm, tấm cứng nhất 4, FSDT 3), gỡ mô hình sau mỗi nhóm. So từng yêu cầu với
+  tệp kết quả của baseline:
+  - mọi giá trị đọc được, thiết kế, số lớp, hệ số, chỉ số phá hủy, độ võng và kết luận đều giống;
+  - khác biệt có chủ đích: benchmark Design ghi "proven_optimal" thay cho "optimal" ở 10 yêu cầu (Việc 2);
+  - khác câu chữ của gemma3 ở 4 yêu cầu: lời giải thích của S5, S6 (đều qua kiểm tra của Python) và bản nháp bị loại của
+    P2, P5 (người dùng không thấy). Có thể do trạng thái bộ đệm của Ollama khác nhau; chưa kiểm chứng.
+
+### Vì sao tiến trình gemma3 của Ollama phình tới 12 GB
+Nguyên nhân: bộ đệm prompt của `llama-server` (chương trình chạy mô hình bên trong Ollama 0.40.21). Log của Ollama ghi
+"prompt cache is enabled, size limit: 8192 MiB": mỗi prompt đã xử lý được giữ lại trong RAM, khoảng 250 MiB một prompt, cho
+tới 8 GB. Lúc tiến trình đạt 12 050 MB, bộ đệm giữ 31 prompt, 7 154 MiB; phần còn lại khoảng 5 GB là mức bình thường.
+
+| nghi vấn | kết quả kiểm tra |
+|---|---|
+| num_ctx = 8192 của dự án | không phải: chỉ tốn 160 MiB, nằm trên GPU; ngữ cảnh dài nhất trong log là 2 066 token |
+| OLLAMA_KEEP_ALIVE | mặc định 5 phút; chỉ khiến bộ đệm không được xóa khi chạy liên tục |
+| nhiều mô hình cùng lúc | không: chỉ có gemma3:4b |
+| bị đẩy sang CPU/RAM | không: 35/35 lớp nằm trên GPU |
+
+Xử lý: dự án không đặt giới hạn này và API của Ollama không có tham số cho nó, nên không sửa cấu hình dự án. Giảm num_ctx
+không giúp được. Chia nhóm và gỡ mô hình là đủ:
+
+| | chạy liền một mạch | chạy theo nhóm 2–4 yêu cầu |
+|---|---|---|
+| bộ nhớ của tiến trình mô hình (cấp phát) | 12 050 MB | 5 572–6 585 MB |
+| bộ đệm prompt | 7 154 MiB | 287–1 260 MiB |
+| RAM trống thấp nhất | 0,09 GB (bộ đọc yêu cầu 28 câu) | 1,50 GB |
+
+Số đo từng nhóm: `llm_gemma3/memory_per_group.jsonl`.
+
+Đề xuất, CHƯA làm và chưa thử vì là cài đặt của Ollama: đặt biến môi trường `LLAMA_ARG_CACHE_RAM=0` (hoặc 1024) cho Ollama.
+Đây là biến mà `llama-server --help` ghi cho tùy chọn `--cache-ram`. Tắt bộ đệm có thể làm gemma3 đổi câu chữ, nên cần chạy
+lại kiểm thử sau khi đổi.
 
 ### Lượt gọi Hugging Face
 `logs/hf_calls.log` từ 746 lên 828 dòng, tức 82 lượt: 1 gọi thử, 2 cho H11, 28 old28, 16 new, 22 Design, 13 FSDT.
