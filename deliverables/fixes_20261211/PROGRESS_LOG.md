@@ -37,9 +37,9 @@ Quyết định:
 ### Chạy lại H11 qua Agent
 - gpt-oss-120b (1 lần): đọc đúng 8 lớp × 0,15 mm, Nx = 20 kN/m; chỉ số phá hủy lớn nhất 0,03957, lớp 4, an toàn.
   2 lượt gọi (đọc + giải thích), không lượt hỏng. Lần trước (09/12) bị từ chối.
-- gemma3:4b (1 lần): CHƯA có kết quả, lượt chạy bị dừng vì máy thiếu RAM (xem "Kiểm tra chung").
-- `tests/agent_eval/run_eval.py` chờ tối đa 10 phút khi RAM trống dưới 4 GB (máy đang còn 2,5–3 GB), nên mỗi lượt bị chậm
-  10 phút. Giữ nguyên cơ chế này.
+- gemma3:4b (1 lần): kết quả giống hệt (8 lớp × 0,15 mm, 0,03957, lớp 4, an toàn); 18,9 s.
+- `tests/agent_eval/run_eval.py` chờ RAM trống đạt 4 GB; giữ nguyên ngưỡng này. Lượt gemma3 chỉ được khởi động khi máy có
+  5 GB trống (lượt trước đó chờ 10 phút không đủ nên không chạy).
 
 ## Việc 2: trạng thái khi tìm kiếm chính xác dừng sớm
 Nguyên nhân: `result_from_design` đổi mọi trạng thái của một thiết kế dưới hệ số an toàn thành "infeasible", kể cả khi
@@ -67,18 +67,19 @@ Quyết định:
 - Gọi thử 1 câu: `logs/hf_calls.log` từ 746 lên 747 dòng, đúng 1 lượt.
 
 ## Việc 4: giấy phép
-- `LICENSE` (MIT nguyên văn, sau đó là phạm vi và ngoại lệ), `LICENSE-data` (phạm vi, ngoại lệ, rồi toàn văn CC BY 4.0
-  lấy từ trang của Creative Commons).
+- `LICENSE`: chỉ có nguyên văn MIT, để GitHub nhận ra được (so với bản mẫu MIT của GitHub: giống từng từ).
+- `NOTICE`: các phần không thuộc hai giấy phép (mã CS-DSG3, icon và logo).
+- `LICENSE-data`: phạm vi (`data/`, `python/composite_lamina_dataset_v4.csv`, `docs/figures/` trừ `assets/`,
+  `deliverables/`), rồi toàn văn CC BY 4.0. Tự quyết: ghi thêm các script trong `docs/figures/` và `deliverables/` là mã
+  nguồn, thuộc MIT.
 - README có mục License; không ghi tên tác giả vì `tests/check_readme.py` coi đó là lỗi.
 - Câu cũ "chưa có tệp LICENSE": sửa ở 2 báo cáo của đợt 09/12 và ở `PR_DESCRIPTION.md` cục bộ của đợt đó; câu tương ứng
   trong `NOTICE.md` và `matlab/fsdt/README.md` cũng được cập nhật (điều khoản không đổi).
 
 ## Kiểm tra chung
-Lúc 17:03 hai lượt chạy nền bị dừng vì máy gần hết RAM, trước khi có kết quả: H11 với gemma3:4b, và so sánh
-`design_search` trước/sau trên các yêu cầu thiết kế (phần "sau" chạy xong, phần "trước" chưa). Không tự chạy lại; sau
-đó chỉ chạy các bước không cần MATLAB và Ollama.
+Chạy từng bước một. Bước nào có ngưỡng RAM thì giữ nguyên ngưỡng; không đủ thì không chạy.
 
-Đã chạy (so với `deliverables/data_v2/run_checks/`):
+### So với baseline `deliverables/data_v2/run_checks/`
 
 | bước | kết quả | so với baseline |
 |---|---|---|
@@ -86,14 +87,34 @@ Lúc 17:03 hai lượt chạy nền bị dừng vì máy gần hết RAM, trư�
 | test_ml | exit 0 | đầu ra giống hệt |
 | fsdt_plate_mode | 47/47 | đầu ra giống hệt |
 | benchmarks_classic | 60/60 | cùng điểm |
-| pytest_optimization, không có 4 kiểm thử MATLAB | 172 đạt | baseline 154 gồm 4 kiểm thử MATLAB; nay thêm 22 kiểm thử trạng thái (176 tất cả) |
 | unit_reader (mới) | 172/172 | - |
+| demo_reference, demo_analysis, demo_design (MATLAB) | exit 0 | đầu ra giống hệt, trừ thời gian |
+| fsdt_validation (MATLAB) | 37/37 | đầu ra giống hệt, trừ thời gian |
+| pytest_optimization, đủ cả 4 kiểm thử MATLAB | 176 đạt | baseline 154; thêm 22 kiểm thử trạng thái |
 
-CHƯA chạy:
-- demo_reference, demo_analysis, demo_design, fsdt_validation và 4 kiểm thử MATLAB của pytest;
-- H11 với gemma3:4b;
-- các kiểm thử LLM liên quan Việc 1 (gemma3:4b đầy đủ, gpt-oss-120b mỗi câu 1 lần). Vì vậy danh sách đơn vị mở rộng
-  trong JSON schema chưa được kiểm lại bằng gemma3;
-- so sánh trực tiếp `design_search` trước/sau. Hiện chỉ dựa vào mã: hàm này không đổi và `exact_full` chỉ có thêm khóa.
+### `design_search` trước và sau khi sửa
+Chạy mã của `main` và mã của nhánh trên cùng bài toán: 31 bài min_plies / max_margin và 8 bài max_stiffness. Kết quả
+giống hệt 39/39 (mọi trường, trừ thời gian). Tệp: `design_search/`.
 
-Lượt gọi Hugging Face của đợt này: 3 (1 gọi thử, 2 cho H11), `logs/hf_calls.log` từ 746 lên 749 dòng.
+### Kiểm thử LLM của Việc 1 (baseline: đợt 2026-12-09)
+
+| bộ | gemma3:4b | baseline | gpt-oss-120b (1 lần) | baseline |
+|---|---|---|---|---|
+| đọc yêu cầu, old28 | 28/28 | 28/28 | 27/28 | 27/28 |
+| đọc yêu cầu, new | 16/16 | 16/16 | 16/16 | 16/16 |
+| benchmark Design | chưa chạy | 22/22 | 22/22 | 22/22 |
+| tấm cứng nhất (max_stiffness) | chưa chạy | 10/10 | không nằm trong kế hoạch | - |
+| tấm FSDT | chưa chạy | 8/8 | 8/8 | 8/8 |
+
+- gemma3:4b, hai bộ đọc yêu cầu: từng câu giống hệt baseline (trừ thời gian), nên danh sách đơn vị mở rộng trong JSON
+  schema không làm đổi cách đọc.
+- gpt-oss-120b, old28: câu hỏng đã đổi. T5 (µm) hỏng ở baseline, nay đạt. T1 hỏng vì mô hình trả JSON cụt (toàn khoảng
+  trắng đến hết giới hạn); Python từ chối đúng. Không chạy lại, vì mỗi câu chỉ chạy 1 lần.
+- gpt-oss-120b, benchmark Design: chạy không có phần giải thích, để bớt lượt gọi (Việc 1 chỉ liên quan khâu đọc).
+  Baseline 22/22 gồm câu DS20 được sửa riêng sau lượt đầu (21/22).
+
+CHƯA chạy: ba bộ gemma3:4b ở trên. Lượt chạy bị dừng ở benchmark Design vì máy hết RAM: tiến trình chạy mô hình của Ollama
+phình tới 12 GB. Gỡ mô hình ra thì RAM trống từ 0,9 GB lên 5,0 GB. Không tự chạy lại.
+
+### Lượt gọi Hugging Face
+`logs/hf_calls.log` từ 746 lên 828 dòng, tức 82 lượt: 1 gọi thử, 2 cho H11, 28 old28, 16 new, 22 Design, 13 FSDT.
