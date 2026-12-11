@@ -389,13 +389,11 @@ Coming soon.
 ## License
 
 - **Code** (`python/`, `matlab/`, `tools/`, `tests/`, scripts): MIT, see [`LICENSE`](LICENSE).
-- **Data and figures** (`data/`, `docs/figures/`): CC BY 4.0, see [`LICENSE-data`](LICENSE-data). The material values are
-  facts from the original sources given in each row; cite those sources too when you reuse the data.
-- **Exceptions:**
-  - the CS-DSG3 element code (`matlab/fsdt/csdsg3_source/` and the code based on it) is by Dr. Nguyễn Sỹ Ngọc, used with
-    permission, and is not under these licences: see [`NOTICE.md`](matlab/fsdt/csdsg3_source/NOTICE.md);
-  - the icons and logos in `docs/figures/assets/` keep the licence of their set (see
-    [`ATTRIBUTION.md`](docs/figures/assets/ATTRIBUTION.md)); logos are trademarks of their owners.
+- **Data, figures and reports** (`data/`, `python/composite_lamina_dataset_v4.csv`, `docs/figures/`, `deliverables/`):
+  CC BY 4.0, see [`LICENSE-data`](LICENSE-data). The material values are facts from the original sources given in each
+  row; cite those sources too when you reuse the data.
+- **Not under these licences**, see [`NOTICE`](NOTICE): the CS-DSG3 element code by Dr. Nguyễn Sỹ Ngọc, and the icons
+  and logos in `docs/figures/assets/`.
 
 ## Data sources
 
