@@ -23,7 +23,7 @@
 | Limitations | guardrail cho mô hình nhỏ (gemma bị từ chối lần đầu 15/69 câu); bộ câu nhỏ; phạm vi FSDT; giới hạn tối ưu; phát biểu max_stiffness chờ thầy duyệt; RF chỉ có R² ≥ 0,3 ở E1, G12, Xt; mã CS-DSG3 không có giấy phép | 03, 06, 07, 04 |
 | Citation | "Coming soon." | – |
 | Data sources | NCAMP, Tsai & Hahn 1980, Soden–Hinton–Kaddour 1998, luận án Le Riche 1994 | `composite_lamina_dataset_v4.csv`, 05 |
-| License | **không có mục này**: repo chưa có tệp LICENSE (xem 9c) | – |
+| License | lúc viết báo cáo này chưa có mục này; đã thêm ngày 11/12/2026 (xem 9c) | `LICENSE`, `LICENSE-data` |
 
 Các số trong README được đối chiếu lại với tệp nguồn khi viết:
 - 15/69 = 5 sau thử lại + 10 câu Python: `run_ollama_1_graded.json`;
@@ -55,8 +55,8 @@ Các số trong README được đối chiếu lại với tệp nguồn khi vi�
 
 ## 9c. Cần anh quyết định
 
-1. **LICENSE:** repo chưa có tệp LICENSE nên README không có mục License, và tôi không tự thêm.
-   - Nếu repo sẽ công khai thì cần chọn giấy phép.
+1. **LICENSE:** đã giải quyết ngày 11/12/2026: `LICENSE` (MIT cho mã) và `LICENSE-data` (CC BY 4.0 cho dữ liệu và hình).
+   - Lúc viết báo cáo này repo chưa có tệp LICENSE, nên README chưa có mục License.
    - Riêng các tệp trong `matlab/fsdt/csdsg3_source/` là mã CS-DSG3 của TS. Nguyễn Sỹ Ngọc: đã được tác giả cho
      phép, đã ghi công (`NOTICE.md`, dòng đầu mỗi tệp, README). Phần mã này không thuộc giấy phép chung của repo.
 2. **Tên tác giả và hai người hướng dẫn:** README cũ có 3 dòng này; README mới bỏ đi theo quy tắc 9b của PROMPT.
