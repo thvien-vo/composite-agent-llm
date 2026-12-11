@@ -26,19 +26,25 @@ import numpy as np
 
 import fsdt
 import llm
+import unit_reader
 from compare_check import comparison_issues
-from llm import LENGTH_UNITS, MATERIAL_DB, _qty
+from llm import MATERIAL_DB, SCHEMA_LENGTHS, _qty
 from materials import ply_properties
 from numwords import convert as numbers_from_words
 
 NU23_ASSUMED = 0.45
 MESH_FINE = 64            # elements per side of the longer edge (two triangles per cell)
 ALPHA_STAB = 0.1
-PRESSURE_UNITS = {"Pa": 1.0, "kPa": 1e3, "MPa": 1e6, "N/m2": 1.0, "N/mm2": 1e6, "psi": 6894.757293168, "bar": 1e5}
-MODULUS_UNITS = {"Pa": 1.0, "MPa": 1e6, "GPa": 1e9}
+STRESS_UNITS = unit_reader.STRESS      # every unit of pressure and modulus that Python reads (factor to Pa)
+SCHEMA_PRESSURES = ("Pa", "kPa", "MPa", "N/m2", "N/mm2", "psi", "bar", "ksi")   # offered to the LLM in the schema
+SCHEMA_MODULI = ("Pa", "MPa", "GPa", "ksi", "Msi")
+SCHEMA_SIDES = ("mm", "cm", "m", "in")
 _N = r"(\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)"
-_LEN = {"mm": 1e-3, "cm": 1e-2, "m": 1.0}
-_PU = (r"(kPa|MPa|Pa|N\s*/\s*mm\s*(?:²|\^?2)|N\s*/\s*m\s*(?:²|\^?2)|psi|bar)\b")
+_LEN = {u: unit_reader.LENGTH[unit_reader.canonical_unit(u, "length")]
+        for u in ("mm", "cm", "m", "in", "inch", "inches", "ft")}
+_SIDE = r"(mm|cm|m|inch(?:es)?|in|ft)"                       # units of a plate side
+_NOT_WORD_IN = r"(?!\s+(?:the|a|an|x|y|one|each|both)\b)"    # "4 in the x direction": not inches
+_PU = (r"(kPa|MPa|Pa|k?N\s*/\s*mm\s*(?:²|\^?2)|[kM]?N\s*/\s*m\s*(?:²|\^?2)|psi|ksi|bar)\b")
 PRESSURE_WORDS = (r"pressure|áp\s+suất|áp\s+lực|\bq0?\s*=|transverse\s+load|lateral\s+load|distributed\s+load|"
                   r"tải\s+(?:trọng\s+)?(?:phân\s+bố|ngang|vuông\s+góc)|load(?:ed)?\b|tải")
 SINE_WORDS = r"sinusoidal|\bsine\b|\bsin\s*\(|hình\s+sin|dạng\s+sin"
@@ -68,16 +74,16 @@ PLATE_SCHEMA = {
         "material_name": {"type": "string"},
         "material": {"type": "string", "enum": list(MATERIAL_DB)},
         "layup": {"type": "string"},
-        "ply_thickness": _qty(LENGTH_UNITS),
-        "total_thickness": _qty(LENGTH_UNITS),
-        "ply_thickness_list": {"type": "array", "items": _qty(LENGTH_UNITS)},
-        "plate_a": _qty(_LEN),
-        "plate_b": _qty(_LEN),
-        "pressure": _qty(PRESSURE_UNITS),
+        "ply_thickness": _qty(SCHEMA_LENGTHS),
+        "total_thickness": _qty(SCHEMA_LENGTHS),
+        "ply_thickness_list": {"type": "array", "items": _qty(SCHEMA_LENGTHS)},
+        "plate_a": _qty(SCHEMA_SIDES),
+        "plate_b": _qty(SCHEMA_SIDES),
+        "pressure": _qty(SCHEMA_PRESSURES),
         "load_shape": {"type": "string", "enum": ["uniform", "sinusoidal", "other"]},
         "edges": {"type": "string", "enum": EDGES},
-        "G13": _qty(MODULUS_UNITS),
-        "G23": _qty(MODULUS_UNITS),
+        "G13": _qty(SCHEMA_MODULI),
+        "G23": _qty(SCHEMA_MODULI),
     },
     "required": ["fibre_words", "material_name", "material", "layup", "ply_thickness", "total_thickness",
                  "ply_thickness_list", "plate_a", "plate_b", "pressure", "load_shape", "edges", "G13", "G23"],
@@ -110,17 +116,12 @@ def _f(s):
     return float(s.replace(",", "."))
 
 
-def _punit(u):
-    u = re.sub(r"\s", "", u).replace("²", "2").replace("^", "")
-    return {"N/mm2": "N/mm2", "N/m2": "N/m2"}.get(u, u)
-
-
 def read_text_values(text):
     """Plate size, pressure, load shape and edges read by Python from the text (None = not written)."""
     out = {"plate": None, "pressures": [], "pressure_spans": [], "shape": None, "edges": None, "unsupported": [],
            "G13": None, "G23": None}
-    for p in (_N + r"\s*(mm|cm|m)?\s*[x×*]\s*" + _N + r"\s*(mm|cm|m)\b",
-              r"\ba\s*=\s*" + _N + r"\s*(mm|cm|m)\b[^.;]*?\bb\s*=\s*" + _N + r"\s*(mm|cm|m)\b"):
+    for p in (_N + r"\s*" + _SIDE + r"?\s*[x×*]\s*" + _N + r"\s*" + _SIDE + r"\b" + _NOT_WORD_IN,
+              r"\ba\s*=\s*" + _N + r"\s*" + _SIDE + r"\b[^.;]*?\bb\s*=\s*" + _N + r"\s*" + _SIDE + r"\b"):
         m = re.search(p, text, flags=re.IGNORECASE)
         if m:
             u1 = (m.group(2) or m.group(4)).lower()
@@ -131,7 +132,7 @@ def read_text_values(text):
     if out["plate"] is None:
         m = re.search(r"(?:square\s+(?:plate|panel)[^.;]{0,30}?(?:side|edge|of)\s*(?:length\s*)?(?:of|=|:)?\s*|"
                       r"(?:side|edge)\s+length\s*(?:of|=|:)?\s*|tấm\s+vuông[^.;]{0,20}?cạnh\s*(?:dài\s*)?(?:=|:|là)?\s*|"
-                      r"cạnh\s+(?:dài\s+)?(?:=|:|là)?\s*)" + _N + r"\s*(mm|cm|m)\b", text, flags=re.IGNORECASE)
+                      r"cạnh\s+(?:dài\s+)?(?:=|:|là)?\s*)" + _N + r"\s*" + _SIDE + r"\b", text, flags=re.IGNORECASE)
         if m:
             a = _f(m.group(1)) * _LEN[m.group(2).lower()]
             out["plate"] = (a, a)
@@ -141,16 +142,17 @@ def read_text_values(text):
         if re.search(PRESSURE_WORDS, clause) and not re.search(r"\b(?:x|y)[tc]\b|\bs\s*=|strength|modul|độ\s+bền|"
                                                                r"mô\s*đun|\bg1[23]\b|\bg23\b|\be[12]\b",
                                                                text[max(lo, m.start() - 25):m.start()].lower()):
-            out["pressures"].append((_f(m.group(1)) * PRESSURE_UNITS[_punit(m.group(2))], m.group(0)))
+            out["pressures"].append((_f(m.group(1)) * STRESS_UNITS[unit_reader.canonical_unit(m.group(2), "stress")],
+                                     m.group(0)))
             out["pressure_spans"].append(m.span())
     low = text.lower()
     out["shape"] = ("sine" if re.search(SINE_WORDS, low) else "uniform" if re.search(UNIFORM_WORDS, low) else None)
     out["edges"] = "simply supported" if re.search(SS_WORDS, low) else None
     out["unsupported"] = [m.group(0) for m in re.finditer(UNSUPPORTED_EDGES + "|" + UNSUPPORTED_LOADS, low)]
     for key in ("G13", "G23"):
-        m = re.search(r"\b" + key + r"\s*(?:=|:|is|of|là|bằng)?\s*" + _N + r"\s*(GPa|MPa|Pa)\b", text)
+        m = re.search(r"\b" + key + r"\s*(?:=|:|is|of|là|bằng)?\s*" + _N + r"\s*(GPa|MPa|kPa|Pa|Msi|ksi|psi)\b", text)
         if m:
-            out[key] = _f(m.group(1)) * MODULUS_UNITS[m.group(2)]
+            out[key] = _f(m.group(1)) * STRESS_UNITS[m.group(2)]
     return out
 
 
@@ -167,16 +169,13 @@ def has_inplane_loads(text, tv=None):
     return bool(llm._load_quantities(t) or re.search(llm._LOAD_SYMBOL + llm._ASSIGN + r"[-+]?\d", t))
 
 
-def _as_qty(v, table, norm=lambda u: u):
-    """A form value as {"value", "unit"}: providers that do not enforce the JSON schema (gpt-oss through the Hugging
-    Face router) write "0.5 MPa" or a bare 0. A string "<number> <unit>" is split; anything else has no unit."""
-    if isinstance(v, dict):
-        return v
-    if isinstance(v, str):
-        m = re.fullmatch(r"\s*" + _N + r"\s*(.+?)\s*", v)
-        if m and norm(m.group(2)) in table:
-            return {"value": _f(m.group(1)), "unit": norm(m.group(2))}
-    return {"value": 0, "unit": None}
+def _stress(v):
+    """A pressure or a modulus of the form -> (Pa, why it cannot be read). Providers that do not enforce the JSON schema
+    (gpt-oss through Hugging Face) write "0.5 MPa" or a bare 0; a number without a unit is not used."""
+    q = unit_reader.read(v, "stress")
+    if q.problem == "" or (q.problem == "blank" and isinstance(v, dict)):
+        return q.si, ""
+    return None, "" if q.problem in ("blank", "no unit") else q.problem
 
 
 def _written_with_unit(si, text, units_table):
@@ -201,8 +200,7 @@ def build_spec(raw, text):
     if has_inplane_loads(text, tv):
         raise PlateRefusal("the text gives in-plane loads (N or M per length) together with the plate problem. "
                            + SUPPORTED)
-    raw = llm.quantity_objects(raw, text, ("ply_thickness", "total_thickness", "plate_a", "plate_b"),
-                               ("ply_thickness_list",), notes)
+    raw = llm.quantity_objects(raw, text, ("plate_a", "plate_b"), notes=notes)   # the thicknesses: llm.build_problem
     problem, warnings = llm.build_problem({k: raw.get(k) for k in ("fibre_words", "material_name", "material", "layup",
                                                                    "ply_thickness", "total_thickness",
                                                                    "ply_thickness_list")} | {"loads": []},
@@ -231,8 +229,9 @@ def build_spec(raw, text):
                            + SUPPORTED)
 
     # pressure
-    q = _as_qty(raw.get("pressure"), PRESSURE_UNITS, _punit)
-    q_llm = (float(q.get("value", 0) or 0) * PRESSURE_UNITS[q["unit"]]) if q.get("unit") in PRESSURE_UNITS else None
+    q_llm, why = _stress(raw.get("pressure"))
+    if why:
+        notes.append(f"LLM gave the pressure '{unit_reader.show(raw['pressure'])}': {why} -> not used")
     found = sorted({round(v, 9) for v, _ in tv["pressures"]})
     if len(found) > 1:
         raise PlateRefusal(f"the text gives {len(found)} different pressures ({', '.join(t for _, t in tv['pressures'])})"
@@ -262,8 +261,10 @@ def build_spec(raw, text):
     notes += mat_notes
     g = {}
     for key in ("G13", "G23"):
-        qk = _as_qty(raw.get(key), MODULUS_UNITS)
-        v_llm = (float(qk.get("value", 0) or 0) * MODULUS_UNITS[qk["unit"]]) if qk.get("unit") in MODULUS_UNITS else 0
+        v_llm, why = _stress(raw.get(key))
+        if why and not tv[key] and unit_reader.numbers_in(raw[key]) & llm._text_numbers(text):
+            raise PlateRefusal(f"{key} '{unit_reader.show(raw[key])}' cannot be read ({why}); write it e.g. as "
+                               f"'{key} = 5 GPa'. " + SUPPORTED)
         if tv[key]:       # only from Python's reading of the text ("G13 = 5 GPa")
             g[key] = (tv[key], "text")
             if v_llm and abs(v_llm - tv[key]) > 1e-9 * tv[key]:
@@ -290,10 +291,11 @@ def _unused(text, problem, tv):
     used = {abs(p.angle) for p in problem.plies} | {p.thickness * s for p in problem.plies for s in (1, 1e3, 1e6)}
     h = sum(p.thickness for p in problem.plies)
     used |= {h * s for s in (1, 1e3, 1e2)} | {len(problem.plies)}
+    used |= {t / f for t in [h] + [p.thickness for p in problem.plies] for f in unit_reader.LENGTH.values()}
     if tv["plate"]:
-        used |= {x * s for x in tv["plate"] for s in (1, 1e3, 1e2)}
-    used |= {v / PRESSURE_UNITS[u] for v, _ in tv["pressures"] for u in PRESSURE_UNITS}
-    used |= {tv[k] / MODULUS_UNITS[u] for k in ("G13", "G23") if tv[k] for u in MODULUS_UNITS}
+        used |= {x * s for x in tv["plate"] for s in (1, 1e3, 1e2)} | {x / f for x in tv["plate"] for f in _LEN.values()}
+    used |= {v / f for v, _ in tv["pressures"] for f in STRESS_UNITS.values()}
+    used |= {tv[k] / f for k in ("G13", "G23") if tv[k] for f in STRESS_UNITS.values()}
     out = []
     masked = re.sub(r"\[[^\]]*\]\s*\w*|[A-Za-z]+\d+(?:/\d+)?|\d+/\d+|[A-Za-z]\d\d?\b", " ", text)
     for tok in re.findall(r"(?<![\w.])\d+(?:[.,]\d+)?", masked):
