@@ -19,27 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-Scope
-=====
-
-The MIT License above applies to the source code of this repository (python/,
-matlab/, tools/, tests/ and the scripts), except what is listed below. The
-data in data/ and the figures in docs/figures/ are under another licence: see
-LICENSE-data.
-
-Exceptions
-==========
-
-(a) CS-DSG3 element code. The files in matlab/fsdt/csdsg3_source/ and the code
-    based on them (matlab/fsdt/csdsg3_laminate_plate.m and python/fsdt.py) are
-    the work of Dr. Nguyễn Sỹ Ngọc or derive from it. They are used in this
-    project with the author's permission. They are NOT under the MIT License;
-    reusing them needs the author's permission. See
-    matlab/fsdt/csdsg3_source/NOTICE.md.
-
-(b) Icons and logos. The files in docs/figures/assets/ keep the licence of the
-    set they come from, listed in docs/figures/assets/ATTRIBUTION.md.
-    Logos are trademarks of their respective owners.

@@ -1,0 +1,23 @@
+CompositeAgent
+Copyright (c) 2026 Võ Nguyễn Thanh Viên
+
+The source code is under the MIT License (see LICENSE). The data, the figures
+and the reports are under CC BY 4.0 (see LICENSE-data, which lists them).
+
+The parts below are under neither of these two licences.
+
+1. CS-DSG3 element code
+
+   The files in matlab/fsdt/csdsg3_source/ are the work of Dr. Nguyễn Sỹ Ngọc,
+   and the code based on them (matlab/fsdt/csdsg3_laminate_plate.m and
+   python/fsdt.py) derives from that work. They are used in this project with
+   the author's permission. Reusing them needs the author's permission.
+   See matlab/fsdt/csdsg3_source/NOTICE.md.
+
+2. Icons and logos
+
+   The files in docs/figures/assets/ keep the licence of the icon set they come
+   from, listed in docs/figures/assets/ATTRIBUTION.md. The same holds for these
+   icons where a figure shows them.
+
+   Logos are trademarks of their respective owners.
