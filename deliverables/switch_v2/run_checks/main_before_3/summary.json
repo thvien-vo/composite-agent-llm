@@ -1,0 +1,58 @@
+{
+ "when": "2026-12-12 10:58",
+ "steps": {
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 28.6,
+   "kind": "demo"
+  },
+  "guardrail_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 0.1,
+   "kind": "unit"
+  },
+  "guardrail_wiring": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 4.7,
+   "kind": "unit"
+  },
+  "unit_reader": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "172/172"
+   ],
+   "seconds": 5.2,
+   "kind": "unit"
+  },
+  "rag_guarantee": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 6.9,
+   "kind": "unit"
+  },
+  "benchmarks_classic": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "60/60"
+   ],
+   "seconds": 41.6,
+   "kind": "unit"
+  }
+ }
+}

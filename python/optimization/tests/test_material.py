@@ -6,7 +6,8 @@ from optimization.material import NCAMP_IM7_8552_CPT, Material, get_material, ma
 def test_im7_8552_measured_values(im7):
     assert im7.name == "IM7/8552" and im7.source.startswith("measured: NCAMP")
     assert im7.E1 == pytest.approx(162.1e9) and im7.Xt == pytest.approx(2212e6) and im7.S == pytest.approx(91.1e6)
-    assert im7.warnings == ()
+    # data v2 adds information lines ("data: S used: ...", "data: database CPT: ..."), which are not warnings
+    assert [w for w in im7.warnings if not w.startswith("data: ")] == []
     assert NCAMP_IM7_8552_CPT == pytest.approx(0.18288e-3)
 
 
@@ -26,8 +27,19 @@ def test_missing_strength_filled_by_ml_with_warning(capsys):
 
 
 def test_csv_row_with_missing_strength_uses_ml():
-    m = get_material("T650/5250-5", verbose=False)
-    assert any("S of T650/5250-5" in w for w in m.warnings)
+    """Data v1: the missing S of T650/5250-5 is filled by the Random Forest (with a warning). Data v2 (default): a
+    value missing from the database is never filled; the lookup refuses and names the missing property, unless the
+    request gives it."""
+    import dataset
+    from materials import MissingPropertyError
+    if not dataset.V2:
+        m = get_material("T650/5250-5", verbose=False)
+        assert any("S of T650/5250-5" in w for w in m.warnings)
+        return
+    with pytest.raises(MissingPropertyError, match=r"S \(in-plane shear strength\)"):
+        get_material("T650/5250-5", verbose=False)
+    m = get_material("T650/5250-5", verbose=False, given={"S": 80e6})
+    assert m.S == pytest.approx(80e6) and not any("ML prediction" in w for w in m.warnings)
 
 
 def test_elastic_constants_required():

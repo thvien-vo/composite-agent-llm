@@ -1,0 +1,311 @@
+{
+ "args": {
+  "set": "new",
+  "versions": "current",
+  "backends": "ollama",
+  "repeat": 1,
+  "cases": "L5,L6,L7,L8"
+ },
+ "rows": [
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "L5 N/mm + 'Mx of 0.5' (no '=')",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true,
+    "material_row": true
+   },
+   "errors": [],
+   "seconds": 7.07,
+   "raw": {
+    "fibre_words": "Kevlar/epoxy",
+    "material_name": "Kevlar/epoxy",
+    "material": "KEVLAR",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.2,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 0.8,
+      "unit": "N/mm"
+     },
+     {
+      "name": "Mx",
+      "value": 0.5,
+      "unit": "N*mm/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Kevlar/epoxy",
+     "material_name": "Kevlar/epoxy",
+     "material": "KEVLAR",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 0.8,
+       "unit": "N/mm"
+      },
+      {
+       "name": "Mx",
+       "value": 0.5,
+       "unit": "N*mm/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": 800.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.5,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'Kevlar/epoxy' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "L6 twisting moment in words",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": null,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true,
+    "material_row": true
+   },
+   "errors": [],
+   "seconds": 2.5,
+   "raw": {
+    "fibre_words": "CFRP",
+    "material_name": "CFRP",
+    "material": "CFRP",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Mxy",
+      "value": 0.2,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "CFRP",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Mxy",
+       "value": 0.2,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.2
+    },
+    "material_name": "",
+    "material_note": "'CFRP' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "L7 load without direction -> must refuse",
+   "correct": true,
+   "refuse_case": true,
+   "refusal_message": "ValueError: the problem text is ambiguous: the text gives the load '1000 N/m' (in 'load 1000 N/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 1000 N/m'",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [],
+   "seconds": 2.55,
+   "raw": null,
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "CFRP",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nxy",
+       "value": 1000,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "L8 extra load not assigned -> must refuse",
+   "correct": true,
+   "refuse_case": true,
+   "refusal_message": "ValueError: the problem text is ambiguous: the text gives the load '300 N/m' (in 'a second load of 300 N/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 300 N/m'",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [],
+   "seconds": 3.27,
+   "raw": null,
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "CFRP",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 1000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": 300,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": null
+  }
+ ]
+}

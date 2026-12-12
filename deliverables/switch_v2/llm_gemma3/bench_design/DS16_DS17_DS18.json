@@ -1,0 +1,137 @@
+[
+ {
+  "id": "DS16",
+  "name": "DS16 no material",
+  "expected": "refuse",
+  "class": "design",
+  "class_reason": "design words: design, lightest",
+  "outcome": "refused",
+  "refusal": "the text names no material or fibre type (e.g. 'IM7/8552', 'carbon/epoxy', 'glass/epoxy', 'Kevlar/epoxy'); the program does not guess it",
+  "correct": true,
+  "seconds": 8.4,
+  "raw": {
+   "fibre_words": "",
+   "material_name": "",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    },
+    {
+     "name": "Nxy",
+     "value": 20,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "lightest",
+   "shear_direction": "",
+   "angles": []
+  }
+ },
+ {
+  "id": "DS17",
+  "name": "DS17 load without direction",
+  "expected": "refuse",
+  "class": "design",
+  "class_reason": "design words: design",
+  "outcome": "refused",
+  "refusal": "the request is ambiguous: the text gives the load '100 kN/m' (in 'Design a carbon/epoxy laminate for a load of 100 kN/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 100 kN/m'",
+  "correct": true,
+  "seconds": 3.2,
+  "raw": {
+   "fibre_words": "carbon/epoxy",
+   "material_name": "carbon/epoxy",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "",
+   "shear_direction": "",
+   "angles": []
+  }
+ },
+ {
+  "id": "DS18",
+  "name": "DS18 unsupported ply angles",
+  "expected": "refuse",
+  "class": "design",
+  "class_reason": "design words: design",
+  "outcome": "refused",
+  "refusal": "ply angle(s) [30.0] deg: only 0, +45, -45 and 90 degree plies are supported",
+  "correct": true,
+  "seconds": 3.4,
+  "raw": {
+   "fibre_words": "carbon/epoxy",
+   "material_name": "carbon/epoxy",
+   "material": "CFRP",
+   "loads": [
+    {
+     "name": "Nx",
+     "value": 100,
+     "unit": "kN/m"
+    }
+   ],
+   "safety_factor": 0,
+   "ply_thickness": {
+    "value": 0,
+    "unit": "mm"
+   },
+   "plate_a": {
+    "value": 0,
+    "unit": "m"
+   },
+   "plate_b": {
+    "value": 0,
+    "unit": "m"
+   },
+   "ply_count": 0,
+   "ply_count_min": 0,
+   "ply_count_max": 0,
+   "objective_words": "",
+   "shear_direction": "",
+   "angles": [
+    0,
+    30,
+    30
+   ]
+  }
+ }
+]

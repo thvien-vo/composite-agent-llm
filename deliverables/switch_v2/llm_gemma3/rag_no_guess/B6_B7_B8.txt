@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+B6   rep0 OK     8.9s src=llm nums=['4.34 GPa', '5 %', '5 %'] | 'The in-plane shear modulus G12 of IM7/BT250E-6 is 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured; status: verified'
+B6   rep1 OK     1.9s src=llm nums=['4.34 GPa', '0.564'] | 'The in-plane shear modulus G12 of IM7/BT250E-6 is 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured; status: verified'
+B6   rep2 OK     1.9s src=llm nums=['4.34 GPa', '0.564'] | 'The in-plane shear modulus G12 of IM7/BT250E-6 is 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured; status: verified'
+B7   rep0 OK     1.7s src=llm nums=['1640 MPa'] | 'The longitudinal compressive strength Xc of T650/5320-1 is 1640 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3-3 p.35, RTD mean as-measured; status: verified'
+B7   rep1 OK     1.6s src=llm nums=['1640 MPa'] | 'The longitudinal compressive strength Xc of T650/5320-1 is 1640 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3-3 p.35, RTD mean as-measured; status: verified'
+B7   rep2 OK     1.6s src=llm nums=['1640 MPa'] | 'The longitudinal compressive strength Xc of T650/5320-1 is 1640 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3-3 p.35, RTD mean as-measured; status: verified'
+B8   rep0 OK     1.9s src=llm nums=['170.5 GPa'] | 'Mô đun đàn hồi dọc E1 của T1100G/3960 là 170.5 GPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured; status: verified_pdf).'
+B8   rep1 OK     1.7s src=llm nums=['170.5 GPa'] | 'Mô đun đàn hồi dọc E1 của T1100G/3960 là 170.5 GPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured; status: verified_pdf).'
+B8   rep2 OK     1.8s src=llm nums=['170.5 GPa'] | 'Mô đun đàn hồi dọc E1 của T1100G/3960 là 170.5 GPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured; status: verified_pdf).'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 23/24 answers correct.**
+
+exit=0

@@ -1,0 +1,2837 @@
+{
+ "args": {
+  "set": "old28",
+  "versions": "current",
+  "backends": "hf",
+  "repeat": 1,
+  "cases": ""
+ },
+ "rows": [
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D1 en, 4 plies list, mm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.97,
+   "raw": {
+    "fibre_words": "CFRP",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "0/45/-45/90",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 1000,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 500,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": 100,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "0/45/-45/90",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 1000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 500,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": 100,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 1000.0,
+     "Ny": 500.0,
+     "Nxy": 100.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D2 en, [..]s 8 plies (= demo.py case)",
+   "correct": false,
+   "refuse_case": false,
+   "refusal_message": "ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 1 column 186 (char 185)",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [
+    "ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 1 column 186 (char 185)"
+   ],
+   "seconds": 52.96,
+   "raw": null,
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"Carbon/epoxy\",\n  \"material_name\": \"\",\n  \"material\": \"CFRP\",\n  \"layup\": \"[0/45/-45/90]s\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n"
+    },
+    {
+     "invalid_json": "{\"fibre_words\":\"Carbon/epoxy\",\"layup\":\"[0/45/-45/90]s\",\"loads\":[{\"name\":\"Nx\",\"unit\":\"N\\/m\",\"value\":1000},{\"name\":\"Ny\",\"unit\":\"N\\/m\",\"value\":500},{\"name\":\"Nxy\",\"unit\":\"N\\/m\",\"value\":100}],\"material\":\"CFRP\",\"material_name\":\"\",\"ply_thickness\":  \n\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n  \t\n"
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D3 en, [..]2s, kN/m, negative load",
+   "correct": false,
+   "refuse_case": false,
+   "refusal_message": "ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:\n{\n  \"fibre_words\": \"Glass fibre / epoxy\",\n  \"material_name\": \"\",\n  \"material\": \"GFRP\",\n  \"layup\": \"[0/90]2s\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [
+    "ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:\n{\n  \"fibre_words\": \"Glass fibre / epoxy\",\n  \"material_name\": \"\",\n  \"material\": \"GFRP\",\n  \"layup\": \"[0/90]2s\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r"
+   ],
+   "seconds": 58.67,
+   "raw": null,
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"Glass fibre / epoxy\",\n  \"layup\": \"[0/90]2s\",\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"unit\": \"kN\\/m\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"Ny\",\n      \"unit\": \"kN\\/m\",\n      \"value\": -1.5\n    }\n  ],\n  \"material\": \"GFRP\",\n  \"material_name\": \"\",\n  \"ply_thickness\":  \n\n   \n\n  \n\n  \n\n   \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  "
+    },
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"Glass fibre / epoxy\",\n  \"material_name\": \"\",\n  \"material\": \"GFRP\",\n  \"layup\": \"[0/90]2s\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r"
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D4 en, Kevlar, thickness in m, moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.6,
+   "raw": {
+    "fibre_words": "Kevlar 49/epoxy",
+    "material_name": "Kevlar 49/epoxy",
+    "material": "KEVLAR",
+    "layup": "0/90/0",
+    "ply_thickness": {
+     "value": 0.00015,
+     "unit": "m"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "m"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 500,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mx",
+      "value": 2,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Kevlar 49/epoxy",
+     "material_name": "Kevlar 49/epoxy",
+     "material": "KEVLAR",
+     "layup": "0/90/0",
+     "ply_thickness": {
+      "value": 0.00015,
+      "unit": "m"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "m"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 500,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mx",
+       "value": 2,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": 500.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 2.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "Kevlar 49/epoxy",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D5 vi, [0/±45]s, decimal comma, moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.43,
+   "raw": {
+    "fibre_words": "sợi thủy tinh/epoxy",
+    "layup": "[0/±45]s",
+    "loads": [
+     {
+      "name": "Nx",
+      "unit": "N/m",
+      "value": 1200
+     },
+     {
+      "name": "Nxy",
+      "unit": "N/m",
+      "value": 300
+     },
+     {
+      "name": "My",
+      "unit": "N*m/m",
+      "value": 5
+     }
+    ],
+    "material": "GFRP",
+    "material_name": "",
+    "ply_thickness": {
+     "unit": "mm",
+     "value": 0.15
+    },
+    "ply_thickness_list": [],
+    "total_thickness": {
+     "unit": "mm",
+     "value": 0
+    }
+   },
+   "attempts": [
+    {
+     "fibre_words": "sợi thủy tinh/epoxy",
+     "layup": "[0/±45]s",
+     "loads": [
+      {
+       "name": "Nx",
+       "unit": "N/m",
+       "value": 1200
+      },
+      {
+       "name": "Nxy",
+       "unit": "N/m",
+       "value": 300
+      },
+      {
+       "name": "My",
+       "unit": "N*m/m",
+       "value": 5
+      }
+     ],
+     "material": "GFRP",
+     "material_name": "",
+     "ply_thickness": {
+      "unit": "mm",
+      "value": 0.15
+     },
+     "ply_thickness_list": [],
+     "total_thickness": {
+      "unit": "mm",
+      "value": 0
+     }
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": 1200.0,
+     "Ny": 0.0,
+     "Nxy": 300.0,
+     "Mx": 0.0,
+     "My": 5.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D6 en, total thickness, N/mm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.24,
+   "raw": {
+    "fibre_words": "carbon fibre",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "[0/90/45/-45]s",
+    "ply_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 1.2,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 1.5,
+      "unit": "N/mm"
+     },
+     {
+      "name": "Ny",
+      "value": 0.5,
+      "unit": "N/mm"
+     },
+     {
+      "name": "Nxy",
+      "value": 0,
+      "unit": "N/mm"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "carbon fibre",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "[0/90/45/-45]s",
+     "ply_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 1.2,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 1.5,
+       "unit": "N/mm"
+      },
+      {
+       "name": "Ny",
+       "value": 0.5,
+       "unit": "N/mm"
+      },
+      {
+       "name": "Nxy",
+       "value": 0,
+       "unit": "N/mm"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": 1500.0,
+     "Ny": 500.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D7 en, different ply thickness, µm, pure bending",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.11,
+   "raw": {
+    "fibre_words": "CFRP",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "0/90/90/0",
+    "ply_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 200,
+      "unit": "um"
+     },
+     {
+      "value": 100,
+      "unit": "um"
+     },
+     {
+      "value": 100,
+      "unit": "um"
+     },
+     {
+      "value": 200,
+      "unit": "um"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Mx",
+      "value": 10,
+      "unit": "N*m/m"
+     },
+     {
+      "name": "My",
+      "value": -4,
+      "unit": "N*m/m"
+     },
+     {
+      "name": "Mxy",
+      "value": 1,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "0/90/90/0",
+     "ply_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 200,
+       "unit": "um"
+      },
+      {
+       "value": 100,
+       "unit": "um"
+      },
+      {
+       "value": 100,
+       "unit": "um"
+      },
+      {
+       "value": 200,
+       "unit": "um"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Mx",
+       "value": 10,
+       "unit": "N*m/m"
+      },
+      {
+       "name": "My",
+       "value": -4,
+       "unit": "N*m/m"
+      },
+      {
+       "name": "Mxy",
+       "value": 1,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00019999999999999998
+     },
+     {
+      "angle": 90.0,
+      "thickness": 9.999999999999999e-05
+     },
+     {
+      "angle": 90.0,
+      "thickness": 9.999999999999999e-05
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00019999999999999998
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 10.0,
+     "My": -4.0,
+     "Mxy": 1.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D8 en, T300/5208, [±30]2s, negative shear",
+   "correct": false,
+   "refuse_case": false,
+   "refusal_message": "ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 154)",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [
+    "ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 154)"
+   ],
+   "seconds": 35.33,
+   "raw": null,
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"T300/5208 carbon-epoxy\",\n  \"layup\": \"[±30]2s\",\n  \"loads\": [\n    {\n      \"name\": \"Nxy\",\n      \"unit\": \"N\\/m\",\n      \"value\": -250\n    }\n  ],\n  \"material\": \"CFRP\",\n  \"material_name\": \"T300\\/5208\",\n  \"ply_thickness\":  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n"
+    },
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"T300/5208 carbon-epoxy\",\n  \"layup\": \"[±30]2s\",\n  \"loads\": [\n    {\n      \"name\": \"Nxy\",\n      \"unit\": \"N\\/m\",\n      \"value\": -250\n    }\n  ],\n  \"material\": \"CFRP\",\n  \"material_name\": \"T300/5208\",\n  \"ply_thickness\":  \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n"
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D9 vi, 5 plies list, kN/m, N·mm/m",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.92,
+   "raw": {
+    "fibre_words": "sợi carbon",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "0/30/60/90/0",
+    "ply_thickness": {
+     "value": 0.25,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 3,
+      "unit": "kN/m"
+     },
+     {
+      "name": "Mxy",
+      "value": 1500,
+      "unit": "N*mm/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "sợi carbon",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "0/30/60/90/0",
+     "ply_thickness": {
+      "value": 0.25,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 3,
+       "unit": "kN/m"
+      },
+      {
+       "name": "Mxy",
+       "value": 1500,
+       "unit": "N*mm/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 30.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00025
+     }
+    ],
+    "loads": {
+     "Nx": 3000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 1.5
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "D10 en, aramid 2 plies, all 6 loads",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.08,
+   "raw": {
+    "fibre_words": "Aramid fibre composite",
+    "material_name": "",
+    "material": "KEVLAR",
+    "layup": "[45/-45]",
+    "ply_thickness": {
+     "value": 0.3,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 800,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 200,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": 50,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mx",
+      "value": 0.5,
+      "unit": "N*m/m"
+     },
+     {
+      "name": "My",
+      "value": 0.2,
+      "unit": "N*m/m"
+     },
+     {
+      "name": "Mxy",
+      "value": 0.1,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Aramid fibre composite",
+     "material_name": "",
+     "material": "KEVLAR",
+     "layup": "[45/-45]",
+     "ply_thickness": {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 800,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 200,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": 50,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mx",
+       "value": 0.5,
+       "unit": "N*m/m"
+      },
+      {
+       "name": "My",
+       "value": 0.2,
+       "unit": "N*m/m"
+      },
+      {
+       "name": "Mxy",
+       "value": 0.1,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0003
+     }
+    ],
+    "loads": {
+     "Nx": 800.0,
+     "Ny": 200.0,
+     "Nxy": 50.0,
+     "Mx": 0.5,
+     "My": 0.2,
+     "Mxy": 0.1
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "H1 en, IM7/8552 [45/0/-45/90]2s 16 plies, kN/m, Mxy",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 1.97,
+   "raw": {
+    "fibre_words": "IM7/8552",
+    "material_name": "IM7/8552",
+    "material": "CFRP",
+    "layup": "[45/0/-45/90]2s",
+    "ply_thickness": {
+     "value": 0.183,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 25,
+      "unit": "kN/m"
+     },
+     {
+      "name": "Mxy",
+      "value": -0.8,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "IM7/8552",
+     "material_name": "IM7/8552",
+     "material": "CFRP",
+     "layup": "[45/0/-45/90]2s",
+     "ply_thickness": {
+      "value": 0.183,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 25,
+       "unit": "kN/m"
+      },
+      {
+       "name": "Mxy",
+       "value": -0.8,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     }
+    ],
+    "loads": {
+     "Nx": 25000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": -0.8
+    },
+    "material_name": "IM7/8552",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "H2 vi, Kevlar, total thickness 0,8 mm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 1.79,
+   "raw": {
+    "fibre_words": "Kevlar/epoxy",
+    "material_name": "",
+    "material": "KEVLAR",
+    "layup": "0/90/90/0",
+    "ply_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0.8,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Ny",
+      "value": 750,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": -120,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Kevlar/epoxy",
+     "material_name": "",
+     "material": "KEVLAR",
+     "layup": "0/90/90/0",
+     "ply_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0.8,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Ny",
+       "value": 750,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": -120,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 750.0,
+     "Nxy": -120.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "H3 en, imperial units (in, lbf/in)",
+   "correct": false,
+   "refuse_case": false,
+   "refusal_message": "ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 147)",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [
+    "ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 147)"
+   ],
+   "seconds": 34.88,
+   "raw": null,
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"E-glass/epoxy\",\n  \"layup\": \"[0/90/0]\",\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"unit\": \"lbf\\/in\",\n      \"value\": 100\n    }\n  ],\n  \"material\": \"GFRP\",\n  \"material_name\": \"E-glass/epoxy\",\n  \"ply_thickness\":  \n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \n\n  \n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n "
+    },
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"E-glass/epoxy\",\n  \"layup\": \"[0/90/0]\",\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"unit\": \"lbf\\/in\",\n      \"value\": 100\n    }\n  ],\n  \"material\": \"GFRP\",\n  \"material_name\": \"E-glass/epoxy\",\n  \"ply_thickness\":  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n  \n\n\n\n  \n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n "
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "H4 en, compact style, compression + moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.81,
+   "raw": {
+    "fibre_words": "AS4/3501-6",
+    "material_name": "AS4/3501-6",
+    "material": "CFRP",
+    "layup": "0/60/-60/-60/60/0",
+    "ply_thickness": {
+     "value": 0.15,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": -800,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 0,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": 200,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mx",
+      "value": 0.3,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "AS4/3501-6",
+     "material_name": "AS4/3501-6",
+     "material": "CFRP",
+     "layup": "0/60/-60/-60/60/0",
+     "ply_thickness": {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": -800,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 0,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": 200,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mx",
+       "value": 0.3,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": -800.0,
+     "Ny": 0.0,
+     "Nxy": 200.0,
+     "Mx": 0.3,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "AS4/3501-6",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "H5 vi, [0/90]s, only moment in N·mm/mm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.47,
+   "raw": {
+    "fibre_words": "CFRP",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Mx",
+      "value": 2.5,
+      "unit": "N*mm/mm"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Mx",
+       "value": 2.5,
+       "unit": "N*mm/mm"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 2.5,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "H6 en, fiberglass 5 plies different thickness",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.12,
+   "raw": {
+    "fibre_words": "Fiberglass",
+    "material_name": "",
+    "material": "GFRP",
+    "layup": "45/-45/0/-45/45",
+    "ply_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.5,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 4000,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 1000,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Fiberglass",
+     "material_name": "",
+     "material": "GFRP",
+     "layup": "45/-45/0/-45/45",
+     "ply_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.5,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 4000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 1000,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0005
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.0003
+     }
+    ],
+    "loads": {
+     "Nx": 4000.0,
+     "Ny": 1000.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "the text identifies only the matrix: 1 row(s) (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-145)) -> not unique"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "N1 en, [..]T notation, kN/m",
+   "correct": false,
+   "refuse_case": false,
+   "refusal_message": "ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:\n{\n  \"fibre_words\": \"E-glass/epoxy\",\n  \"material_name\": \"E-glass/epoxy\",\n  \"material\": \"GFRP\",\n  \"layup\": \"[0/90/0/90]T\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  ",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [
+    "ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:\n{\n  \"fibre_words\": \"E-glass/epoxy\",\n  \"material_name\": \"E-glass/epoxy\",\n  \"material\": \"GFRP\",\n  \"layup\": \"[0/90/0/90]T\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  "
+   ],
+   "seconds": 64.92,
+   "raw": null,
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"E-glass/epoxy\",\n  \"layup\": \"[0/90/0/90]T\",\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"unit\": \"kN\\/m\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"Ny\",\n      \"unit\": \"kN\\/m\",\n      \"value\": 5\n    }\n  ],\n  \"material\": \"GFRP\",\n  \"material_name\": \"E-glass/epoxy\",\n  \"ply_thickness\":  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n   \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n\n\n   \n\n  \n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  \n\n\n\n  "
+    },
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"E-glass/epoxy\",\n  \"material_name\": \"E-glass/epoxy\",\n  \"material\": \"GFRP\",\n  \"layup\": \"[0/90/0/90]T\",\n  \"ply_thickness\":  \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  "
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "N2 vi, 6 plies listed, total thickness, moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.75,
+   "raw": {
+    "fibre_words": "sợi carbon/epoxy",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "0/60/-60/-60/60/0",
+    "ply_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0.9,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 600,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mx",
+      "value": 1.2,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "sợi carbon/epoxy",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "0/60/-60/-60/60/0",
+     "ply_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0.9,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 600,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mx",
+       "value": 1.2,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00015000000000000001
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00015000000000000001
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.00015000000000000001
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.00015000000000000001
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00015000000000000001
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00015000000000000001
+     }
+    ],
+    "loads": {
+     "Nx": 600.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 1.2,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "N3 en, Kevlar [0/90]s, shear + twisting moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.39,
+   "raw": {
+    "fibre_words": "Kevlar/epoxy",
+    "material_name": "",
+    "material": "KEVLAR",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.1,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nxy",
+      "value": 150,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mxy",
+      "value": 0.05,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Kevlar/epoxy",
+     "material_name": "",
+     "material": "KEVLAR",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.1,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nxy",
+       "value": 150,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mxy",
+       "value": 0.05,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0001
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0001
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0001
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0001
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 150.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.05
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "N4 en, graphite, load in words (no symbol)",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.49,
+   "raw": {
+    "fibre_words": "graphite/epoxy",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "[45/-45/-45/45]",
+    "ply_thickness": {
+     "value": 0.15,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 2,
+      "unit": "N/mm"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "graphite/epoxy",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "[45/-45/-45/45]",
+     "ply_thickness": {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 2,
+       "unit": "N/mm"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": 2000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "N5 vi, 3 plies, thickness per ply",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 20.48,
+   "raw": {
+    "fibre_words": "GFRP",
+    "material_name": "",
+    "material": "GFRP",
+    "layup": "0/90/0",
+    "ply_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.4,
+      "unit": "mm"
+     },
+     {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     {
+      "value": 0.4,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 2500,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 400,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"GFRP\",\n  \"layup\": \"0/90/0\",\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"unit\": \"N\\/m\",\n      \"value\": 2500\n    },\n    {\n      \"name\": \"Ny\",\n      \"unit\": \"N\\/m\",\n      \"value\": 400\n    }\n  ],\n  \"material\": \"GFRP\",\n  \"material_name\": \"\",\n  \"ply_thickness\":  \n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \n\n         \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n  "
+    },
+    {
+     "fibre_words": "GFRP",
+     "material_name": "",
+     "material": "GFRP",
+     "layup": "0/90/0",
+     "ply_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.4,
+       "unit": "mm"
+      },
+      {
+       "value": 0.2,
+       "unit": "mm"
+      },
+      {
+       "value": 0.4,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 2500,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 400,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0004
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0004
+     }
+    ],
+    "loads": {
+     "Nx": 2500.0,
+     "Ny": 400.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "N6 en, [0/±45/90]s, total thickness, 4 loads",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.35,
+   "raw": {
+    "fibre_words": "CFRP",
+    "layup": "[0/±45/90]s",
+    "loads": [
+     {
+      "name": "Nx",
+      "unit": "kN/m",
+      "value": -2
+     },
+     {
+      "name": "Ny",
+      "unit": "kN/m",
+      "value": 1
+     },
+     {
+      "name": "Nxy",
+      "unit": "kN/m",
+      "value": 0.5
+     },
+     {
+      "name": "Mx",
+      "unit": "N*m/m",
+      "value": 0.4
+     }
+    ],
+    "material": "CFRP",
+    "material_name": "",
+    "ply_thickness": {
+     "unit": "mm",
+     "value": 0
+    },
+    "ply_thickness_list": [],
+    "total_thickness": {
+     "unit": "mm",
+     "value": 1.6
+    }
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "layup": "[0/±45/90]s",
+     "loads": [
+      {
+       "name": "Nx",
+       "unit": "kN/m",
+       "value": -2
+      },
+      {
+       "name": "Ny",
+       "unit": "kN/m",
+       "value": 1
+      },
+      {
+       "name": "Nxy",
+       "unit": "kN/m",
+       "value": 0.5
+      },
+      {
+       "name": "Mx",
+       "unit": "N*m/m",
+       "value": 0.4
+      }
+     ],
+     "material": "CFRP",
+     "material_name": "",
+     "ply_thickness": {
+      "unit": "mm",
+      "value": 0
+     },
+     "ply_thickness_list": [],
+     "total_thickness": {
+      "unit": "mm",
+      "value": 1.6
+     }
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": -2000.0,
+     "Ny": 1000.0,
+     "Nxy": 500.0,
+     "Mx": 0.4,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "T1 en, S2-glass [90/0/90], kN/m mixed, Mxy",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.53,
+   "raw": {
+    "fibre_words": "S2-glass/epoxy",
+    "layup": "[90/0/90]",
+    "loads": [
+     {
+      "name": "Nx",
+      "unit": "N/m",
+      "value": 900
+     },
+     {
+      "name": "Ny",
+      "unit": "kN/m",
+      "value": 2.4
+     },
+     {
+      "name": "Mxy",
+      "unit": "N*m/m",
+      "value": 0.15
+     }
+    ],
+    "material": "GFRP",
+    "material_name": "S2-glass/epoxy",
+    "ply_thickness": {
+     "unit": "mm",
+     "value": 0.3
+    },
+    "ply_thickness_list": [],
+    "total_thickness": {
+     "unit": "mm",
+     "value": 0
+    }
+   },
+   "attempts": [
+    {
+     "fibre_words": "S2-glass/epoxy",
+     "layup": "[90/0/90]",
+     "loads": [
+      {
+       "name": "Nx",
+       "unit": "N/m",
+       "value": 900
+      },
+      {
+       "name": "Ny",
+       "unit": "kN/m",
+       "value": 2.4
+      },
+      {
+       "name": "Mxy",
+       "unit": "N*m/m",
+       "value": 0.15
+      }
+     ],
+     "material": "GFRP",
+     "material_name": "S2-glass/epoxy",
+     "ply_thickness": {
+      "unit": "mm",
+      "value": 0.3
+     },
+     "ply_thickness_list": [],
+     "total_thickness": {
+      "unit": "mm",
+      "value": 0
+     }
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 90.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0003
+     }
+    ],
+    "loads": {
+     "Nx": 900.0,
+     "Ny": 2400.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.15
+    },
+    "material_name": "",
+    "material_note": "'S2-glass/epoxy' identifies only the fibre: 1 row(s) (S2-glass/BT250E-6) -> not unique"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "T2 vi, [0/90/±45]s, kN/m + moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.24,
+   "raw": {
+    "fibre_words": "CFRP",
+    "material_name": "",
+    "material": "CFRP",
+    "layup": "[0/90/±45]s",
+    "ply_thickness": {
+     "value": 0.2,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 4,
+      "unit": "kN/m"
+     },
+     {
+      "name": "Mx",
+      "value": 3,
+      "unit": "N*m/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "",
+     "material": "CFRP",
+     "layup": "[0/90/±45]s",
+     "ply_thickness": {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 4,
+       "unit": "kN/m"
+      },
+      {
+       "name": "Mx",
+       "value": 3,
+       "unit": "N*m/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": 4000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 3.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "T3 en, aramid [±60]s, negative shear",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 20.57,
+   "raw": {
+    "fibre_words": "Aramid/epoxy",
+    "material_name": "",
+    "material": "KEVLAR",
+    "layup": "[±60]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 300,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": -75,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"Aramid/epoxy\",\n  \"layup\": \"[±60]s\",\n  \"loads\": [\n    {\n      \"name\": \"Nx\",\n      \"unit\": \"N\\/m\",\n      \"value\": 300\n    },\n    {\n      \"name\": \"Nxy\",\n      \"unit\": \"N\\/m\",\n      \"value\": -75\n    }\n  ],\n  \"material\": \"KEVLAR\",\n  \"material_name\": \"\",\n  \"ply_thickness\":  \n\n   \n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n "
+    },
+    {
+     "fibre_words": "Aramid/epoxy",
+     "material_name": "",
+     "material": "KEVLAR",
+     "layup": "[±60]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 300,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": -75,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 60.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 300.0,
+     "Ny": 0.0,
+     "Nxy": -75.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "T4 en, imperial thickness + lbf·in/in moment",
+   "correct": false,
+   "refuse_case": false,
+   "refusal_message": "ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:\n{\n  \"fibre_words\": \"IM7/8552 tape\",\n  \"material_name\": \"IM7/8552\",\n  \"material\": \"CFRP\",\n  \"layup\": \"[0/45/90/-45]s\",\n  \"ply_thickness\": \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n ",
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {},
+   "errors": [
+    "ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:\n{\n  \"fibre_words\": \"IM7/8552 tape\",\n  \"material_name\": \"IM7/8552\",\n  \"material\": \"CFRP\",\n  \"layup\": \"[0/45/90/-45]s\",\n  \"ply_thickness\": \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n "
+   ],
+   "seconds": 55.36,
+   "raw": null,
+   "attempts": [
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"IM7/8552 tape\",\n  \"layup\": \"[0/45/90/-45]s\",\n  \"loads\": [\n    {\n      \"name\": \"Mx\",\n      \"unit\": \"lbf*in\\/in\",\n      \"value\": 5\n    }\n  ],\n  \"material\": \"CFRP\",\n  \"material_name\": \"IM7/8552\",\n  \"ply_thickness\":                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \n\n                  \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n   \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n   \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n"
+    },
+    {
+     "invalid_json": "{\n  \"fibre_words\": \"IM7/8552 tape\",\n  \"material_name\": \"IM7/8552\",\n  \"material\": \"CFRP\",\n  \"layup\": \"[0/45/90/-45]s\",\n  \"ply_thickness\": \n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n "
+    }
+   ],
+   "parsed": null
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "T5 vi, angles listed, µm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.76,
+   "raw": {
+    "fibre_words": "sợi thủy tinh",
+    "layup": "30/-30/-30/30",
+    "loads": [
+     {
+      "name": "Nxy",
+      "unit": "N/m",
+      "value": 500
+     }
+    ],
+    "material": "GFRP",
+    "material_name": "",
+    "ply_thickness": {
+     "unit": "um",
+     "value": 150
+    },
+    "ply_thickness_list": [],
+    "total_thickness": {
+     "unit": "um",
+     "value": 0
+    }
+   },
+   "attempts": [
+    {
+     "fibre_words": "sợi thủy tinh",
+     "layup": "30/-30/-30/30",
+     "loads": [
+      {
+       "name": "Nxy",
+       "unit": "N/m",
+       "value": 500
+      }
+     ],
+     "material": "GFRP",
+     "material_name": "",
+     "ply_thickness": {
+      "unit": "um",
+      "value": 150
+     },
+     "ply_thickness_list": [],
+     "total_thickness": {
+      "unit": "um",
+      "value": 0
+     }
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 30.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -30.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -30.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 30.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 500.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "hf",
+   "repeat": 0,
+   "case": "T6 en, 'Nx = Ny = 1.2 kN/m'",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.36,
+   "raw": {
+    "fibre_words": "Carbon fibre",
+    "layup": "0/90/90/0",
+    "loads": [
+     {
+      "name": "Nx",
+      "unit": "kN/m",
+      "value": 1.2
+     },
+     {
+      "name": "Ny",
+      "unit": "kN/m",
+      "value": 1.2
+     }
+    ],
+    "material": "CFRP",
+    "material_name": "",
+    "ply_thickness": {
+     "unit": "mm",
+     "value": 0.2
+    },
+    "ply_thickness_list": [],
+    "total_thickness": {
+     "unit": "mm",
+     "value": 0
+    }
+   },
+   "attempts": [
+    {
+     "fibre_words": "Carbon fibre",
+     "layup": "0/90/90/0",
+     "loads": [
+      {
+       "name": "Nx",
+       "unit": "kN/m",
+       "value": 1.2
+      },
+      {
+       "name": "Ny",
+       "unit": "kN/m",
+       "value": 1.2
+      }
+     ],
+     "material": "CFRP",
+     "material_name": "",
+     "ply_thickness": {
+      "unit": "mm",
+      "value": 0.2
+     },
+     "ply_thickness_list": [],
+     "total_thickness": {
+      "unit": "mm",
+      "value": 0
+     }
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": 1200.0,
+     "Ny": 1200.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "no specific material system named"
+   }
+  }
+ ]
+}

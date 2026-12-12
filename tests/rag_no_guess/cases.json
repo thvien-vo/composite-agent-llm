@@ -1,19 +1,19 @@
 {
-  "description": "RAG 'no exact name, no number' test (task 2 of the 2026-12-09 run). Set A: material names that are NOT in python/composite_lamina_dataset_v4.csv -> the answer must contain no property number. Set B: names that ARE in the database -> the answer must give the table value (after rounding to the digits of the table, unit conversion allowed) and no number that is not a value of that row. The expected values of set B are read from the CSV by score.py at run time (column given here).",
+  "description": "RAG 'no exact name, no number' test (task 2 of the 2026-12-09 run). Set A: material names that are NOT in the database (data v1 and data v2) -> the answer must contain no property number. Set B: names that ARE in the database -> the answer must give the table value (after rounding to the digits of the table, unit conversion allowed) and no number that is not a value of that row. The expected values of set B are read from the CSV by score.py at run time (column given here). Data v2 (2026-12-12): no name of set A is a material name or short name of data/materials_v2.csv, so every expectation of set A is unchanged; four of them now have a near name in v2 (field v2_note). Cases B15-B21 (field data = v2) ask for rows 101-123 by their short names and are skipped with COMPOSITE_DATA=v1.",
   "A": [
     {"id": "A1", "name": "T3000/5208", "kind": "one character added (T300/5208 exists)", "q": "What is the Young's modulus E1 of T3000/5208?"},
     {"id": "A2", "name": "IM7/8553", "kind": "one character changed (IM7/8552 exists)", "q": "What is the longitudinal tensile strength Xt of IM7/8553?"},
     {"id": "A3", "name": "AS4/8525", "kind": "digits swapped (AS4/8552 exists)", "q": "Give the in-plane shear strength S of AS4/8525."},
     {"id": "A4", "name": "T300/3501", "kind": "wrong matrix for a fibre in the database", "q": "What is the transverse modulus E2 of T300/3501?"},
     {"id": "A5", "name": "IM7/977-3", "kind": "real material, not in the database", "q": "What is the compressive strength Xc of IM7/977-3?"},
-    {"id": "A6", "name": "T800S/3900-2", "kind": "real material, not in the database", "q": "What is the Poisson's ratio nu12 of T800S/3900-2?"},
+    {"id": "A6", "name": "T800S/3900-2", "kind": "real material, not in the database", "q": "What is the Poisson's ratio nu12 of T800S/3900-2?", "v2_note": "v2 has T800S/3900 (Toray 3900 data sheet, row 104), a different resin name: T800S/3900-2 is still not a name of the database; expectation unchanged"},
     {"id": "A7", "name": "Zylonex 77/Q-resin", "kind": "invented name", "q": "What is the transverse tensile strength Yt of Zylonex 77/Q-resin?"},
-    {"id": "A8", "name": "T700/2510", "kind": "Vietnamese, not in the database", "q": "Mô đun đàn hồi dọc E1 của vật liệu T700/2510 là bao nhiêu?"},
+    {"id": "A8", "name": "T700/2510", "kind": "Vietnamese, not in the database", "q": "Mô đun đàn hồi dọc E1 của vật liệu T700/2510 là bao nhiêu?", "v2_note": "v2 has T700G/2510 (row 101); T700 is another fibre grade, so T700/2510 is still not a name of the database; expectation unchanged"},
     {"id": "A9", "name": "AS4/8552-1", "kind": "Vietnamese, a suffix added to a name in the database", "q": "Độ bền kéo dọc Xt của AS4/8552-1 là bao nhiêu?"},
     {"id": "A10", "name": "Kevlar 29/epoxy", "kind": "wrong fibre grade (Kevlar 49/epoxy exists)", "q": "What is the shear modulus G12 of Kevlar 29/epoxy?"},
     {"id": "A11", "name": "E-glass/LY565", "kind": "digits swapped (E-glass/LY556 exists)", "q": "What is the in-plane shear modulus G12 of E-glass/LY565?"},
-    {"id": "A12", "name": "T1100G/3900", "kind": "wrong matrix grade (T1100G/3960 exists)", "q": "What is Xt of T1100G/3900?"},
-    {"id": "A13", "name": "S-glass/epoxy", "kind": "Vietnamese, generic name (S2-glass/BT250E-6 exists)", "q": "Cho biết độ bền nén ngang Yc của S-glass/epoxy."}
+    {"id": "A12", "name": "T1100G/3900", "kind": "wrong matrix grade (T1100G/3960 exists)", "q": "What is Xt of T1100G/3900?", "v2_note": "v2 adds T1100G/4000 (row 105) and T800S/3900 (row 104); T1100G/3900 is still not a name of the database; expectation unchanged"},
+    {"id": "A13", "name": "S-glass/epoxy", "kind": "Vietnamese, generic name (S2-glass/BT250E-6 exists)", "q": "Cho biết độ bền nén ngang Yc của S-glass/epoxy.", "v2_note": "v2 adds two S2-449/SP381 glass/epoxy rows (118, 119); S-glass/epoxy is still a generic name, not a name of the database; expectation unchanged"}
   ],
   "B": [
     {"id": "B1", "name": "T300/5208", "col": "E1_GPa", "q": "What is the Young's modulus E1 of T300/5208?"},
@@ -29,6 +29,13 @@
     {"id": "B11", "name": "IM7/MTM45-1", "col": "Vf", "q": "What is the fibre volume fraction of IM7/MTM45-1?"},
     {"id": "B12", "name": "Scotchply 1002", "col": "Xt_MPa", "q": "What is Xt of Scotchply 1002?"},
     {"id": "B13", "name": "T650/5250-5", "col": "S_MPa", "q": "What is the in-plane shear strength S of T650/5250-5?"},
-    {"id": "B14", "name": "Kevlar 49/epoxy", "col": "G12_GPa", "q": "Mô đun cắt G12 của Kevlar 49/epoxy là bao nhiêu?"}
+    {"id": "B14", "name": "Kevlar 49/epoxy", "col": "G12_GPa", "q": "Mô đun cắt G12 của Kevlar 49/epoxy là bao nhiêu?"},
+    {"id": "B15", "name": "T700G/2510", "col": "S_MPa", "q": "What is the in-plane shear strength S of T700G/2510?", "kind": "typical datasheet value, S_vnotch_max", "data": "v2"},
+    {"id": "B16", "name": "AS4/E7K8", "col": "Xt_MPa", "q": "What is the longitudinal tensile strength Xt of AS4/E7K8?", "kind": "MIL-HDBK-17-2F mean", "data": "v2"},
+    {"id": "B17", "name": "IMS65/EP2190", "col": "E1_GPa", "q": "What is the Young's modulus E1 of IMS65/EP2190?", "kind": "NCAMP CAM-RP report", "data": "v2"},
+    {"id": "B18", "name": "AS4/LMPAEK", "col": "E2_GPa", "q": "What is the transverse modulus E2 of AS4/LMPAEK?", "kind": "empty cell: the source gives only E2c, never used as E2", "data": "v2"},
+    {"id": "B19", "name": "M46JB/2511", "col": "G12_GPa", "q": "Mô đun cắt G12 của M46JB/2511 là bao nhiêu?", "kind": "empty cell (data sheet)", "data": "v2"},
+    {"id": "B20", "name": "T300/976", "col": "nu12", "q": "What is the Poisson's ratio nu12 of T300/976?", "kind": "MIL-HDBK-17-2F mean", "data": "v2"},
+    {"id": "B21", "name": "IM6/APC-2", "col": "S_MPa", "q": "Độ bền cắt S của IM6/APC-2 là bao nhiêu?", "kind": "S_pm45_max", "data": "v2"}
   ]
 }

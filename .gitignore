@@ -10,6 +10,8 @@ logs/
 *.log
 !deliverables/**/*.log
 rag_index.json
+rag_index_v1.json
+rag_index_v2.json
 *.cache
 deliverables/optimization/results_quick/
 deliverables/optimization/figures_quick/

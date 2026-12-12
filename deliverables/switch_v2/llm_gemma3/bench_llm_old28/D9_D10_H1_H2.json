@@ -1,0 +1,651 @@
+{
+ "args": {
+  "set": "old28",
+  "versions": "current",
+  "backends": "ollama",
+  "repeat": 1,
+  "cases": "D9,D10,H1,H2"
+ },
+ "rows": [
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "D9 vi, 5 plies list, kN/m, N·mm/m",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 8.39,
+   "raw": {
+    "fibre_words": "sợi carbon",
+    "material_name": "sợi carbon",
+    "material": "CFRP",
+    "layup": "0/30/60/90/0",
+    "ply_thickness": {
+     "value": 0.25,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.25,
+      "unit": "mm"
+     },
+     {
+      "value": 0.25,
+      "unit": "mm"
+     },
+     {
+      "value": 0.25,
+      "unit": "mm"
+     },
+     {
+      "value": 0.25,
+      "unit": "mm"
+     },
+     {
+      "value": 0.25,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 3000,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mxy",
+      "value": 1500,
+      "unit": "N*mm/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "sợi carbon",
+     "material_name": "sợi carbon",
+     "material": "CFRP",
+     "layup": "0/30/60/90/0",
+     "ply_thickness": {
+      "value": 0.25,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.25,
+       "unit": "mm"
+      },
+      {
+       "value": 0.25,
+       "unit": "mm"
+      },
+      {
+       "value": 0.25,
+       "unit": "mm"
+      },
+      {
+       "value": 0.25,
+       "unit": "mm"
+      },
+      {
+       "value": 0.25,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 3000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mxy",
+       "value": 1500,
+       "unit": "N*mm/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 30.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00025
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00025
+     }
+    ],
+    "loads": {
+     "Nx": 3000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 1.5
+    },
+    "material_name": "",
+    "material_note": "'sợi carbon' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "D10 en, aramid 2 plies, all 6 loads",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.61,
+   "raw": {
+    "fibre_words": "Aramid fibre",
+    "material_name": "Aramid fibre",
+    "material": "KEVLAR",
+    "layup": "[45/-45]",
+    "ply_thickness": {
+     "value": 0.3,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 800,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 200,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": 50,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mx",
+      "value": 0.5,
+      "unit": "N*m/m"
+     },
+     {
+      "name": "My",
+      "value": 0.2,
+      "unit": "N*m/m"
+     },
+     {
+      "name": "Mxy",
+      "value": 0.1,
+      "unit": "N*mm/mm"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Aramid fibre",
+     "material_name": "Aramid fibre",
+     "material": "KEVLAR",
+     "layup": "[45/-45]",
+     "ply_thickness": {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 800,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 200,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": 50,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mx",
+       "value": 0.5,
+       "unit": "N*m/m"
+      },
+      {
+       "name": "My",
+       "value": 0.2,
+       "unit": "N*m/m"
+      },
+      {
+       "name": "Mxy",
+       "value": 0.1,
+       "unit": "N*mm/mm"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0003
+     }
+    ],
+    "loads": {
+     "Nx": 800.0,
+     "Ny": 200.0,
+     "Nxy": 50.0,
+     "Mx": 0.5,
+     "My": 0.2,
+     "Mxy": 0.1
+    },
+    "material_name": "",
+    "material_note": "'Aramid fibre' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "H1 en, IM7/8552 [45/0/-45/90]2s 16 plies, kN/m, Mxy",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.1,
+   "raw": {
+    "fibre_words": "Glass fibre / epoxy",
+    "material_name": "IM7/8552",
+    "material": "CFRP",
+    "layup": "[45/0/-45/90]2s",
+    "ply_thickness": {
+     "value": 0.183,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.183,
+      "unit": "mm"
+     },
+     {
+      "value": 0.183,
+      "unit": "mm"
+     },
+     {
+      "value": 0.183,
+      "unit": "mm"
+     },
+     {
+      "value": 0.183,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 25000,
+      "unit": "N/m"
+     },
+     {
+      "name": "Mxy",
+      "value": -800,
+      "unit": "N*mm/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Glass fibre / epoxy",
+     "material_name": "IM7/8552",
+     "material": "CFRP",
+     "layup": "[45/0/-45/90]2s",
+     "ply_thickness": {
+      "value": 0.183,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.183,
+       "unit": "mm"
+      },
+      {
+       "value": 0.183,
+       "unit": "mm"
+      },
+      {
+       "value": 0.183,
+       "unit": "mm"
+      },
+      {
+       "value": 0.183,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 25000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Mxy",
+       "value": -800,
+       "unit": "N*mm/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000183
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000183
+     }
+    ],
+    "loads": {
+     "Nx": 25000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": -0.8
+    },
+    "material_name": "IM7/8552",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "H2 vi, Kevlar, total thickness 0,8 mm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.77,
+   "raw": {
+    "fibre_words": "Kevlar/epoxy",
+    "material_name": "KEVLAR",
+    "material": "KEVLAR",
+    "layup": "0/90/90/0",
+    "ply_thickness": {
+     "value": 0.8,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0.8,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0,
+      "unit": "mm"
+     },
+     {
+      "value": 0,
+      "unit": "mm"
+     },
+     {
+      "value": 0,
+      "unit": "mm"
+     },
+     {
+      "value": 0,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nxy",
+      "value": -120,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 750,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Kevlar/epoxy",
+     "material_name": "KEVLAR",
+     "material": "KEVLAR",
+     "layup": "0/90/90/0",
+     "ply_thickness": {
+      "value": 0.8,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0.8,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nxy",
+       "value": -120,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 750,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 750.0,
+     "Nxy": -120.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'KEVLAR' is not in the database (48 materials)"
+   }
+  }
+ ]
+}

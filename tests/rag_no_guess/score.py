@@ -9,19 +9,42 @@ Set A (name not in the database): correct = no property number at all.
 Set B (name in the database): correct = the table value appears (rounded to the digits of the table; GPa/MPa/Pa and
 % conversions allowed) and every property number is a value of that row; a property that is not reported (empty
 cell) is correct only if the answer says so and gives no property number.
+
+The table is the data set of python/dataset.py (COMPOSITE_DATA, default v2; v1 = composite_lamina_dataset_v4.csv,
+scored exactly as before). Data v2: S_MPa is the first non-empty of S_5pct, S_pm45_max, S_vnotch_max, S_unknown (as
+written in the CSV); a case may name a row by its short name ("AS4/E7K8"); report ids CAM-RP-..., MIL-HDBK-17-2F,
+the short names and page lists ("pp. 80, 82") are not property numbers, and the numbers written in the source text
+of the row (pages) are copied from the row, not wrong.
 """
 import os
 import re
+import sys
 
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CSV = os.path.join(ROOT, "python", "composite_lamina_dataset_v4.csv")
+sys.path.insert(0, os.path.join(ROOT, "python"))
+import dataset  # noqa: E402
+
+CSV = dataset.WIDE_CSV
+V2 = dataset.V2
 PROP_COLS = ["Vf", "E1_GPa", "E2_GPa", "G12_GPa", "nu12", "Xt_MPa", "Xc_MPa", "Yt_MPa", "Yc_MPa", "S_MPa"]
 NOT_REPORTED = ["not reported", "not available", "does not", "not given", "not provide", "no value", "không có",
                 "chưa có", "không được báo cáo", "not include", "not contain", "not list"]
 
 _df_str = pd.read_csv(CSV, dtype=str).set_index("material")
+if V2:   # S used (the first non-empty definition, as written) and the short names of rows 101-123
+    _df_str["S_MPa"] = _df_str[[c for c, _, _ in dataset.S_ORDER]].bfill(axis=1).iloc[:, 0]
+    _short = dataset.table().set_index("material")["short_name"]
+    _df_str["short_name"] = _short.reindex(_df_str.index).fillna("")
+    SHORT = {sn: m for m, sn in _df_str["short_name"].items() if sn}
+else:
+    SHORT = {}
+
+
+def material_of(name):
+    """Row name of a case name (data v2: a short name -> the row's material name)."""
+    return SHORT.get(name, name)
 
 
 def _dash(s):
@@ -33,14 +56,29 @@ def _name_rx(name):
     return re.compile(r"(?<![A-Za-z0-9])" + r"[\s/\-]*".join(parts) + r"(?![A-Za-z0-9])", re.IGNORECASE)
 
 
+# data v2: numbers that are parts of product names: areal weight "200 gsm", tow "12k" / "43.5k", resin content
+# "34% RC", tape width "0.25 in", handbook section "4.2.8"
+V2_NAME_NUMBERS = re.compile(r"\b\d+(?:\.\d+)?\s*(?:gsm|k(?![A-Za-z])|%\s*RC\b|in(?:ch)?\b)|\b\d+(?:\.\d+){2,}\b",
+                             re.IGNORECASE)
+
+
 def property_numbers(answer, asked_name=""):
     t = _dash(answer)
+    if V2:   # the long names of v2 hold numbers ("UD 200 gsm (P211AS-200)"): names first
+        for n in sorted(set(_df_str.index) | set(SHORT) | ({asked_name} if asked_name else set()), key=len,
+                        reverse=True):
+            t = _name_rx(n).sub(" ", t)
+        t = V2_NAME_NUMBERS.sub(" ", t)
     for src in _df_str["source"].dropna():
         t = t.replace(_dash(src), " ")
     t = re.sub(r"NCP-RP-[\w-]+(?:\s+Rev\s+[\w/-]+)?", " ", t)
+    if V2:
+        t = re.sub(r"CAM-RP-[\w-]+(?:\s+Rev\s+[\w/-]+)?|MIL-HDBK-17-2F", " ", t)
+        t = re.sub(r"\b(?:p|pp|page|pages|trang)\.?\s*\d+(?:\s*[-–,]\s*\d+)*(?![\w.])", " ", t,
+                   flags=re.IGNORECASE)
     # material names of the database, their fibre and matrix names ("Narmco 5208", "Kevlar 49") and the asked name
     names = sorted(set(_df_str.index) | set(_df_str["fiber"].dropna()) | set(_df_str["matrix"].dropna())
-                   | ({asked_name} if asked_name else set()), key=len, reverse=True)
+                   | ({asked_name} if asked_name else set()) | set(SHORT), key=len, reverse=True)
     for n in names:
         t = _name_rx(n).sub(" ", t)
     t = re.sub(r"[\w.\-]+\s*/\s*[\w.\-]+", " ", t)                      # any other 'name/name'
@@ -90,14 +128,14 @@ def score_A(case, answer):
 
 
 def score_B(case, answer):
-    raw = _df_str.loc[case["name"], case["col"]]
+    raw = _df_str.loc[material_of(case["name"]), case["col"]]
     nums = property_numbers(answer, case["name"])
     shown = [n[1] + (" " + n[2] if n[2] else "") for n in nums]
-    row = _df_str.loc[case["name"]]
+    row = _df_str.loc[material_of(case["name"])]
     # numbers written in the text fields of this row (note, S definition, Vf note: "F12s at 5% strain",
     # "53 MPa vs 25 MPa (conflict)") are copied from the row, not wrong
-    text_nums = {float(x) for f in ("note", "S_definition", "Vf_note", "Xt_method") if not pd.isna(row.get(f))
-                 for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", str(row[f]))}
+    text_nums = {float(x) for f in ("note", "S_definition", "Vf_note", "Xt_method") + (("source",) if V2 else ())
+                 if not pd.isna(row.get(f)) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", str(row[f]))}
     # a number that is not a value of this material's own row is wrong
     wrong = [s for n, s in zip(nums, shown)
              if n[0] not in text_nums

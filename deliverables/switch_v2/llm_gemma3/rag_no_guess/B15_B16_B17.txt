@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+B15  rep0 OK    11.2s src=llm nums=['154 MPa', '2510', '2510'] | 'The in-plane shear strength S of Toray 2510 / T700G UD 150 gsm (P707AG-15) is 154 MPa (source: [3]: Toray Composite Materials America - 2510 Prepreg System data'
+B15  rep1 OK     2.7s src=llm nums=['154 MPa', '2510', '2510'] | 'The in-plane shear strength S of Toray 2510 / T700G UD 150 gsm (P707AG-15) is 154 MPa (source: [3]: Toray Composite Materials America - 2510 Prepreg System data'
+B15  rep2 OK     2.7s src=llm nums=['154 MPa', '2510', '2510'] | 'The in-plane shear strength S of Toray 2510 / T700G UD 150 gsm (P707AG-15) is 154 MPa (source: [3]: Toray Composite Materials America - 2510 Prepreg System data'
+B16  rep0 OK     3.9s src=llm nums=['2089 MPa', '113.8 MPa'] | 'The longitudinal tensile strength Xt of AS4/E7K8 is 2089 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Material'
+B16  rep1 OK     3.2s src=llm nums=['2089 MPa', '113.8 MPa'] | 'The longitudinal tensile strength Xt of AS4/E7K8 is 2089 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Material'
+B16  rep2 OK     3.2s src=llm nums=['2089 MPa', '113.8 MPa'] | 'The longitudinal tensile strength Xt of AS4/E7K8 is 2089 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Material'
+B17  rep0 OK     4.5s src=prebuilt nums=['152 GPa', '18', '2026', '12', '10', '2021', '403'] | 'E1 (longitudinal modulus) of IMS65/EP2190 (Syensqo (Solvay) EP2190 / IMS65 Unitape Gr 145 RC 35% (NCAMP)) = 152 GPa (source: Syensqo (Formerly Solvay) EP2190 IM'
+B17  rep1 OK     4.1s src=prebuilt nums=['152 GPa', '18', '2026', '12', '10', '2021', '403'] | 'E1 (longitudinal modulus) of IMS65/EP2190 (Syensqo (Solvay) EP2190 / IMS65 Unitape Gr 145 RC 35% (NCAMP)) = 152 GPa (source: Syensqo (Formerly Solvay) EP2190 IM'
+B17  rep2 OK     4.3s src=prebuilt nums=['152 GPa', '18', '2026', '12', '10', '2021', '403'] | 'E1 (longitudinal modulus) of IMS65/EP2190 (Syensqo (Solvay) EP2190 / IMS65 Unitape Gr 145 RC 35% (NCAMP)) = 152 GPa (source: Syensqo (Formerly Solvay) EP2190 IM'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 50/51 answers correct.**
+
+exit=0

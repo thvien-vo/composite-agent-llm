@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+B3   rep0 FAIL  13.9s src=None nums=[] | ''
+B3   rep1 OK     5.9s src=llm nums=['91.6 MPa', '5 %', '5 %'] | 'Độ bền cắt S của AS4/8552 là 91.6 MPa (source: NCAMP NCP-RP-2010-008 Rev D, lamina summary table p.37, RTD mean as-measured; status: verified_pdf; S definition '
+B3   rep2 OK     1.6s src=llm nums=['91.6 MPa', '5 %', '5 %'] | 'Độ bền cắt S của AS4/8552 là 91.6 MPa (source: NCAMP NCP-RP-2010-008 Rev D, lamina summary table p.37, RTD mean as-measured; status: verified_pdf; S definition '
+B4   rep0 OK     2.2s src=llm nums=['9.09 GPa', '0.587'] | 'The transverse modulus E2 of T700GC/TC1225 is 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_p'
+B4   rep1 OK     2.3s src=llm nums=['9.09 GPa', '0.587'] | 'The transverse modulus E2 of T700GC/TC1225 is 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_p'
+B4   rep2 OK     2.3s src=llm nums=['9.09 GPa', '0.587'] | 'The transverse modulus E2 of T700GC/TC1225 is 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_p'
+B5   rep0 OK     1.8s src=llm nums=['0.278'] | 'The Poisson’s ratio nu12 of E-glass/LY556 is 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: needs_chec'
+B5   rep1 OK     1.6s src=llm nums=['0.278'] | 'The Poisson’s ratio nu12 of E-glass/LY556 is 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: needs_chec'
+B5   rep2 OK     1.7s src=llm nums=['0.278'] | 'The Poisson’s ratio nu12 of E-glass/LY556 is 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: needs_chec'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 14/15 answers correct.**
+
+exit=0

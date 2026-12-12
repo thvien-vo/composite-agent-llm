@@ -1,0 +1,26 @@
+DS15  design    designed     correct=True  17.7 s   direct=True expl=llm
+DS14  design    refused      correct=True  3.2 s   the request has moment(s) Mx; the optimisation handles in-plane loads Nx, Ny, Nxy only (su
+DS22  design    refused      correct=True  3.4 s   objective 'highest natural frequency' is not supported; supported: in-plane loads Nx, Ny, 
+# Design benchmark - backend ollama - 2026-12-12 11:55
+
+LLM: Ollama (gemma3:4b). Requests: 3 (1 to design, 2 to refuse).
+
+| measure | result |
+|---|---|
+| classified as design (design requests) | 1/1 |
+| specification read correctly | 1/1 |
+| agent result = direct optimize(...) call | 1/1 |
+| MATLAB re-check passed | 1/1 |
+| refused as they should be | 2/2 |
+| fully correct | 3/3 |
+| explanation: LLM / after one retry / pre-built | 1 / 0 / 0 |
+
+| id | outcome | design | plies | margin | status | MATLAB | direct call | time (s) | note |
+|---|---|---|---|---|---|---|---|---|---|
+| DS15 | designed | [0/45/-45/90]s | 8 | 4.23 | optimal | True | True | 17.7 |  |
+| DS14 | refused |  |  |  |  |  |  | 3.2 | the request has moment(s) Mx; the optimisation handles in-plane loads Nx, Ny, Nxy only (supported: in-plane loads Nx, Ny |
+| DS22 | refused |  |  |  |  |  |  | 3.4 | objective 'highest natural frequency' is not supported; supported: in-plane loads Nx, Ny, Nxy; objective 'lightest' (few |
+
+Saved D:\CompositeAgent\deliverables\benchmark\design_benchmark_ollama_20261212_1155.json / .md
+
+exit=0

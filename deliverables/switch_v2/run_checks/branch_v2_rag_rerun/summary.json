@@ -1,0 +1,19 @@
+{
+ "when": "2026-12-12 11:42",
+ "steps": {
+  "rag_guarantee": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 14.3,
+   "kind": "unit"
+  },
+  "data_v2": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 9.1,
+   "kind": "unit"
+  }
+ }
+}

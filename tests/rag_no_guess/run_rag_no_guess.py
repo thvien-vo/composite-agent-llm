@@ -6,7 +6,9 @@ python/rag.py answer() with Ollama gemma3:4b (temperature 0, seed 42), each ques
   ..\venv\Scripts\python.exe tests\rag_no_guess\run_rag_no_guess.py --label after --repeat 3 [--reuse]
 
 Writes deliverables/autorun_20261209/rag_no_guess/<label>.jsonl (one line per answer, resumable with --reuse) and
-<label>.md (table). Scoring: tests/rag_no_guess/score.py (independent of the checks in rag.py).
+<label>.md (table); --out <folder> writes them elsewhere. Scoring: tests/rag_no_guess/score.py (independent of the
+checks in rag.py). The data set is the one of python/dataset.py (COMPOSITE_DATA); the cases marked "data": "v2"
+are skipped with COMPOSITE_DATA=v1.
 """
 import argparse
 import json
@@ -28,6 +30,15 @@ os.environ.setdefault("LLM_SEED", "42")
 import score  # noqa: E402
 
 OUT = os.path.join(ROOT, "deliverables", "autorun_20261209", "rag_no_guess")
+if "--out" in sys.argv:
+    OUT = os.path.abspath(sys.argv[sys.argv.index("--out") + 1])
+
+
+def cases_for_data(cases):
+    """The cases of the data set in use: the cases marked "data": "v2" need data v2."""
+    import dataset
+    return {k: ([c for c in v if dataset.V2 or c.get("data") != "v2"] if k in ("A", "B") else v)
+            for k, v in cases.items()}
 
 
 def main():
@@ -37,6 +48,7 @@ def main():
     ap.add_argument("--reuse", action="store_true")
     ap.add_argument("--ids", default="")
     ap.add_argument("--rag-dir", default="")
+    ap.add_argument("--out", default="", help="folder of the .jsonl / .md files (default: " + OUT + ")")
     ap.add_argument("--rescore", action="store_true", help="score the saved answers again (no LLM call)")
     ap.add_argument("--backend", default="ollama", choices=["ollama", "hf"],
                     help="hf = gpt-oss-120b through Hugging Face (added 09/12/2026 for the two-model runs); the model "
@@ -49,7 +61,7 @@ def main():
     print(f"rag module: {rag.__file__}", flush=True)
     llm.BACKEND = args.backend
     with open(os.path.join(HERE, "cases.json"), encoding="utf-8") as f:
-        cases = json.load(f)
+        cases = cases_for_data(json.load(f))
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{args.label}.jsonl")
     done = {}
@@ -94,7 +106,7 @@ def main():
 def rescore(label):
     """Score the saved answers of <label>.jsonl again with the current score.py (same scorer for before / after)."""
     with open(os.path.join(HERE, "cases.json"), encoding="utf-8") as f:
-        cases = json.load(f)
+        cases = cases_for_data(json.load(f))
     by_id = {c["id"]: (k, c) for k in ("A", "B") for c in cases[k]}
     path = os.path.join(OUT, f"{label}.jsonl")
     with open(path, encoding="utf-8") as f:

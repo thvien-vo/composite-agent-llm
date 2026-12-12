@@ -1,0 +1,5 @@
+rag module: D:\CompositeAgent\python\rag.py
+A4   rep0 OK    12.9s src=llm nums=[] | 'The database does not contain it. The database has no material named T300/3501 (source [N]: "The database has no material named T300/3501.").'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 63/63 answers correct.**
+exit=0

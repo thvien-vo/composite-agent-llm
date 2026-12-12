@@ -44,6 +44,43 @@ def bare_lengths(raw, as_string):
     return raw
 
 
+def json_retry():
+    """parse_input: an answer that is not valid JSON (seen with gpt-oss-120b through the Hugging Face router,
+    12/12/2026: the object broke off into whitespace up to the token limit) is asked again once, as in design.py;
+    without the JSON schema (the cut replies came under the schema); twice -> a clear error. Fake LLM, no call.
+    Returns the number of problems."""
+    import json as _json
+    name, text, exp = SETS["old28"][0]
+    good = _json.dumps(fake_raw(exp, "perfect", text))
+    cut = '{\n  "fibre_words": "",\n  "material": "CFRP",\n  "ply_thickness":' + " " * 3000
+    real, bad = llm.ask_llm, 0
+    try:
+        replies, schemas = iter([cut, good]), []
+        llm.ask_llm = lambda *a, **k: schemas.append(k.get("json_schema")) or next(replies)
+        problem = llm.parse_input(text)
+        if not compare(exp, problem)[0] or "invalid_json" not in llm.LAST_PARSE["attempts"][0]:
+            bad += 1
+            print("[json_retry] cut JSON then valid JSON: not read correctly")
+        if not (schemas[0] is llm.EXTRACT_SCHEMA and schemas[1] is None):
+            bad += 1
+            print("[json_retry] the second request must be sent without the JSON schema")
+        replies = iter([cut, "no json here"])
+        llm.ask_llm = lambda *a, **k: next(replies)
+        try:
+            llm.parse_input(text)
+            bad += 1
+            print("[json_retry] invalid JSON twice: not refused")
+        except ValueError as e:
+            if "valid JSON twice" not in str(e):
+                bad += 1
+                print(f"[json_retry] invalid JSON twice: unclear error {e}")
+    finally:
+        llm.ask_llm = real
+    print("json_retry  cut JSON asked again once, without the schema; twice -> error"
+          + ("" if not bad else f": {bad} PROBLEMS"))
+    return bad
+
+
 def main():
     cases = SETS["old28"] + NEW
     bad = 0
@@ -77,6 +114,7 @@ def main():
                       f" - got {problem.loads.model_dump()} row={problem.material_name!r}"))
     for (mode, outcome), k in sorted(tally.items()):
         print(f"{mode:10} {outcome:20} {k}")
+    bad += json_retry()
     print("ALL PASS" if bad == 0 else f"{bad} PROBLEMS")
     return bad
 

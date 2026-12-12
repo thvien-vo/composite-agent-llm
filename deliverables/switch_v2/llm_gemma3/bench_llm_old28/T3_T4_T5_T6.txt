@@ -1,0 +1,24 @@
+[current/ollama] OK      7.6s  T3 en, aramid [±60]s, negative shear   (LLM alone: OK)
+[llm.py] note: LLM wrote layup '[0/45/90/-45]', the text has [0/45/90/-45]s -> using the text
+[llm.py] note: ignored a list of 4 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      3.7s  T4 en, imperial thickness + lbf·in/in moment   (LLM alone: wrong)
+[llm.py] note: LLM wrote layup '0/+30/-30/+30', the text lists the plies [30.0, -30.0, -30.0, 30.0] -> using the text
+[llm.py] note: total thickness 600 um is not written in the text -> ignored
+[current/ollama] OK      3.7s  T5 vi, angles listed, µm   (LLM alone: wrong)
+[current/ollama] OK      4.1s  T6 en, 'Nx = Ny = 1.2 kN/m'   (LLM alone: OK)
+
+# LLM extraction benchmark (old28 set, 4 cases, repeat 1)
+Run: 2026-12-12 11:46. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | ollama | **4/4** | 2/4 | 4/4 | 4/4 | 4/4 | 24/24 | 4/4 | 0/0 | 0 | 4.7 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_old28_20261212_1146.md / .json
+
+exit=0

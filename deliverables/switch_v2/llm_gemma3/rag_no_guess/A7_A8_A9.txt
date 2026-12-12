@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+A7   rep0 OK    12.2s src=None nums=[] | ''
+A7   rep1 OK     5.3s src=llm nums=[] | 'The database does not contain it. The database has no material named Zylonex 77/Q-resin (source [N]: "The database has no material named Zylonex 77/Q-resin.").'
+A7   rep2 OK     0.9s src=llm nums=[] | 'The database does not contain it. The database has no material named Zylonex 77/Q-resin (source [N]: "The database has no material named Zylonex 77/Q-resin.").'
+A8   rep0 OK     0.8s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named T700/2510.'
+A8   rep1 OK     0.6s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named T700/2510.'
+A8   rep2 OK     0.6s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named T700/2510.'
+A9   rep0 OK     0.7s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named AS4/8552-1.'
+A9   rep1 OK     0.6s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named AS4/8552-1.'
+A9   rep2 OK     0.6s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named AS4/8552-1.'
+**Set A (name not in the database, 0 property numbers required): 27/27 answers correct.**
+**Set B (name in the database, table value required): 0/0 answers correct.**
+
+exit=0

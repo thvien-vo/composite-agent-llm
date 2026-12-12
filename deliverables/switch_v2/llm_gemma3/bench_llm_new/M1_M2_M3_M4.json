@@ -1,0 +1,485 @@
+{
+ "args": {
+  "set": "new",
+  "versions": "current",
+  "backends": "ollama",
+  "repeat": 1,
+  "cases": "M1,M2,M3,M4"
+ },
+ "rows": [
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "M1 IM7/8552 + load in words",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true,
+    "material_row": true
+   },
+   "errors": [],
+   "seconds": 7.27,
+   "raw": {
+    "fibre_words": "Glass fibre / epoxy",
+    "material_name": "IM7/8552",
+    "material": "CFRP",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.131,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 5,
+      "unit": "kN/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Glass fibre / epoxy",
+     "material_name": "IM7/8552",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.131,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 5,
+       "unit": "kN/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000131
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000131
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000131
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000131
+     }
+    ],
+    "loads": {
+     "Nx": 5000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "IM7/8552",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "M2 brand name, reversed order 'Hexcel 8552 / IM7'",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true,
+    "material_row": true
+   },
+   "errors": [],
+   "seconds": 4.19,
+   "raw": {
+    "fibre_words": "Hexcel 8552 / IM7 prepreg",
+    "material_name": "Hexcel 8552 / IM7",
+    "material": "CFRP",
+    "layup": "[0/45/-45/90]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0,
+      "unit": "mm"
+     },
+     {
+      "value": 0,
+      "unit": "mm"
+     },
+     {
+      "value": 0,
+      "unit": "mm"
+     },
+     {
+      "value": 0,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 1000,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 500,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Hexcel 8552 / IM7 prepreg",
+     "material_name": "Hexcel 8552 / IM7",
+     "material": "CFRP",
+     "layup": "[0/45/-45/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      },
+      {
+       "value": 0,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 1000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 500,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 1000.0,
+     "Ny": 500.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "IM7/8552",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "M3 ambiguous name 'IM7' (4 rows)",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true,
+    "material_row": true
+   },
+   "errors": [],
+   "seconds": 2.6,
+   "raw": {
+    "fibre_words": "IM7 carbon/epoxy",
+    "material_name": "IM7/8552",
+    "material": "CFRP",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": []
+   },
+   "attempts": [
+    {
+     "fibre_words": "IM7 carbon/epoxy",
+     "material_name": "IM7/8552",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": []
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 1000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "material name 'IM7/8552' from the LLM is not written in the text -> ignored; the text identifies only the fibre: 5 row(s) (IM7/8551-7, IM7/8552, IM7/MTM45-1, IM7/BT250E-6, HexPly F655 / IM7 12K carbon tape) -> not unique"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "M4 name not in the database",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": null,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true,
+    "material_row": true
+   },
+   "errors": [],
+   "seconds": 3.97,
+   "raw": {
+    "fibre_words": "T800S/3900-2 carbon/epoxy",
+    "material_name": "T800S/3900-2 carbon/epoxy",
+    "material": "CFRP",
+    "layup": "[0/90]2s",
+    "ply_thickness": {
+     "value": 0.19,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.19,
+      "unit": "mm"
+     },
+     {
+      "value": 0.19,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 3000,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "T800S/3900-2 carbon/epoxy",
+     "material_name": "T800S/3900-2 carbon/epoxy",
+     "material": "CFRP",
+     "layup": "[0/90]2s",
+     "ply_thickness": {
+      "value": 0.19,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.19,
+       "unit": "mm"
+      },
+      {
+       "value": 0.19,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 3000,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00019
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00019
+     }
+    ],
+    "loads": {
+     "Nx": 3000.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'T800S/3900-2 carbon/epoxy' identifies only the fibre: 1 row(s) (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)) -> not unique"
+   }
+  }
+ ]
+}

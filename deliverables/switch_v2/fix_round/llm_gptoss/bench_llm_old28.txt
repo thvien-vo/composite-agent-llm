@@ -1,0 +1,219 @@
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 3 column 28 (char 1907)) -> asking the LLM again
+[current/hf    ] OK     20.9s  D1 en, 4 plies list, mm   (LLM alone: wrong)
+[current/hf    ] OK      3.0s  D2 en, [..]s 8 plies (= demo.py case)   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 14 column 6 (char 225)) -> asking the LLM again
+[current/hf    ] OK     20.0s  D3 en, [..]2s, kN/m, negative load   (LLM alone: wrong)
+[current/hf    ] OK      2.1s  D4 en, Kevlar, thickness in m, moment   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "sợi thủy tinh/epoxy",
+  "material_name": "",
+  "material": "GFRP",
+  "layup": "[0/±45]s",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  ) -> asking the LLM again
+[current/hf    ] OK     37.7s  D5 vi, [0/±45]s, decimal comma, moment   (LLM alone: wrong)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 19 column 6 (char 299)) -> asking the LLM again
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/hf    ] OK     20.8s  D6 en, total thickness, N/mm   (LLM alone: wrong)
+[current/hf    ] OK      3.4s  D7 en, different ply thickness, µm, pure bending   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 9 column 6 (char 144)) -> asking the LLM again
+[current/hf    ] OK     20.4s  D8 en, T300/5208, [±30]2s, negative shear   (LLM alone: wrong)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "sợi carbon",
+  "material_name": "",
+  "material": "CFRP",
+  "layup": "0/30/60/90/0",
+  "ply_thickness":  
+
+  
+
+                                            ) -> asking the LLM again
+[current/hf    ] OK     22.5s  D9 vi, 5 plies list, kN/m, N·mm/m   (LLM alone: wrong)
+[llm.py] note: number written in words 'two' read as 2
+[current/hf    ] OK      3.1s  D10 en, aramid 2 plies, all 6 loads   (LLM alone: OK)
+[current/hf    ] OK      2.5s  H1 en, IM7/8552 [45/0/-45/90]2s 16 plies, kN/m, Mxy   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "Kevlar/epoxy",
+  "material_name": "",
+  "material": "KEVLAR",
+  "layup": "0/90/90/0",
+  "ply_thickness":  
+
+
+
+ 
+
+{"value":
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+) -> asking the LLM again
+[llm.py] note: ply thickness = total thickness / 4 plies
+[current/hf    ] OK     62.3s  H2 vi, Kevlar, total thickness 0,8 mm   (LLM alone: wrong)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "E-glass/epoxy",
+  "material_name": "E-glass/epoxy",
+  "material": "GFRP",
+  "layup": "[0/90/0]",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+ ) -> asking the LLM again
+[current/hf    ] OK     39.7s  H3 en, imperial units (in, lbf/in)   (LLM alone: wrong)
+[current/hf    ] OK      3.2s  H4 en, compact style, compression + moment   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "CFRP",
+  "material_name": "",
+  "material": "CFRP",
+  "layup": "[0/90]s",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+) -> asking the LLM again
+[current/hf    ] OK     40.1s  H5 vi, [0/90]s, only moment in N·mm/mm   (LLM alone: wrong)
+[current/hf    ] OK      3.4s  H6 en, fiberglass 5 plies different thickness   (LLM alone: OK)
+[current/hf    ] OK      3.4s  N1 en, [..]T notation, kN/m   (LLM alone: OK)
+[llm.py] note: ply thickness x 6 != total thickness; the text speaks of a total -> using total
+[llm.py] note: ply thickness = total thickness / 6 plies
+[current/hf    ] OK      4.3s  N2 vi, 6 plies listed, total thickness, moment   (LLM alone: wrong)
+[current/hf    ] OK      4.7s  N3 en, Kevlar [0/90]s, shear + twisting moment   (LLM alone: OK)
+[current/hf    ] OK      2.3s  N4 en, graphite, load in words (no symbol)   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 14 column 6 (char 208)) -> asking the LLM again
+[current/hf    ] OK     20.9s  N5 vi, 3 plies, thickness per ply   (LLM alone: wrong)
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/hf    ] OK      2.4s  N6 en, [0/±45/90]s, total thickness, 4 loads   (LLM alone: OK)
+[current/hf    ] OK      8.5s  T1 en, S2-glass [90/0/90], kN/m mixed, Mxy   (LLM alone: OK)
+[current/hf    ] OK      2.6s  T2 vi, [0/90/±45]s, kN/m + moment   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "Aramid/epoxy",
+  "material_name": "",
+  "material": "KEVLAR",
+  "layup": "[±60]s",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+) -> asking the LLM again
+[current/hf    ] OK     25.0s  T3 en, aramid [±60]s, negative shear   (LLM alone: wrong)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 9 column 6 (char 154)) -> asking the LLM again
+[current/hf    ] OK     21.3s  T4 en, imperial thickness + lbf·in/in moment   (LLM alone: wrong)
+[current/hf    ] OK      4.8s  T5 vi, angles listed, µm   (LLM alone: OK)
+[current/hf    ] OK      3.8s  T6 en, 'Nx = Ny = 1.2 kN/m'   (LLM alone: OK)
+
+# LLM extraction benchmark (old28 set, 28 cases, repeat 1)
+Run: 2026-12-12 19:32. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | hf | **28/28** | 15/28 | 28/28 | 28/28 | 28/28 | 168/168 | 28/28 | 0/0 | 0 | 14.6 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_old28_20261212_1932.md / .json

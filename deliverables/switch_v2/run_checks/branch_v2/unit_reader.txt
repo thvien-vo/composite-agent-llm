@@ -1,0 +1,178 @@
+$ python D:\CompositeAgent\tests\units\test_unit_reader.py
+(free RAM before: 3.65 GB)
+
+PASS A length '150 µm' -> 0.00015 (expected 0.00015)
+PASS A length '150 μm' -> 0.00015 (expected 0.00015)
+PASS A length '150 um' -> 0.00015 (expected 0.00015)
+PASS A length '150um' -> 0.00015 (expected 0.00015)
+PASS A length '150 microns' -> 0.00015 (expected 0.00015)
+PASS A length '0.15 mm' -> 0.00015 (expected 0.00015)
+PASS A length '0,15 mm' -> 0.00015 (expected 0.00015)
+PASS A length '0.006 in' -> 0.0001524 (expected 0.0001524)
+PASS A length '0.006 inch' -> 0.0001524 (expected 0.0001524)
+PASS A length '0.006"' -> 0.0001524 (expected 0.0001524)
+PASS A length '6 mil' -> 0.00015240000000000002 (expected 0.0001524)
+PASS A length '6 mils' -> 0.00015240000000000002 (expected 0.0001524)
+PASS A length '1.5e-4 m' -> 0.00015 (expected 0.00015)
+PASS A length '1.5 × 10⁻⁴ m' -> 0.00015 (expected 0.00015)
+PASS A length '0.4 cm' -> 0.004 (expected 0.004)
+PASS A length '2 ft' -> 0.6096 (expected 0.6096)
+PASS A length ' 0.125  MM ' -> 0.000125 (expected 0.000125)
+PASS A force '40 kN/m' -> 40000.0 (expected 40000)
+PASS A force '0.04 MN/m' -> 40000.0 (expected 40000)
+PASS A force '40 N/mm' -> 40000.0 (expected 40000)
+PASS A force '40000 N/m' -> 40000.0 (expected 40000)
+PASS A force '-40 kN/m' -> -40000.0 (expected -40000)
+PASS A force '−40 kN / m' -> -40000.0 (expected -40000)
+PASS A force '40 KN/m' -> 40000.0 (expected 40000)
+PASS A force '40 kN per metre' -> 40000.0 (expected 40000)
+PASS A force '40 kN·m⁻¹' -> 40000.0 (expected 40000)
+PASS A force '500 lbf/in' -> 87563.41762323819 (expected 87563.4)
+PASS A force '500 lb/in' -> 87563.41762323819 (expected 87563.4)
+PASS A moment '5 N·m/m' -> 5.0 (expected 5)
+PASS A moment '5 N.m/m' -> 5.0 (expected 5)
+PASS A moment '5 N m/m' -> 5.0 (expected 5)
+PASS A moment '5 Nm/m' -> 5.0 (expected 5)
+PASS A moment '0.005 kN*m/m' -> 5.0 (expected 5)
+PASS A moment '5 N' -> 5.0 (expected 5)
+PASS A moment '5 lbf-in/in' -> 22.2411080763025 (expected 22.2411)
+PASS A stress '100 MPa' -> 100000000.0 (expected 1e+08)
+PASS A stress '100 N/mm²' -> 100000000.0 (expected 1e+08)
+PASS A stress '100 N/mm^2' -> 100000000.0 (expected 1e+08)
+PASS A stress '14.5 ksi' -> 99973980.750936 (expected 9.9974e+07)
+PASS A stress '20 Msi' -> 137895145863.36 (expected 1.37895e+11)
+PASS A stress '50 PSI' -> 344737.8646584 (expected 344738)
+PASS A stress '5.2 GPa' -> 5200000000.0 (expected 5.2e+09)
+PASS A stress '5 kN/m²' -> 5000.0 (expected 5000)
+PASS A stress '0,3 MPa' -> 300000.0 (expected 300000)
+PASS A length '150' not read (no unit): no unit
+PASS A length '150 foo' not read (unknown unit): 'foo' is not a known unit of length
+PASS A length '150 MPa' not read (unit of a stress): 'MPa' is a unit of stress, not of length
+PASS A length '150 kN/m' not read (unit of a force): 'kN/m' is a unit of force per length, not of length
+PASS A length '0.1-0.2 mm' not read (range): '-0.2 mm' is not a known unit of length
+PASS A length '0.1–0.2 mm' not read (range): '-0.2 mm' is not a known unit of length
+PASS A length '150 ± 5 µm' not read (tolerance): '± 5 um' is not a known unit of length
+PASS A length 'about 150 µm' not read (words): it is not one number followed by a unit
+PASS A length '1,500 mm' not read (1.5 or 1500): the number '1,500' is not clear
+PASS A length '1.5.2 mm' not read (not a number): '.2 mm' is not a known unit of length
+PASS A length '8 x 100 mm' not read (two numbers): 'x 100 mm' is not a known unit of length
+PASS A length '0.15 Mm' not read (megametre): 'Mm' is not a known unit of length
+PASS A length 'nan mm' not read (no digits): blank
+PASS A length '1e999 mm' not read (infinite): the number '1e999' is not clear
+PASS A length '0.15 mm mm' not read (unit twice): 'mm mm' is not a known unit of length
+PASS A force '40 mN/m' not read (milli, not mega): 'mN/m' is not a known unit of force per length
+PASS A force '40 kN' not read (not per length): 'kN' is not a known unit of force per length
+PASS A force '40 kgf/m' not read (unknown): 'kgf/m' is not a known unit of force per length
+PASS A force '5 N·m/m' not read (unit of a moment): 'N*m/m' is a unit of moment per length, not of force per length
+PASS A force '40 MPa' not read (unit of a stress): 'MPa' is a unit of stress, not of force per length
+PASS A moment '5 N/m' not read (unit of a force): 'N/m' is a unit of force per length, not of moment per length
+PASS A stress '100 mPa' not read (milli, not mega): 'mPa' is not a known unit of stress
+PASS A stress '100 mm' not read (length): 'mm' is a unit of length, not of stress
+PASS A stress '5 kN/m' not read (unit of a force): 'kN/m' is a unit of force per length, not of stress
+PASS A nothing given: None
+PASS A nothing given: empty
+PASS A nothing given: words
+PASS A nothing given: 0
+PASS A nothing given: 0 mm
+PASS A nothing given: value 0
+PASS A object {'value': 150, 'unit': 'µm'} -> 0.00015
+PASS A object {'value': '150', 'unit': 'um'} -> 0.00015
+PASS A object {'value': '150 μm', 'unit': 'um'} -> 0.00015
+PASS A object {'value': '0.15 mm', 'unit': ''} -> 0.00015
+PASS A {'value': '150 um', 'unit': 'mm'} not read
+PASS A {'value': 150, 'unit': 'foo'} not read
+PASS A True not read
+PASS A [150, 'um'] not read
+PASS A factors: 1 ksi = 6.894757 MPa, 1 mil = 0.0254 mm, 1 in = 25.4 mm
+PASS B analysis H11 (µ), ply thickness as string, U+00B5 (the gpt-oss answer of H11): (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as string, U+00B5 (the gpt-oss answer of H11): (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as string, U+03BC: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as string, U+03BC: (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as string um: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as string um: (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as another unit, same length: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as another unit, same length: (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as bare number: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as bare number: (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as number as a string: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as number as a string: (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as object (Ollama): (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as object (Ollama): (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as object with µm: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as object with µm: (8, 0.00015, 20000.0)
+PASS B analysis H11 (µ), ply thickness as unit twice: (8, 0.00015, 20000.0)
+PASS B analysis H11 (μ), ply thickness as unit twice: (8, 0.00015, 20000.0)
+PASS B analysis 'CFRP [0/90]s, 0.006 in plies, Nx = 1 kN/m' -> 0.1524 mm
+PASS B analysis 'CFRP [0/90]s, 6 mil plies, Nx = 1 kN/m' -> 0.1524 mm
+PASS B analysis 'CFRP [0/90]s, 6-mil plies, Nx = 1 kN/m' -> 0.1524 mm
+PASS B analysis 'CFRP [0/90]s, total thickness 0.2 cm, Nx = 1 kN/m' -> 0.5 mm
+PASS B analysis MN/m, load as object with MN/m: 40000 N/m
+PASS B analysis MN/m, load as unit inside the value: 40000 N/m
+PASS B analysis MN/m, load as number as a string: 40000 N/m
+PASS B analysis MN/m, load as {'Nx': '0.04 MN/m'}: 40000 N/m
+PASS B analysis MN/m, load as a string: 40000 N/m
+PASS B analysis MN/m, load as wrong unit (the text wins): 40000 N/m
+PASS B analysis MN/m, load as no load in the answer (the text gives it): 40000 N/m
+PASS B analysis: force in words and moment: {'Nx': 40000.0, 'Ny': 0.0, 'Nxy': 0.0, 'Mx': 5.0, 'My': 0.0, 'Mxy': 0.0}
+PASS B design H12, load as MN/m (gpt-oss): 500000 N/m
+PASS B design H12, load as kN/m (gemma3, wrong): 500000 N/m
+PASS B design H12, load as string: 500000 N/m
+PASS B design: -40000 N/m, 0.15 mm, 0.3048 x 0.254 m
+PASS B design: -40000 N/m, 0.15 mm, 0.3048 x 0.254 m
+PASS B design: 6 mil plies -> 0.1524 mm
+PASS B plate: pressure '0.1 MPa' -> 100000 Pa
+PASS B plate: pressure '14.5 ksi' -> 9.9974e+07 Pa
+PASS B plate: pressure '50 psi' -> 344738 Pa
+PASS B plate: pressure '5 kN/m²' -> 5000 Pa
+PASS B plate: pressure '0.2 N/mm²' -> 200000 Pa
+PASS B plate: 2 mm, a = 0.1016 m, G13 = 4.999 GPa, q0 = 100000 Pa
+PASS B plate: 2 mm, a = 0.1016 m, G13 = 4.999 GPa, q0 = 100000 Pa
+PASS C analysis, unknown unit of the ply thickness: ValueError: the LLM could not read the problem reliably: no ply thickness or total thickness found in the text: ply thickness '150 foo' cannot be read ('foo' is not a known unit of length); write it e.g. as '0.15 mm' or '150 um' (2 calls)
+PASS C analysis, a stress given as a thickness: ValueError: the LLM could not read the problem reliably: no ply thickness or total thickness found in the text: ply thickness '150 MPa' cannot be read ('MPa' is a unit of stress, not of length); write it e.g. as '0.15 mm' or '150 um'
+PASS C analysis, a number without its unit is not used: ValueError: the LLM could not read the problem reliably: no ply thickness or total thickness found in the text
+PASS C analysis, one ply of a list cannot be read: ValueError: the LLM could not read the problem reliably: the thickness of each ply cannot be read: ply thickness list '0.1 foo' cannot be read ('foo' is not a known unit of length); write it e.g. as '0.15 mm' or '150 um'
+PASS C analysis, load in kgf/m: ValueError: the problem text is ambiguous: the load 'Nx = 20 kgf/m.' has a unit the program does not know ('kgf/m') - please write it e.g. as '20 kN/m' or '20 N/mm' (1 call)
+PASS C analysis, load in foo/m: ValueError: the problem text is ambiguous: the load 'Nx = 20 foo/m.' has a unit the program does not know ('foo/m') - please write it e.g. as '20 kN/m' or '20 N/mm' (1 call)
+PASS C the same when the LLM writes a known unit instead (Ollama): ValueError: the problem text is ambiguous: the load 'Nx = 20 kgf/m.' has a unit the program does not know ('kgf/m') - please write it e.g. as '20 kN/m' or '20 N/mm'
+PASS C a load that cannot be read is not left out silently: ValueError: the LLM could not read the problem reliably: the load Nx = '20 foo' cannot be read ('foo' is not a known unit of force per length); write it e.g. as '20 kN/m' or '20 N/mm'
+PASS C design, ply thickness: no default in its place: DesignRefusal: the LLM could not read the request reliably: a length of the request cannot be read: ply thickness '0.15 foo' cannot be read ('foo' is not a known unit of length); write it e.g. as '0.15 mm' or '150 um' (2 calls)
+PASS C design, load in kgf/m: DesignRefusal: the request is ambiguous: the load 'Nx = 40 kgf/m.' has a unit the program does not know ('kgf/m') - please write it e.g. as '20 kN/m' or '20 N/mm'
+PASS C plate, G13 with an unknown unit: PlateRefusal: G13 '5.2 GPz' cannot be read ('GPz' is not a known unit of stress); write it e.g. as 'G13 = 5 GP
+PASS C plate, ply thickness: ValueError: the LLM could not read the plate problem reliably: no ply thickness or total thickness found in the text: ply thickness '2 foo' cannot be read ('foo' is not a known unit of length); write it e.g. as '0.15 mm' or '150 um'
+PASS C plate, pressure: PlateRefusal: no transverse pressure with a unit (Pa, kPa, MPa, psi) was found in the text. supported: a recta
+PASS C a 1 cm ply is refused, not rescaled: ValueError: the LLM could not read the problem reliably: a ply thicker than 5 mm (1 cm) is not accepted: check the thickness and its unit
+PASS C a value that cannot be read does not matter when the text gives it (noted)
+PASS C an invented value (not in the text) that cannot be read: default, noted
+PASS D the unit m is recognised in a text
+PASS D the unit mm is recognised in a text
+PASS D the unit um is recognised in a text
+PASS D the unit in is recognised in a text
+PASS D the unit cm is recognised in a text
+PASS D the unit mil is recognised in a text
+PASS D the unit ft is recognised in a text
+PASS D the unit N/m is recognised in a text
+PASS D the unit kN/m is recognised in a text
+PASS D the unit N/mm is recognised in a text
+PASS D the unit lbf/in is recognised in a text
+PASS D the unit MN/m is recognised in a text
+PASS D the unit kN/mm is recognised in a text
+PASS D the unit N/cm is recognised in a text
+PASS D the unit kN/cm is recognised in a text
+PASS D the unit lbf/ft is recognised in a text
+PASS D the unit kip/in is recognised in a text
+PASS D the unit N*m/m is recognised in a text
+PASS D the unit N is recognised in a text
+PASS D the unit N*mm/mm is recognised in a text
+PASS D the unit N*mm/m is recognised in a text
+PASS D the unit kN*m/m is recognised in a text
+PASS D the unit lbf*in/in is recognised in a text
+PASS D the unit MN*m/m is recognised in a text
+PASS D the unit kN*mm/mm is recognised in a text
+PASS D the unit lbf*ft/ft is recognised in a text
+PASS D every length unit of the schemas can be read
+PASS D every force unit of the schemas can be read
+PASS D every moment unit of the schemas can be read
+PASS D every stress unit of the schemas can be read
+strings read or refused in A: 44 good, 24 bad
+172/172 checks passed
+ALL PASS

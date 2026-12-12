@@ -1,0 +1,224 @@
+[current/hf    ] OK      3.0s  D1 en, 4 plies list, mm   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (LLM did not return JSON:
+{
+  "fibre_words": "Carbon/epoxy",
+  "material_name": "",
+  "material": "CFRP",
+  "layup": "[0/45/-45/90]s",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+) -> asking the LLM again
+[current/hf    ] FAIL   53.0s  D2 en, [..]s 8 plies (= demo.py case)   (LLM alone: wrong)
+      -> ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 1 column 186 (char 185)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 14 column 6 (char 225)) -> asking the LLM again
+[current/hf    ] FAIL   58.7s  D3 en, [..]2s, kN/m, negative load   (LLM alone: wrong)
+      -> ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:
+{
+  "fibre_words": "Glass fibre / epoxy",
+  "material_name": "",
+  "material": "GFRP",
+  "layup": "[0/90]2s",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+[current/hf    ] OK      2.6s  D4 en, Kevlar, thickness in m, moment   (LLM alone: OK)
+[current/hf    ] OK      4.4s  D5 vi, [0/±45]s, decimal comma, moment   (LLM alone: OK)
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/hf    ] OK      4.2s  D6 en, total thickness, N/mm   (LLM alone: OK)
+[current/hf    ] OK      3.1s  D7 en, different ply thickness, µm, pure bending   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 9 column 6 (char 154)) -> asking the LLM again
+[current/hf    ] FAIL   35.3s  D8 en, T300/5208, [±30]2s, negative shear   (LLM alone: wrong)
+      -> ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 154)
+[current/hf    ] OK      3.9s  D9 vi, 5 plies list, kN/m, N·mm/m   (LLM alone: OK)
+[llm.py] note: number written in words 'two' read as 2
+[current/hf    ] OK      2.1s  D10 en, aramid 2 plies, all 6 loads   (LLM alone: OK)
+[current/hf    ] OK      2.0s  H1 en, IM7/8552 [45/0/-45/90]2s 16 plies, kN/m, Mxy   (LLM alone: OK)
+[llm.py] note: ply thickness = total thickness / 4 plies
+[current/hf    ] OK      1.8s  H2 vi, Kevlar, total thickness 0,8 mm   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 9 column 6 (char 147)) -> asking the LLM again
+[current/hf    ] FAIL   34.9s  H3 en, imperial units (in, lbf/in)   (LLM alone: wrong)
+      -> ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 147)
+[current/hf    ] OK      3.8s  H4 en, compact style, compression + moment   (LLM alone: OK)
+[current/hf    ] OK      2.5s  H5 vi, [0/90]s, only moment in N·mm/mm   (LLM alone: OK)
+[current/hf    ] OK      3.1s  H6 en, fiberglass 5 plies different thickness   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 14 column 6 (char 220)) -> asking the LLM again
+[current/hf    ] FAIL   64.9s  N1 en, [..]T notation, kN/m   (LLM alone: wrong)
+      -> ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:
+{
+  "fibre_words": "E-glass/epoxy",
+  "material_name": "E-glass/epoxy",
+  "material": "GFRP",
+  "layup": "[0/90/0/90]T",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+[llm.py] note: ply thickness = total thickness / 6 plies
+[current/hf    ] OK      2.8s  N2 vi, 6 plies listed, total thickness, moment   (LLM alone: OK)
+[current/hf    ] OK      2.4s  N3 en, Kevlar [0/90]s, shear + twisting moment   (LLM alone: OK)
+[current/hf    ] OK      2.5s  N4 en, graphite, load in words (no symbol)   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 14 column 6 (char 208)) -> asking the LLM again
+[current/hf    ] OK     20.5s  N5 vi, 3 plies, thickness per ply   (LLM alone: wrong)
+[llm.py] note: ply thickness = total thickness / 8 plies
+[current/hf    ] OK      4.4s  N6 en, [0/±45/90]s, total thickness, 4 loads   (LLM alone: OK)
+[current/hf    ] OK      4.5s  T1 en, S2-glass [90/0/90], kN/m mixed, Mxy   (LLM alone: OK)
+[current/hf    ] OK      2.2s  T2 vi, [0/90/±45]s, kN/m + moment   (LLM alone: OK)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 14 column 6 (char 216)) -> asking the LLM again
+[current/hf    ] OK     20.6s  T3 en, aramid [±60]s, negative shear   (LLM alone: wrong)
+[llm.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 9 column 6 (char 154)) -> asking the LLM again
+[current/hf    ] FAIL   55.4s  T4 en, imperial thickness + lbf·in/in moment   (LLM alone: wrong)
+      -> ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:
+{
+  "fibre_words": "IM7/8552 tape",
+  "material_name": "IM7/8552",
+  "material": "CFRP",
+  "layup": "[0/45/90/-45]s",
+  "ply_thickness": 
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+ 
+[current/hf    ] OK      4.8s  T5 vi, angles listed, µm   (LLM alone: OK)
+[current/hf    ] OK      4.4s  T6 en, 'Nx = Ny = 1.2 kN/m'   (LLM alone: OK)
+
+# LLM extraction benchmark (old28 set, 28 cases, repeat 1)
+Run: 2026-12-12 19:25. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | hf | **22/28** | 20/28 | 22/28 | 22/28 | 22/28 | 132/168 | 22/28 | 0/0 | 6 | 14.6 |
+
+## Failures
+
+- current/hf rep0 **D2 en, [..]s 8 plies (= demo.py case)**: ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 1 column 186 (char 185)
+- current/hf rep0 **D3 en, [..]2s, kN/m, negative load**: ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:
+{
+  "fibre_words": "Glass fibre / epoxy",
+  "material_name": "",
+  "material": "GFRP",
+  "layup": "[0/90]2s",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+- current/hf rep0 **D8 en, T300/5208, [±30]2s, negative shear**: ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 154)
+- current/hf rep0 **H3 en, imperial units (in, lbf/in)**: ValueError: the LLM did not answer with valid JSON twice: Expecting ',' delimiter: line 9 column 6 (char 147)
+- current/hf rep0 **N1 en, [..]T notation, kN/m**: ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:
+{
+  "fibre_words": "E-glass/epoxy",
+  "material_name": "E-glass/epoxy",
+  "material": "GFRP",
+  "layup": "[0/90/0/90]T",
+  "ply_thickness":  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+- current/hf rep0 **T4 en, imperial thickness + lbf·in/in moment**: ValueError: the LLM did not answer with valid JSON twice: LLM did not return JSON:
+{
+  "fibre_words": "IM7/8552 tape",
+  "material_name": "IM7/8552",
+  "material": "CFRP",
+  "layup": "[0/45/90/-45]s",
+  "ply_thickness": 
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+ 
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_old28_20261212_1925.md / .json

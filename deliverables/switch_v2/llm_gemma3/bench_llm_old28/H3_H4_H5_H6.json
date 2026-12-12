@@ -1,0 +1,551 @@
+{
+ "args": {
+  "set": "old28",
+  "versions": "current",
+  "backends": "ollama",
+  "repeat": 1,
+  "cases": "H3,H4,H5,H6"
+ },
+ "rows": [
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "H3 en, imperial units (in, lbf/in)",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 7.23,
+   "raw": {
+    "fibre_words": "E-glass/epoxy [0/90/0]",
+    "material_name": "E-glass/epoxy",
+    "material": "GFRP",
+    "layup": "[0/90/0]",
+    "ply_thickness": {
+     "value": 0.005,
+     "unit": "in"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "in"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.005,
+      "unit": "in"
+     },
+     {
+      "value": 0.005,
+      "unit": "in"
+     },
+     {
+      "value": 0.005,
+      "unit": "in"
+     }
+    ],
+    "loads": []
+   },
+   "attempts": [
+    {
+     "fibre_words": "E-glass/epoxy [0/90/0]",
+     "material_name": "E-glass/epoxy",
+     "material": "GFRP",
+     "layup": "[0/90/0]",
+     "ply_thickness": {
+      "value": 0.005,
+      "unit": "in"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "in"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.005,
+       "unit": "in"
+      },
+      {
+       "value": 0.005,
+       "unit": "in"
+      },
+      {
+       "value": 0.005,
+       "unit": "in"
+      }
+     ],
+     "loads": []
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000127
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000127
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000127
+     }
+    ],
+    "loads": {
+     "Nx": 17512.683524647637,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'E-glass/epoxy' identifies only the fibre: 3 row(s) (Scotchply 1002, E-glass/LY556, E-glass/MY750) -> not unique"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "H4 en, compact style, compression + moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.52,
+   "raw": {
+    "fibre_words": "AS4/3501-6",
+    "material_name": "AS4/3501-6",
+    "material": "CFRP",
+    "layup": "0/60/-60/-60/60/0",
+    "ply_thickness": {
+     "value": 0.15,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0.6,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     {
+      "value": 0.15,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": -800,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": 200,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "AS4/3501-6",
+     "material_name": "AS4/3501-6",
+     "material": "CFRP",
+     "layup": "0/60/-60/-60/60/0",
+     "ply_thickness": {
+      "value": 0.15,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0.6,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.15,
+       "unit": "mm"
+      },
+      {
+       "value": 0.15,
+       "unit": "mm"
+      },
+      {
+       "value": 0.15,
+       "unit": "mm"
+      },
+      {
+       "value": 0.15,
+       "unit": "mm"
+      },
+      {
+       "value": 0.15,
+       "unit": "mm"
+      },
+      {
+       "value": 0.15,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": -800,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": 200,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": -800.0,
+     "Ny": 0.0,
+     "Nxy": 200.0,
+     "Mx": 0.3,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "AS4/3501-6",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "H5 vi, [0/90]s, only moment in N·mm/mm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 2.99,
+   "raw": {
+    "fibre_words": "CFRP",
+    "material_name": "CFRP",
+    "material": "CFRP",
+    "layup": "[0/90]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     {
+      "value": 0.125,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Mx",
+      "value": 2.5,
+      "unit": "N*mm/mm"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "CFRP",
+     "material_name": "CFRP",
+     "material": "CFRP",
+     "layup": "[0/90]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.125,
+       "unit": "mm"
+      },
+      {
+       "value": 0.125,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Mx",
+       "value": 2.5,
+       "unit": "N*mm/mm"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 2.5,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'CFRP' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "H6 en, fiberglass 5 plies different thickness",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.4,
+   "raw": {
+    "fibre_words": "45°, -45°, 0°, -45°, 45°",
+    "material_name": "glass fibre",
+    "material": "GFRP",
+    "layup": "0/45/-45/0/45/-45/0",
+    "ply_thickness": {
+     "value": 0.3,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 1.5,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.5,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     {
+      "value": 0.3,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 4000,
+      "unit": "N/m"
+     },
+     {
+      "name": "Ny",
+      "value": 1000,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "45°, -45°, 0°, -45°, 45°",
+     "material_name": "glass fibre",
+     "material": "GFRP",
+     "layup": "0/45/-45/0/45/-45/0",
+     "ply_thickness": {
+      "value": 0.3,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 1.5,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.5,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      },
+      {
+       "value": 0.3,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 4000,
+       "unit": "N/m"
+      },
+      {
+       "name": "Ny",
+       "value": 1000,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0005
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.0003
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.0003
+     }
+    ],
+    "loads": {
+     "Nx": 4000.0,
+     "Ny": 1000.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "material name 'glass fibre' from the LLM is not written in the text -> ignored; the text identifies only the matrix: 1 row(s) (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-145)) -> not unique"
+   }
+  }
+ ]
+}

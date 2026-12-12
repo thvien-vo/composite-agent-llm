@@ -22,6 +22,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
+import dataset
 import materials
 import unit_reader
 from compare_check import comparison_issues
@@ -140,47 +141,72 @@ def _ask_ollama(prompt, json_schema=None):
 HF_CALL_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "logs", "hf_calls.log")
 
 
-def _count_hf_call(provider):
-    """One line per request sent to Hugging Face (credits are limited) -> logs/hf_calls.log."""
+def _count_hf_call(provider, detail=""):
+    """One line per request sent to Hugging Face (credits are limited) -> logs/hf_calls.log: time, provider asked
+    for ("auto" or a name), then (since 12/12/2026) the provider that answered (response header x-inference-provider),
+    finish_reason, length of the reply in characters and completion tokens."""
     try:
         os.makedirs(os.path.dirname(HF_CALL_LOG), exist_ok=True)
         with open(HF_CALL_LOG, "a", encoding="utf-8") as f:
-            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{provider}\n")
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{provider}" + (f"\t{detail}" if detail else "") + "\n")
     except OSError:
         pass
 
 
-def _ask_hf(prompt, json_schema=None):
-    from huggingface_hub import InferenceClient  # imported here so Ollama-only use needs no HF
+HF_MAX_TOKENS = 4000   # gpt-oss "thinks" first; too small a limit returns no content
+LAST_HF = {}           # details of the last Hugging Face reply: provider, finish_reason, chars, completion_tokens
+
+
+def _hf_request(model, prompt, json_schema, max_tokens):
+    """One chat completion through the OpenAI-compatible router of Hugging Face (the route that InferenceClient
+    uses with provider "auto"). Returns (text, details); the details name the provider that answered."""
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
+            "temperature": 0}
+    if json_schema is not None:
+        body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
+    req = urllib.request.Request(HF_ROUTER + "/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + os.environ["HF_TOKEN"],
+                                          "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=HF_TIMEOUT) as r:
+            served_by = r.headers.get("x-inference-provider") or "?"
+            reply = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        served_by = e.headers.get("x-inference-provider") if e.headers else None
+        raise RuntimeError(f"HTTP {e.code} from {served_by or 'the router'}: "
+                           f"{e.read().decode('utf-8', 'replace')[:200]}") from None
+    choice = (reply.get("choices") or [{}])[0]
+    text = (choice.get("message") or {}).get("content") or ""
+    details = {"provider": served_by, "finish_reason": choice.get("finish_reason"), "chars": len(text),
+               "completion_tokens": (reply.get("usage") or {}).get("completion_tokens")}
+    return text, details
+
+
+def _ask_hf(prompt, json_schema=None, max_tokens=None):
     if not os.environ.get("HF_TOKEN"):
         raise RuntimeError("HF_TOKEN is not set")
-    kw = {}
-    if json_schema is not None:
-        kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
+    global LAST_HF
     last_err = None
     for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with "auto"
-        if provider == "auto":
-            client, model = InferenceClient(provider="auto", timeout=HF_TIMEOUT), HF_MODEL  # reads HF_TOKEN
-        else:   # a named provider through the router: the old route /<provider> is refused since 12/2026
-            client, model = InferenceClient(base_url=HF_ROUTER, timeout=HF_TIMEOUT), f"{HF_MODEL}:{provider}"
-        _count_hf_call(provider)
+        # "auto": the router chooses the provider; a named provider: "<model>:<provider>" through the same router
+        model = HF_MODEL if provider == "auto" else f"{HF_MODEL}:{provider}"
+        detail = ""
         try:
-            resp = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=4000,  # gpt-oss "thinks" first; too small a limit returns no content
-                temperature=0,
-                **kw,
-            )
-            text = resp.choices[0].message.content
-            if not text or not text.strip():
-                raise RuntimeError(f"empty reply (finish_reason={resp.choices[0].finish_reason})")
+            text, info = _hf_request(model, prompt, json_schema, max_tokens or HF_MAX_TOKENS)
+            LAST_HF = info
+            detail = (f"served_by={info['provider']}\tfinish={info['finish_reason']}\tchars={info['chars']}"
+                      f"\tcompletion_tokens={info['completion_tokens']}\tmax_tokens={max_tokens or HF_MAX_TOKENS}")
+            if not text.strip():
+                raise RuntimeError(f"empty reply (finish_reason={info['finish_reason']})")
             return text
         except Exception as e:
             last_err = e
+            detail = detail or f"error={type(e).__name__}: {str(e)[:120]}"
             if attempt + 1 < len(HF_PROVIDERS):
                 print(f"[llm.py] HF provider '{provider}' failed ({type(e).__name__}: {str(e)[:100]}) -> retrying")
                 time.sleep(1)
+        finally:
+            _count_hf_call(provider, detail)
     raise last_err
 
 
@@ -814,7 +840,8 @@ def build_problem(raw, text=None, plate=False):
 
     if text and not plate:
         unused = _unused_numbers(text, angles, thick, n, qs,
-                                 f"{raw.get('material_name', '')} {material_name}")
+                                 f"{raw.get('material_name', '')} {material_name}"
+                                 + (f" {materials.given_text(text)}" if dataset.V2 else ""))
         if unused:
             warnings.append(f"numbers in the text that the agent did not use: {unused} - check that none of "
                             "them is a load or a thickness")
@@ -840,8 +867,23 @@ def parse_input(user_text, backend=None):
     prompt = base
     t0 = time.time()
     attempts = []
+    invalid_before = False
     for attempt in (1, 2):
-        raw = _extract_json(ask_llm(prompt, json_schema=EXTRACT_SCHEMA, backend=backend))
+        # after a reply that was not valid JSON the schema is not sent: gpt-oss-120b through the Hugging Face router
+        # (openrouter, 12/12/2026) breaks off into whitespace up to the token limit under the JSON schema
+        reply = ask_llm(prompt, json_schema=None if invalid_before else EXTRACT_SCHEMA, backend=backend)
+        try:
+            raw = _extract_json(reply)
+        except ValueError as e:   # not valid JSON (a reply cut off by the provider): ask again once, as design.py
+            attempts.append({"invalid_json": reply[:2000]})
+            if attempt == 2:
+                LAST_PARSE = {"raw": None, "attempts": attempts, "backend": LAST_BACKEND, "error": str(e)}
+                raise ValueError(f"the LLM did not answer with valid JSON twice: {str(e)[:200]}") from None
+            print(f"[llm.py] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
+            prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
+                             "JSON object.")
+            invalid_before = True
+            continue
         attempts.append(raw)
         try:
             problem, warnings = build_problem(raw, text)
@@ -944,12 +986,16 @@ def explanation_data(problem, result, material):
     loads = [(k, L[k], "N/m" if k.startswith("N") else "N*m/m",
               ("applied in-plane force per unit width" if k.startswith("N") else "applied moment per unit width")
               + f" ({k})") for k in LOAD_KEYS if L[k] != 0]
+    s_label = "in-plane shear strength of the ply material"
+    row = materials.row(problem.material_name) if dataset.V2 and getattr(problem, "material_name", "") else None
+    if row and row.get("S_used") and abs(float(row["S_MPa"]) * 1e6 - material.get("S", 0)) <= 1e-6 * material.get("S", 0):
+        s_label += f" (definition used: {row['S_used']}, {dataset.S_NAMES[row['S_used']]})"
     strengths = [(k, _fmt(material[k] / 1e6), "MPa", label) for k, label in (
         ("Xt", "longitudinal tensile strength of the ply material"),
         ("Xc", "longitudinal compressive strength of the ply material"),
         ("Yt", "transverse tensile strength of the ply material"),
         ("Yc", "transverse compressive strength of the ply material"),
-        ("S", "in-plane shear strength of the ply material")) if k in material]
+        ("S", s_label)) if k in material]
     plies = []
     for i, (p, st, f) in enumerate(zip(problem.plies, result["ply_stress"], result["failure_index"]), 1):
         st = list(map(float, st))
@@ -957,7 +1003,8 @@ def explanation_data(problem, result, material):
                       "sigma2_MPa": _fmt(st[1] / 1e6), "tau12_MPa": _fmt(st[2] / 1e6),
                       "failure_index": _fmt(f[0])})
     return {"summary": s, "quantities": [x for x in q if x[1] is not None], "loads": loads,
-            "strengths": strengths, "plies": plies}
+            "strengths": strengths, "plies": plies,
+            "datasheet": bool(row) and dataset.is_datasheet(row)}
 
 
 def _explain_prompt(problem, d, language):
@@ -967,7 +1014,8 @@ Briefly explain the result of a Classical Laminate Theory (CLT) calculation for 
 (5-8 sentences, plain text, no tables, no markdown, in {language}).
 
 Laminate: {problem.material}, {len(problem.plies)} plies, total thickness {d['summary']['total_thickness_mm']:g} mm.
-Applied loads (name = value unit: meaning):
+{"The ply properties are typical datasheet values (manufacturer data sheet), not measured means; say so." + chr(10)
+ if d.get("datasheet") else ""}Applied loads (name = value unit: meaning):
 {chr(10).join(line(*x) for x in d['loads']) or '- none'}
 Ply strengths used (name = value unit: meaning):
 {chr(10).join(line(*x) for x in d['strengths'])}
@@ -1151,7 +1199,23 @@ def _normalize(text):
                " safety factor ", t, flags=re.IGNORECASE)
     t = re.sub(r"\b(sigma|tau|σ|τ)\s*_\s*\{?(\d+)\}?", r"\1\2", t, flags=re.IGNORECASE)
     t = re.sub(r"(?<=[A-Za-z]{2})_(?=[A-Za-z]{2})", " ", t)                                    # max_failure_index
+    if dataset.V2:
+        t = mask_s_definitions(t)
     return t
+
+
+# data v2: names of the shear strength definitions (dataset.S_ORDER) are valid quantity names; the numbers inside
+# them ("5 % shear strain", "+-45 tension", "ASTM D5379") are not values of the result
+_S_DEF_RE = re.compile(
+    r"\bS_(?:5pct|pm45_max|vnotch_max|unknown)\b"
+    r"|(?:\bat\s+)?(?:\ba\s+)?\b5\s*%\s*(?:engineering\s+)?(?:shear\s+)?strain"
+    r"|(?:\+-|±|\+/-)\s*45\s*°?\s*(?:°\s*)?(?:tension|tensile)(?:\s+(?:shear\s+)?test)?"
+    r"|\bASTM\s*D\s*\d{4}(?:-\d{2})?", re.IGNORECASE)
+
+
+def mask_s_definitions(t):
+    """'S_5pct (shear stress at 5 % shear strain) = 91.1 MPa' -> 'S-definition (shear stress S-definition) = ...'."""
+    return _S_DEF_RE.sub(" S-definition ", t)
 
 
 def _value_table(problem, result, material):

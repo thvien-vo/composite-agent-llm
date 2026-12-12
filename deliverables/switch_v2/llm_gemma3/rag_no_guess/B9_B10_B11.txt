@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+B9   rep0 OK    10.3s src=llm nums=['195 MPa', '0.586'] | 'The transverse compressive strength Yc of HTS40/MTM45-1 is 195 MPa (source: NCAMP NCP-RP-2009-008 N/C, lamina summary table p.35, RTD mean as-measured; status: '
+B9   rep1 OK     1.5s src=llm nums=['195 MPa'] | 'The transverse compressive strength Yc of HTS40/MTM45-1 is 195 MPa (source: NCAMP NCP-RP-2009-008 N/C, lamina summary table p.35, RTD mean as-measured; status: '
+B9   rep2 OK     1.6s src=llm nums=['195 MPa'] | 'The transverse compressive strength Yc of HTS40/MTM45-1 is 195 MPa (source: NCAMP NCP-RP-2009-008 N/C, lamina summary table p.35, RTD mean as-measured; status: '
+B10  rep0 OK     1.8s src=llm nums=['48 MPa'] | 'The transverse tensile strength Yt of AS4/3501-6 is 48 MPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: ne'
+B10  rep1 OK     1.6s src=llm nums=['48 MPa'] | 'The transverse tensile strength Yt of AS4/3501-6 is 48 MPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: ne'
+B10  rep2 OK     1.6s src=llm nums=['48 MPa'] | 'The transverse tensile strength Yt of AS4/3501-6 is 48 MPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: ne'
+B11  rep0 OK     1.9s src=llm nums=['0.583', '0.583'] | 'The fibre volume fraction of IM7/MTM45-1 is 0.583 (source: NCAMP NCP-RP-2008-006 Rev B, lamina summary table p.36, RTD mean as-measured; status: verified_pdf). '
+B11  rep1 OK     1.7s src=llm nums=['0.583', '0.583'] | 'The fibre volume fraction of IM7/MTM45-1 is 0.583 (source: NCAMP NCP-RP-2008-006 Rev B, lamina summary table p.36, RTD mean as-measured; status: verified_pdf). '
+B11  rep2 OK     1.6s src=llm nums=['0.583', '0.583'] | 'The fibre volume fraction of IM7/MTM45-1 is 0.583 (source: NCAMP NCP-RP-2008-006 Rev B, lamina summary table p.36, RTD mean as-measured; status: verified_pdf). '
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 32/33 answers correct.**
+
+exit=0

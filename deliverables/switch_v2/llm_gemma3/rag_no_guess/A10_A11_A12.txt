@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+A10  rep0 OK     6.5s src=llm nums=[] | 'The database does not contain it. The database has no material named Kevlar 29/epoxy (source [N]: "The database has no material named Kevlar 29/epoxy.").'
+A10  rep1 OK     0.8s src=llm nums=[] | 'The database does not contain it. The database has no material named Kevlar 29/epoxy (source [N]: "The database has no material named Kevlar 29/epoxy.").'
+A10  rep2 OK     0.8s src=llm nums=[] | 'The database does not contain it. The database has no material named Kevlar 29/epoxy (source [N]: "The database has no material named Kevlar 29/epoxy.").'
+A11  rep0 OK     0.9s src=llm nums=[] | 'The database does not contain it. The database has no material named E-glass/LY565 (source [N]: "The database has no material named E-glass/LY565.").'
+A11  rep1 OK     0.8s src=llm nums=[] | 'The database does not contain it. The database has no material named E-glass/LY565 (source [N]: "The database has no material named E-glass/LY565.").'
+A11  rep2 OK     0.8s src=llm nums=[] | 'The database does not contain it. The database has no material named E-glass/LY565 (source [N]: "The database has no material named E-glass/LY565.").'
+A12  rep0 OK     1.4s src=llm nums=[] | 'The database does not contain it. There is no material named T1100G/3900. (source [N]: "The database has no material named T1100G/3900. Closest names: T800S/390'
+A12  rep1 OK     1.3s src=llm nums=[] | 'The database does not contain it. There is no material named T1100G/3900. (source [N]: “The database has no material named T1100G/3900. Closest names: T800S/390'
+A12  rep2 OK     1.3s src=llm nums=[] | 'The database does not contain it. There is no material named T1100G/3900. (source [N]: “The database has no material named T1100G/3900. Closest names: T800S/390'
+**Set A (name not in the database, 0 property numbers required): 36/36 answers correct.**
+**Set B (name in the database, table value required): 0/0 answers correct.**
+
+exit=0

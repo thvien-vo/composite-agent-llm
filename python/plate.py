@@ -29,7 +29,7 @@ import llm
 import unit_reader
 from compare_check import comparison_issues
 from llm import MATERIAL_DB, SCHEMA_LENGTHS, _qty
-from materials import ply_properties
+from materials import DATA, MissingPropertyError, given_spans, ply_properties
 from numwords import convert as numbers_from_words
 
 NU23_ASSUMED = 0.45
@@ -257,7 +257,10 @@ def build_spec(raw, text):
         defaults.append("all edges simply supported (the support is not written)")
 
     # material and transverse shear moduli
-    material, source, mat_notes = ply_properties(problem)
+    try:
+        material, source, mat_notes = ply_properties(problem, text=text)
+    except MissingPropertyError as e:      # data v2: a value of the named material is missing (never filled)
+        raise PlateRefusal(str(e)) from None
     notes += mat_notes
     g = {}
     for key in ("G13", "G23"):
@@ -297,6 +300,8 @@ def _unused(text, problem, tv):
     used |= {v / f for v, _ in tv["pressures"] for f in STRESS_UNITS.values()}
     used |= {tv[k] / f for k in ("G13", "G23") if tv[k] for f in STRESS_UNITS.values()}
     out = []
+    for s0, s1 in given_spans(text):          # data v2: "E2 = 8.6 GPa" written for a value the database lacks
+        text = text[:s0] + " " * (s1 - s0) + text[s1:]
     masked = re.sub(r"\[[^\]]*\]\s*\w*|[A-Za-z]+\d+(?:/\d+)?|\d+/\d+|[A-Za-z]\d\d?\b", " ", text)
     for tok in re.findall(r"(?<![\w.])\d+(?:[.,]\d+)?", masked):
         v = _f(tok)
@@ -310,8 +315,22 @@ def parse_plate(user_text, backend=None):
     text, _ = numbers_from_words(user_text.strip())
     base = PLATE_PROMPT.format(text=text, materials=", ".join(MATERIAL_DB))
     prompt, attempts = base, []
+    invalid_before = False
     for attempt in (1, 2):
-        raw = llm._extract_json(llm.ask_llm(prompt, json_schema=PLATE_SCHEMA, backend=backend))
+        # after a reply that was not valid JSON the schema is not sent: gpt-oss-120b through the Hugging Face router
+        # (openrouter, 12/12/2026) breaks off into whitespace up to the token limit under the JSON schema
+        reply = llm.ask_llm(prompt, json_schema=None if invalid_before else PLATE_SCHEMA, backend=backend)
+        try:
+            raw = llm._extract_json(reply)
+        except ValueError as e:   # not valid JSON (a reply cut off by the provider): ask again once, as design.py
+            attempts.append({"invalid_json": reply[:2000]})
+            if attempt == 2:
+                raise ValueError(f"the LLM did not answer with valid JSON twice: {str(e)[:200]}") from None
+            print(f"  [check] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
+            prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
+                             "JSON object.")
+            invalid_before = True
+            continue
         attempts.append(raw)
         try:
             spec = build_spec(raw, text)
@@ -727,7 +746,7 @@ def print_spec(sp):
     for d in sp["defaults"]:
         print(f"  [default] {d}")
     for n in sp["notes"]:
-        print(f"  [note] {n}")
+        print(f"  [data] {n[len(DATA):]}" if n.startswith(DATA) else f"  [note] {n}")
     if sp["unused_numbers"]:
         print(f"  [note] numbers in the text that the agent did not use: {sp['unused_numbers']}")
 

@@ -31,6 +31,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from typing import Dict, List, Optional
 
+import dataset
 import llm
 import materials
 import unit_reader
@@ -75,6 +76,7 @@ class DesignSpec:
     material_note: str = ""
     defaults: List[str] = field(default_factory=list)   # values not given in the text (defaults used)
     notes: List[str] = field(default_factory=list)      # how the values were read, warnings
+    given: Dict[str, float] = field(default_factory=dict)  # data v2: ply properties of the text that the row lacks (SI)
 
 
 # ---------------------------------------------------------------------------------------------- step 1: reading
@@ -332,10 +334,16 @@ def build_spec(raw, text):
     # --- material: a named CSV material (measured values) or the fibre group (ML prediction)
     row, note = materials.resolve(raw.get("material_name", ""), text)
     group_text = llm._material_from_text(text)
+    given = {}
     if row:
         group = materials.group_of(row)
         if group is None:
             raise DesignRefusal(f"{row} is not a CFRP, GFRP or Kevlar material; the ML fallback cannot be used")
+        if dataset.V2:   # a value missing for the named material is never filled: refused before any search
+            try:
+                given = materials.check_available(row, text)
+            except materials.MissingPropertyError as e:
+                raise DesignRefusal(str(e)) from None
     elif group_text:
         group = group_text
         if raw.get("material") not in (group_text, None):
@@ -561,13 +569,13 @@ def build_spec(raw, text):
                                 "shear acts in one direction only")
             if raw.get("shear_direction") == "one":
                 notes.append("the LLM said 'one direction', but the text does not say so -> both directions")
-    unused = _unused_numbers(text, tv["spans"])
+    unused = _unused_numbers(text, list(tv["spans"]) + materials.given_spans(text))
     if unused:
         notes.append(f"numbers in the text that the program did not use: {unused} - check that none of them is a "
                      "load or a requirement")
     return DesignSpec(group=group, row=row, loads=in_plane, safety_factor=sf, ply_thickness=t, a=a, b=b,
                       n_min=n_min, n_max=n_max, objective=objective, shear_both=both, max_contiguous=max_contig,
-                      min_fraction=min_frac, material_note=note, defaults=defaults, notes=notes)
+                      min_fraction=min_frac, material_note=note, defaults=defaults, notes=notes, given=given)
 
 
 def parse_design(user_text, backend=None):
@@ -617,7 +625,7 @@ def material_of(spec):
     from ml import predict_material
     from optimization.material import KEYS, Material, get_material
     if spec.row:
-        return get_material(spec.row, spec.group, verbose=False)
+        return get_material(spec.row, spec.group, verbose=False, given=spec.given or None)
     props = predict_material(spec.group)
     return Material(**{k: float(props[k]) for k in KEYS}, name=f"{spec.group} (ML)",
                     source=f"ML prediction (group {spec.group})", warnings=(ML_WARNING,))
@@ -1377,7 +1385,8 @@ def print_result_stiffness(r):
         print(f"  [warning] {ML_WARNING}")
     for w in r["material"]["warnings"]:
         if w != ML_WARNING:
-            print(f"  [warning] material: {w}")
+            print(f"  [data] {w[len(materials.DATA):]}" if w.startswith(materials.DATA) else
+                  f"  [warning] material: {w}")
 
 
 def print_result(r):
@@ -1431,7 +1440,8 @@ def print_result(r):
         print(f"  [warning] {ML_WARNING}")
     for w in r["material"]["warnings"]:
         if w != ML_WARNING:
-            print(f"  [warning] material: {w}")
+            print(f"  [data] {w[len(materials.DATA):]}" if w.startswith(materials.DATA) else
+                  f"  [warning] material: {w}")
 
 
 def main(user_text, backend=None, lang="en", explain=True, check_matlab=True):
@@ -1460,6 +1470,14 @@ def main(user_text, backend=None, lang="en", explain=True, check_matlab=True):
     return {"spec": spec, "result": r, "answer": answer, "explanation": info}
 
 
+def print_material_data(out):
+    """Data v2: the label of the ply values used (typical datasheet value, discontinued, S definition, CPT)."""
+    notes = [w[len(materials.DATA):] for w in ((out.get("result") or {}).get("material") or {}).get("warnings", [])
+             if w.startswith(materials.DATA)]
+    if notes:
+        print("Material data: " + "; ".join(notes))
+
+
 def print_explanation(out):
     if not out.get("answer"):
         return
@@ -1468,11 +1486,13 @@ def print_explanation(out):
         print("\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====")
         print(out["answer"].strip())
         print(f"  {info['note']}")
+        print_material_data(out)
         return
     print("\n===== EXPLANATION (LLM) =====")
     print(out["answer"].strip())
     print("\n[guardrail] every number in the explanation is one of the design data and is named as what it is"
           + (" (after one retry)" if info.get("source") == "llm-retry" else ""))
+    print_material_data(out)
 
 
 if __name__ == "__main__":

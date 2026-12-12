@@ -1,0 +1,25 @@
+{
+ "when": "2026-12-12 11:00",
+ "steps": {
+  "fsdt_plate_mode": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "47/47"
+   ],
+   "seconds": 5.1,
+   "kind": "unit"
+  },
+  "fsdt_validation": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "37/37"
+   ],
+   "seconds": 85.3,
+   "kind": "unit"
+  }
+ }
+}
