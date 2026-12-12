@@ -400,6 +400,24 @@ def hits_of(i):
     return [{"material": BY_ID.loc[i, "material"], "score": 1.0}]
 
 
+@case("RAG name bonus: whole words of the fibre / resin / short name only; generic words and lone numbers do not count")
+def t_name_boost_tokens():
+    full = {r["short_name"] or r["material"]: r["material"] for _, r in TABLE.iterrows()}
+    nb = rag.name_boost
+    assert nb("What is the Young's modulus E1 of T3000/5208?", "T300/5208") == 0.25     # 5208 only, not t300
+    assert nb("What is the Young's modulus E1 of T3000/5208?", "T300/BSL914C") == 0.0
+    assert nb("What is E1 of T300/5208?", "T300/5208") == 1.0
+    gsm = [m for m in TABLE["material"] if "gsm" in m.lower()]
+    assert gsm and all(nb("What is the Young's modulus of a 200 gsm UD tape (NCAMP data report)?", m) == 0.0
+                       for m in gsm + [full["IMS65/EP2190"], full["AS4/E7K8"]])
+    assert nb("What is Xt of AS4/E7K8?", full["AS4/E7K8"]) == 1.0                         # short name = full match
+    assert nb("What is Xt of AS4/E7K8?", full["AS4/938"]) == 0.25                         # as4 only
+    assert nb("Toray 2511 / T800SC-24K UD 200 gsm (P211AS-200) E1?", full["T800SC/2511"]) == 1.0
+    assert nb("T800SC E1?", full["M46JB/2511"]) == 0.0
+    assert nb("E1 of IM7/8552?", "IM7/8551-7") == 0.25 and nb("E1 of T40-800/5215", "T40-800/5215") == 1.0
+    return "ok"
+
+
 @case("RAG exact name: short names point to their row; 'M46J/2511' (no B) and 'T700/2510' are not names")
 def t_rag_exact():
     assert rag.exact_materials("What is Xt of AS4/E7K8?") == [BY_ID.loc[108, "material"]]

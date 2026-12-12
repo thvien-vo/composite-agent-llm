@@ -192,15 +192,61 @@ def _cosine(a, b):
     return dot / (na * nb) if na and nb else 0.0
 
 
+# words of a material name that never count for the name bonus (generic, product-form and report words)
+NAME_STOP_WORDS = GENERIC_PARTS | {"gsm", "tape", "unitape", "uni", "ncamp", "rc", "prepreg", "grade", "gr", "data",
+                                   "report"}
+_NAME_TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
+_name_cache = {}
+
+
+def _name_tokens(s):
+    """'T40-800/5215' -> ['t40800', '5215'];  "Young's modulus" -> ['young', 's', 'modulus'] (whole words only,
+    case ignored, '-' inside a word dropped, '.' kept between characters: '43.5k', '4.2.8')."""
+    s = re.sub("[‐‑‒–−]", "-", str(s).lower())
+    return [w.replace("-", "") for w in _NAME_TOKEN.findall(s)]
+
+
+def _contains(seq, sub):
+    n = len(sub)
+    return n > 0 and any(seq[i:i + n] == sub for i in range(len(seq) - n + 1))
+
+
+def _name_parts(material):
+    """(names that give 1.0, distinctive words that give 0.25 each) of a material: the full name and, with data
+    v2, the short name; the words of the fibre and resin names (short name for rows 101-123, else the material
+    name). A word of NAME_STOP_WORDS, a word shorter than 3 characters, and a number standing alone (not the
+    whole fibre or resin name, e.g. '200' of '200 gsm') do not count."""
+    if material not in _name_cache:
+        names, words = [_name_tokens(material)], set()
+        df = load_table()
+        hit = df[df["material"] == material]
+        r = hit.iloc[0].to_dict() if len(hit) else {}
+        sn = r.get("short_name") if dataset.V2 else ""
+        base = sn if isinstance(sn, str) and sn else material
+        if base != material:
+            names.append(_name_tokens(sn))
+        resin = "".join(_name_tokens(dataset.matrix_base(r["matrix"]))) if r else ""
+        for part in base.split("/"):
+            toks = _name_tokens(part)
+            for w in toks:
+                if len(w) < 3 or w in NAME_STOP_WORDS:
+                    continue
+                if re.fullmatch(r"[0-9.]+", w) and len(toks) > 1 and w != resin:
+                    continue
+                words.add(w)
+        _name_cache[material] = ([n for n in names if n], words)
+    return _name_cache[material]
+
+
 def name_boost(question, material):
-    """1.0 if the full material name is in the question (ignoring spaces, '/', '-'),
-    else 0.25 per distinctive part (fibre or matrix name) found, max 0.5."""
-    q = _norm(question)
-    if _norm(material) in q:
+    """1.0 if the full material name (or, with data v2, its short name) is written in the question as whole words
+    (case, spaces, '/' and '-' ignored), else 0.25 per distinctive word of the fibre or resin name found as a whole
+    word of the question, max 0.5. A word is never matched inside a longer word ('t300' is not in 'T3000')."""
+    q = _name_tokens(question)
+    names, words = _name_parts(material)
+    if any(_contains(q, n) for n in names):
         return 1.0
-    parts = [_norm(p) for p in re.split(r"[/ ]", material)]
-    hits = sum(1 for p in parts if len(p) >= 3 and p not in GENERIC_PARTS and p in q)
-    return min(0.25 * hits, 0.5)
+    return min(0.25 * len(words & set(q)), 0.5)
 
 
 def search(question, k=TOP_K):
