@@ -310,3 +310,141 @@ thử, dữ liệu kiểm thử, README và báo cáo tách riêng):
 
 Sau đó là ba commit báo cáo (kết quả `run_checks`, kết quả kiểm thử LLM, nhật ký này). Không commit: `PROMPT.md`,
 `PR_DESCRIPTION.md`, `_tmp/` (liệt kê trong `.git/info/exclude`), hai tệp chỉ mục RAG (bị `.gitignore`).
+
+## 7. Đợt sửa trước khi merge (2026-12-12, phiên sau)
+
+Đề bài: ba điểm sửa trên `data-v2-switch` (lưu ở `_tmp/fix_round/PROMPT_fix.md`, không commit). `git pull`: đã cập
+nhật, không có gì mới (0f412f2).
+
+### 7.1 T40-800/5215: dùng nu12 của nguồn, kèm cảnh báo
+
+- `materials._ply_properties_v2`: cờ bất thường (`ml.EXCLUDE`, nu12 của dòng 21) không còn là "thiếu". Tra cứu dùng
+  giá trị nguồn và thêm dòng `data: warning: nu12 = 0.164 of T40-800/5215 is flagged as anomalous in the source
+  notes; the source value is used as reported (the flag only keeps it out of the Random Forest training)`. Dòng này
+  có tiền tố `data:` nên in ở bước 2 và cả trong dòng "Material data: …" sau lời giải thích (Analysis, Design,
+  Plate), tức là nằm trong câu trả lời. Nó không vào lời nhắc của LLM giải thích, nên guardrail số không đổi.
+- `check_available` (Design) cũng chỉ coi ô trống là thiếu.
+- Giá trị dùng: **0,164**, là giá trị của bảng rộng v2, giống v1, từ NCP-RP-2010-037 tr.36 (nguồn của cả dòng). Giá
+  trị MPDR 0,16 (CAM-RP-2010-048 tr.24) trong file dài có `use = comparison:21`: đó là bản đối chiếu, in với hai chữ
+  số, và khớp với 0,164 khi làm tròn. Lý do: một quy tắc cho cả 48 dòng ("giá trị của nguồn của dòng, như được báo
+  cáo"); dùng bản làm tròn sẽ đổi một số của 25 dòng v1 mà dữ liệu không cho lý do.
+- RF vẫn loại nu12 này khi huấn luyện (`ml.py` không đổi, mô hình không huấn luyện lại).
+- T650/5250-5 vẫn bị từ chối vì thiếu S. Với `COMPOSITE_DATA=v1` không đổi gì (v1 vẫn điền bằng RF như main).
+- Danh sách vật liệu bị từ chối: `deliverables/switch_v2/refused_materials.md`, nay là **19/48** (trước 20).
+- Kiểm thử: ca "T40-800/5215 bị từ chối" đổi thành "dùng 0,164, có cảnh báo"; ca "nu12 = 0,7 không được nhận" chuyển
+  sang M46JB/2511 (vật liệu thật sự thiếu nu12).
+
+### 7.2 RAG: điểm tên theo từ nguyên vẹn
+
+- `rag.name_boost`: tách câu hỏi và tên thành từ (chữ và số; bỏ "-" trong từ, giữ "." giữa ký tự như "43.5k").
+  - 1,00: chuỗi từ của tên đầy đủ, hoặc (v2) của tên ngắn, nằm liền nhau trong câu hỏi;
+  - 0,25 cho mỗi từ phân biệt có trong câu hỏi như một từ nguyên vẹn, tối đa 0,50. Từ phân biệt lấy từ phần sợi và
+    phần nhựa của tên (tên ngắn cho dòng 101–123, còn lại là tên vật liệu). Không tính: từ trong
+    `NAME_STOP_WORDS` (epoxy, gsm, tape, unitape, uni, ncamp, rc, prepreg, grade, gr, data, report), từ ngắn hơn 3 ký
+    tự (như cũ), và số đứng riêng, trừ khi số đó là cả tên nhựa (5208, 8552, 938, 1002 của Scotchply 1002).
+  - Cosine không đổi; mức điểm 1,00 / ≤ 0,50 không đổi.
+- Tên ngắn được tính là tên đầy đủ (1,00). Lý do: quy tắc "đúng tên" của RAG đã nhận tên ngắn; người dùng sẽ gõ
+  "AS4/E7K8" chứ không gõ "MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape".
+- Áp dụng cho cả v1 và v2 (đề bài yêu cầu báo điểm v1 có đổi không). Vì vậy với v1, điểm tìm kiếm không còn trùng
+  từng byte với main (ảnh chụp `snapshot.py` khác ở trường điểm tên); các kết quả khác của v1 không đổi.
+- Top-3 của "What is the Young's modulus E1 of T3000/5208?":
+
+  | hạng | v2 | điểm (cosine + tên) | v1 | điểm (cosine + tên) |
+  |---|---|---|---|---|
+  | 1 | T300/5208 | 0,9538 (0,7038 + 0,25) | T300/5208 | 0,9566 (0,7066 + 0,25) |
+  | 2 | T300/BSL914C | 0,6551 (0,6551 + 0) | T40-800/5215 | 0,6569 (0,6569 + 0) |
+  | 3 | T40-800/5215 | 0,6509 (0,6509 + 0) | T1100GC/TC380 | 0,6568 (0,6568 + 0) |
+
+  v1 đổi so với 1,207 / 0,906 / 0,657: T300/5208 1,207 → 0,957 (mất 0,25 vì "T300" không còn khớp trong "T3000"),
+  T300/BSL914C 0,906 → 0,656 (mất cả 0,25, xuống hạng 4), T40-800/5215 giữ 0,657 và lên hạng 2. v2: dòng Toray 2511
+  "gsm" (0,898) không còn được cộng điểm và rời top-3.
+- Thêm ca kiểm thử `RAG name bonus: whole words ...` vào `test_data_v2.py` (31 ca).
+- README: mô tả điểm tên mới; ghi chú hình F3 vẽ với cách khớp chuỗi con cũ (chưa vẽ lại).
+
+### 7.3 gpt-oss-120b: JSON bị cụt ở bước đọc yêu cầu
+
+- `llm._ask_hf` gửi yêu cầu thẳng tới router OpenAI-compatible của Hugging Face (`/v1/chat/completions`, đúng route mà
+  `InferenceClient(provider="auto")` dùng) để đọc header `x-inference-provider`. Mỗi lượt gọi vẫn ghi đúng một dòng
+  vào `logs/hf_calls.log`, nay thêm `served_by`, `finish`, `chars`, `completion_tokens`, `max_tokens` (hoặc `error`).
+- Chẩn đoán: chạy lại 8 câu đã hỏng (D3, D5, D7, H2, H6, T2, T6, M4) với cấu hình cũ, mỗi câu 1 lượt (8 lượt):
+  - nhà cung cấp mà "auto" chọn: **openrouter** (mọi lượt của đợt này);
+  - 3/8 hỏng lại (D3, H2, M4), 5/8 lần này đúng, tức là lỗi ngẫu nhiên;
+  - khi hỏng: `finish_reason = length`, phản hồi 5 706–13 930 ký tự nhưng chỉ 106–197 ký tự không phải khoảng trắng;
+    JSON dừng giữa một giá trị rồi là một chuỗi khoảng trắng 5 415–13 802 ký tự tới hết giới hạn token. D3 chạy tới
+    8 096 token dù `max_tokens = 4000` (openrouter không giữ giới hạn này), vẫn chỉ là khoảng trắng;
+  - cùng ba câu đó, gửi KHÔNG kèm JSON schema (3 lượt): cả ba trả JSON đúng, `finish = stop`, 294–359 ký tự.
+- Nguyên nhân: mô hình rơi vào vòng lặp khoảng trắng khi bị ép theo JSON schema (ngữ pháp JSON cho phép khoảng trắng
+  không giới hạn) ở openrouter. Không phải do `max_tokens` quá nhỏ (phần nội dung thật chỉ ~200 ký tự; tăng giới hạn
+  chỉ làm chuỗi khoảng trắng dài hơn, như D3 ở 8 096 token). Phần thuộc cấu hình dự án: bước đọc yêu cầu không gọi lại
+  khi JSON hỏng (Design thì có), và lượt gọi lại vẫn gửi schema.
+- Sửa (`llm.parse_input`, cùng cơ chế cho `plate.parse_plate`): JSON hỏng hoặc cụt thì gọi lại đúng 1 lần như Design,
+  và lượt gọi lại KHÔNG gửi schema. Các kiểm tra của Python đã chấp nhận dạng trả lời của nhà cung cấp không ép schema.
+  Hai lần đều hỏng thì báo lỗi rõ ràng. Giữ `max_tokens = 4000`. `design.parse_design` không đổi (đề bài lấy nó làm
+  mẫu). Lượt gọi lại của nó vẫn gửi schema; nên đổi giống vậy ở một đợt sau, khi có tín dụng để chạy lại benchmark Design.
+- Bản sửa đầu (gọi lại nhưng VẪN gửi schema): old28 chỉ được 22/28 (36 lượt, 14 lượt cụt; lượt gọi lại cũng cụt).
+  Kết quả lưu ở `fix_round/llm_gptoss/bench_llm_old28_retry_with_schema.txt`. Vì vậy mới chuyển sang gọi lại không
+  schema.
+- Kết quả sau sửa (mỗi câu 1 lần):
+
+  | bộ | baseline (2026-12-11) | đợt trước (12-12) | sau sửa | lượt gọi | lần đầu bị cụt (gọi lại đúng) |
+  |---|---|---|---|---|---|
+  | old28 | 27/28 | 21/28 | **28/28** | 40 | 12 (12) |
+  | new16 | 16/16 | 15/16 | **16/16** | 20 | 4 (4) |
+
+  Cột "LLM alone" của benchmark giảm (old28 15/28, new 7/16) vì lần trả lời đầu bị cụt được tính là sai; đó là
+  đúng định nghĩa của cột.
+- Kiểm thử: `test_checks.py` thêm `json_retry` (LLM giả: JSON cụt rồi JSON đúng thì đọc đúng, và lượt hai không gửi
+  schema; hai lần hỏng thì báo lỗi).
+- Lượt gọi Hugging Face của điểm 3: 936 → 1043 = **107** (≤ 120): 8 chẩn đoán, 36 lượt bản sửa đầu, 3 chẩn đoán không
+  schema, 40 old28, 20 new16.
+
+### 7.4 Kiểm thử LLM của RAG no-guess (v2, sau điểm 2)
+
+| bộ | gemma3:4b (12 nhóm, gỡ mô hình sau mỗi nhóm) | gpt-oss-120b (mỗi câu 1 lần) | đợt trước |
+|---|---|---|---|
+| A (13 tên không có) | 39/39 | 13/13 | 39/39, 13/13 |
+| B (21 tên có) | 63/63 | 21/21 | 63/63, 21/21 |
+
+- gemma3: không có lỗi Ollama, không câu trả lời rỗng (99 câu do LLM viết, 3 câu dựng sẵn). Nhóm đầu mất 191 s vì
+  nạp lạnh khi RAM trống chỉ 2,55 GB (trình duyệt đang mở); RAM trống thấp nhất 1,22 GB, không nhóm nào bị dừng. Số đo:
+  `fix_round/llm_gemma3/memory_per_group.jsonl`.
+- gpt-oss-120b: 36 lượt gọi HF (34 câu, 2 lần gọi lại theo kiểm tra của RAG), nhà cung cấp openrouter, không lượt
+  nào bị cụt (RAG không dùng JSON schema).
+- Không chạy no-guess với v1 bằng LLM. Lý do: tiết kiệm tín dụng HF. Điểm tên của v1 đã được kiểm bằng
+  `rag_guarantee` (v1) và ảnh chụp tất định.
+
+### 7.5 `tests/run_checks.py`
+
+- v2 (`fix_round/run_checks/branch_v2/`): 17/17 bước exit 0, như đợt trước. data_v2 31/31, rag_guarantee 34/34,
+  pytest 176 passed. Hai demo cho cùng số: Analysis max FI 0,3405, ABD11 7,637e+07, lớp 4, SF 2,937; Design
+  [-45/45_2/-45/45/-45_2/45/90/0_2/90]s, 24 lớp, proven optimum, MATLAB PASS, lời giải thích giống từng chữ.
+- `COMPOSITE_DATA=v1` (`fix_round/run_checks/branch_v1/`): 16 bước giống từng dòng với lượt v1 đợt trước, trừ:
+  - `test_checks`: thêm các dòng của ca mới `json_retry`;
+  - `rag_guarantee` (vẫn ALL PASS): tên gần nhất của A1 nay là T300/5208, T40-800/5215, T1100GC/TC380 (trước:
+    T300/5208, T300/BSL914C, T40-800/5215); A9 (AS4/8552-1) nay là AS4/MTM45-1, AS4/8552, AS4/3501-6, vì "8552-1" là
+    một từ khác "8552", nên AS4/8552 chỉ còn 0,25 điểm như mọi dòng AS4. Đây là hệ quả của quy tắc "chỉ từ nguyên
+    vẹn". Câu giả của LLM lấy số của tên gần nhất đầu tiên, nên số trong câu giả cũng đổi;
+  - `demo_analysis`: số giống hệt. Lần này gemma3 đọc yêu cầu đúng ngay lần đầu (trước: sai một lần rồi sửa), nên câu
+    chữ lời giải thích khác. Lời nhắc đọc yêu cầu không đổi, và ảnh chụp tất định v1 (dưới) trùng main ở mọi phần không
+    phải điểm tìm kiếm. Vì vậy khác biệt này là do LLM: phiên này Ollama được khởi động bằng `ollama serve`, không
+    phải bằng ứng dụng Ollama như các đợt trước. Bản v2 cũng đổi y như vậy.
+- Ảnh chụp tất định v1 (`snapshot.py`) so với main: 33 chỗ khác, tất cả là điểm tên (`name_boost`) và kết quả
+  `rag.search`; tra tên, thuộc tính lớp, văn bản từng dòng, `fact_line`, câu trả lời dựng sẵn, kiểm tra số và trích
+  dẫn trùng từng byte.
+
+### 7.6 Lượt gọi Hugging Face của đợt sửa
+
+936 → 1079 = **143**: điểm 3 dùng 107 (≤ 120); RAG no-guess gpt-oss dùng 36. Không lượt nào trong `run_checks`.
+
+### 7.7 Commit của đợt sửa
+
+| commit | nội dung |
+|---|---|
+| e8e4970 | materials: use the source value of a flagged property and warn |
+| fa3664d | rag: match material names by whole words only |
+| 561ca28 | llm: log the provider and the length of each Hugging Face reply |
+| 993c435 | llm: ask again without the schema when the reader reply is not valid JSON |
+| ab50c49 | plate: ask again without the schema when the reply is not valid JSON |
+| 043a99a | readme: describe the flagged value and the whole-word name match |
+
+Sau đó là ba commit báo cáo: danh sách vật liệu bị từ chối, kết quả kiểm thử của đợt sửa, nhật ký này.
