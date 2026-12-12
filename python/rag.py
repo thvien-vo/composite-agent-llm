@@ -3,7 +3,8 @@ rag.py - RAG (Retrieval-Augmented Generation) over the composite material databa
 
 Flow (the one GS. Nishikawa / MathWorks proposed; vector store is a JSON file for now):
   question -> nomic-embed-text (Ollama, text -> 768-number vector)
-           -> similarity search over the 25 materials (cosine similarity + exact material-name match)
+           -> similarity search over the materials (48 with data v2, 25 with v1; cosine similarity + exact
+              material-name match)
            -> best rows (+ a ranking computed by Python for "highest / lowest" questions) put in the prompt
            -> LLM (gpt-oss-120b on Hugging Face, or gemma3:4b on Ollama) answers and cites report + page
            -> guardrail: every number in the answer must appear in the retrieved context
@@ -17,9 +18,16 @@ list of problems, then a sentence written by Python ("The database does not cont
 Closest names: ..."). The search score (cosine + name match) is unchanged; ranking questions ("highest Xt") keep
 the ranking computed by Python over the whole database.
 
-Database = composite_lamina_dataset_v4.csv (25 lamina systems: 15 NCAMP reports checked against the PDF,
-10 textbook rows). Vectors are cached in rag_index.json (rebuilt automatically when the CSV changes).
-Later this store can be replaced by PostgreSQL + pgvector without changing the idea.
+Database = the data set chosen in dataset.py (COMPOSITE_DATA): v2 (default) = data/materials_v2.csv, 48 laminae
+(the 25 rows of v1 and ids 101-123: data sheets, MIL-HDBK-17-2F, NCAMP), vectors in rag_index_v2.json; v1 =
+composite_lamina_dataset_v4.csv (25 lamina systems: 15 NCAMP reports checked against the PDF, 10 textbook rows),
+vectors in rag_index_v1.json (the index of the earlier runs, kept to reproduce them). The index is rebuilt
+automatically when the CSV changes. Later this store can be replaced by PostgreSQL + pgvector without changing the
+idea.
+Data v2: a row is also named by its short name ("AS4/E7K8", dataset.py); the text of a row adds its quality flag
+("typical datasheet value"), the page of each value, the status (discontinued) and the definition of S used (first
+of S_5pct -> S_pm45_max -> S_vnotch_max -> S_unknown); the answer always carries these labels (Python adds a line
+when the LLM leaves one out). The search score (cosine + name match on the full name) is the same.
 
 Run:
   python rag.py                                   interactive (type 'exit' to stop)
@@ -37,15 +45,16 @@ import sys
 
 import pandas as pd
 
+import dataset
 import llm
 from compare_check import comparison_issues
 from llm import _post, ask_llm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_CSV = os.path.join(HERE, "composite_lamina_dataset_v4.csv")
-INDEX_PATH = os.path.join(HERE, "rag_index.json")
+DATA_CSV = dataset.WIDE_CSV
+INDEX_PATH = dataset.INDEX_PATH
 EMBED_MODEL = os.environ.get("OLLAMA_EMBED_MODEL", "nomic-embed-text")
-DOC_VERSION = "2"  # change when row_to_text changes -> index is rebuilt
+DOC_VERSION = "v2-1" if dataset.V2 else "2"  # change when row_to_text changes -> index is rebuilt
 TOP_K = 3
 
 PROPS = [  # (csv column, label, unit)
@@ -85,6 +94,8 @@ GENERIC_PARTS = {"epoxy"}
 
 def row_to_text(r):
     """One CSV row -> one readable 'document' that is embedded and shown to the LLM."""
+    if dataset.V2:
+        return row_to_text_v2(r)
     parts = [
         f"Material {r['material']}: {r['fiber']} fibre ({r['fiber_class']}) in {r['matrix']} "
         f"matrix ({r['matrix_family']}), fibre volume fraction Vf = {r['Vf']}."
@@ -103,12 +114,43 @@ def row_to_text(r):
     return " ".join(parts)
 
 
+def row_to_text_v2(r):
+    """Data v2: the text of v1 (same order), plus the short name, the quality flag, the page of each value, the status
+    and the definition of S used."""
+    sn = r.get("short_name")
+    head = f"Material {r['material']}" + (f" (short name {sn})" if isinstance(sn, str) and sn else "")
+    parts = [f"{head}: {r['fiber']} fibre ({r['fiber_class']}) in {r['matrix']} matrix ({r['matrix_family']}), "
+             f"fibre volume fraction Vf = {r['Vf']}."]
+    for col, label, unit in PROPS:
+        v = r[col]
+        if pd.isna(v):
+            parts.append(f"{label}: not reported.")
+        else:
+            pg = dataset.property_page(r, col) if int(r["id"]) >= 100 else ""
+            parts.append(f"{label} = {v:g} {unit}".rstrip() + (f" (p. {pg})" if pg else "") + ".")
+    if r.get("S_used"):
+        parts.append(f"S definition used: {dataset.s_definition(r)}.")
+    elif isinstance(r.get("S_definition"), str) and r["S_definition"] != "as reported":
+        parts.append(f"S definition: {r['S_definition']}.")
+    flag = r.get("quality_flag")
+    parts.append(f"Quality flag: {flag}" + (f" ({dataset.DATASHEET_LABEL})" if flag == "typical_datasheet" else "")
+                 + ".")
+    pg = dataset.pages(r)
+    parts.append(f"Source: {r['source']}" + ("" if pg or int(r["id"]) >= 100 else ", no page") + ". "
+                 f"Verification status: {r['verify_status']}.")
+    if r.get("status") == "discontinued":
+        parts.append("Status: discontinued.")
+    if isinstance(r.get("note"), str) and r["note"].strip():
+        parts.append(f"Note: {r['note']}")
+    return " ".join(parts)
+
+
 def _norm(s):
     return re.sub(r"[^a-z0-9]", "", str(s).lower())
 
 
 def load_table():
-    return pd.read_csv(DATA_CSV)
+    return dataset.table()
 
 
 # ------------------------------------------------------------------ embeddings + index
@@ -218,8 +260,12 @@ def _strict_name_rx(material):
 
 
 def exact_materials(question):
-    """Materials of the database whose full name is written in the question (see _strict_name_rx)."""
+    """Materials of the database whose full name is written in the question (see _strict_name_rx); data v2: or the
+    short name of the row."""
     q = _ascii(question)
+    if dataset.V2:
+        return [r["material"] for _, r in load_table().iterrows()
+                if any(_strict_name_rx(n).search(q) for n in dataset.all_names(r))]
     return [m for m in load_table()["material"] if _strict_name_rx(m).search(q)]
 
 
@@ -238,17 +284,32 @@ PROPERTY_COLS = ["Vf"] + [c for c, _, _ in PROPS]
 _TO_PA = {"GPa": 1e9, "MPa": 1e6, "kPa": 1e3, "Pa": 1.0}
 
 
+# data v2: numbers that are parts of product names, never property values: areal weight "200 gsm", tow "12k" /
+# "43.5k", resin content "34% RC", tape width "0.25 in", handbook section "4.2.8"
+_V2_NAME_NUMBERS = re.compile(r"\b\d+(?:\.\d+)?\s*(?:gsm|k(?![A-Za-z])|%\s*RC\b|in(?:ch)?\b)|\b\d+(?:\.\d+){2,}\b",
+                              re.IGNORECASE)
+
+
 def property_number_tokens(answer_text):
     """Numbers of an answer that can be property values: material names (of the database and any 'fibre/matrix'
     or letter+digit name), report ids, source texts, pages, years, table numbers and row markers are removed
     first. -> list of (value, token, unit or None)."""
     t = _ascii(answer_text)
     df = load_table()
+    short = set(df["short_name"].replace("", pd.NA).dropna()) if dataset.V2 else set()
+    if dataset.V2:   # the long names of v2 hold numbers ("UD 200 gsm (P211AS-200)", "4.2.8 AS4 12k/3502"): names first
+        for nm in sorted(set(df["material"]) | short, key=len, reverse=True):
+            t = _strict_name_rx(str(nm)).sub(" ", t)
+        t = _V2_NAME_NUMBERS.sub(" ", t)
+        t = llm.mask_s_definitions(t)   # "S_pm45_max (+-45 tension, ASTM D 3518-76)": names of tests, not values
     for src in sorted(df["source"].dropna().astype(str), key=len, reverse=True):
         t = t.replace(_ascii(src), " ")
     t = re.sub(r"NCP-RP-[\w-]+(?:\s+Rev\s+[\w/-]+)?", " ", t)
+    if dataset.V2:
+        t = re.sub(r"CAM-RP-[\w-]+(?:\s+Rev\s+[\w/-]+)?", " ", t)
+        t = re.sub(r"MIL-HDBK-17-2F", " ", t)
     # full names only (strict: "AS4/8552" is not removed from "AS4/8552-1", which goes whole with the next rule)
-    for nm in sorted(set(df["material"]) | set(df["fiber"].dropna()) | set(df["matrix"].dropna()), key=len,
+    for nm in sorted(set(df["material"]) | set(df["fiber"].dropna()) | set(df["matrix"].dropna()) | short, key=len,
                      reverse=True):
         t = _strict_name_rx(str(nm)).sub(" ", t)                         # "Narmco 5208", "Kevlar 49", "3M 1002"
     # other 'fibre/matrix' names (a letter on one side: "181/10.3" is two numbers, not a name)
@@ -341,8 +402,27 @@ def fact_line(question, hits):
         (lab, u) for c, lab, u in PROPS if c == col)
     v = None if pd.isna(r[col]) else float(r[col])
     shown = "not reported in the database" if v is None else f"{v:g} {unit}".rstrip()
+    if dataset.V2:
+        return (f"Database value looked up by Python: {label} of {m} = {shown} "
+                f"({'; '.join(fact_labels(r.to_dict() | {'material': m}, col, v is not None))})", v, unit, m, col)
     return (f"Database value looked up by Python: {label} of {m} = {shown} "
             f"(source: {r['source']}; status: {r['verify_status']})", v, unit, m, col)
+
+
+def fact_labels(r, col, reported=True):
+    """Data v2: the parts that an answer about one value must carry: source and page, typical datasheet value,
+    discontinued, definition of S. -> list of texts."""
+    new = int(r["id"]) >= 100
+    pg = dataset.property_page(r, col) if (reported and new) else ""
+    out = [f"source: {r['source']}" + (f", value on page {pg}" if pg and pg != dataset.pages(r) else "")
+           + ("" if new or dataset.pages(r) else ", no page"), f"status: {r['verify_status']}"]
+    if dataset.is_datasheet(r):
+        out.append(dataset.DATASHEET_LABEL)
+    if dataset.is_discontinued(r):
+        out.append("the material is discontinued")
+    if col == "S_MPa" and r.get("S_used"):
+        out.append(f"S definition used: {dataset.s_definition(r)}")
+    return out
 
 
 def ranking_block(question, n=5):
@@ -364,6 +444,9 @@ def ranking_block(question, n=5):
     label, unit = next((lab, u) for c, lab, u in PROPS if c == col)
     lines = [f"{i}. {r['material']}: {r[col]:g} {unit} (source: {r['source']}; status: {r['verify_status']})".replace(" )", ")")
              for i, (_, r) in enumerate(df.head(n).iterrows(), 1)]
+    if dataset.V2:   # labels of data v2 (typical datasheet value, discontinued, S definition) on each line
+        lines = [ln[:-1] + "".join(f"; {x}" for x in fact_labels(r.to_dict(), col)[2:]) + ")"
+                 for ln, (_, r) in zip(lines, df.head(n).iterrows())]
     head = (f"Ranking computed by Python from the whole database ({scope}, {len(df)} materials with data), "
             f"property {label}, {'highest' if direction == 'max' else 'lowest'} first:")
     return head + "\n" + "\n".join(lines), df["material"].head(n).tolist()
@@ -390,6 +473,14 @@ Question: {question}
 """
 
 
+PROMPT_V2_RULES = """- If a row or line says "typical datasheet value", write "typical datasheet value" next to its numbers and cite
+  its source and page.
+- If a row says "Status: discontinued" or a line says the material is discontinued, say that it is discontinued.
+- For the shear strength S, say which definition was used (the "S definition used" of the row).
+- Cite the page of each value when the context gives it ("p. 33" after a value, or the page in the source).
+"""
+
+
 def _ascii(s):
     return re.sub("[‐‑‒–−]", "-", s or "")
 
@@ -409,14 +500,18 @@ def check_numbers(answer_text, context):
     return bad
 
 
-REPORT_RE = re.compile(r"NCP-RP-\d{4}-\d{3}")
+REPORT_RE = re.compile(r"(?:NCP|CAM)-RP-\d{4}-\d{3}" if dataset.V2 else r"NCP-RP-\d{4}-\d{3}")
 
 
 def _material_patterns():
-    """(material, regex) for every material of the database, longest names first ('/', '-', spaces optional)."""
+    """(material, regex) for every material of the database, longest names first ('/', '-', spaces optional); data
+    v2: the short names too (each pointing to its row)."""
+    names = [(m, m) for m in load_table()["material"]]
+    if dataset.V2:
+        names += [(r["material"], r["short_name"]) for _, r in load_table().iterrows() if r["short_name"]]
     out = []
-    for m in sorted(load_table()["material"], key=len, reverse=True):
-        parts = [re.escape(p) for p in re.split(r"[\s/\-]+", m) if p]
+    for m, nm in sorted(names, key=lambda x: len(x[1]), reverse=True):
+        parts = [re.escape(p) for p in re.split(r"[\s/\-]+", nm) if p]
         out.append((m, re.compile(r"(?<![A-Za-z0-9])" + r"[\s/\-]*".join(parts) + r"(?![A-Za-z0-9])", re.IGNORECASE)))
     return out
 
@@ -458,11 +553,19 @@ def _is_vietnamese(text):
     return bool(re.search(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", text.lower()))
 
 
+def _shown(m):
+    """Name shown in the lists of closest names: data v2 the short name of a row that has one ('T800SC/2511' for
+    'Toray 2511 / T800SC-24K UD 200 gsm (P211AS-200)', whose numbers would be copied by the LLM), else the name."""
+    if not dataset.V2:
+        return m
+    return load_table().set_index("material").loc[m, "short_name"] or m
+
+
 def no_exact_name_answer(question, hits):
     """Answer written by Python when no material of the database is named exactly in the question (no number)."""
     vi = _is_vietnamese(question)
     name = asked_name(question)
-    close = ", ".join(h["material"] for h in hits)
+    close = ", ".join(_shown(h["material"]) for h in hits)
     if name:
         return (f"Cơ sở dữ liệu không có vật liệu tên {name}. Các tên gần nhất: {close}." if vi else
                 f"The database does not contain a material named {name}. Closest names: {close}.")
@@ -478,7 +581,20 @@ def prebuilt_answer(question, hits, ranking, fact, exact=None):
     df = load_table().set_index("material")
     if not ranking and not fact and not exact:
         return no_exact_name_answer(question, hits)
-    if fact:
+    if fact and dataset.V2:
+        _, v, unit, m, col = fact
+        r = df.loc[m]
+        label = "Vf (fibre volume fraction)" if col == "Vf" else next(lab for c, lab, u in PROPS if c == col)
+        shown = ("không có trong cơ sở dữ liệu" if vi else "not reported in the database") \
+            if v is None else f"{v:g} {unit}".rstrip()
+        disp = dataset.display_name(r.to_dict() | {"material": m})   # 'T700G/2510 (Toray 2510 / T700G UD ...)'
+        out = [f"{label} {'của' if vi else 'of'} {disp} = {shown} "
+               f"({'; '.join(fact_labels(r.to_dict() | {'material': m}, col, v is not None))})."]
+        if r["verify_status"] in ("needs_check", "conflict"):
+            out.append("Giá trị này chưa được kiểm chứng." if vi else "This value is not yet verified.")
+        if isinstance(r.get("note"), str) and r["note"].strip():
+            out.append(f"{'Ghi chú' if vi else 'Note'}: {r['note'].strip()}")
+    elif fact:
         _, v, unit, m, col = fact
         r = df.loc[m]
         label = "Vf (fibre volume fraction)" if col == "Vf" else next(lab for c, lab, u in PROPS if c == col)
@@ -508,12 +624,44 @@ def prebuilt_answer(question, hits, ranking, fact, exact=None):
                 v = r[col]
                 shown = (("không có trong cơ sở dữ liệu" if vi else "not reported in the database") if pd.isna(v)
                          else f"{float(v):g} {unit}".rstrip())
+                if dataset.V2:
+                    src = "; ".join([src] + fact_labels(r.to_dict() | {"material": m}, col)[2:])
                 parts.append(f"{label} {'của' if vi else 'of'} {m} = {shown} ({src})")
             else:
                 parts.append(f"{m} ({src})")
         out = [("Giá trị trong cơ sở dữ liệu của các vật liệu được nêu đúng tên: " if vi else
                 "Database rows of the materials named in the question: ") + "; ".join(parts) + "."]
     return " ".join(out)
+
+
+_S_SAID = {"S_5pct": r"5\s*%|S_5pct", "S_pm45_max": r"(?:±|\+-|\+/-)\s*45|S_pm45", "S_vnotch_max": r"v-?\s*notch|S_vnotch",
+           "S_unknown": r"not stated|as reported|unknown|S_unknown|không (?:nêu|rõ)"}
+
+
+def missing_labels(text, fact, rows):
+    """Data v2: labels that the answer must carry and does not: typical datasheet value (with its source),
+    discontinued, the definition of S of a fact about S, the page of a fact value. rows = materials whose values are
+    given (the [F] row, else the top of a ranking, else the materials named exactly). -> list of texts to add."""
+    if not dataset.V2:
+        return []
+    t = _ascii(text).lower()
+    df = load_table().set_index("material")
+    adds = []
+    for m in rows:
+        r = df.loc[m].to_dict() | {"material": m}
+        nm = r["short_name"] or m
+        if dataset.is_datasheet(r) and dataset.DATASHEET_LABEL not in t:
+            adds.append(f"{nm}: {dataset.DATASHEET_LABEL} (source: {r['source']})")
+        if dataset.is_discontinued(r) and "discontinued" not in t:
+            adds.append(f"{nm} is discontinued")
+    if fact and fact[1] is not None:
+        r = df.loc[fact[3]].to_dict() | {"material": fact[3]}
+        if fact[4] == "S_MPa" and r.get("S_used") and not re.search(_S_SAID[r["S_used"]], t, flags=re.IGNORECASE):
+            adds.append(f"S definition used: {dataset.s_definition(r)}")
+        pg = dataset.property_page(r, fact[4])
+        if pg and not re.search(r"(?<![\d.])" + re.escape(pg.split(",")[0].strip()) + r"(?![\d.])", t):
+            adds.append(f"{r['short_name'] or fact[3]}: source {r['source']}, page {pg}")
+    return adds
 
 
 def _fact_consistent(text, fact):
@@ -548,10 +696,10 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
         if ranking or h["material"] in exact:
             blocks.append(f"[{i}] {h['text']}")
         else:   # "no exact name, no number": the values of a row whose name is not in the question are not given
-            blocks.append(f"[{i}] Material {h['material']}: a similar name, but NOT the material named in the "
+            blocks.append(f"[{i}] Material {_shown(h['material'])}: a similar name, but NOT the material named in the "
                           "question; its values are not given.")
     if not ranking and not exact:
-        close = ", ".join(h["material"] for h in hits)
+        close = ", ".join(_shown(h["material"]) for h in hits)
         blocks.append(f"[N] The database has no material named {name}. Closest names: {close}." if name else
                       f"[N] The question does not name a material of the database exactly. Closest names: {close}.")
     if ranking:
@@ -574,7 +722,9 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
             print("[R] " + ranking.replace("\n", "\n    "))
         if fact:
             print("[F] " + fact[0])
-    prompt = PROMPT.format(context=context, question=question)
+    template = PROMPT.replace("- Answer in the same language", PROMPT_V2_RULES + "- Answer in the same language") \
+        if dataset.V2 else PROMPT
+    prompt = template.format(context=context, question=question)
     must_cite = [fact[3]] if fact else top[:1]
 
     def problems(txt):
@@ -607,11 +757,16 @@ def answer(question, k=TOP_K, backend=None, show_context=True):
             self_issues = problems(text)
             if self_issues:
                 print(f"[guardrail] WARNING: the pre-built answer fails its own checks: {self_issues}")
-    return {"answer": text.strip(), "hits": hits, "ranking": ranking, "fact": fact,
-            "fact_consistent": _fact_consistent(text, fact) if fact else None,
-            "context": context, "suspicious_numbers": check_numbers(text, context), "backend": backend_used,
-            "source": source, "citation_issues": first, "exact_materials": exact, "value_rows": value_rows,
-            "asked_name": name, "property_issues": property_number_issues(text, question, value_rows, name)}
+    out = {"answer": text.strip(), "hits": hits, "ranking": ranking, "fact": fact,
+           "fact_consistent": _fact_consistent(text, fact) if fact else None,
+           "context": context, "suspicious_numbers": check_numbers(text, context), "backend": backend_used,
+           "source": source, "citation_issues": first, "exact_materials": exact, "value_rows": value_rows,
+           "asked_name": name, "property_issues": property_number_issues(text, question, value_rows, name)}
+    if dataset.V2:   # labels the answer must carry: added by Python from the database rows when the LLM left them out
+        out["labels_added"] = missing_labels(text, fact, [fact[3]] if fact else top[:1] if ranking else exact)
+        if out["labels_added"]:
+            out["answer"] += ("\n(Database labels added by Python: " + "; ".join(out["labels_added"]) + ".)")
+    return out
 
 
 def print_answer(res):
@@ -624,7 +779,9 @@ def print_answer(res):
     df = load_table().set_index("material")
     for i, h in enumerate(res["hits"], 1):
         r = df.loc[h["material"]]
-        print(f"  [{i}] {h['material']}: {r['source']} (status: {r['verify_status']})")
+        print(f"  [{i}] {h['material']}: {r['source']} (status: {r['verify_status']})"
+              + (f" [{dataset.DATASHEET_LABEL}]" if dataset.is_datasheet(r.to_dict()) else "")
+              + (" [discontinued]" if dataset.is_discontinued(r.to_dict()) else ""))
     if res.get("property_issues"):
         print(f"[guardrail] property numbers that are not values of the material named in the question: "
               f"{res['property_issues']} - check them")
@@ -656,7 +813,7 @@ if __name__ == "__main__":
     if args.question:
         print_answer(answer(" ".join(args.question), k=args.k, backend=args.backend))
     else:
-        print("RAG demo - ask about the 25 materials in the database (type 'exit' to stop).")
+        print(f"RAG demo - ask about the {dataset.N_DESCRIPTION} in the database (type 'exit' to stop).")
         while True:
             q = input("\nQuestion: ").strip()
             if q.lower() in ("exit", "quit", ""):
