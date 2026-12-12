@@ -22,6 +22,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
+import dataset
 import materials
 import unit_reader
 from compare_check import comparison_issues
@@ -814,7 +815,8 @@ def build_problem(raw, text=None, plate=False):
 
     if text and not plate:
         unused = _unused_numbers(text, angles, thick, n, qs,
-                                 f"{raw.get('material_name', '')} {material_name}")
+                                 f"{raw.get('material_name', '')} {material_name}"
+                                 + (f" {materials.given_text(text)}" if dataset.V2 else ""))
         if unused:
             warnings.append(f"numbers in the text that the agent did not use: {unused} - check that none of "
                             "them is a load or a thickness")
@@ -944,12 +946,16 @@ def explanation_data(problem, result, material):
     loads = [(k, L[k], "N/m" if k.startswith("N") else "N*m/m",
               ("applied in-plane force per unit width" if k.startswith("N") else "applied moment per unit width")
               + f" ({k})") for k in LOAD_KEYS if L[k] != 0]
+    s_label = "in-plane shear strength of the ply material"
+    row = materials.row(problem.material_name) if dataset.V2 and getattr(problem, "material_name", "") else None
+    if row and row.get("S_used") and abs(float(row["S_MPa"]) * 1e6 - material.get("S", 0)) <= 1e-6 * material.get("S", 0):
+        s_label += f" (definition used: {row['S_used']}, {dataset.S_NAMES[row['S_used']]})"
     strengths = [(k, _fmt(material[k] / 1e6), "MPa", label) for k, label in (
         ("Xt", "longitudinal tensile strength of the ply material"),
         ("Xc", "longitudinal compressive strength of the ply material"),
         ("Yt", "transverse tensile strength of the ply material"),
         ("Yc", "transverse compressive strength of the ply material"),
-        ("S", "in-plane shear strength of the ply material")) if k in material]
+        ("S", s_label)) if k in material]
     plies = []
     for i, (p, st, f) in enumerate(zip(problem.plies, result["ply_stress"], result["failure_index"]), 1):
         st = list(map(float, st))
@@ -957,7 +963,8 @@ def explanation_data(problem, result, material):
                       "sigma2_MPa": _fmt(st[1] / 1e6), "tau12_MPa": _fmt(st[2] / 1e6),
                       "failure_index": _fmt(f[0])})
     return {"summary": s, "quantities": [x for x in q if x[1] is not None], "loads": loads,
-            "strengths": strengths, "plies": plies}
+            "strengths": strengths, "plies": plies,
+            "datasheet": bool(row) and dataset.is_datasheet(row)}
 
 
 def _explain_prompt(problem, d, language):
@@ -967,7 +974,8 @@ Briefly explain the result of a Classical Laminate Theory (CLT) calculation for 
 (5-8 sentences, plain text, no tables, no markdown, in {language}).
 
 Laminate: {problem.material}, {len(problem.plies)} plies, total thickness {d['summary']['total_thickness_mm']:g} mm.
-Applied loads (name = value unit: meaning):
+{"The ply properties are typical datasheet values (manufacturer data sheet), not measured means; say so." + chr(10)
+ if d.get("datasheet") else ""}Applied loads (name = value unit: meaning):
 {chr(10).join(line(*x) for x in d['loads']) or '- none'}
 Ply strengths used (name = value unit: meaning):
 {chr(10).join(line(*x) for x in d['strengths'])}
@@ -1151,7 +1159,23 @@ def _normalize(text):
                " safety factor ", t, flags=re.IGNORECASE)
     t = re.sub(r"\b(sigma|tau|σ|τ)\s*_\s*\{?(\d+)\}?", r"\1\2", t, flags=re.IGNORECASE)
     t = re.sub(r"(?<=[A-Za-z]{2})_(?=[A-Za-z]{2})", " ", t)                                    # max_failure_index
+    if dataset.V2:
+        t = mask_s_definitions(t)
     return t
+
+
+# data v2: names of the shear strength definitions (dataset.S_ORDER) are valid quantity names; the numbers inside
+# them ("5 % shear strain", "+-45 tension", "ASTM D5379") are not values of the result
+_S_DEF_RE = re.compile(
+    r"\bS_(?:5pct|pm45_max|vnotch_max|unknown)\b"
+    r"|(?:\bat\s+)?(?:\ba\s+)?\b5\s*%\s*(?:engineering\s+)?(?:shear\s+)?strain"
+    r"|(?:\+-|±|\+/-)\s*45\s*°?\s*(?:°\s*)?(?:tension|tensile)(?:\s+(?:shear\s+)?test)?"
+    r"|\bASTM\s*D\s*\d{4}(?:-\d{2})?", re.IGNORECASE)
+
+
+def mask_s_definitions(t):
+    """'S_5pct (shear stress at 5 % shear strain) = 91.1 MPa' -> 'S-definition (shear stress S-definition) = ...'."""
+    return _S_DEF_RE.sub(" S-definition ", t)
 
 
 def _value_table(problem, result, material):
