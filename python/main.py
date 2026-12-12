@@ -2,7 +2,8 @@
 main.py - CLT agent, 4 steps:
   (1) LLM reads the problem text  -> structured input (llm.parse_input)
   (2) 9 ply properties E1, E2, G12, nu12, Xt, Xc, Yt, Yc, S: measured values from the CSV when the text names
-      one known material system (materials.py), else the ML prediction for the group (ml.predict_material)
+      one known material system (materials.py), else the ML prediction for the group (ml.predict_material);
+      data v2 (dataset.py): a value missing for the named material is not filled, the request is refused
   (3) MATLAB runs CLT              -> ABD, ply stresses, Max Stress failure index (clt_engine.m)
   (4) LLM explains the numbers     -> short text (llm.explain_checked): every number must be in the data and be
       named as what it is (ABD(1,1) = stiffness, not a load...); one retry, else a pre-built Python explanation
@@ -19,7 +20,7 @@ import time
 
 import llm
 from llm import check_explanation, explain_checked, parse_input, summarize
-from materials import ply_properties
+from materials import DATA, MissingPropertyError, ply_properties
 from matlab_clt import run_clt
 
 EXAMPLE = """
@@ -53,12 +54,16 @@ def main(user_text, backend=None, lang="en", explain=True):
 
     # 2 ply properties: measured (CSV) if one known material is named, else ML prediction for the group
     print("\n[2/4] Ply properties ...")
-    material, source, notes = ply_properties(problem)
+    try:
+        material, source, notes = ply_properties(problem, text=user_text)
+    except MissingPropertyError as e:   # data v2: a value of the named material is missing (never filled)
+        print(f"  [refused] {e}")
+        raise
     print(f"  source   : {source}")
     if problem.material_note and problem.material_note != "no specific material system named":
         print(f"  why      : {problem.material_note}")
     for w in notes:
-        print(f"  [warning] {w}")
+        print(f"  [data] {w[len(DATA):]}" if w.startswith(DATA) else f"  [warning] {w}")
     print(f"  E1={material['E1'] / 1e9:.4g} GPa  E2={material['E2'] / 1e9:.4g} GPa  G12={material['G12'] / 1e9:.4g} GPa  "
           f"nu12={material['nu12']:.3g}")
     print(f"  Xt={material['Xt'] / 1e6:.4g}  Xc={material['Xc'] / 1e6:.4g}  Yt={material['Yt'] / 1e6:.4g}  "
@@ -91,7 +96,14 @@ def main(user_text, backend=None, lang="en", explain=True):
             print(f"  explanation not available: {type(e).__name__}: {str(e)[:200]}")
     print(f"\nTotal time: {time.time() - t_all:.1f} s")
     return {"problem": problem, "material": material, "result": result, "summary": s,
-            "answer": answer, "suspicious_numbers": suspicious, "explanation": info}
+            "answer": answer, "suspicious_numbers": suspicious, "explanation": info,
+            "material_source": source, "material_notes": [w[len(DATA):] for w in notes if w.startswith(DATA)]}
+
+
+def print_material_data(out):
+    """Data v2: the label of the values used (typical datasheet value, discontinued, S definition), after the text."""
+    if out.get("material_notes"):
+        print("Material data: " + "; ".join(out["material_notes"]))
 
 
 def print_explanation(out):
@@ -102,6 +114,7 @@ def print_explanation(out):
         print("\n===== EXPLANATION (pre-built by Python from the results: correct by construction) =====")
         print(out["answer"].strip())
         print(f"  {info['note']}")
+        print_material_data(out)
         return
     print("\n===== EXPLANATION (LLM) =====")
     print(out["answer"].strip())
@@ -110,6 +123,7 @@ def print_explanation(out):
     else:
         print("\n[guardrail] every number in the explanation matches the CLT data and is named as what it is"
               + (" (after one retry)" if info.get("source") == "llm-retry" else ""))
+    print_material_data(out)
 
 
 if __name__ == "__main__":
@@ -129,5 +143,8 @@ if __name__ == "__main__":
     print("===== PROBLEM =====")
     print(user_text.strip())
 
-    out = main(user_text, backend=args.backend, lang=args.lang, explain=not args.no_explain)
+    try:
+        out = main(user_text, backend=args.backend, lang=args.lang, explain=not args.no_explain)
+    except MissingPropertyError:
+        sys.exit(2)   # the reason is printed by main()
     print_explanation(out)
