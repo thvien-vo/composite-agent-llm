@@ -15,10 +15,12 @@ v1 = composite_lamina_dataset_v4.csv, the behaviour described above, unchanged).
   - a row is also found by its short name (dataset.short_name: "AS4/E7K8" for "MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD
     tape"), with the same rule (fibre AND matrix recognised); when the fibre + matrix rule finds several rows, a row
     whose full name or short name is written as such wins ("T700GC/TC1225" = row 25, not the slit tape of row 123);
-  - a value that is missing (empty cell, e.g. E2 and Yt of AS4/LMPAEK, whose E2c is never used as E2) or excluded as
-    anomalous (nu12 = 0.164 of T40-800/5215) is NOT filled by the Random Forest or by any other value: the request is
-    refused (MissingPropertyError) with the list of these properties, unless the request itself gives them
-    ("E2 = 8.6 GPa, Yt = 60 MPa"); the Random Forest stays for requests that name only a fibre group;
+  - a value that is missing (empty cell, e.g. E2 and Yt of AS4/LMPAEK, whose E2c is never used as E2) is NOT filled
+    by the Random Forest or by any other value: the request is refused (MissingPropertyError) with the list of these
+    properties, unless the request itself gives them ("E2 = 8.6 GPa, Yt = 60 MPa"); the Random Forest stays for
+    requests that name only a fibre group;
+  - a value flagged as anomalous (ml.EXCLUDE: nu12 = 0.164 of T40-800/5215) is only kept out of the Random Forest
+    training; the lookup uses the source value as reported and the answer carries a warning;
   - S is the first of S_5pct -> S_pm45_max -> S_vnotch_max -> S_unknown, and the notes name the definition used;
     a typical data-sheet value is labelled "typical datasheet value" with its source, a discontinued material is
     noted "discontinued", and the cured ply thickness of the database is printed for information only.
@@ -300,15 +302,12 @@ def _ply_properties_v2(name, problem, text, given):
     props, missing, from_user = {}, [], []
     for col, (key, scale) in TARGETS.items():
         value = r[col]
-        excluded = int(r["id"]) in EXCLUDE.get(col, [])
-        if pd.isna(value) or excluded:
+        if pd.isna(value):
             if key in user:
                 props[key] = float(user[key])
                 from_user.append(key)
                 continue
-            why = ("excluded as anomalous: the database value " + f"{float(value):g}" + " is not used"
-                   + (f" ({r['note'].strip()})" if isinstance(r.get("note"), str) and r["note"].strip() else "")
-                   if excluded else "empty cell")
+            why = "empty cell"
             if key == "E2" and _has_e2c(r):
                 why += ("; the source gives only E2c, the transverse COMPRESSION modulus, which is not used as E2")
             missing.append((key, why))
@@ -327,6 +326,11 @@ def _ply_properties_v2(name, problem, text, given):
     if int(r["id"]) < 100 and r["verify_status"] != "verified_pdf":
         warnings.append(f"{name} comes from a textbook; verification status '{r['verify_status']}'"
                         + (f" ({r['note']})" if isinstance(r["note"], str) and r["note"].strip() else ""))
+    for col, (key, _) in TARGETS.items():
+        if int(r["id"]) in EXCLUDE.get(col, []) and key in props:
+            warnings.append(DATA + f"warning: {key} = {props[key]:g} of {name} is flagged as anomalous in the "
+                            "source notes; the source value is used as reported (the flag only keeps it out of the "
+                            "Random Forest training)")
     for k in from_user:
         warnings.append(f"{k} of {name} is not in the database -> the value given in the request is used: "
                         + (f"{props[k]:.4g}" if k == "nu12" else
@@ -348,7 +352,7 @@ def check_available(name, text="", given=None):
     _ply_properties_v2(name, types.SimpleNamespace(material_name=name), text, given)
     r = table().set_index("material").loc[name]
     user = (given_values(text)[0] if text else {}) | dict(given or {})
-    gaps = [key for col, (key, _) in TARGETS.items() if pd.isna(r[col]) or int(r["id"]) in EXCLUDE.get(col, [])]
+    gaps = [key for col, (key, _) in TARGETS.items() if pd.isna(r[col])]
     return {k: user[k] for k in gaps if k in user}
 
 

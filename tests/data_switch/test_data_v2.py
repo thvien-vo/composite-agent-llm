@@ -93,10 +93,10 @@ def table_props(r):
 
 
 def needed_missing(r, i):
-    """Keys of the 9 ply properties that row id i cannot give (empty cell or excluded as anomalous)."""
+    """Keys of the 9 ply properties that row id i cannot give (empty cell; a value flagged as anomalous is used)."""
     out = []
     for col, (key, _) in TARGETS.items():
-        if pd.isna(r[col]) or i in materials.EXCLUDE.get(col, []):
+        if pd.isna(r[col]):
             out.append(key)
     return out
 
@@ -258,7 +258,7 @@ def t_given_values():
 @case("a given value that cannot be used (nu12 = 0.7) is not taken: still refused, with the reason")
 def t_given_invalid():
     try:
-        analysis("T40-800/5215", "nu12 = 0.7")
+        analysis("M46JB/2511", "nu12 = 0.7")
     except MissingPropertyError as e:
         assert "nu12" in str(e) and "Not read from the request" in str(e), str(e)
         return str(e)[-120:]
@@ -275,14 +275,14 @@ def t_t650_no_rf():
     raise AssertionError("not refused")
 
 
-@case("T40-800/5215 (nu12 = 0.164 excluded as anomalous): refused, the excluded value is not used")
-def t_t40_excluded():
-    try:
-        analysis("T40-800/5215")
-    except MissingPropertyError as e:
-        assert "excluded as anomalous" in str(e) and materials.LABELS["nu12"] in str(e), str(e)
-        return str(e)[:120]
-    raise AssertionError("not refused")
+@case("T40-800/5215 (nu12 = 0.164 flagged as anomalous): the source value is used, with a warning")
+def t_t40_flagged():
+    problem, props, source, notes, res = analysis("T40-800/5215")
+    assert props["nu12"] == 0.164, props
+    w = [n for n in notes if "flagged as anomalous" in n]
+    assert w and w[0].startswith(DATA) and "0.164" in w[0] and "Random Forest training" in w[0], notes
+    assert "ML prediction" not in " ".join(notes)
+    return w[0][len(DATA):][:120]
 
 
 @case("discontinued material computed normally with a note (T650/5250-5 with S = 80 MPa given)")
