@@ -1,0 +1,12 @@
+{"suite": "rag_no_guess", "group": ["A1", "A2", "A3"], "exit": 0, "s": 191, "free_before": 2.55, "free_lowest": 1.22, "free_after_unload": 3.75, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["A4", "A5", "A6"], "exit": 0, "s": 22, "free_before": 3.75, "free_lowest": 2.13, "free_after_unload": 4.21, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["A7", "A8", "A9"], "exit": 0, "s": 23, "free_before": 4.28, "free_lowest": 2.5, "free_after_unload": 4.57, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["A10", "A11", "A12"], "exit": 0, "s": 23, "free_before": 4.6, "free_lowest": 2.75, "free_after_unload": 4.68, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["A13", "B1", "B2"], "exit": 0, "s": 30, "free_before": 4.68, "free_lowest": 2.02, "free_after_unload": 4.39, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B3", "B4", "B5"], "exit": 0, "s": 37, "free_before": 4.39, "free_lowest": 1.9, "free_after_unload": 4.64, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B6", "B7", "B8"], "exit": 0, "s": 40, "free_before": 4.76, "free_lowest": 2.21, "free_after_unload": 5.03, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B9", "B10", "B11"], "exit": 0, "s": 29, "free_before": 5.09, "free_lowest": 2.41, "free_after_unload": 4.96, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B12", "B13", "B14"], "exit": 0, "s": 32, "free_before": 4.98, "free_lowest": 3.13, "free_after_unload": 5.37, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B15", "B16", "B17"], "exit": 0, "s": 47, "free_before": 5.49, "free_lowest": 1.83, "free_after_unload": 4.88, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B18", "B19", "B20"], "exit": 0, "s": 37, "free_before": 4.99, "free_lowest": 2.22, "free_after_unload": 5.25, "stopped_low_memory": false}
+{"suite": "rag_no_guess", "group": ["B21"], "exit": 0, "s": 25, "free_before": 5.25, "free_lowest": 3.09, "free_after_unload": 4.97, "stopped_low_memory": false}
