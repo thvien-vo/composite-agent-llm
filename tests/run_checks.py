@@ -54,6 +54,9 @@ EXTRA = [  # suites added by the autorun of 2026-12-09 (absolute paths; run from
     # FSDT plate mode (task 6): router / form / guardrail checks, and the FEM validation (meshes up to 32)
     ("fsdt_plate_mode", [os.path.join(ROOT, "tests", "fsdt", "test_plate_mode.py")], "unit"),
     ("fsdt_validation", [os.path.join(ROOT, "tests", "fsdt", "run_validation.py"), "--quick"], "unit"),
+    # data v2 (2026-12-12): new rows, datasheet label, missing values refused, S definition, E2c, v1 switch; skipped
+    # with COMPOSITE_DATA=v1
+    ("data_v2", [os.path.join(ROOT, "tests", "data_switch", "test_data_v2.py")], "unit"),
 ]
 LLM_STEPS.append(  # RAG "no exact name, no number": 27 questions, 1 run each (the full 3-run test is run by hand)
     ("rag_no_guess", [os.path.join(ROOT, "tests", "rag_no_guess", "run_rag_no_guess.py"), "--label", "regression",
