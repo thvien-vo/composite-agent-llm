@@ -95,7 +95,10 @@ comparison check now rejects, and the log of a request that fails twice. Its str
 
 <p align="center"><img src="docs/figures/F3_rag.png" alt="RAG" width="100%"></p>
 
-`python/rag.py` ranks the database rows by embedding similarity (`nomic-embed-text`) plus a name-match score. Values
+`python/rag.py` ranks the database rows by embedding similarity (`nomic-embed-text`) plus a name-match score
+(1.00 for the full or short name; 0.25 per fibre or resin word, at most 0.50; whole words only, so T300 is not found
+in T3000, and words such as "gsm", "tape" or "NCAMP" and lone numbers do not count). The figure was drawn with the
+earlier substring match (T300/5208 then scored 0.50 for "T3000/5208"; now 0.25). Values
 are passed to the LLM only for a material whose name is written in the question. For a near name, such as T3000/5208 for
 T300/5208, the LLM is told that the name is not in the database and gets the nearest names, never their numbers. Every property number in the answer
 must be a value of the matched material, and every report id must be the source of that material.
@@ -115,6 +118,8 @@ retrieval and the guardrails):
 With data v2, a named material is used with its own values only:
 - a value missing from the database is not filled by the Random Forest or any other value; the request is refused
   with the list of missing properties, which the user can give in the request ("E2 = 9 GPa");
+- a value flagged as anomalous (nu12 = 0.164 of T40-800/5215) is used as reported, with a warning; the flag only
+  keeps it out of the Random Forest training;
 - data-sheet values are computed normally and labelled "typical datasheet value" with their source;
 - S is the first of S at 5 % shear strain, the maximum of the ±45 tension test, the maximum of the V-notch test and
   S as reported; the definition used is printed;
