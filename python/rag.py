@@ -409,6 +409,22 @@ def fact_line(question, hits):
             f"(source: {r['source']}; status: {r['verify_status']})", v, unit, m, col)
 
 
+_VI_LABELS = [("source: ", "nguồn: "), ("status: ", "trạng thái: "), (", value on page ", ", giá trị ở trang "),
+              (", no page", ", không ghi trang"), ("the material is discontinued", "vật liệu đã ngừng sản xuất (discontinued)"),
+              ("S definition used: ", "định nghĩa S đã dùng: ")]
+
+
+def _vi(labels):
+    """Vietnamese answer: the words of fact_labels in Vietnamese (the label "typical datasheet value" and the names of
+    the S definitions stay as they are)."""
+    out = []
+    for x in labels:
+        for en, vi in _VI_LABELS:
+            x = x.replace(en, vi)
+        out.append(x)
+    return out
+
+
 def fact_labels(r, col, reported=True):
     """Data v2: the parts that an answer about one value must carry: source and page, typical datasheet value,
     discontinued, definition of S. -> list of texts."""
@@ -588,8 +604,8 @@ def prebuilt_answer(question, hits, ranking, fact, exact=None):
         shown = ("không có trong cơ sở dữ liệu" if vi else "not reported in the database") \
             if v is None else f"{v:g} {unit}".rstrip()
         disp = dataset.display_name(r.to_dict() | {"material": m})   # 'T700G/2510 (Toray 2510 / T700G UD ...)'
-        out = [f"{label} {'của' if vi else 'of'} {disp} = {shown} "
-               f"({'; '.join(fact_labels(r.to_dict() | {'material': m}, col, v is not None))})."]
+        labels = fact_labels(r.to_dict() | {"material": m}, col, v is not None)
+        out = [f"{label} {'của' if vi else 'of'} {disp} = {shown} ({'; '.join(_vi(labels) if vi else labels)})."]
         if r["verify_status"] in ("needs_check", "conflict"):
             out.append("Giá trị này chưa được kiểm chứng." if vi else "This value is not yet verified.")
         if isinstance(r.get("note"), str) and r["note"].strip():
@@ -625,7 +641,8 @@ def prebuilt_answer(question, hits, ranking, fact, exact=None):
                 shown = (("không có trong cơ sở dữ liệu" if vi else "not reported in the database") if pd.isna(v)
                          else f"{float(v):g} {unit}".rstrip())
                 if dataset.V2:
-                    src = "; ".join([src] + fact_labels(r.to_dict() | {"material": m}, col)[2:])
+                    extra = fact_labels(r.to_dict() | {"material": m}, col)[2:]
+                    src = "; ".join([src] + (_vi(extra) if vi else extra))
                 parts.append(f"{label} {'của' if vi else 'of'} {m} = {shown} ({src})")
             else:
                 parts.append(f"{m} ({src})")
