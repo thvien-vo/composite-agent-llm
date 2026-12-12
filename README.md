@@ -18,7 +18,8 @@ are not in the database, without a guessed number, by `gemma3:4b` alone (12/39) 
   - design of the lightest or the stiffest stacking sequence (exact search with proven bounds, else GA + local
     search);
   - thick plates with first-order shear deformation theory (FSDT, CS-DSG3 finite elements, checked against Navier);
-  - questions on a database of 25 lamina systems (retrieval + exact-name gate).
+  - questions on a database of 48 lamina systems, data v2 (retrieval + exact-name gate); `COMPOSITE_DATA=v1`
+    switches back to the 25 lamina systems of the earlier results.
 - **The LLM never produces a number that is shown without a check:**
   - the values it copies from the request are matched against the text;
   - every number, quantity name and comparison in its explanations is matched against the computed data;
@@ -29,7 +30,8 @@ are not in the database, without a guessed number, by `gemma3:4b` alone (12/39) 
   minimum-mass designs of 48 plies as published ([benchmark report](deliverables/autorun_20261209/05_benchmark_kinh_dien.md)).
 - **Measured end to end on 85 new requests** written before the first run (grader locked by SHA-256): 71/85 correct
   with `gpt-oss-120b`, 68/85 with the offline `gemma3:4b`
-  ([evaluation report](deliverables/autorun_20261209/07_agent_eval.md)).
+  ([evaluation report](deliverables/autorun_20261209/07_agent_eval.md)); measured on data v1, to be re-measured on
+  data v2.
 
 ## How it works
 
@@ -97,13 +99,34 @@ comparison check now rejects, and the log of a request that fails twice. Its str
 are passed to the LLM only for a material whose name is written in the question. For a near name, such as T3000/5208 for
 T300/5208, the LLM is told that the name is not in the database and gets the nearest names, never their numbers. Every property number in the answer
 must be a value of the matched material, and every report id must be the source of that material.
+With data v2 the answer also carries the page of the value, the label "typical datasheet value" for data-sheet rows,
+"discontinued" when it applies and the definition of the shear strength S used; Python adds any of them that the LLM
+leaves out.
+
+### Material data: one setting
+
+`python/dataset.py` chooses the data set for every part of the agent (name lookup, analysis, design, plate,
+retrieval and the guardrails):
+- **data v2 (default):** `data/materials_v2.csv`, 48 lamina systems (the 25 of v1 and 23 new ones from data sheets,
+  MIL-HDBK-17-2F and qualification reports), retrieval index `python/rag_index_v2.json`;
+- **data v1:** `COMPOSITE_DATA=v1`, `python/composite_lamina_dataset_v4.csv` and `python/rag_index_v1.json`, to
+  reproduce the earlier results.
+
+With data v2, a named material is used with its own values only:
+- a value missing from the database is not filled by the Random Forest or any other value; the request is refused
+  with the list of missing properties, which the user can give in the request ("E2 = 9 GPa");
+- data-sheet values are computed normally and labelled "typical datasheet value" with their source;
+- S is the first of S at 5 % shear strain, the maximum of the ±45 tension test, the maximum of the V-notch test and
+  S as reported; the definition used is printed;
+- the database ply thickness is printed for information; the default ply thickness of the design mode is unchanged.
 
 ### Generic material names: Random Forest
 
 <p align="center"><img src="docs/figures/F6_random_forest.png" alt="Random forest" width="100%"></p>
 
 When the text names only a material group (CFRP, GFRP, Kevlar), `python/ml.py` predicts the nine ply properties with
-Random Forest models trained on the 25 lamina systems (`python/model/`). The result is labelled "ML prediction" and is
+Random Forest models trained on the 25 lamina systems of data v1 (`python/model/`, not retrained on data v2). The
+result is labelled "ML prediction" and is
 for reference only. The strip of Figure 6 shows the leave-one-out test: E1 predicted with a mean error of 21.3 GPa
 (33.3 GPa when the mean of the data is used), and R² of the nine properties.
 
@@ -126,6 +149,9 @@ for reference only. The strip of Figure 6 shows the leave-one-out test: E1 predi
 
 All numbers below are copied from the reports in this repository. The plotting scripts and the source of every number
 are listed in [`docs/figures/SOURCES.md`](docs/figures/SOURCES.md).
+
+**Data used:** the results that depend on the material data were measured on data v1 (25 lamina systems) and are to
+be re-measured on data v2; `COMPOSITE_DATA=v1` reproduces them.
 
 ### Classic benchmarks (Le Riche & Haftka)
 
@@ -258,6 +284,8 @@ uses `gemma3:4b` on Ollama.
 
 ## Quick start
 
+The outputs below were recorded with data v1; with data v2 the retrieval scores differ slightly.
+
 **Analysis of a given laminate.** The material is generic, so the ply properties come from the Random Forest:
 
 ```bat
@@ -335,8 +363,11 @@ python/
   design.py                   design from a request in words
   plate.py, fsdt.py           thick-plate branch, Navier solution
   rag.py                      material questions with sources
+  dataset.py                  choice of the material data (COMPOSITE_DATA: v2 by default, v1)
   materials.py, ml.py, model/ measured properties and Random Forest models
-  composite_lamina_dataset_v4.csv   25 lamina systems with their sources
+  composite_lamina_dataset_v4.csv   data v1: 25 lamina systems with their sources
+data/
+  materials_v2.csv            data v2: 48 lamina systems (materials_v2_long.csv: one value per line, with its page)
   optimization/               CLT, failure criteria, Ritz buckling, exact search, GA, NSGA-II, pytest suite
 matlab/
   clt_engine.m                CLT engine
@@ -365,7 +396,9 @@ deliverables/                 reports and result files (several reports are in V
 - **The "stiffest laminate" problem statement awaits review by the supervisor.** That covers the choice of the ply
   count, the objective and the tie-breaking order; the results above may change with it.
 - **Material data:**
-  - 25 lamina systems at room temperature, dry;
+  - 48 lamina systems (data v2) at room temperature, dry; 6 of them are typical data-sheet values;
+  - 18 of the 23 new materials miss at least one of the nine ply properties, so they are refused unless the request
+    gives the missing values;
   - strengths are mean values, not design allowables;
   - the Random Forest reaches R² ≥ 0.3 only for E1, G12 and Xt (0.13 or less, or negative, for the other six
     properties), so designs with predicted properties are for reference only;
@@ -397,10 +430,13 @@ Coming soon.
 
 ## Data sources
 
-- NCAMP qualification reports (Wichita State University, NIAR): 15 material systems; values checked on the PDF page.
+- NCAMP qualification reports (Wichita State University, NIAR): 15 material systems of data v1 and 4 of data v2;
+  values checked on the PDF page.
 - S.W. Tsai, H.T. Hahn, *Introduction to Composite Materials*, 1980: 5 material systems.
 - P.D. Soden, M.J. Hinton, A.S. Kaddour, *Composites Science and Technology* 58 (1998) 1011–1022 (World-Wide Failure
   Exercise): 5 material systems.
+- MIL-HDBK-17-2F, *Composite Materials Handbook*, Volume 2, 2002: 13 material systems (data v2).
+- Manufacturer data sheets (Toray Composite Materials America, Hexcel): 6 material systems (data v2), typical values.
 - R. Le Riche, PhD dissertation, Virginia Polytechnic Institute and State University, 1994: optimisation benchmarks.
 
 ## Figure credits
