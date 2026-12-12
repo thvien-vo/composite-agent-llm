@@ -315,8 +315,22 @@ def parse_plate(user_text, backend=None):
     text, _ = numbers_from_words(user_text.strip())
     base = PLATE_PROMPT.format(text=text, materials=", ".join(MATERIAL_DB))
     prompt, attempts = base, []
+    invalid_before = False
     for attempt in (1, 2):
-        raw = llm._extract_json(llm.ask_llm(prompt, json_schema=PLATE_SCHEMA, backend=backend))
+        # after a reply that was not valid JSON the schema is not sent: gpt-oss-120b through the Hugging Face router
+        # (openrouter, 12/12/2026) breaks off into whitespace up to the token limit under the JSON schema
+        reply = llm.ask_llm(prompt, json_schema=None if invalid_before else PLATE_SCHEMA, backend=backend)
+        try:
+            raw = llm._extract_json(reply)
+        except ValueError as e:   # not valid JSON (a reply cut off by the provider): ask again once, as design.py
+            attempts.append({"invalid_json": reply[:2000]})
+            if attempt == 2:
+                raise ValueError(f"the LLM did not answer with valid JSON twice: {str(e)[:200]}") from None
+            print(f"  [check] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
+            prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
+                             "JSON object.")
+            invalid_before = True
+            continue
         attempts.append(raw)
         try:
             spec = build_spec(raw, text)
