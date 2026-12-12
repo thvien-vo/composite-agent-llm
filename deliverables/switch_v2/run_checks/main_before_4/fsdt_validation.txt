@@ -1,0 +1,67 @@
+$ python <main worktree>\tests\fsdt\run_validation.py --quick
+(free RAM before: 3.28 GB)
+
+PASS 1 a/h=10 w: Navier 0.6627 vs published 0.6628 (-0.013 %)
+PASS 1 a/h=10 sxx: Navier 0.4989 vs published 0.4989 (-0.004 %)
+PASS 1 a/h=10 syy: Navier 0.3614 vs published 0.3615 (-0.022 %)
+PASS 1 a/h=10 txz: Navier 0.1666 vs published 0.1667 (-0.061 %)
+PASS 1 a/h=100 w: Navier 0.4337 vs published 0.4337 (-0.006 %)
+PASS 1 a/h=100 sxx: Navier 0.5382 vs published 0.5382 (+0.004 %)
+PASS 1 a/h=100 syy: Navier 0.2705 vs published 0.2705 (-0.018 %)
+PASS 1 a/h=100 txz: Navier 0.1779 vs published 0.178 (-0.036 %)
+Starting MATLAB engine (this takes 10-30 seconds)...
+MATLAB engine is ready.
+  sine    a/h= 10 mesh 16: w  +1.736%  sxx  -2.399%  syy  +0.417%  txz  -2.215%
+  sine    a/h= 10 mesh 32: w  +0.454%  sxx  -0.444%  syy  +0.291%  txz  -0.564%
+  sine    a/h= 10 mesh 64: w  +0.118%  sxx  -0.058%  syy  +0.121%  txz  -0.125%
+PASS 2 sine a/h=10: FEM 64x64 w within 0.5 % of Navier (+0.118 %)
+PASS 2 sine a/h=10: FEM 64x64 sxx within 0.5 % of Navier (-0.058 %)
+PASS 2 sine a/h=10: FEM 64x64 syy within 0.5 % of Navier (+0.121 %)
+PASS 2 sine a/h=10: FEM 64x64 txz within 0.5 % of Navier (-0.125 %)
+PASS 2 sine a/h=10: w error decreases with every mesh refinement
+  sine    a/h=100 mesh 16: w  +2.783%  sxx  -2.416%  syy  +1.702%  txz  -2.812%
+  sine    a/h=100 mesh 32: w  +0.698%  sxx  -0.502%  syy  +0.633%  txz  -0.993%
+  sine    a/h=100 mesh 64: w  +0.175%  sxx  -0.097%  syy  +0.209%  txz  -0.269%
+PASS 2 sine a/h=100: FEM 64x64 w within 0.5 % of Navier (+0.175 %)
+PASS 2 sine a/h=100: FEM 64x64 sxx within 0.5 % of Navier (-0.097 %)
+PASS 2 sine a/h=100: FEM 64x64 syy within 0.5 % of Navier (+0.209 %)
+PASS 2 sine a/h=100: FEM 64x64 txz within 0.5 % of Navier (-0.269 %)
+PASS 2 sine a/h=100: w error decreases with every mesh refinement
+  uniform a/h= 10 mesh 16: w  +1.813%  sxx  -1.962%  syy  +1.382%  txz  -2.855%
+  uniform a/h= 10 mesh 32: w  +0.466%  sxx  -0.364%  syy  +0.444%  txz  -0.938%
+  uniform a/h= 10 mesh 64: w  +0.120%  sxx  -0.049%  syy  +0.132%  txz  -0.336%
+PASS 2 uniform a/h=10: FEM 64x64 w within 0.5 % of Navier (+0.120 %)
+PASS 2 uniform a/h=10: FEM 64x64 sxx within 0.5 % of Navier (-0.049 %)
+PASS 2 uniform a/h=10: FEM 64x64 syy within 0.5 % of Navier (+0.132 %)
+PASS 2 uniform a/h=10: FEM 64x64 txz within 0.5 % of Navier (-0.336 %)
+PASS 2 uniform a/h=10: w error decreases with every mesh refinement
+  uniform a/h=100 mesh 16: w  +2.892%  sxx  -2.108%  syy  +3.685%  txz  -2.905%
+  uniform a/h=100 mesh 32: w  +0.726%  sxx  -0.462%  syy  +1.096%  txz  -1.010%
+  uniform a/h=100 mesh 64: w  +0.182%  sxx  -0.097%  syy  +0.309%  txz  -0.272%
+PASS 2 uniform a/h=100: FEM 64x64 w within 0.5 % of Navier (+0.182 %)
+PASS 2 uniform a/h=100: FEM 64x64 sxx within 0.5 % of Navier (-0.097 %)
+PASS 2 uniform a/h=100: FEM 64x64 syy within 0.5 % of Navier (+0.309 %)
+PASS 2 uniform a/h=100: FEM 64x64 txz within 0.5 % of Navier (-0.272 %)
+PASS 2 uniform a/h=100: w error decreases with every mesh refinement
+  CLT limit a/h=4: FSDT/CLT - 1 = +296.410 %
+  CLT limit a/h=10: FSDT/CLT - 1 = +53.673 %
+  CLT limit a/h=20: FSDT/CLT - 1 = +13.896 %
+  CLT limit a/h=50: FSDT/CLT - 1 = +2.249 %
+  CLT limit a/h=100: FSDT/CLT - 1 = +0.563 %
+  CLT limit a/h=1000: FSDT/CLT - 1 = +0.006 %
+  CLT limit a/h=10000: FSDT/CLT - 1 = +0.000 %
+PASS 3 a/h=10 sine: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.176 %)
+PASS 3 a/h=10 uniform: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.183 %)
+PASS 3 a/h=25 sine: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.176 %)
+PASS 3 a/h=25 uniform: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.183 %)
+PASS 3 a/h=100 sine: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.176 %)
+PASS 3 a/h=100 uniform: FEM 64x64 without transverse shear (shear_scale 1e6) within 0.5 % of classical plate theory (+0.183 %)
+PASS 3 FSDT tends to CLT as a/h grows (a/h = 10000: +0.00006 %)
+  [0/90] a/h=10 uniform mesh 16: w err -0.057 %
+  [0/90] a/h=10 uniform mesh 32: w err -0.008 %
+  [0/90] a/h=10 uniform mesh 64: w err -0.001 %
+PASS 4 [0/90] (B != 0): FEM w within 0.5 % of Navier (-0.001 %)
+  [0/45/-45/90]s a/h=20 uniform: w per mesh ['4.876457e-05', '4.769121e-05', '4.742348e-05', '4.735666e-05'], changes ['2.201%', '0.561%', '0.141%']
+PASS 4 [0/45/-45/90]s (no Navier): mesh convergence, last change 0.141 %
+37/37 checks passed (84 s)
+ALL PASS

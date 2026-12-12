@@ -1,0 +1,15 @@
+$ python test_checks.py
+(free RAM before: 6.42 GB)
+
+lengths_as_numbers correct              38
+lengths_as_numbers refused              4
+lengths_as_numbers refused (correct)    2
+lengths_as_strings correct              42
+lengths_as_strings refused (correct)    2
+misplaced  correct              42
+misplaced  refused (correct)    2
+no_loads   correct              42
+no_loads   refused (correct)    2
+perfect    correct              42
+perfect    refused (correct)    2
+ALL PASS

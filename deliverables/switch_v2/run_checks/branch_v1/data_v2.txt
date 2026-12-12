@@ -1,0 +1,4 @@
+$ python D:\CompositeAgent\tests\data_switch\test_data_v2.py
+(free RAM before: 3.7 GB)
+
+COMPOSITE_DATA=v1: this suite tests data v2 -> skipped

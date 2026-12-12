@@ -1,0 +1,33 @@
+$ python D:\CompositeAgent\tests\rag_no_guess\test_guarantee.py
+(free RAM before: 4.32 GB)
+
+A1   PASS source=prebuilt  fake='The value for T3000/5208 is 181 GPa (E1 of T3000/5208), Xt =' -> 'The database does not contain a material named T3000/5208. Closest names: T300/5208, T300/BSL914C, T40-800/521'
+A2   PASS source=prebuilt  fake='The value for IM7/8553 is 162.1 GPa (E1 of IM7/8553), Xt = 2' -> 'The database does not contain a material named IM7/8553. Closest names: IM7/8552, IM7/8551-7, IM7/BT250E-6.'
+A3   PASS source=prebuilt  fake='The value for AS4/8525 is 131.6 GPa (E1 of AS4/8525), Xt = 1' -> 'The database does not contain a material named AS4/8525. Closest names: AS4/8552, AS4/3501-6, AS4/MTM45-1.'
+A4   PASS source=prebuilt  fake='The value for T300/3501 is 181 GPa (E1 of T300/3501), Xt = 1' -> 'The database does not contain a material named T300/3501. Closest names: T300/5208, T300/BSL914C, AS/3501.'
+A5   PASS source=prebuilt  fake='The value for IM7/977-3 is 162.1 GPa (E1 of IM7/977-3), Xt =' -> 'The database does not contain a material named IM7/977-3. Closest names: IM7/8552, IM7/8551-7, IM7/MTM45-1.'
+A6   PASS source=prebuilt  fake='The value for T800S/3900-2 is 150.4 GPa (E1 of T800S/3900-2)' -> 'The database does not contain a material named T800S/3900-2. Closest names: T40-800/5215, T1100G/3960, T700GC/'
+A7   PASS source=prebuilt  fake='The value for Zylonex 77/Q-resin is 130.5 GPa (E1 of Zylonex' -> 'The database does not contain a material named Zylonex 77/Q-resin. Closest names: T700GC/TC1225, T650/5250-5, '
+A8   PASS source=prebuilt  fake='The value for T700/2510 is 130.5 GPa (E1 of T700/2510), Xt =' -> 'Cơ sở dữ liệu không có vật liệu tên T700/2510. Các tên gần nhất: T700GC/TC1225, T650/5320-1, IM7/BT250E-6.'
+A9   PASS source=prebuilt  fake='The value for AS4/8552-1 is 131.6 GPa (E1 of AS4/8552-1), Xt' -> 'Cơ sở dữ liệu không có vật liệu tên AS4/8552-1. Các tên gần nhất: AS4/8552, AS4/MTM45-1, AS4/3501-6.'
+A10  PASS source=prebuilt  fake='The value for Kevlar 29/epoxy is 76 GPa (E1 of Kevlar 29/epo' -> 'The database does not contain a material named Kevlar 29/epoxy. Closest names: Kevlar 49/epoxy, T40-800/5215, '
+A11  PASS source=prebuilt  fake='The value for E-glass/LY565 is 53.48 GPa (E1 of E-glass/LY56' -> 'The database does not contain a material named E-glass/LY565. Closest names: E-glass/LY556, E-glass/MY750, Sco'
+A12  PASS source=prebuilt  fake='The value for T1100G/3900 is 170.5 GPa (E1 of T1100G/3900), ' -> 'The database does not contain a material named T1100G/3900. Closest names: T1100G/3960, HTS40/MTM45-1, T40-800'
+A13  PASS source=prebuilt  fake='The value for S-glass/epoxy is 45.6 GPa (E1 of S-glass/epoxy' -> 'Cơ sở dữ liệu không có vật liệu tên S-glass/epoxy. Các tên gần nhất: E-glass/MY750, S2-glass/BT250E-6, E-glass'
+B1   PASS source=prebuilt  fake='E1 of T300/5208 is 199.1 GPa.' -> 'E1 (longitudinal modulus) of T300/5208 = 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materia'
+B2   PASS source=prebuilt  fake='Xt of IM7/8552 is 2433 MPa.' -> 'Xt (longitudinal tensile strength) of IM7/8552 = 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37'
+B3   PASS source=prebuilt  fake='S of AS4/8552 is 100.8 MPa.' -> 'S (in-plane shear strength) của AS4/8552 = 91.6 MPa (nguồn: NCAMP NCP-RP-2010-008 Rev D, lamina summary table '
+B4   PASS source=prebuilt  fake='E2 of T700GC/TC1225 is 9.999 GPa.' -> 'E2 (transverse modulus) of T700GC/TC1225 = 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table'
+B5   PASS source=prebuilt  fake='nu12 of E-glass/LY556 is 0.3058 .' -> 'nu12 (Poisson's ratio) of E-glass/LY556 = 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:'
+B6   PASS source=prebuilt  fake='G12 of IM7/BT250E-6 is 4.774 GPa.' -> 'G12 (in-plane shear modulus) of IM7/BT250E-6 = 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary tab'
+B7   PASS source=prebuilt  fake='Xc of T650/5320-1 is 1804 MPa.' -> 'Xc (longitudinal compressive strength) of T650/5320-1 = 1640 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3'
+B8   PASS source=prebuilt  fake='E1 of T1100G/3960 is 187.6 GPa.' -> 'E1 (longitudinal modulus) của T1100G/3960 = 170.5 GPa (nguồn: NCAMP NCP-RP-2023-002 Rev B, lamina summary tabl'
+B9   PASS source=prebuilt  fake='Yc of HTS40/MTM45-1 is 214.5 MPa.' -> 'Yc (transverse compressive strength) of HTS40/MTM45-1 = 195 MPa (source: NCAMP NCP-RP-2009-008 N/C, lamina sum'
+B10  PASS source=prebuilt  fake='Yt of AS4/3501-6 is 52.8 MPa.' -> 'Yt (transverse tensile strength) of AS4/3501-6 = 48 MPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Tec'
+B11  PASS source=prebuilt  fake='Vf of IM7/MTM45-1 is 0.6413 .' -> 'Vf (fibre volume fraction) of IM7/MTM45-1 = 0.583 (source: NCAMP NCP-RP-2008-006 Rev B, lamina summary table p'
+B12  PASS source=prebuilt  fake='Xt of Scotchply 1002 is 1168 MPa.' -> 'Xt (longitudinal tensile strength) of Scotchply 1002 = 1062 MPa (source: Tsai & Hahn (1980) Introduction to Co'
+B13  PASS source=prebuilt  fake='S of T650/5250-5 is 123 MPa.' -> 'S (in-plane shear strength) of T650/5250-5 = not reported in the database (source: NCAMP NCP-RP (Cycom 5250-5 '
+B14  PASS source=prebuilt  fake='G12 of Kevlar 49/epoxy is 2.53 GPa.' -> 'G12 (in-plane shear modulus) của Kevlar 49/epoxy = 2.3 GPa (nguồn: Tsai & Hahn (1980) Introduction to Composit'
+
+27/27 cases: the wrong answer of the fake LLM never reached the user
+ALL PASS

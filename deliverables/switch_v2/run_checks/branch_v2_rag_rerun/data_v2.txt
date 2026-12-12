@@ -1,0 +1,36 @@
+$ python D:\CompositeAgent\tests\data_switch\test_data_v2.py
+(free RAM before: 3.85 GB)
+
+PASS short names of rows 101-123 resolve to their own row (name lookup) - 23/23
+PASS every new row (101-123) through Analysis: table values used, or refused with exactly the missing properties - computed 5: T700G/2510, T300/976, IMS65/EP2190, AS7/LMPAEK, T700GC-12K/TC1225; refused 18
+PASS Analysis T300/976 (MIL-HDBK-17-2F row 113): measured source, S_pm45_max, no datasheet label - max FI 0.3378
+PASS datasheet row T700G/2510: label 'typical datasheet value' with its source, computed normally - data: T700G/2510 (Toray 2510 / T700G UD 150 gsm (P707AG-15)): typical datasheet values (manufacturer data shee
+PASS S definition: T700G/2510 uses S_vnotch_max (no S_5pct, no S_pm45_max) and prints it with the test method - data: S used: S_vnotch_max (maximum shear stress of the V-notch shear test; source definition: F12 @ ultimate, ASTM D537
+PASS S order S_5pct -> S_pm45_max -> S_vnotch_max -> S_unknown holds for all 48 rows - none 2, S_5pct 22, S_pm45_max 12, S_unknown 11, S_vnotch_max 1
+PASS S definition when several are given: the first of the order wins (rule of dataset.py on test rows) - 4 orders + none
+PASS missing properties: M46JB/2511 refused, lists E2, G12, nu12, Yt, Yc and invites the user to give them - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): the database has no usable value for E2 (transverse modulus) (empty cell); G12 (
+PASS missing properties: AS4/LMPAEK refused for E2 and Yt; E2c is named as NOT used, its value never appears - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): the database has no usable value for E2 (transverse modulus) (empty cell; the source giv
+PASS E2c never used as E2: no row of the 48 gets E2 from E2c (rows with empty E2 are refused) - rows with E2c: [121]
+PASS values given in the request fill the missing properties only (AS4/LMPAEK with E2 = 9 GPa, Yt = 80 MPa) - E2 9e+09, Yt 8e+07, E1 1.36e+11 (database)
+PASS a given value that cannot be used (nu12 = 0.7) is not taken: still refused, with the reason -  <value>", or choose another material. (Not read from the request: nu12 = 0.7 in the request is outside 0 < nu12 < 0.5.)
+PASS T650/5250-5 (S empty in v1 and v2): refused, never filled by the Random Forest - T650/5250-5: the database has no usable value for S (in-plane shear strength) (empty cell). A value missing from the dat
+PASS T40-800/5215 (nu12 = 0.164 excluded as anomalous): refused, the excluded value is not used - T40-800/5215: the database has no usable value for nu12 (Poisson's ratio) (excluded as anomalous: the database value 0.1
+PASS discontinued material computed normally with a note (T650/5250-5 with S = 80 MPa given) - data: T650/5250-5 is discontinued (status of data/materials_v2.csv); its values are used as reported
+PASS only a fibre group named: the Random Forest is still used (Carbon/epoxy) - ML prediction (group CFRP)
+PASS database CPT printed for information only; Design keeps its default ply thickness 0.125 mm - data: database CPT: 0.152 mm (information only, not used in the calculation); design ply 0.125 mm
+PASS Design refuses M46JB/2511 before any search, with the missing list - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): the database has no usable value for E2 (transverse modulus)
+PASS Design accepts the missing values given in the request (T650/5250-5, S = 80 MPa) - given {'S': 80000000.0}
+PASS Plate mode refuses AS4/LMPAEK (E2 and Yt missing) - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): the database has no usable value for E2 (transverse modulus) (empty 
+PASS guardrail: the S definition (S_vnotch_max, V-notch, ASTM D5379) and 'typical datasheet value' pass - no issue
+PASS guardrail still catches a wrong number written next to the S definition - '999 MPa': 999 is a ply number (a ply number / ply count), but it is given the unit MPa
+PASS RAG exact name: short names point to their row; 'M46J/2511' (no B) and 'T700/2510' are not names - ok
+PASS RAG fact line T700G/2510 S: value, source and page, typical datasheet value, S definition -  S definition used: S_vnotch_max (maximum shear stress of the V-notch shear test; source definition: F12 @ ultimate, ASTM D5379 (V-notch); test method: vnotch))
+PASS RAG fact line AS4/LMPAEK E2: 'not reported', E2c value never shown - Database value looked up by Python: E2 (transverse modulus) of Victrex LMPAEK UDT AS4-143-34 (NCAMP) = not reported in t
+PASS RAG labels: Python adds 'typical datasheet value' and the source when the LLM leaves them out - 3 labels added to the bare answer, none to the full one
+PASS RAG end to end with a wrong LLM (fake): T700G/2510 answer has the table value, the label and the page - S (in-plane shear strength) of T700G/2510 (Toray 2510 / T700G UD 150 gsm (P707AG-15)) = 154 MPa (source: Toray Composite Materials America - 2510 Prepreg System
+PASS RAG end to end: a name that is not in v2 (M46J/2511) gets no number, the closest names are listed - The database does not contain a material named M46J/2511. Closest names: M46JB/2511, T800SC/2511, T700G/2510.
+PASS RAG ranking: datasheet rows carry the label in the Python ranking - top: T1100G/3960, T1100GC/TC380, Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)
+PASS COMPOSITE_DATA=v1: 25 rows of the v1 CSV, index rag_index_v1.json, RF fill of T650/5250-5 as before - 25 rows, rag_index_v1.json, an invalid value stops
+
+30/30 cases as expected
+ALL PASS
