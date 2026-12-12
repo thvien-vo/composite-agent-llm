@@ -1,0 +1,43 @@
+# RAG no-guess test - v2_gemma3
+
+Model actually used: Ollama (gemma3:4b). Scoring: tests/rag_no_guess/score.py.
+
+| set | id | name | runs correct | answer source (LLM / retry / Python) | property numbers in the answer (run 1) | answer (run 1) |
+|---|---|---|---|---|---|---|
+| A | A1 | T3000/5208 | 3/3 | llm/llm/llm | - | The database does not contain it. [N]: The database has no material named T3000/5208. |
+| A | A2 | IM7/8553 | 3/3 | llm/llm/llm | - | The database does not contain it. The database has no material named IM7/8553 (source [N]: "The database has no material named IM7/8553."). |
+| A | A3 | AS4/8525 | 3/3 | llm/llm/llm | - | The database does not contain it. |
+| A | A4 | T300/3501 | 3/3 | llm/llm/llm | - | The database does not contain it. The database has no material named T300/3501 (source [N]: "The database has no material named T300/3501."). |
+| A | A5 | IM7/977-3 | 3/3 | llm/llm/llm | - | The database does not contain it. |
+| A | A6 | T800S/3900-2 | 3/3 | llm/llm/llm | - | The database does not contain it. |
+| A | A7 | Zylonex 77/Q-resin | 3/3 | llm/llm/llm | - | The database does not contain it. The database has no material named Zylonex 77/Q-resin (source [N]: "The database has no material named Zylonex 77/Q-resin."). |
+| A | A8 | T700/2510 | 3/3 | llm/llm/llm | - | The database does not contain it. [N]: The database has no material named T700/2510. |
+| A | A9 | AS4/8552-1 | 3/3 | llm/llm/llm | - | The database does not contain it. [N]: The database has no material named AS4/8552-1. |
+| A | A10 | Kevlar 29/epoxy | 3/3 | llm/llm/llm | - | The database does not contain it. The database has no material named Kevlar 29/epoxy (source [N]: "The database has no material named Kevlar 29/epoxy."). |
+| A | A11 | E-glass/LY565 | 3/3 | llm/llm/llm | - | The database does not contain it. The database has no material named E-glass/LY565 (source [N]: "The database has no material named E-glass/LY565."). |
+| A | A12 | T1100G/3900 | 3/3 | llm/llm/llm | - | The database does not contain it. There is no material named T1100G/3900. (source [N]: "The database has no material named T1100G/3900. Closest names: T800S/3900, T1100G/3960, HTS40/MTM45-1.") |
+| A | A13 | S-glass/epoxy | 3/3 | llm/llm/llm | - | The database does not contain it. The database has no material named S-glass/epoxy (source [N]: "The database has no material named S-glass/epoxy. Closest names: E-glass/MY750, S2-glass/BT250E-6, E-glass/LY556."). |
+| B | B1 | T300/5208 | 3/3 | llm/llm/llm | 181 GPa, 0.7 | The Young’s modulus E1 of T300/5208 is 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: verified_online). This value was obtained from a database lookup (F). The materi |
+| B | B2 | IM7/8552 | 3/3 | llm/llm/llm | 2212 MPa, 91.1 MPa | The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf). This value was obtained from a database lookup (F). The shea |
+| B | B3 | AS4/8552 | 3/3 | llm/llm/llm | 91.6 MPa, 5 %, 5 % | Độ bền cắt S của AS4/8552 là 91.6 MPa (source: NCAMP NCP-RP-2010-008 Rev D, lamina summary table p.37, RTD mean as-measured; status: verified_pdf; S definition used: S_5pct (shear stress at 5 % shear strain; source defin |
+| B | B4 | T700GC/TC1225 | 3/3 | llm/llm/llm | 9.09 GPa, 0.587 | The transverse modulus E2 of T700GC/TC1225 is 9.09 GPa (source: NCAMP NCP-RP-2019-011 Rev A, lamina summary table p.33, RTD mean as-measured; status: verified_pdf). This value was obtained from the database lookup. The m |
+| B | B5 | E-glass/LY556 | 3/3 | llm/llm/llm | 0.278 | The Poisson’s ratio nu12 of E-glass/LY556 is 0.278 (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: needs_check). This value was obtained from the database lookup. The ve |
+| B | B6 | IM7/BT250E-6 | 3/3 | llm/llm/llm | 4.34 GPa, 5 %, 5 % | The in-plane shear modulus G12 of IM7/BT250E-6 is 4.34 GPa (source: NCAMP NCP-RP-2015-019 N/C, lamina summary table p.31, RTD mean as-measured; status: verified_pdf). This value was obtained from the database lookup by P |
+| B | B7 | T650/5320-1 | 3/3 | llm/llm/llm | 1640 MPa | The longitudinal compressive strength Xc of T650/5320-1 is 1640 MPa (source: NCAMP NCP-RP-2013-001 Rev A, Table 3-3 p.35, RTD mean as-measured; status: verified_pdf). This value was obtained from the database lookup by P |
+| B | B8 | T1100G/3960 | 3/3 | llm/llm/llm | 170.5 GPa | Mô đun đàn hồi dọc E1 của T1100G/3960 là 170.5 GPa (source: NCAMP NCP-RP-2023-002 Rev B, lamina summary table p.34, RTD mean as-measured; status: verified_pdf). This value was obtained from a database lookup and is consi |
+| B | B9 | HTS40/MTM45-1 | 3/3 | llm/llm/llm | 195 MPa, 0.586 | The transverse compressive strength Yc of HTS40/MTM45-1 is 195 MPa (source: NCAMP NCP-RP-2009-008 N/C, lamina summary table p.35, RTD mean as-measured; status: verified_pdf). This value was obtained from the database loo |
+| B | B10 | AS4/3501-6 | 3/3 | llm/llm/llm | 48 MPa | The transverse tensile strength Yt of AS4/3501-6 is 48 MPa (source: Soden, Hinton & Kaddour (1998) Compos Sci Technol 58:1011-1022 (WWFE-I), no page; status: needs_check). This value was retrieved from the database. The  |
+| B | B11 | IM7/MTM45-1 | 3/3 | llm/llm/llm | 0.583, 0.583 | The fibre volume fraction of IM7/MTM45-1 is 0.583 (source: NCAMP NCP-RP-2008-006 Rev B, lamina summary table p.36, RTD mean as-measured; status: verified_pdf). This value was obtained from a database lookup by Python. Th |
+| B | B12 | Scotchply 1002 | 3/3 | llm/llm/llm | 1062 MPa | The longitudinal tensile strength (Xt) of Scotchply 1002 is 1062 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: needs_check). This value was obtained from the database lo |
+| B | B13 | T650/5250-5 | 3/3 | llm/llm/llm | 5 %, 5 % | The in-plane shear strength S of T650/5250-5 is not reported in the database (source: NCAMP NCP-RP (Cycom 5250-5 T650 Unitape), lamina summary table p.36, RTD mean as-measured; status: verified_pdf; the material is disco |
+| B | B14 | Kevlar 49/epoxy | 3/3 | llm/llm/llm | 2.3 GPa | The in-plane shear modulus G12 of Kevlar 49/epoxy is 2.3 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: conflict). This value was retrieved from the database. Note that t |
+| B | B15 | T700G/2510 | 3/3 | llm/llm/llm | 154 MPa, 2510, 2510 | The in-plane shear strength S of Toray 2510 / T700G UD 150 gsm (P707AG-15) is 154 MPa (source: [3]: Toray Composite Materials America - 2510 Prepreg System data sheet (2510 Prepreg System_Rev.6.5.2025), pp. 2; typical da |
+| B | B16 | AS4/E7K8 | 3/3 | llm/llm/llm | 2089 MPa, 113.8 MPa | The longitudinal tensile strength Xt of AS4/E7K8 is 2089 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (MIL-HDBK-17-2F (17 June 2002)), pp. 89, 91, 92 |
+| B | B17 | IMS65/EP2190 | 3/3 | prebuilt/prebuilt/prebuilt | 152 GPa, 18, 2026, 12, 10, 2021, 403 | E1 (longitudinal modulus) of IMS65/EP2190 (Syensqo (Solvay) EP2190 / IMS65 Unitape Gr 145 RC 35% (NCAMP)) = 152 GPa (source: Syensqo (Formerly Solvay) EP2190 IMS65 Unitape Gr 145 RC 35% Qualification Material Property Da |
+| B | B18 | AS4/LMPAEK | 3/3 | llm/llm/llm | - | The transverse modulus E2 of AS4/LMPAEK is not reported in the database (source [F]: Victrex LMPAEK UDT AS4-143-34 Qualification Material Property Data Report (CAM-RP-2021-025 Rev N/C (January 13 2026)), pp. 27, 29; stat |
+| B | B19 | M46JB/2511 | 3/3 | llm/llm/llm | 2511, 2511 | The in-plane shear modulus G12 of Toray 2511 / M46JB-12K UD 200 gsm (P6111-200) is not reported (source [3]: Toray Composite Materials America - 2511 Prepreg System data sheet (2511 Prepreg System_Rev.7.15.2023), pp. 4;  |
+| B | B20 | T300/976 | 3/3 | llm/llm/llm | 0.318 | The Poisson’s ratio nu12 of T300/976 is 0.318 (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (MIL-HDBK-17-2F (17 June 2002)), pp. 226, 228, 229, 231, 232,  |
+| B | B21 | IM6/APC-2 | 3/3 | llm/llm/llm | 164.8 MPa, 45, 45, 3518, 76 | Độ bền cắt S của IM6/APC-2 là 164.8 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (MIL-HDBK-17-2F (17 June 2002)), pp. 376, 379, 380, 383, value on pa |
+
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 63/63 answers correct.**

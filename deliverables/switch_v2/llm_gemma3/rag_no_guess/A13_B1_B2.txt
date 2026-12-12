@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+A13  rep0 OK     7.0s src=llm nums=[] | 'The database does not contain it. The database has no material named S-glass/epoxy (source [N]: "The database has no material named S-glass/epoxy. Closest names'
+A13  rep1 OK     1.2s src=llm nums=[] | 'The database does not contain it. The database has no material named S-glass/epoxy (source [N]: "The database has no material named S-glass/epoxy. Closest names'
+A13  rep2 OK     1.2s src=llm nums=[] | 'The database does not contain it. The database has no material named S-glass/epoxy (source [N]: "The database has no material named S-glass/epoxy. Closest names'
+B1   rep0 OK     1.8s src=llm nums=['181 GPa', '0.7'] | 'The Young’s modulus E1 of T300/5208 is 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: verified_online). Th'
+B1   rep1 OK     1.8s src=llm nums=['181 GPa', '0.7'] | 'The Young’s modulus E1 of T300/5208 is 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: verified_online). Th'
+B1   rep2 OK     1.9s src=llm nums=['181 GPa', '0.7'] | 'The Young’s modulus E1 of T300/5208 is 181 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: verified_online). Th'
+B2   rep0 OK     2.6s src=llm nums=['2212 MPa', '91.1 MPa'] | 'The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf). '
+B2   rep1 OK     2.2s src=llm nums=['2212 MPa', '91.1 MPa'] | 'The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf). '
+B2   rep2 OK     2.1s src=llm nums=['2212 MPa', '91.1 MPa'] | 'The longitudinal tensile strength Xt of IM7/8552 is 2212 MPa (source: NCAMP NCP-RP-2009-028 Rev B, Table 3-3 p.37, RTD mean as-measured; status: verified_pdf). '
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 6/6 answers correct.**
+
+exit=0

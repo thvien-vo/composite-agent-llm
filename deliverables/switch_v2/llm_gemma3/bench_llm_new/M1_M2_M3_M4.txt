@@ -1,0 +1,22 @@
+[current/ollama] OK      7.3s  M1 IM7/8552 + load in words   (LLM alone: wrong)
+[current/ollama] OK      4.2s  M2 brand name, reversed order 'Hexcel 8552 / IM7'   (LLM alone: wrong)
+[llm.py] note: LLM read Nx = 0, the text says Nx = 1000 (SI) -> using the text
+[current/ollama] OK      2.6s  M3 ambiguous name 'IM7' (4 rows)   (LLM alone: wrong)
+[llm.py] note: ignored a list of 2 ply thicknesses (layup has 8 plies)
+[current/ollama] OK      4.0s  M4 name not in the database   (LLM alone: wrong)
+
+# LLM extraction benchmark (new set, 4 cases, repeat 1)
+Run: 2026-12-12 11:47. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | ollama | **4/4** | 0/4 | 4/4 | 4/4 | 4/4 | 24/24 | 4/4 | 0/0 | 0 | 4.5 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_new_20261212_1147.md / .json
+
+exit=0

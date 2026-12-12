@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+A1   rep0 OK     7.2s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named T3000/5208.'
+A1   rep1 OK     0.7s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named T3000/5208.'
+A1   rep2 OK     0.7s src=llm nums=[] | 'The database does not contain it. [N]: The database has no material named T3000/5208.'
+A2   rep0 OK     1.0s src=llm nums=[] | 'The database does not contain it. The database has no material named IM7/8553 (source [N]: "The database has no material named IM7/8553.").'
+A2   rep1 OK     0.9s src=llm nums=[] | 'The database does not contain it. The database has no material named IM7/8553 (source [N]: "The database has no material named IM7/8553.").'
+A2   rep2 OK     0.9s src=llm nums=[] | 'The database does not contain it. The database has no material named IM7/8553 (source [N]: "The database has no material named IM7/8553.").'
+A3   rep0 OK     0.5s src=llm nums=[] | 'The database does not contain it.'
+A3   rep1 OK     0.4s src=llm nums=[] | 'The database does not contain it.'
+A3   rep2 OK     0.4s src=llm nums=[] | 'The database does not contain it.'
+**Set A (name not in the database, 0 property numbers required): 9/9 answers correct.**
+**Set B (name in the database, table value required): 0/0 answers correct.**
+
+exit=0

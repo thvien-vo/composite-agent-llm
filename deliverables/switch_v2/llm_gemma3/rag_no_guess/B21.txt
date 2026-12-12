@@ -1,0 +1,8 @@
+rag module: D:\CompositeAgent\python\rag.py
+B21  rep0 OK    11.1s src=llm nums=['164.8 MPa', '45', '45', '3518', '76'] | 'Độ bền cắt S của IM6/APC-2 là 164.8 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (MIL-HDB'
+B21  rep1 OK     3.7s src=llm nums=['164.8 MPa', '45', '45', '3518', '76'] | 'Độ bền cắt S của IM6/APC-2 là 164.8 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (MIL-HDB'
+B21  rep2 OK     4.0s src=llm nums=['164.8 MPa', '45', '45', '3518', '76'] | 'Độ bền cắt S của IM6/APC-2 là 164.8 MPa (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (MIL-HDB'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 61/63 answers correct.**
+
+exit=0

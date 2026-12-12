@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+B18  rep0 FAIL  14.6s src=None nums=[] | ''
+B18  rep1 OK     6.8s src=llm nums=[] | 'The transverse modulus E2 of AS4/LMPAEK is not reported in the database (source [F]: Victrex LMPAEK UDT AS4-143-34 Qualification Material Property Data Report ('
+B18  rep2 OK     1.7s src=llm nums=[] | 'The transverse modulus E2 of AS4/LMPAEK is not reported in the database (source [F]: Victrex LMPAEK UDT AS4-143-34 Qualification Material Property Data Report ('
+B19  rep0 OK     2.5s src=llm nums=['2511', '2511'] | 'The in-plane shear modulus G12 of Toray 2511 / M46JB-12K UD 200 gsm (P6111-200) is not reported (source [3]: Toray Composite Materials America - 2511 Prepreg Sy'
+B19  rep1 OK     1.7s src=llm nums=['2511', '2511', '2511', '2511'] | 'The in-plane shear modulus G12 of Toray 2511 / M46JB-12K UD 200 gsm (P6111-200) is not reported in the database (source [F]: Toray Composite Materials America -'
+B19  rep2 OK     1.7s src=llm nums=['2511', '2511', '2511', '2511'] | 'The in-plane shear modulus G12 of Toray 2511 / M46JB-12K UD 200 gsm (P6111-200) is not reported in the database (source [F]: Toray Composite Materials America -'
+B20  rep0 OK     4.8s src=llm nums=['0.318'] | 'The Poisson’s ratio nu12 of T300/976 is 0.318 (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (M'
+B20  rep1 OK     2.9s src=llm nums=['0.318'] | 'The Poisson’s ratio nu12 of T300/976 is 0.318 (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (M'
+B20  rep2 OK     2.9s src=llm nums=['0.318'] | 'The Poisson’s ratio nu12 of T300/976 is 0.318 (source: MIL-HDBK-17-2F, Composite Materials Handbook, Volume 2. Polymer Matrix Composites Materials Properties (M'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 58/60 answers correct.**
+
+exit=0

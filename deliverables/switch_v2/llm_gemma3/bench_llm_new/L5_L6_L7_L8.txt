@@ -1,0 +1,24 @@
+[llm.py] note: Mx = 0.5 N*mm/m is not written in the text -> ignored
+[llm.py] note: LLM read Mx = 0, the text says Mx = 0.5 (SI) -> using the text
+[current/ollama] OK      7.1s  L5 N/mm + 'Mx of 0.5' (no '=')   (LLM alone: wrong)
+[current/ollama] OK      2.5s  L6 twisting moment in words   (LLM alone: OK)
+[current/ollama] OK      2.6s  L7 load without direction -> must refuse   (LLM alone: wrong)
+      refused: ValueError: the problem text is ambiguous: the text gives the load '1000 N/m' (in 'load 1000 N/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 1000 N/m'
+[current/ollama] OK      3.3s  L8 extra load not assigned -> must refuse   (LLM alone: wrong)
+      refused: ValueError: the problem text is ambiguous: the text gives the load '300 N/m' (in 'a second load of 300 N/m') but not its direction (x, y, shear or twisting) - please write it e.g. as 'Nx = 300 N/m'
+
+# LLM extraction benchmark (new set, 4 cases, repeat 1)
+Run: 2026-12-12 11:48. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | ollama | **4/4** | 1/4 | 2/2 | 2/2 | 2/2 | 12/12 | 2/2 | 2/2 | 0 | 3.8 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_new_20261212_1148.md / .json
+
+exit=0

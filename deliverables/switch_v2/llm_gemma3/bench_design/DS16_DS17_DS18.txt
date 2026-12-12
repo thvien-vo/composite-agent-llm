@@ -1,0 +1,25 @@
+DS16  design    refused      correct=True  8.4 s   the text names no material or fibre type (e.g. 'IM7/8552', 'carbon/epoxy', 'glass/epoxy', 
+DS17  design    refused      correct=True  3.2 s   the request is ambiguous: the text gives the load '100 kN/m' (in 'Design a carbon/epoxy la
+DS18  design    refused      correct=True  3.4 s   ply angle(s) [30.0] deg: only 0, +45, -45 and 90 degree plies are supported
+# Design benchmark - backend ollama - 2026-12-12 11:55
+
+LLM: Ollama (gemma3:4b). Requests: 3 (0 to design, 3 to refuse).
+
+| measure | result |
+|---|---|
+| classified as design (design requests) | 0/0 |
+| specification read correctly | 0/0 |
+| agent result = direct optimize(...) call | 0/0 |
+| MATLAB re-check passed | 0/0 |
+| refused as they should be | 3/3 |
+| fully correct | 3/3 |
+
+| id | outcome | design | plies | margin | status | MATLAB | direct call | time (s) | note |
+|---|---|---|---|---|---|---|---|---|---|
+| DS16 | refused |  |  |  |  |  |  | 8.4 | the text names no material or fibre type (e.g. 'IM7/8552', 'carbon/epoxy', 'glass/epoxy', 'Kevlar/epoxy'); the program d |
+| DS17 | refused |  |  |  |  |  |  | 3.2 | the request is ambiguous: the text gives the load '100 kN/m' (in 'Design a carbon/epoxy laminate for a load of 100 kN/m' |
+| DS18 | refused |  |  |  |  |  |  | 3.4 | ply angle(s) [30.0] deg: only 0, +45, -45 and 90 degree plies are supported |
+
+Saved D:\CompositeAgent\deliverables\benchmark\design_benchmark_ollama_20261212_1155.json / .md
+
+exit=0

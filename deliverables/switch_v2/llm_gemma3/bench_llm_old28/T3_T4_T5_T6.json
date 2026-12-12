@@ -1,0 +1,537 @@
+{
+ "args": {
+  "set": "old28",
+  "versions": "current",
+  "backends": "ollama",
+  "repeat": 1,
+  "cases": "T3,T4,T5,T6"
+ },
+ "rows": [
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "T3 en, aramid [±60]s, negative shear",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 7.55,
+   "raw": {
+    "fibre_words": "Aramid/epoxy",
+    "material_name": "Aramid/epoxy",
+    "material": "KEVLAR",
+    "layup": "[±60]s",
+    "ply_thickness": {
+     "value": 0.125,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 300,
+      "unit": "N/m"
+     },
+     {
+      "name": "Nxy",
+      "value": -75,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Aramid/epoxy",
+     "material_name": "Aramid/epoxy",
+     "material": "KEVLAR",
+     "layup": "[±60]s",
+     "ply_thickness": {
+      "value": 0.125,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 300,
+       "unit": "N/m"
+      },
+      {
+       "name": "Nxy",
+       "value": -75,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "KEVLAR",
+    "plies": [
+     {
+      "angle": 60.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": -60.0,
+      "thickness": 0.000125
+     },
+     {
+      "angle": 60.0,
+      "thickness": 0.000125
+     }
+    ],
+    "loads": {
+     "Nx": 300.0,
+     "Ny": 0.0,
+     "Nxy": -75.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'Aramid/epoxy' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "T4 en, imperial thickness + lbf·in/in moment",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.66,
+   "raw": {
+    "fibre_words": "Glass fibre / epoxy",
+    "material_name": "IM7/8552",
+    "material": "CFRP",
+    "layup": "[0/45/90/-45]",
+    "ply_thickness": {
+     "value": 0.0072,
+     "unit": "in"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "in"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.0072,
+      "unit": "in"
+     },
+     {
+      "value": 0.0072,
+      "unit": "in"
+     },
+     {
+      "value": 0.0072,
+      "unit": "in"
+     },
+     {
+      "value": 0.0072,
+      "unit": "in"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Mx",
+      "value": 5,
+      "unit": "lbf*in/in"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "Glass fibre / epoxy",
+     "material_name": "IM7/8552",
+     "material": "CFRP",
+     "layup": "[0/45/90/-45]",
+     "ply_thickness": {
+      "value": 0.0072,
+      "unit": "in"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "in"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.0072,
+       "unit": "in"
+      },
+      {
+       "value": 0.0072,
+       "unit": "in"
+      },
+      {
+       "value": 0.0072,
+       "unit": "in"
+      },
+      {
+       "value": 0.0072,
+       "unit": "in"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Mx",
+       "value": 5,
+       "unit": "lbf*in/in"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": -45.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": 45.0,
+      "thickness": 0.00018287999999999998
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.00018287999999999998
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 0.0,
+     "Mx": 22.2411080763025,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "IM7/8552",
+    "material_note": ""
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "T5 vi, angles listed, µm",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": false,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 3.69,
+   "raw": {
+    "fibre_words": "sợi thủy tinh",
+    "material_name": "sợi thủy tinh",
+    "material": "GFRP",
+    "layup": "0/+30/-30/+30",
+    "ply_thickness": {
+     "value": 150,
+     "unit": "um"
+    },
+    "total_thickness": {
+     "value": 600,
+     "unit": "um"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 150,
+      "unit": "um"
+     },
+     {
+      "value": 150,
+      "unit": "um"
+     },
+     {
+      "value": 150,
+      "unit": "um"
+     },
+     {
+      "value": 150,
+      "unit": "um"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nxy",
+      "value": 500,
+      "unit": "N/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "sợi thủy tinh",
+     "material_name": "sợi thủy tinh",
+     "material": "GFRP",
+     "layup": "0/+30/-30/+30",
+     "ply_thickness": {
+      "value": 150,
+      "unit": "um"
+     },
+     "total_thickness": {
+      "value": 600,
+      "unit": "um"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 150,
+       "unit": "um"
+      },
+      {
+       "value": 150,
+       "unit": "um"
+      },
+      {
+       "value": 150,
+       "unit": "um"
+      },
+      {
+       "value": 150,
+       "unit": "um"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nxy",
+       "value": 500,
+       "unit": "N/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "GFRP",
+    "plies": [
+     {
+      "angle": 30.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -30.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": -30.0,
+      "thickness": 0.00015
+     },
+     {
+      "angle": 30.0,
+      "thickness": 0.00015
+     }
+    ],
+    "loads": {
+     "Nx": 0.0,
+     "Ny": 0.0,
+     "Nxy": 500.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "'sợi thủy tinh' is not in the database (48 materials)"
+   }
+  },
+  {
+   "version": "current",
+   "backend": "ollama",
+   "repeat": 0,
+   "case": "T6 en, 'Nx = Ny = 1.2 kN/m'",
+   "correct": true,
+   "refuse_case": false,
+   "refusal_message": null,
+   "row_info": true,
+   "llm_only_correct": true,
+   "checks": {
+    "material": true,
+    "n_plies": true,
+    "angles": true,
+    "thickness": true,
+    "loads": true
+   },
+   "errors": [],
+   "seconds": 4.06,
+   "raw": {
+    "fibre_words": "0/90/90/0",
+    "material_name": "carbon/epoxy",
+    "material": "CFRP",
+    "layup": "0/90/90/0",
+    "ply_thickness": {
+     "value": 0.2,
+     "unit": "mm"
+    },
+    "total_thickness": {
+     "value": 0,
+     "unit": "mm"
+    },
+    "ply_thickness_list": [
+     {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     {
+      "value": 0.2,
+      "unit": "mm"
+     }
+    ],
+    "loads": [
+     {
+      "name": "Nx",
+      "value": 1.2,
+      "unit": "kN/m"
+     },
+     {
+      "name": "Ny",
+      "value": 1.2,
+      "unit": "kN/m"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "fibre_words": "0/90/90/0",
+     "material_name": "carbon/epoxy",
+     "material": "CFRP",
+     "layup": "0/90/90/0",
+     "ply_thickness": {
+      "value": 0.2,
+      "unit": "mm"
+     },
+     "total_thickness": {
+      "value": 0,
+      "unit": "mm"
+     },
+     "ply_thickness_list": [
+      {
+       "value": 0.2,
+       "unit": "mm"
+      },
+      {
+       "value": 0.2,
+       "unit": "mm"
+      },
+      {
+       "value": 0.2,
+       "unit": "mm"
+      },
+      {
+       "value": 0.2,
+       "unit": "mm"
+      }
+     ],
+     "loads": [
+      {
+       "name": "Nx",
+       "value": 1.2,
+       "unit": "kN/m"
+      },
+      {
+       "name": "Ny",
+       "value": 1.2,
+       "unit": "kN/m"
+      }
+     ]
+    }
+   ],
+   "parsed": {
+    "material": "CFRP",
+    "plies": [
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 90.0,
+      "thickness": 0.0002
+     },
+     {
+      "angle": 0.0,
+      "thickness": 0.0002
+     }
+    ],
+    "loads": {
+     "Nx": 1200.0,
+     "Ny": 1200.0,
+     "Nxy": 0.0,
+     "Mx": 0.0,
+     "My": 0.0,
+     "Mxy": 0.0
+    },
+    "material_name": "",
+    "material_note": "material name 'carbon/epoxy' from the LLM is not written in the text -> ignored"
+   }
+  }
+ ]
+}

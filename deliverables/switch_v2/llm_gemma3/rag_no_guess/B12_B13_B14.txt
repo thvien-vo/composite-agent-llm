@@ -1,0 +1,14 @@
+rag module: D:\CompositeAgent\python\rag.py
+B12  rep0 OK    10.2s src=llm nums=['1062 MPa'] | 'The longitudinal tensile strength (Xt) of Scotchply 1002 is 1062 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status'
+B12  rep1 OK     1.8s src=llm nums=['1062 MPa'] | 'The longitudinal tensile strength (Xt) of Scotchply 1002 is 1062 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status'
+B12  rep2 OK     1.8s src=llm nums=['1062 MPa'] | 'The longitudinal tensile strength (Xt) of Scotchply 1002 is 1062 MPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status'
+B13  rep0 OK     8.1s src=llm nums=['5 %', '5 %'] | 'The in-plane shear strength S of T650/5250-5 is not reported in the database (source: NCAMP NCP-RP (Cycom 5250-5 T650 Unitape), lamina summary table p.36, RTD m'
+B13  rep1 OK     3.4s src=llm nums=['5 %'] | 'The in-plane shear strength S of T650/5250-5 is not reported in the database (source: NCAMP NCP-RP (Cycom 5250-5 T650 Unitape), lamina summary table p.36, RTD m'
+B13  rep2 OK     3.2s src=llm nums=['5 %'] | 'The in-plane shear strength S of T650/5250-5 is not reported in the database (source: NCAMP NCP-RP (Cycom 5250-5 T650 Unitape), lamina summary table p.36, RTD m'
+B14  rep0 OK     1.8s src=llm nums=['2.3 GPa'] | 'The in-plane shear modulus G12 of Kevlar 49/epoxy is 2.3 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: confli'
+B14  rep1 OK     1.5s src=llm nums=['2.3 GPa'] | 'The in-plane shear modulus G12 of Kevlar 49/epoxy is 2.3 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: confli'
+B14  rep2 OK     1.4s src=llm nums=['2.3 GPa'] | 'The in-plane shear modulus G12 of Kevlar 49/epoxy is 2.3 GPa (source: Tsai & Hahn (1980) Introduction to Composite Materials, Technomic, no page; status: confli'
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 41/42 answers correct.**
+
+exit=0

@@ -1,0 +1,23 @@
+[llm.py] note: total thickness 1.0 mm is not written in the text -> ignored
+[current/ollama] OK      8.4s  N1 en, [..]T notation, kN/m   (LLM alone: OK)
+[llm.py] note: ply thickness x 6 != total thickness; the text speaks of a total -> using total
+[llm.py] note: ply thickness = total thickness / 6 plies
+[current/ollama] OK      4.7s  N2 vi, 6 plies listed, total thickness, moment   (LLM alone: wrong)
+[current/ollama] OK      3.5s  N3 en, Kevlar [0/90]s, shear + twisting moment   (LLM alone: OK)
+[current/ollama] OK      4.0s  N4 en, graphite, load in words (no symbol)   (LLM alone: OK)
+
+# LLM extraction benchmark (old28 set, 4 cases, repeat 1)
+Run: 2026-12-12 11:45. HF model: openai/gpt-oss-120b; Ollama model: gemma3:4b.
+
+'fully correct' = final CLT input of the agent (for the 'new' set also the source of the ply properties; 'must refuse' cases are correct only if the agent stops with a clear error). 'LLM alone' = first LLM answer without the Python checks against the text (v1 has no checks). Component columns count only the cases that must not be refused. 'source' = measured CSV row or ML group as expected (old sets: information only, not in 'fully correct').
+
+| version | backend | fully correct | LLM alone | material | plies+angles | thickness | loads (6 each) | source | refused correctly | parse errors | mean s/case |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| current | ollama | **4/4** | 3/4 | 4/4 | 4/4 | 4/4 | 24/24 | 4/4 | 0/0 | 0 | 5.1 |
+
+## Failures
+
+
+Saved D:\CompositeAgent\deliverables\benchmark\llm_benchmark_old28_20261212_1145.md / .json
+
+exit=0

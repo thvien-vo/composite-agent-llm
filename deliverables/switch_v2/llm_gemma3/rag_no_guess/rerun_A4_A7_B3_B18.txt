@@ -1,0 +1,8 @@
+rag module: D:\CompositeAgent\python\rag.py
+A4   rep0 OK    13.2s src=None nums=[] | ''
+A7   rep0 OK     5.4s src=llm nums=[] | 'The database does not contain it. The database has no material named Zylonex 77/Q-resin (source [N]: "The database has no material named Zylonex 77/Q-resin.").'
+B3   rep0 OK     1.8s src=llm nums=['91.6 MPa', '5 %', '5 %'] | 'Độ bền cắt S của AS4/8552 là 91.6 MPa (source: NCAMP NCP-RP-2010-008 Rev D, lamina summary table p.37, RTD mean as-measured; status: verified_pdf; S definition '
+B18  rep0 OK     2.2s src=llm nums=[] | 'The transverse modulus E2 of AS4/LMPAEK is not reported in the database (source [F]: Victrex LMPAEK UDT AS4-143-34 Qualification Material Property Data Report ('
+**Set A (name not in the database, 0 property numbers required): 39/39 answers correct.**
+**Set B (name in the database, table value required): 63/63 answers correct.**
+exit=0
