@@ -141,47 +141,72 @@ def _ask_ollama(prompt, json_schema=None):
 HF_CALL_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "logs", "hf_calls.log")
 
 
-def _count_hf_call(provider):
-    """One line per request sent to Hugging Face (credits are limited) -> logs/hf_calls.log."""
+def _count_hf_call(provider, detail=""):
+    """One line per request sent to Hugging Face (credits are limited) -> logs/hf_calls.log: time, provider asked
+    for ("auto" or a name), then (since 12/12/2026) the provider that answered (response header x-inference-provider),
+    finish_reason, length of the reply in characters and completion tokens."""
     try:
         os.makedirs(os.path.dirname(HF_CALL_LOG), exist_ok=True)
         with open(HF_CALL_LOG, "a", encoding="utf-8") as f:
-            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{provider}\n")
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{provider}" + (f"\t{detail}" if detail else "") + "\n")
     except OSError:
         pass
 
 
-def _ask_hf(prompt, json_schema=None):
-    from huggingface_hub import InferenceClient  # imported here so Ollama-only use needs no HF
+HF_MAX_TOKENS = 4000   # gpt-oss "thinks" first; too small a limit returns no content
+LAST_HF = {}           # details of the last Hugging Face reply: provider, finish_reason, chars, completion_tokens
+
+
+def _hf_request(model, prompt, json_schema, max_tokens):
+    """One chat completion through the OpenAI-compatible router of Hugging Face (the route that InferenceClient
+    uses with provider "auto"). Returns (text, details); the details name the provider that answered."""
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
+            "temperature": 0}
+    if json_schema is not None:
+        body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
+    req = urllib.request.Request(HF_ROUTER + "/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Authorization": "Bearer " + os.environ["HF_TOKEN"],
+                                          "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=HF_TIMEOUT) as r:
+            served_by = r.headers.get("x-inference-provider") or "?"
+            reply = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        served_by = e.headers.get("x-inference-provider") if e.headers else None
+        raise RuntimeError(f"HTTP {e.code} from {served_by or 'the router'}: "
+                           f"{e.read().decode('utf-8', 'replace')[:200]}") from None
+    choice = (reply.get("choices") or [{}])[0]
+    text = (choice.get("message") or {}).get("content") or ""
+    details = {"provider": served_by, "finish_reason": choice.get("finish_reason"), "chars": len(text),
+               "completion_tokens": (reply.get("usage") or {}).get("completion_tokens")}
+    return text, details
+
+
+def _ask_hf(prompt, json_schema=None, max_tokens=None):
     if not os.environ.get("HF_TOKEN"):
         raise RuntimeError("HF_TOKEN is not set")
-    kw = {}
-    if json_schema is not None:
-        kw["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "schema": json_schema}}
+    global LAST_HF
     last_err = None
     for attempt, provider in enumerate(HF_PROVIDERS):  # retry once, with "auto"
-        if provider == "auto":
-            client, model = InferenceClient(provider="auto", timeout=HF_TIMEOUT), HF_MODEL  # reads HF_TOKEN
-        else:   # a named provider through the router: the old route /<provider> is refused since 12/2026
-            client, model = InferenceClient(base_url=HF_ROUTER, timeout=HF_TIMEOUT), f"{HF_MODEL}:{provider}"
-        _count_hf_call(provider)
+        # "auto": the router chooses the provider; a named provider: "<model>:<provider>" through the same router
+        model = HF_MODEL if provider == "auto" else f"{HF_MODEL}:{provider}"
+        detail = ""
         try:
-            resp = client.chat.completions.create(
-                model=model,
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=4000,  # gpt-oss "thinks" first; too small a limit returns no content
-                temperature=0,
-                **kw,
-            )
-            text = resp.choices[0].message.content
-            if not text or not text.strip():
-                raise RuntimeError(f"empty reply (finish_reason={resp.choices[0].finish_reason})")
+            text, info = _hf_request(model, prompt, json_schema, max_tokens or HF_MAX_TOKENS)
+            LAST_HF = info
+            detail = (f"served_by={info['provider']}\tfinish={info['finish_reason']}\tchars={info['chars']}"
+                      f"\tcompletion_tokens={info['completion_tokens']}\tmax_tokens={max_tokens or HF_MAX_TOKENS}")
+            if not text.strip():
+                raise RuntimeError(f"empty reply (finish_reason={info['finish_reason']})")
             return text
         except Exception as e:
             last_err = e
+            detail = detail or f"error={type(e).__name__}: {str(e)[:120]}"
             if attempt + 1 < len(HF_PROVIDERS):
                 print(f"[llm.py] HF provider '{provider}' failed ({type(e).__name__}: {str(e)[:100]}) -> retrying")
                 time.sleep(1)
+        finally:
+            _count_hf_call(provider, detail)
     raise last_err
 
 
