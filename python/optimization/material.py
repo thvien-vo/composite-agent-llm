@@ -1,8 +1,9 @@
 """
 material.py - ply properties for the optimizer, built on the agent's existing mechanism (materials.py, ml.py):
 
-  * a name that matches exactly one row of composite_lamina_dataset_v4.csv (e.g. "IM7/8552") -> MEASURED values
-    of that row (materials.ply_properties); missing / excluded values of that row -> ML prediction + warning;
+  * a name that matches exactly one row of the material table (dataset.py; e.g. "IM7/8552") -> MEASURED values
+    of that row (materials.ply_properties); missing / excluded values of that row -> ML prediction + warning with
+    data v1, refused (materials.MissingPropertyError) with data v2;
   * otherwise -> ML prediction for the group (CFRP / GFRP / KEVLAR) + the reason;
   * a user dict (material_from_dict) with missing strengths -> those strengths from the ML prediction + warning.
 
@@ -71,16 +72,20 @@ def _print_warnings(m: Material, verbose: bool) -> None:
             print(f"  [warning] material: {w}")
 
 
-def get_material(name: str = "IM7/8552", group: str = "CFRP", verbose: bool = True) -> Material:
+def get_material(name: str = "IM7/8552", group: str = "CFRP", verbose: bool = True,
+                 given: Optional[Dict[str, float]] = None) -> Material:
     """Material by name using the agent's mechanism (measured CSV row if the name identifies exactly one row,
-    else the ML prediction for `group`). Missing strengths are replaced by the ML prediction with a warning."""
+    else the ML prediction for `group`). Data v1: missing strengths are replaced by the ML prediction with a warning.
+    Data v2 (dataset.py): a missing value of the row raises materials.MissingPropertyError unless `given` (SI values
+    written in the request) holds it."""
     import materials  # existing module (python/materials.py)
     from ml import predict_material
 
     row, note = materials.resolve(name, name)
     warnings = []
     if row:
-        props, source, notes = materials.ply_properties(types.SimpleNamespace(material_name=row, material=group))
+        props, source, notes = materials.ply_properties(types.SimpleNamespace(material_name=row, material=group),
+                                                        given=given)
         warnings += list(notes)
         mname = row
     else:
