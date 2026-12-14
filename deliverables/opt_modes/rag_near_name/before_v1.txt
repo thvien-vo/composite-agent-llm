@@ -1,0 +1,19 @@
+data v1
+
+Q: What is the Young's modulus E1 of T3000/5208?
+   name written in the question: T3000/5208; exact materials: []
+   1. T300/5208                                                    score 0.957 = similarity 0.707 + name 0.25 (embedding)
+   2. T40-800/5215                                                 score 0.657 = similarity 0.657 + name 0.00 (embedding)
+   3. T1100GC/TC380                                                score 0.657 = similarity 0.657 + name 0.00 (embedding)
+
+Q: What is the tensile strength Xt of AS4/8552-1?
+   name written in the question: AS4/8552-1; exact materials: []
+   1. AS4/8552                                                     score 0.999 = similarity 0.749 + name 0.25 (embedding)
+   2. AS4/3501-6                                                   score 0.972 = similarity 0.722 + name 0.25 (embedding)
+   3. AS4/MTM45-1                                                  score 0.969 = similarity 0.719 + name 0.25 (embedding)
+
+Q: Mô-đun đàn hồi E1 của AS4/8552-1 là bao nhiêu?
+   name written in the question: AS4/8552-1; exact materials: []
+   1. AS4/3501-6                                                   score 0.770 = similarity 0.520 + name 0.25 (embedding)
+   2. AS4/8552                                                     score 0.765 = similarity 0.515 + name 0.25 (embedding)
+   3. AS4/MTM45-1                                                  score 0.759 = similarity 0.509 + name 0.25 (embedding)

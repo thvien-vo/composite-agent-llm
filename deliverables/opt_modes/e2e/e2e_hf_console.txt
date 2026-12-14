@@ -1,0 +1,27 @@
+C1: FAIL  [min_compliance] mode=min_compliance status=proven_optimal [0_4/45/0/-45/90]s expl=None first_issues=0 checks={'no_error': False} 13.4 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>]
+C2: FAIL  [min_compliance] mode=None status=None expl=None first_issues=0 checks={'no_error': False} 1.0 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>]
+C3: FAIL  [min_compliance] mode=None status=None expl=None first_issues=0 checks={'no_error': False} 1.0 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>]
+C4: FAIL  [min_compliance] mode=None status=None expl=None first_issues=0 checks={'no_error': False} 1.0 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>]
+B1: FAIL  [max_bending] mode=None status=None expl=None first_issues=0 checks={'no_error': False} 1.0 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>]
+B2: FAIL  [max_bending] mode=None status=None expl=None first_issues=0 checks={'no_error': False} 1.0 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>]
+B3: FAIL  [max_bending] mode=None status=None expl=None first_issues=0 checks={'no_error': False} 49.8 s  [RuntimeError: All LLM backends failed:
+  Hugging Face (openai/gpt-oss-120b): TimeoutError: The read operation timed out]
+B4: PASS  [max_bending] mode=None status=None refusal='the bending stiffness to maximise is not given: say which bending stiffness to m' expl=None first_issues=0 checks=ok 7.5 s
+P1: PASS  [pareto] mode=pareto status=proven_optimal points=28 enum={'n_exact': 28, 'n_matched': 28, 'n_missing': 0, 'n_extra': 0} expl=prebuilt first_issues=1 checks=ok 36.4 s
+P2: PASS  [pareto] mode=pareto status=proven_optimal points=3 enum={'n_exact': 3, 'n_matched': 3, 'n_missing': 0, 'n_extra': 0} expl=llm-retry first_issues=2 checks=ok 47.2 s
+P3: PASS  [pareto] mode=pareto status=timeout_no_design points=0 enum=None expl=llm-retry first_issues=1 checks=ok 16.2 s
+P4: PASS  [pareto] mode=pareto status=proven_optimal points=20 enum={'n_exact': 20, 'n_matched': 20, 'n_missing': 0, 'n_extra': 0} expl=llm first_issues=0 checks=ok 35.8 s
+M1: PASS  [material_compare] mode=material_compare status=None top=[(1, 'T1100GC/TC380', 62, 11.4727404, 'feasible_not_proven'), (2, 'IM7/BT250E-6', 52, 11.6579112, 'feasible_not_proven'), (3, 'T1100G/3960', 42, 11.739067200000003, 'feasible_not_proven')] expl=llm first_issues=0 checks=ok 117.2 s
+M2: PASS  [material_compare] mode=material_compare status=None top=[(1, 'T1100GC/TC380', 24, 4.4410608, 'proven_optimal'), (2, 'T1100G/3960', 16, 4.4720256, 'proven_optimal'), (3, 'IM7/BT250E-6', 20, 4.4838119999999995, 'proven_optimal')] expl=llm first_issues=0 checks=ok 20.2 s
+M3: PASS  [material_compare] mode=material_compare status=None top=[(1, 'IM7/8552', 28, 8.091496000000001, 'proven_optimal'), (2, 'T1100GC/TC380', 44, 8.1419448, 'feasible_not_proven'), (3, 'AS4/3501-6', 42, 8.818992, 'feasible_not_proven')] expl=llm first_issues=0 checks=ok 68.4 s
+M4: PASS  [material_compare] mode=material_compare status=None top=[(1, 'IM7/BT250E-6', 36, 8.070861599999999, 'feasible_not_proven'), (2, 'IM7/8552', 28, 8.091496000000001, 'proven_optimal'), (3, 'T1100GC/TC380', 44, 8.1419448, 'feasible_not_proven')] expl=llm first_issues=0 checks=ok 62.6 s
+
+9/16 cases correct
+HF calls of the round so far: 36
+FAILED: 7 case(s)

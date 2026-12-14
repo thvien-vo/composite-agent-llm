@@ -238,17 +238,26 @@ class Key(NamedTuple):
     tertiary: float = 0.0       # compliance: D11 / D22 / D66 of the main load direction (larger wins); else 0
 
 
-def score(kind: str, lam, c):
-    """Objective to maximise: lambda, or -c."""
+def score(kind: str, lam, c, ddir=None):
+    """Objective to maximise: lambda, or -c; kind "bending" (objective max_bending of modes.py): ddir, the bending
+    stiffness D11 / D22 / D66 of the chosen direction."""
+    if kind == "bending":
+        return np.asarray(ddir, dtype=float) if np.ndim(ddir) else float(ddir)
     return lam if kind == "lambda" else -np.asarray(c)
 
 
+# kinds whose ties are broken by the bending stiffness ddir before the sequence (compliance: the main load direction;
+# bending: the objective itself, so that a design without strength is ranked by strength margin, then ddir)
+_DDIR_TIE_KINDS = ("compliance", "bending")
+
+
 def make_key(kind: str, sf: float, rs: float, lam: float, c: float, half: Sequence[int], ddir: float = 0.0) -> Key:
-    """ddir: bending stiffness of the main load direction (used by the compliance objective only)."""
+    """ddir: bending stiffness of the main load direction (compliance objective), or of the chosen direction (kind
+    "bending", modes.py: it is then also the objective)."""
     tier = 0 if rs >= sf else 1
-    s = float(score(kind, lam, c))
+    s = float(score(kind, lam, c, ddir))
     return Key(bool(rs >= sf and lam >= sf), tier, s if tier == 0 else float(rs), float(rs) if tier == 0 else 0.0,
-               tuple(int(x) for x in half if x >= 0), float(ddir) if kind == "compliance" else 0.0)
+               tuple(int(x) for x in half if x >= 0), float(ddir) if kind in _DDIR_TIE_KINDS else 0.0)
 
 
 def _ranked_value(kind: str, sf: float, rs: float, lam: float, c: float) -> Tuple[float, str]:
@@ -303,10 +312,10 @@ def rank_order(res: Dict[str, np.ndarray], sf: float, kind: str) -> np.ndarray:
     rs, lam = res["rf_strength"], res["lam"]
     tier = (rs < sf).astype(int)
     feas = (rs >= sf) & (lam >= sf)
-    s = score(kind, lam, res["c"])
+    s = score(kind, lam, res["c"], res.get("ddir"))
     primary = np.where(tier == 0, s, rs)
     secondary = np.where(tier == 0, rs, 0.0)
-    tertiary = res["ddir"] if (kind == "compliance" and "ddir" in res) else np.zeros(len(rs))
+    tertiary = res["ddir"] if (kind in _DDIR_TIE_KINDS and "ddir" in res) else np.zeros(len(rs))
     return np.lexsort((-tertiary, -secondary, -primary, tier, ~feas))
 
 
@@ -321,7 +330,7 @@ def select(rs, lam, c, halves, kind: str, sf: float, ddir=None) -> int:
     stiffness of the main load direction of every design (compliance objective; None = not used)."""
     rs, lam, c = (np.asarray(v, dtype=float) for v in (rs, lam, c))
     halves = np.asarray(halves)
-    s = score(kind, lam, c)
+    s = score(kind, lam, c, ddir)
     feas = (rs >= sf) & (lam >= sf)
     t0 = rs >= sf
     if feas.any() or t0.any():
@@ -331,7 +340,7 @@ def select(rs, lam, c, halves, kind: str, sf: float, ddir=None) -> int:
     else:
         idx = np.arange(len(rs))
         keep = _window(idx, rs[idx])
-    if kind == "compliance" and ddir is not None:
+    if kind in _DDIR_TIE_KINDS and ddir is not None:
         keep = _window(keep, np.asarray(ddir, dtype=float)[keep])
     order = np.lexsort(halves[keep].T[::-1])            # first ply = primary key
     return int(keep[order[0]])

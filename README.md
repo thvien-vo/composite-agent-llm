@@ -77,7 +77,8 @@ comparison check now rejects, and the log of a request that fails twice. Its str
 <p align="center"><img src="docs/figures/F5_optimisation.png" alt="Optimisation" width="100%"></p>
 
 `python/design.py` and `python/optimization/`:
-- **Objectives:** the fewest plies, or the stiffest laminate with a fixed ply count.
+- **Objectives:** the fewest plies, the stiffest laminate with a fixed ply count, and the modes listed in
+  [Design modes](#design-modes).
 - **Constraints:** Max Stress and Tsai-Wu with a safety factor, and Rayleigh-Ritz buckling with D16, D26 and shear of
   both signs.
 - **Design rules:** symmetric, balanced, ≥ 10 % of the plies in each direction, ≤ 4 identical plies in a row; angles
@@ -90,6 +91,22 @@ comparison check now rejects, and the log of a request that fails twice. Its str
   - strength again in MATLAB (`matlab/clt_engine.m`);
   - buckling with an independent polynomial Ritz solution;
   - comparison with the smallest quasi-isotropic laminate.
+
+### Design modes
+
+Python rules choose the mode from the words of the request (English or Vietnamese) and print `mode: ...`. When a
+request names two objectives, the earlier rules decide and a note says so. Every mode keeps the design rules and the
+constraints above (strength safety factor ≥ 1.5; buckling factor ≥ 1.5 under compression or shear). Each result has
+one of four statuses: `proven_optimal`, `feasible_not_proven`, `infeasible` or `timeout_no_design`.
+
+| Mode | What it finds | Example request |
+|---|---|---|
+| `min_plies` | The fewest plies. | "Design the lightest IM7/8552 laminate for a shear load Nxy = 40 kN/m." |
+| `max_stiffness` | The largest buckling factor for a fixed ply count (under tension: the smallest in-plane compliance). | "Design the stiffest IM7/8552 laminate with 24 plies for Nx = -10 kN/m." |
+| `min_compliance` | The smallest in-plane compliance c = NᵀA⁻¹N for a fixed ply count. A depends only on the plies per angle, so the order comes from the tie-breaks: strength factor, then D in the main load direction, then the lexicographic order. | "Design the laminate with the highest in-plane stiffness, 16 plies, IM7/8552, Nx = 500 N/mm" |
+| `max_bending` | The largest D11, D22 or D66 for a fixed ply count. A request without the direction is refused with a hint. | "Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate under Nx = -200 N/mm" |
+| `pareto` | A Pareto set (NSGA-II) of (λ, in-plane stiffness), (λ, D11 or D22) or (plies, λ). The answer has a table of ≤ 10 designs, names the knee if there is one, and writes a CSV and a figure. For N ≤ 16 the set is compared with every valid sequence. | "Show the Pareto front of the buckling load factor and the bending stiffness D11 for a 16-ply IM7/8552 laminate under Nxy = 10 kN/m" |
+| `material_compare` | The lightest laminate (kg/m² = plies × CPT × density) of every data v2 material that has all ply properties, a density and a CPT, ranked. Materials less than 3 % above the lightest are marked tied within data uncertainty (nominal CPT, source density). Excluded materials are listed with the reason. | "Which material gives the lightest laminate for Nx = -300 N/mm and Nxy = 50 N/mm?" |
 
 ### Material data: retrieval with an exact-name gate
 
@@ -366,6 +383,8 @@ python/
   llm.py, schemas.py          LLM reading, explanation and guardrails
   compare_check.py            check of comparisons in explanations
   design.py                   design from a request in words
+  design_modes.py, mode_words.py   design modes min_compliance, max_bending, pareto, material_compare
+  material_compare.py         lightest laminate of each material, ranked by kg/m2
   plate.py, fsdt.py           thick-plate branch, Navier solution
   rag.py                      material questions with sources
   dataset.py                  choice of the material data (COMPOSITE_DATA: v2 by default, v1)
@@ -373,7 +392,8 @@ python/
   composite_lamina_dataset_v4.csv   data v1: 25 lamina systems with their sources
 data/
   materials_v2.csv            data v2: 48 lamina systems (materials_v2_long.csv: one value per line, with its page)
-  optimization/               CLT, failure criteria, Ritz buckling, exact search, GA, NSGA-II, pytest suite
+  optimization/               CLT, failure criteria, Ritz buckling, exact search, GA, NSGA-II (pareto.py), the
+                              exact searches of the design modes (modes.py), pytest suite
 matlab/
   clt_engine.m                CLT engine
   fsdt/                       CS-DSG3 plate element (see its README for the origin of the code)

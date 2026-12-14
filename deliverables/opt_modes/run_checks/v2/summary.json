@@ -1,0 +1,182 @@
+{
+ "when": "2026-12-14 14:43",
+ "note": "each step run alone (run_checks.py --only <step>), Ollama models stopped between steps",
+ "steps": {
+  "test_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 3.0,
+   "kind": "unit"
+  },
+  "test_explain_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 3.5,
+   "kind": "unit"
+  },
+  "test_design_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 17.6,
+   "kind": "unit"
+  },
+  "test_ml": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 3.1,
+   "kind": "unit"
+  },
+  "demo_reference": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": true,
+   "seconds": 8.6,
+   "kind": "unit"
+  },
+  "pytest_optimization": {
+   "exit": 0,
+   "passed": 176,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "seconds": 194.9,
+   "kind": "unit"
+  },
+  "demo_analysis": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "max_FI": "0.3405",
+   "ABD11": "7.637e+07",
+   "critical_ply": "4",
+   "safety_factor": "2.937",
+   "explanation_source": "llm",
+   "guardrail": "[guardrail] every number in the explanation matches the CLT data and is named as what it is",
+   "seconds": 20.0,
+   "kind": "demo"
+  },
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 21.4,
+   "kind": "demo"
+  },
+  "guardrail_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 0.1,
+   "kind": "unit"
+  },
+  "guardrail_wiring": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 7.9,
+   "kind": "unit"
+  },
+  "unit_reader": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "172/172"
+   ],
+   "seconds": 5.1,
+   "kind": "unit"
+  },
+  "rag_guarantee": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 14.0,
+   "kind": "unit"
+  },
+  "benchmarks_classic": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "60/60"
+   ],
+   "seconds": 76.0,
+   "kind": "unit"
+  },
+  "fsdt_plate_mode": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "47/47"
+   ],
+   "seconds": 4.6,
+   "kind": "unit"
+  },
+  "fsdt_validation": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "37/37"
+   ],
+   "seconds": 51.4,
+   "kind": "unit"
+  },
+  "data_v2": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 10.9,
+   "kind": "unit"
+  },
+  "opt_modes_exact": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "58/58"
+   ],
+   "seconds": 40.9,
+   "kind": "unit"
+  },
+  "opt_modes_pareto": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "41/41"
+   ],
+   "seconds": 129.1,
+   "kind": "unit"
+  },
+  "opt_modes_material_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "60/60"
+   ],
+   "seconds": 29.9,
+   "kind": "unit"
+  },
+  "opt_modes_routing": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "52/52"
+   ],
+   "seconds": 4.2,
+   "kind": "unit"
+  }
+ }
+}

@@ -1,0 +1,1188 @@
+[
+ {
+  "id": "C1",
+  "text": "Design the laminate with the highest in-plane stiffness, 16 plies, IM7/8552, Nx = 500 N/mm",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design words: design",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "min_compliance",
+  "spec": {
+   "mode": "min_compliance",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 500000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 7.6,
+  "status4": "proven_optimal",
+  "sequence": "[0_4/45/0/-45/90]s",
+  "n": 16,
+  "value": 1121.3259586467734,
+  "value_name": "in-plane compliance",
+  "lambda_16x16": Infinity,
+  "strength_margin": 3.099738769456938,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 45.413555495826316,
+  "enumeration_sequence": "[0_4/45/0/-45/90]s",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "same_as_enumeration": true,
+   "matlab": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "Starting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.0 s)\n  RESULT   : [0_4/45/0/-45/90]s   16 plies (2 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 10   +45: 2   -45: 2   90: 2\n  objective: in-plane compliance c = 1121.33 N/m (minimised)\n  [order] the in-plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser chooses these numbers, then a valid order by the tie-break rules: the larger strength reserve factor, then the larger bending stiffness D11 (main load direction), then the lexicographic order of the sequence\n  bending stiffness: D11 101.941   D22 8.50474   D66 5.24009 N m;  in-plane compliance 1121.33 N/m\n  buckling factor: none (the loads cannot make the plate buckle)\n  strength reserve factor: 3.09974 (Max Stress 3.523, Tsai-Wu 3.1); MATLAB clt_engine.m 3.09974 -> PASS\n  margin   : 3.1 (required 1.5) governed by Tsai-Wu  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  in-plane compliance 2054.22 N/m  -> this design 45.4 % lower\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 13.4,
+  "group": "min_compliance",
+  "hf_used_after": 3
+ },
+ {
+  "id": "C2",
+  "text": "Thiết kế tấm 24 lớp IM7/8552 cứng nhất trong mặt phẳng chịu Nx = 300 kN/m và Nxy = 100 kN/m",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design words: thiết kế, tấm 24 lớp im7/8552 cứng nhất",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+  "checks": {
+   "router": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 1.0,
+  "group": "min_compliance",
+  "hf_used_after": 5
+ },
+ {
+  "id": "C3",
+  "text": "Minimise the in-plane compliance of a 16-ply IM7/8552 laminate under Nx = 200 kN/m and Ny = -12 kN/m",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design mode words: minimise the in-plane compliance + loads",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+  "checks": {
+   "router": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 1.0,
+  "group": "min_compliance",
+  "hf_used_after": 7
+ },
+ {
+  "id": "C4",
+  "text": "Tấm IM7/8552 16 lớp có độ cứng trong mặt phẳng lớn nhất, chịu cắt Nxy = 10 kN/m",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design mode words: độ cứng trong mặt phẳng + loads",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+  "checks": {
+   "router": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 1.0,
+  "group": "min_compliance",
+  "hf_used_after": 9
+ },
+ {
+  "id": "B1",
+  "text": "Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate under Nx = -200 N/mm",
+  "expected": "max_bending",
+  "class": "design",
+  "why": "design mode words: bending stiffness, d11  + loads",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+  "checks": {
+   "router": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 1.0,
+  "group": "max_bending",
+  "hf_used_after": 11
+ },
+ {
+  "id": "B2",
+  "text": "Tối đa hóa độ cứng xoắn của tấm IM7/8552 16 lớp chịu Nxy = 10 kN/m",
+  "expected": "max_bending",
+  "class": "design",
+  "why": "design mode words: độ cứng xoắn + loads",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+  "checks": {
+   "router": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 1.0,
+  "group": "max_bending",
+  "hf_used_after": 13
+ },
+ {
+  "id": "B3",
+  "text": "Design a 16-ply IM7/8552 laminate with the largest bending stiffness along y for Ny = -12 kN/m and Nx = 100 kN/m",
+  "expected": "max_bending",
+  "class": "design",
+  "why": "design words: design, laminate with the largest bending stiffness",
+  "error": "RuntimeError: All LLM backends failed:\n  Hugging Face (openai/gpt-oss-120b): TimeoutError: The read operation timed out",
+  "checks": {
+   "router": true,
+   "no_error": false
+  },
+  "correct": false,
+  "printed": "[llm.py] HF provider 'auto' failed (URLError: <urlopen error [Errno 11001] getaddrinfo failed>) -> retrying\n",
+  "total_s": 49.8,
+  "group": "max_bending",
+  "hf_used_after": 15
+ },
+ {
+  "id": "B4",
+  "text": "Thiết kế tấm IM7/8552 24 lớp có độ cứng uốn lớn nhất chịu Nx = -20 kN/m",
+  "expected": "refused:D11",
+  "class": "design",
+  "why": "design words: thiết kế",
+  "refusal": "the bending stiffness to maximise is not given: say which bending stiffness to maximise: 'bending stiffness along x' (D11), 'bending stiffness along y' (D22) or 'twisting stiffness' (D66), e.g. 'Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate under Nx = -200 N/mm' / 'độ cứng uốn the",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "refused_as_expected": true
+  },
+  "correct": true,
+  "printed": "",
+  "total_s": 7.5,
+  "group": "max_bending",
+  "hf_used_after": 16
+ },
+ {
+  "id": "P1",
+  "text": "Show the Pareto front of the buckling load factor and the bending stiffness D11 for a 16-ply IM7/8552 laminate under Nxy = 10 kN/m",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: pareto, bending stiffness, d11  + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "lambda",
+    "D11"
+   ],
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 10000.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 26.2,
+  "status4": "proven_optimal",
+  "n_points": 28,
+  "knee": null,
+  "verified": true,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.png"
+  },
+  "enumeration": {
+   "n_exact": 28,
+   "n_matched": 28,
+   "n_missing": 0,
+   "n_extra": 0
+  },
+  "table": [
+   [
+    "[45/-45_2/45/-45/45/0/90]s",
+    [
+     2.0127237066065367,
+     33.729707283235996
+    ],
+    76.69425511543895
+   ],
+   [
+    "[45/-45_2/45/0_3/90]s",
+    [
+     1.9126029893996628,
+     42.03373342942203
+    ],
+    54.83504251837472
+   ],
+   [
+    "[45/0/-45_3/45/90/45]s",
+    [
+     1.8347241076834802,
+     51.210719656071944
+    ],
+    76.69425511543895
+   ],
+   [
+    "[45/-45/0/-45/0/45/0/90]s",
+    [
+     1.8291121620326645,
+     52.71033847451834
+    ],
+    54.83504251837472
+   ],
+   [
+    "[45/-45/0_2/-45/0/45/90]s",
+    [
+     1.7357285022168811,
+     58.04864099706649
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45_2/45/0_2/90]s",
+    [
+     1.6941625126099262,
+     61.607509345431936
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45_2/0/45/0/90]s",
+    [
+     1.6787887029739794,
+     64.276660606706
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45/0/-45/0/90/45]s",
+    [
+     1.6239433499590414,
+     69.30163376026292
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45/0_2/-45/45/90]s",
+    [
+     1.5318969992580425,
+     72.28411439052825
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0_2/45/-45_2/0/45/90]s",
+    [
+     1.5072624570826805,
+     79.40185108725912
+    ],
+    54.83504251837472
+   ]
+  ],
+  "explanation": {
+   "source": "prebuilt",
+   "first_issues": [
+    "'28' is the number of Pareto designs (a number of materials or designs), but its sentence does not say what it is"
+   ],
+   "issues": [
+    "'28' is the number of Pareto designs (a number of materials or designs), but its sentence does not say what it is"
+   ],
+   "text": "The Pareto set of the buckling load factor and the bending stiffness D11 has 28 designs: improving one objective makes the other worse. One end of the set is [45/-45_2/45/-45/45/0/90]s (buckling load factor 2.0127, bending stiffness D11 33.73 N·m); the other end is [0_2/45/-45_2/0/45/90]s (buckling load factor 1.5073, bending stiffness D11 79.402 N·m). The set has no clear knee. Check by enumeration of every valid design: the exact set has 28 designs, NSGA-II found 28 and missed 0; status: exact Pareto set: checked by enumeration of every valid design.",
+   "prebuilt_self_check": [],
+   "rejected": [
+    "The Pareto set trades off buckling load factor against bending stiffness D11, so improving one makes the other worse. A total of 28 designs were identified, and the set was verified by enumeration as an exact Pareto set 28 designs; NSGA‑II found 28, missed 0. At one end, design 1 offers a buckling load factor of 2.0127 and a bending stiffness D11 of 33.73 N m. At the opposite end, design 10 provides a buckling load factor of 1.5073 and a bending stiffness D11 of 79.402 N m. No knee is present (knee = none), and the result status is proven_optimal.",
+    "The design mode is a Pareto set of two objectives—buckling load factor and bending stiffness D11—so improving one makes the other worse. A total of 28 designs constitute the Pareto set, identified by NSGA‑II and confirmed by enumeration as an exact Pareto set 28 designs; NSGA‑II found 28, missed 0. At one extreme, design 1 provides a buckling load factor of 2.0127 and a bending stiffness D11 of 33.73 N m. At the opposite extreme, design 10 provides a buckling load factor of 1.5073 and a bending stiffness D11 of 79.402 N m. No knee is present (knee = none), and the result status is proven_optimal."
+   ]
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 8000 designs analysed, 1475 generations, stopped by budget, 14.2 s); every analysed design kept\n  ply count: 16 plies, fixed by given in the request\n  check    : enumeration of every valid design (10056 designs, 2268 feasible, 3.6 s): exact Pareto set 28 points; NSGA-II found 28, missed 0, 0 of its points are not in the exact set\n  RESULT   : 28 Pareto designs -> status proven_optimal (the set is the exact one: checked by enumeration)\n  table (10 of 28 designs, from one end of the set to the other):\n     #  stacking sequence                            buckling load factor bending stiffness D11 [N m] strength RF lambda 16x16 poly diff MATLAB\n     1  [45/-45_2/45/-45/45/0/90]s                                 2.0127                      33.73       76.69       2.0116    +0.00%   PASS\n     2  [45/-45_2/45/0_3/90]s                                      1.9126                     42.034       54.84       1.9114    +0.01%   PASS\n     3  [45/0/-45_3/45/90/45]s                                     1.8347                     51.211       76.69       1.8339    +0.00%   PASS\n     4  [45/-45/0/-45/0/45/0/90]s                                  1.8291                      52.71       54.84       1.8283    +0.00%   PASS\n     5  [45/-45/0_2/-45/0/45/90]s                                  1.7357                     58.049       54.84       1.7347    +0.01%   PASS\n     6  [0/45/-45_2/45/0_2/90]s                                    1.6942                     61.608       54.84       1.6932    +0.01%   PASS\n     7  [0/45/-45_2/0/45/0/90]s                                    1.6788                     64.277       54.84       1.6779    +0.00%   PASS\n     8  [0/45/-45/0/-45/0/90/45]s                                  1.6239                     69.302       54.84       1.6232    +0.00%   PASS\n     9  [0/45/-45/0_2/-45/45/90]s                                  1.5319                     72.284       54.84       1.5307    +0.01%   PASS\n    10  [0_2/45/-45_2/0/45/90]s                                    1.5073                     79.402       54.84       1.5066    +0.00%   PASS\n  knee     : none (no point is 0.05 or more from the line between the two ends of the scaled set)\n  [note] lambda of the search and of the table columns: Ritz 8x8 (search model); 'lambda 16x16' is the reported value with the polynomial Ritz check\n  files    : deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.csv, deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.pdf, deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.png\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - '28' is the number of Pareto designs (a number of materials or designs), but its sentence does not say what it is\n",
+  "total_s": 36.4,
+  "group": "pareto",
+  "hf_used_after": 19
+ },
+ {
+  "id": "P2",
+  "text": "Đánh đổi giữa số lớp và hệ số tải tới hạn mất ổn định của tấm IM7/8552 chịu Nxy = 3 kN/m, từ 8 đến 16 lớp",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: đánh đổi + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "plies",
+    "lambda"
+   ],
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 3000.0
+   },
+   "n": [
+    8,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 27.8,
+  "status4": "proven_optimal",
+  "n_points": 3,
+  "knee": null,
+  "verified": true,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.png"
+  },
+  "enumeration": {
+   "n_exact": 3,
+   "n_matched": 3,
+   "n_missing": 0,
+   "n_extra": 0
+  },
+  "table": [
+   [
+    "[45/-45_2/0/45/90]s",
+    [
+     12.0,
+     2.7715691904493225
+    ],
+    173.51962729104383
+   ],
+   [
+    "[45/-45_2/45/0/90_2]s",
+    [
+     14.0,
+     4.318259607447815
+    ],
+    178.15155117614648
+   ],
+   [
+    "[45/-45_2/45/-45/45/0/90]s",
+    [
+     16.0,
+     6.709079022021785
+    ],
+    255.64751705146315
+   ]
+  ],
+  "explanation": {
+   "source": "llm-retry",
+   "first_issues": [
+    "'3' is the buckling load factor of design 1 (a buckling load factor) or the number of Pareto designs (a number of materials or designs) or Nxy (a load) or a design number (a rank), but its sentence does not say what it is",
+    "the Pareto set has no knee, but the text says 'knee'"
+   ],
+   "issues": [],
+   "text": "The laminate design problem has two competing objectives—minimizing the number of plies and maximizing the buckling load factor—so that improving one worsens the other. A Pareto set of three designs was obtained, and enumeration confirmed that this set of three designs is exact (NSGA‑II found three designs and missed zero). The lower‑end of the set is design 1 with 12 plies and a buckling load factor of 2.7716, while the upper‑end is design 3 with 16 plies and a buckling load factor of 6.7091. No design stands out as a knee; there is no knee in this straight‑line trade‑off. The overall result status is proven_optimal (exact Pareto set: checked by enumeration of every valid design).",
+   "prebuilt_self_check": null,
+   "rejected": [
+    "The two objectives of the laminate design are the number of plies and the buckling load factor, which trade off against each other. NSGA‑II produced a Pareto set of 3 designs, and enumeration confirmed an exact Pareto set 3 designs; NSGA‑II found 3, missed 0. The lower‑end design has 12 plies and a buckling load factor of 2.7716, while the upper‑end design has 16 plies and a buckling load factor of 6.7091. The knee = none, so no design stands out as a knee. The result status is proven_optimal (exact Pareto set: checked by enumeration of every valid design)."
+   ]
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 8000 designs analysed, 1919 generations, stopped by budget, 20.6 s); every analysed design kept\n  check    : enumeration of every valid design (13236 designs, 13004 feasible, 4.8 s): exact Pareto set 3 points; NSGA-II found 3, missed 0, 0 of its points are not in the exact set\n  RESULT   : 3 Pareto designs -> status proven_optimal (the set is the exact one: checked by enumeration)\n  table (3 of 3 designs, from one end of the set to the other):\n     #  stacking sequence                                 number of plies       buckling load factor strength RF lambda 16x16 poly diff MATLAB\n     1  [45/-45_2/0/45/90]s                                            12                     2.7716       173.5       2.7702    +0.00%   PASS\n     2  [45/-45_2/45/0/90_2]s                                          14                     4.3183       178.2       4.3152    +0.01%   PASS\n     3  [45/-45_2/45/-45/45/0/90]s                                     16                     6.7091       255.6       6.7053    +0.00%   PASS\n  knee     : none (no point is 0.05 or more from the line between the two ends of the scaled set)\n  [note] lambda of the search and of the table columns: Ritz 8x8 (search model); 'lambda 16x16' is the reported value with the polynomial Ritz check\n  files    : deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.csv, deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.pdf, deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.png\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n  [check] the explanation has 2 problem(s) -> asking the LLM again (once):\n          - '3' is the buckling load factor of design 1 (a buckling load factor) or the number of Pareto designs (a number of materials or designs) or Nxy (a load) or a design number (a rank), but its sentence does not say what it is\n          - the Pareto set has no knee, but the text says 'knee'\n",
+  "total_s": 47.2,
+  "group": "pareto",
+  "hf_used_after": 22
+ },
+ {
+  "id": "P3",
+  "text": "Pareto set of buckling load factor versus in-plane stiffness, 24-ply IM7/8552 laminate, Nx = -100 kN/m and Nxy = 20 kN/m",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: pareto, in-plane stiffness + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "lambda",
+    "compliance"
+   ],
+   "loads": {
+    "Nx": -100000.0,
+    "Ny": 0.0,
+    "Nxy": 20000.0
+   },
+   "n": [
+    24,
+    24
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 4.2,
+  "status4": "timeout_no_design",
+  "n_points": 0,
+  "knee": null,
+  "verified": false,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-compliance_IM7-8552_Nx-100k_Nxy20k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-compliance_IM7-8552_Nx-100k_Nxy20k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-compliance_IM7-8552_Nx-100k_Nxy20k.png"
+  },
+  "enumeration": null,
+  "table": [],
+  "explanation": {
+   "source": "llm-retry",
+   "first_issues": [
+    "the Pareto set has no knee, but the text says 'knee'"
+   ],
+   "issues": [],
+   "text": "The design mode treats buckling load factor and in‑plane compliance as two competing objectives, so improving one makes the other worse. NSGA‑II produced 0 designs in the Pareto set, each would have 24 plies if any existed. Because no designs were found, the set has no defined end points with specific buckling load factor or compliance values. There is no knee design (knee = none). The set was not checked by enumeration (more than 16 plies) and the result status is timeout_no_design, meaning no feasible design was found within the limits.",
+   "prebuilt_self_check": null,
+   "rejected": [
+    "The design mode treats buckling load factor and in‑plane compliance as a Pareto set, so improving one objective makes the other worse. NSGA‑II found 0 designs in the Pareto set, each would have 24 plies if any existed. Because no designs were found, there are no end points with specific buckling load factor or compliance values. The knee is none, meaning no design stands out along the line between the two ends. The set was not checked by enumeration (more than 16 plies) and the result status is timeout_no_design, indicating that no feasible design was found within the limits."
+   ]
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 8002 designs analysed, 230 generations, stopped by budget, 4.1 s); every analysed design kept\n  ply count: 24 plies, fixed by given in the request\n  check    : no enumeration (more than 16 plies); the Pareto set of NSGA-II is not proven\n  RESULT   : 0 Pareto designs -> status timeout_no_design (no feasible design found within the limits (not a proof that there is none))\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - the Pareto set has no knee, but the text says 'knee'\n",
+  "total_s": 16.2,
+  "group": "pareto",
+  "hf_used_after": 25
+ },
+ {
+  "id": "P4",
+  "text": "Tập Pareto giữa hệ số tải tới hạn và độ cứng uốn D22 của tấm IM7/8552 14 lớp chịu Nx = -3 kN/m và Nxy = 2 kN/m",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: pareto, độ cứng uốn, d22  + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "lambda",
+    "D22"
+   ],
+   "loads": {
+    "Nx": -3000.0,
+    "Ny": 0.0,
+    "Nxy": 2000.0
+   },
+   "n": [
+    14,
+    14
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 28.2,
+  "status4": "proven_optimal",
+  "n_points": 20,
+  "knee": 5,
+  "verified": true,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.png"
+  },
+  "enumeration": {
+   "n_exact": 20,
+   "n_matched": 20,
+   "n_missing": 0,
+   "n_extra": 0
+  },
+  "table": [
+   [
+    "[45/-45_2/45/0_2/90]s",
+    [
+     1.7965333868411628,
+     20.726397599263223
+    ],
+    253.9208704155844
+   ],
+   [
+    "[45/-45_2/45/0/90_2]s",
+    [
+     1.7964463956366319,
+     22.129951798026266
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45_2/45/90_2/0]s",
+    [
+     1.7960233988171117,
+     25.739091166274086
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45_2/90/45/0_2]s",
+    [
+     1.7633876400685013,
+     27.004688228785124
+    ],
+    253.9208704155844
+   ],
+   [
+    "[45/-45_2/90/45/90/0]s",
+    [
+     1.7631713450085138,
+     28.408242427548167
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45/90/-45/45/0/90]s",
+    [
+     1.6880402712657336,
+     30.764064319830993
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45/90/-45/90/45/0]s",
+    [
+     1.6786070430565596,
+     33.74654495009633
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/90/-45_2/90/45/0]s",
+    [
+     1.5572734213051747,
+     38.19513038555312
+    ],
+    237.46210749513924
+   ],
+   [
+    "[90/45/-45_2/45/0/90]s",
+    [
+     1.542386500454019,
+     40.550952277835954
+    ],
+    237.46210749513924
+   ],
+   [
+    "[90/45/-45_2/90/45/0]s",
+    [
+     1.5321660088942608,
+     43.53343290810128
+    ],
+    237.46210749513924
+   ]
+  ],
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The design mode is a Pareto set of two objectives—buckling load factor and bending stiffness D22—where improving one makes the other worse. Twenty Pareto designs were identified by NSGA‑II. At one end, design 1 has a buckling load factor of 1.7965 and a bending stiffness D22 of 20.726 N m, while at the opposite end design 10 has a buckling load factor of 1.5322 and a bending stiffness D22 of 43.533 N m. The knee of the front is design 3 (knee) with a buckling load factor of 1.796 and a bending stiffness D22 of 25.739 N m. The set was verified by enumeration as an exact Pareto set of 20 designs (NSGA‑II found 20, missed 0) and the result status is proven_optimal.",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 2423 designs analysed, 2521 generations, stopped by stall, 20.7 s); every analysed design kept\n  ply count: 14 plies, fixed by given in the request\n  check    : enumeration of every valid design (2448 designs, 372 feasible, 0.8 s): exact Pareto set 20 points; NSGA-II found 20, missed 0, 0 of its points are not in the exact set\n  RESULT   : 20 Pareto designs -> status proven_optimal (the set is the exact one: checked by enumeration)\n  table (10 of 20 designs, from one end of the set to the other):\n     #  stacking sequence                            buckling load factor bending stiffness D22 [N m] strength RF lambda 16x16 poly diff MATLAB\n     1  [45/-45_2/45/0_2/90]s                                      1.7965                     20.726       253.9       1.7963    +0.01%   PASS\n     2  [45/-45_2/45/0/90_2]s                                      1.7964                      22.13       237.5       1.7962    +0.01%   PASS\n     3  [45/-45_2/45/90_2/0]s                                       1.796                     25.739       237.5       1.7958    +0.01%   PASS   <- knee\n     4  [45/-45_2/90/45/0_2]s                                      1.7634                     27.005       253.9       1.7633    +0.00%   PASS\n     5  [45/-45_2/90/45/90/0]s                                     1.7632                     28.408       237.5        1.763    +0.00%   PASS\n     6  [45/-45/90/-45/45/0/90]s                                    1.688                     30.764       237.5       1.6877    +0.01%   PASS\n     7  [45/-45/90/-45/90/45/0]s                                   1.6786                     33.747       237.5       1.6785    +0.00%   PASS\n     8  [45/90/-45_2/90/45/0]s                                     1.5573                     38.195       237.5       1.5564    +0.04%   PASS\n     9  [90/45/-45_2/45/0/90]s                                     1.5424                     40.551       237.5       1.5422    +0.01%   PASS\n    10  [90/45/-45_2/90/45/0]s                                     1.5322                     43.533       237.5       1.5321    +0.00%   PASS\n  knee     : [45/-45_2/45/90_2/0]s (largest distance to the line between the two ends of the scaled set: 0.154); the program names it, it does not choose a design for you\n  [note] lambda of the search and of the table columns: Ritz 8x8 (search model); 'lambda 16x16' is the reported value with the polynomial Ritz check\n  files    : deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.csv, deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.pdf, deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.png\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 35.8,
+  "group": "pareto",
+  "hf_used_after": 27
+ },
+ {
+  "id": "M1",
+  "text": "Which material gives the lightest laminate for Nx = -300 N/mm and Nxy = 50 N/mm?",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "design words: lightest",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": -300000.0,
+    "Ny": 0.0,
+    "Nxy": 50000.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [],
+    "matrices": [],
+    "named": [],
+    "exclude_datasheet": false
+   },
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 111.8,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "T1100GC/TC380",
+    62,
+    11.4727404,
+    "feasible_not_proven"
+   ],
+   [
+    2,
+    "IM7/BT250E-6",
+    52,
+    11.6579112,
+    "feasible_not_proven"
+   ],
+   [
+    3,
+    "T1100G/3960",
+    42,
+    11.739067200000003,
+    "feasible_not_proven"
+   ],
+   [
+    4,
+    "IMS65/EP2190",
+    54,
+    11.9251764,
+    "feasible_not_proven"
+   ],
+   [
+    5,
+    "T40-800/5215",
+    54,
+    12.041568000000002,
+    "feasible_not_proven"
+   ],
+   [
+    6,
+    "IM7G/EP2202",
+    42,
+    12.1218804,
+    "feasible_not_proven"
+   ],
+   [
+    7,
+    "IM7/8552",
+    42,
+    12.137244,
+    "feasible_not_proven"
+   ],
+   [
+    8,
+    "T650/5320-1",
+    56,
+    12.3137168,
+    "feasible_not_proven"
+   ],
+   [
+    9,
+    "HTS40/MTM45-1",
+    58,
+    12.396977999999999,
+    "feasible_not_proven"
+   ],
+   [
+    10,
+    "T700G/2510",
+    54,
+    12.451535999999999,
+    "feasible_not_proven"
+   ]
+  ],
+  "n_included": 17,
+  "n_excluded": 31,
+  "not_ranked": [],
+  "compare_s": 108.6,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The comparison considered 17 materials and excluded 31 because their data were missing. The lightest laminate is T1100GC/TC380, which has 62 plies, cured ply thickness 0.1219 mm, density 1.518 g/cm³ and mass per unit area 11.47 kg/m². Its status is feasible_not_proven. The next lightest material is IM7/BT250E-6 with mass per unit area 11.66 kg/m². The third lightest is T1100G/3960 with mass per unit area 11.74 kg/m².",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : 17 materials, lightest laminate of each (exact search within 30 s, else GA + local search), 2 processes, total limit 300 s, 108.6 s\n  ranking by mass per unit area m = N x CPT x density (top 10 of 17 with a design that meets the safety factor):\n     #  material                             N  CPT mm  g/cm3   kg/m2  stacking sequence                            str.RF lambda  status               label\n     1  T1100GC/TC380                       62  0.1219  1.518   11.47  [45/-45/45/-45/45/-45_3/45_2/-45_2/45_4/-...     10   1.55  feasible_not_proven  -  MATLAB PASS\n     2  IM7/BT250E-6                        52  0.1473  1.522   11.66  [45/-45/45_2/-45/45/-45_3/45/-45/45/-45_3...   6.76   1.61  feasible_not_proven  -  MATLAB PASS\n     3  T1100G/3960                         42  0.1778  1.572   11.74  [-45/45/-45/45_2/-45/45/-45/45/-45_2/45_2...     13   1.62  feasible_not_proven  -  MATLAB PASS\n     4  IMS65/EP2190 (Syensqo (Solvay) ...  54  0.1422  1.553   11.93  [45/-45_2/45_2/-45/45_2/-45_4/45/-45/45_3...   8.57   1.59  feasible_not_proven  -  MATLAB PASS\n     5  T40-800/5215                        54  0.1448   1.54   12.04  [45/-45/45/-45_2/45/-45/45/-45/45/-45/45/...   6.56   1.64  feasible_not_proven  discontinued  MATLAB PASS\n     6  IM7G/EP2202                         42  0.1829  1.578   12.12  [-45/45/-45/45_2/-45/45/-45/45/-45_2/45_2...   11.9   1.63  feasible_not_proven  -  MATLAB PASS\n     7  IM7/8552                            42  0.1829   1.58   12.14  [-45/45/-45/45_2/-45/45/-45/45/-45_2/45_2...   12.1   1.67  feasible_not_proven  -  MATLAB PASS\n     8  T650/5320-1                         56  0.1397  1.574   12.31  [45/-45_2/45/-45/45_2/-45_2/45/-45/45_2/-...   8.81   1.55  feasible_not_proven  -  MATLAB PASS\n     9  HTS40/MTM45-1                       58  0.1397   1.53    12.4  [45/-45/45/-45_2/45_2/-45_3/45_3/-45_2/45...   7.86    1.6  feasible_not_proven  -  MATLAB PASS\n    10  T700G/2510 (Toray 2510 / T700G ...  54   0.152  1.517   12.45  [45/-45/45/-45_2/45/-45/45/-45/45/-45/45/...   8.37   1.61  feasible_not_proven  typical datasheet value  MATLAB PASS\n  excluded (31 materials, data missing):\n    - T300/5208: missing density and cured ply thickness (CPT)\n    - B(4)/5505: missing density and cured ply thickness (CPT)\n    - AS/3501: missing density and cured ply thickness (CPT)\n    - Scotchply 1002: missing density and cured ply thickness (CPT)\n    - Kevlar 49/epoxy: missing density and cured ply thickness (CPT)\n    - T300/BSL914C: missing density and cured ply thickness (CPT)\n    - IM7/8551-7: missing density and cured ply thickness (CPT)\n    - E-glass/LY556: missing density and cured ply thickness (CPT)\n    - E-glass/MY750: missing density and cured ply thickness (CPT)\n    - AS4/MTM45-1: missing density\n    - IM7/MTM45-1: missing density\n    - T650/5250-5: missing ply properties: S\n    - S2-glass/BT250E-6: missing density\n    - T800SC/2511 (Toray 2511 / T800SC-24K UD 200 gsm (P211AS-2...: missing ply properties: nu12\n    - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): missing ply properties: E2, G12, nu12, Yt, Yc\n    - T800S/3900 (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)): missing ply properties: nu12\n    - T1100G/4000 (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-1...: missing ply properties: nu12, Yc\n    - IM7/F655 (HexPly F655 / IM7 12K carbon tape): missing ply properties: nu12, Yc\n    - HITEX 33/E7K8 (MIL-HDBK-17-2F 4.2.2 HITEX 33 6k/E7K8 UD t...: missing ply properties: G12, Yc\n    - AS4/E7K8 (MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - Celion/E7K8 (MIL-HDBK-17-2F 4.2.4 Celion 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - AS4/938 (MIL-HDBK-17-2F 4.2.5 AS4 12k/938 UD tape): missing ply properties: G12, nu12\n    - Celion/938 (MIL-HDBK-17-2F 4.2.7 Celion 12k/938 UD tape): missing ply properties: G12, Yc\n    - AS4/3502 (MIL-HDBK-17-2F 4.2.8 AS4 12k/3502 UD tape): missing ply properties: nu12\n    - AS4/997 (MIL-HDBK-17-2F 4.2.28 AS4 12k/997 UD tape): missing ply properties: G12, nu12, S\n    - T650-35/976 (MIL-HDBK-17-2F 4.2.29 T650-35 12k/976 UD tape): missing ply properties: nu12, Xc\n    - AS4/5250-3 (MIL-HDBK-17-2F 4.4.4 AS4/5250-3 UD tape): missing ply properties: Yc\n    - IM6/APC-2 (MIL-HDBK-17-2F 4.9.1 IM6/APC-2 UD tape): missing ply properties: Yc\n    - S2-449 43.5k/SP381 (MIL-HDBK-17-2F 6.2.1 S2-449 43.5k/SP3...: missing ply properties: nu12, Yc\n    - S2-449 17k/SP381 (MIL-HDBK-17-2F 6.2.2 S2-449 17k/SP381 U...: missing ply properties: nu12, Yc\n    - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): missing ply properties: E2, Yt\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n",
+  "total_s": 117.2,
+  "group": "material_compare",
+  "hf_used_after": 29
+ },
+ {
+  "id": "M2",
+  "text": "so sánh vật liệu nhẹ nhất cho tấm chịu cắt Nxy = 40 kN/m",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "design words: nhẹ nhất",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 40000.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [],
+    "matrices": [],
+    "named": [],
+    "exclude_datasheet": false
+   },
+   "shear_both": true
+  },
+  "notes": [
+   "the LLM said 'one direction', but the text does not say so -> both directions"
+  ],
+  "solve_s": 15.3,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "T1100GC/TC380",
+    24,
+    4.4410608,
+    "proven_optimal"
+   ],
+   [
+    2,
+    "T1100G/3960",
+    16,
+    4.4720256,
+    "proven_optimal"
+   ],
+   [
+    3,
+    "IM7/BT250E-6",
+    20,
+    4.4838119999999995,
+    "proven_optimal"
+   ],
+   [
+    4,
+    "IM7G/EP2202",
+    16,
+    4.617859200000001,
+    "proven_optimal"
+   ],
+   [
+    5,
+    "IM7/8552",
+    16,
+    4.623712,
+    "proven_optimal"
+   ],
+   [
+    6,
+    "T650/5320-1",
+    22,
+    4.8375316,
+    "proven_optimal"
+   ],
+   [
+    7,
+    "IMS65/EP2190",
+    22,
+    4.8584052,
+    "proven_optimal"
+   ],
+   [
+    8,
+    "T40-800/5215",
+    22,
+    4.905824000000001,
+    "proven_optimal"
+   ],
+   [
+    9,
+    "AS4/3501-6",
+    24,
+    5.039424,
+    "proven_optimal"
+   ],
+   [
+    10,
+    "T700G/2510",
+    22,
+    5.072848,
+    "proven_optimal"
+   ]
+  ],
+  "n_included": 17,
+  "n_excluded": 31,
+  "not_ranked": [],
+  "compare_s": 12.2,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The comparison involved 17 materials, while 31 materials were excluded because their data were missing. The lightest laminate is the T1100GC/TC380 system, which uses 24 plies, a cured ply thickness 0.1219 mm, a density 1.518 g/cm³, and has a mass per unit area 4.441 kg/m². Its status is proven_optimal. The next lightest material is the T1100G/3960 laminate with a mass per unit area 4.472 kg/m². Following that, the IM7/BT250E-6 laminate has a mass per unit area 4.484 kg/m².",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : 17 materials, lightest laminate of each (exact search within 30 s, else GA + local search), 2 processes, total limit 300 s, 12.2 s\n  ranking by mass per unit area m = N x CPT x density (top 10 of 17 with a design that meets the safety factor):\n     #  material                             N  CPT mm  g/cm3   kg/m2  stacking sequence                            str.RF lambda  status               label\n     1  T1100GC/TC380                       24  0.1219  1.518   4.441  [-45/45_2/-45/45/-45_2/45/0/90_2/0]s           26.8   1.53  proven_optimal       -  MATLAB PASS\n     2  T1100G/3960                         16  0.1778  1.572   4.472  [-45/45_2/-45/45/-45/0/90]s                    28.9   1.52  proven_optimal       -  MATLAB PASS\n     3  IM7/BT250E-6                        20  0.1473  1.522   4.484  [45/-45/45/-45_3/45_2/90/0]s                   20.6   1.56  proven_optimal       -  MATLAB PASS\n     4  IM7G/EP2202                         16  0.1829  1.578   4.618  [-45/45_2/-45/45/-45/0/90]s                    29.3   1.53  proven_optimal       -  MATLAB PASS\n     5  IM7/8552                            16  0.1829   1.58   4.624  [-45/45_2/-45/45/-45/90/0]s                    28.1   1.58  proven_optimal       -  MATLAB PASS\n     6  T650/5320-1                         22  0.1397  1.574   4.838  [-45/45_2/-45/45/-45/0/90_3/0]s                21.6   1.53  proven_optimal       -  MATLAB PASS\n     7  IMS65/EP2190 (Syensqo (Solvay) ...  22  0.1422  1.553   4.858  [-45/45_2/-45/45/-45/90/0_3/90]s               21.6   1.75  proven_optimal       -  MATLAB PASS\n     8  T40-800/5215                        22  0.1448   1.54   4.906  [-45/45_2/-45/45/-45/90/0_3/90]s               15.3   1.81  proven_optimal       discontinued  MATLAB PASS\n     9  AS4/3501-6                          24  0.1346   1.56   5.039  [-45/45_2/-45/45/-45_2/45/0/90_2/0]s           17.3   1.71  proven_optimal       density / CPT from another data set of the same system  MATLAB PASS\n    10  T700G/2510 (Toray 2510 / T700G ...  22   0.152  1.517   5.073  [-45/45_2/-45/45/-45/90/0_3/90]s               16.6   1.78  proven_optimal       typical datasheet value  MATLAB PASS\n  excluded (31 materials, data missing):\n    - T300/5208: missing density and cured ply thickness (CPT)\n    - B(4)/5505: missing density and cured ply thickness (CPT)\n    - AS/3501: missing density and cured ply thickness (CPT)\n    - Scotchply 1002: missing density and cured ply thickness (CPT)\n    - Kevlar 49/epoxy: missing density and cured ply thickness (CPT)\n    - T300/BSL914C: missing density and cured ply thickness (CPT)\n    - IM7/8551-7: missing density and cured ply thickness (CPT)\n    - E-glass/LY556: missing density and cured ply thickness (CPT)\n    - E-glass/MY750: missing density and cured ply thickness (CPT)\n    - AS4/MTM45-1: missing density\n    - IM7/MTM45-1: missing density\n    - T650/5250-5: missing ply properties: S\n    - S2-glass/BT250E-6: missing density\n    - T800SC/2511 (Toray 2511 / T800SC-24K UD 200 gsm (P211AS-2...: missing ply properties: nu12\n    - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): missing ply properties: E2, G12, nu12, Yt, Yc\n    - T800S/3900 (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)): missing ply properties: nu12\n    - T1100G/4000 (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-1...: missing ply properties: nu12, Yc\n    - IM7/F655 (HexPly F655 / IM7 12K carbon tape): missing ply properties: nu12, Yc\n    - HITEX 33/E7K8 (MIL-HDBK-17-2F 4.2.2 HITEX 33 6k/E7K8 UD t...: missing ply properties: G12, Yc\n    - AS4/E7K8 (MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - Celion/E7K8 (MIL-HDBK-17-2F 4.2.4 Celion 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - AS4/938 (MIL-HDBK-17-2F 4.2.5 AS4 12k/938 UD tape): missing ply properties: G12, nu12\n    - Celion/938 (MIL-HDBK-17-2F 4.2.7 Celion 12k/938 UD tape): missing ply properties: G12, Yc\n    - AS4/3502 (MIL-HDBK-17-2F 4.2.8 AS4 12k/3502 UD tape): missing ply properties: nu12\n    - AS4/997 (MIL-HDBK-17-2F 4.2.28 AS4 12k/997 UD tape): missing ply properties: G12, nu12, S\n    - T650-35/976 (MIL-HDBK-17-2F 4.2.29 T650-35 12k/976 UD tape): missing ply properties: nu12, Xc\n    - AS4/5250-3 (MIL-HDBK-17-2F 4.4.4 AS4/5250-3 UD tape): missing ply properties: Yc\n    - IM6/APC-2 (MIL-HDBK-17-2F 4.9.1 IM6/APC-2 UD tape): missing ply properties: Yc\n    - S2-449 43.5k/SP381 (MIL-HDBK-17-2F 6.2.1 S2-449 43.5k/SP3...: missing ply properties: nu12, Yc\n    - S2-449 17k/SP381 (MIL-HDBK-17-2F 6.2.2 S2-449 17k/SP381 U...: missing ply properties: nu12, Yc\n    - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): missing ply properties: E2, Yt\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n",
+  "total_s": 20.2,
+  "group": "material_compare",
+  "hf_used_after": 31
+ },
+ {
+  "id": "M3",
+  "text": "Compare IM7/8552, AS4/3501-6 and T1100GC/TC380 for Nx = -100 kN/m",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "compare 3 materials (IM7/8552, AS4/3501-6, T1100GC/TC380) + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": -100000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [],
+    "matrices": [],
+    "named": [
+     "IM7/8552",
+     "AS4/3501-6",
+     "T1100GC/TC380"
+    ],
+    "exclude_datasheet": false
+   },
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 17.6,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "IM7/8552",
+    28,
+    8.091496000000001,
+    "proven_optimal"
+   ],
+   [
+    2,
+    "T1100GC/TC380",
+    44,
+    8.1419448,
+    "feasible_not_proven"
+   ],
+   [
+    3,
+    "AS4/3501-6",
+    42,
+    8.818992,
+    "feasible_not_proven"
+   ]
+  ],
+  "n_included": 3,
+  "n_excluded": 0,
+  "not_ranked": [],
+  "compare_s": 17.1,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "Three materials were compared and none were excluded for missing data. The lightest laminate is the IM7/8552 system, which uses 28 plies, a cured ply thickness of 0.1829 mm, a density of 1.58 g/cm³, and achieves a mass per unit area of 8.091 kg/m². Its status is proven_optimal. The next lightest material is T1100GC/TC380 with a mass per unit area of 8.142 kg/m². The third material, AS4/3501-6, has a mass per unit area of 8.819 kg/m².",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "[design.py] the LLM answer is not valid JSON (Expecting ',' delimiter: line 10 column 6 (char 192)) -> asking the LLM again\n  search   : 3 materials, lightest laminate of each (exact search within 30 s, else GA + local search), 2 processes, total limit 300 s, 17.1 s\n  ranking by mass per unit area m = N x CPT x density (top 3 of 3 with a design that meets the safety factor):\n     #  material                             N  CPT mm  g/cm3   kg/m2  stacking sequence                            str.RF lambda  status               label\n     1  IM7/8552                            28  0.1829   1.58   8.091  [-45_2/45_4/-45/45/-45_2/0_2/90_2]s              21    1.5  proven_optimal       -  MATLAB PASS\n     2  T1100GC/TC380                       44  0.1219  1.518   8.142  [-45/45_3/-45_3/45/-45/45/-45/45/-45/45/-...   20.1   1.68  feasible_not_proven  -  MATLAB PASS\n     3  AS4/3501-6                          42  0.1346   1.56   8.819  [-45/45/-45/45/-45/45_3/-45_2/45/-45_2/45...   21.6   1.62  feasible_not_proven  density / CPT from another data set of the same system  MATLAB PASS\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n",
+  "total_s": 68.4,
+  "group": "material_compare",
+  "hf_used_after": 34
+ },
+ {
+  "id": "M4",
+  "text": "Vật liệu carbon/epoxy nào cho tấm nhẹ nhất chịu Nx = -100 kN/m, không dùng số liệu datasheet?",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "design words: nhẹ nhất",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": -100000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [
+     "carbon"
+    ],
+    "matrices": [
+     "epoxy"
+    ],
+    "named": [],
+    "exclude_datasheet": true
+   },
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 54.2,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "IM7/BT250E-6",
+    36,
+    8.070861599999999,
+    "feasible_not_proven"
+   ],
+   [
+    2,
+    "IM7/8552",
+    28,
+    8.091496000000001,
+    "proven_optimal"
+   ],
+   [
+    3,
+    "T1100GC/TC380",
+    44,
+    8.1419448,
+    "feasible_not_proven"
+   ],
+   [
+    4,
+    "T1100G/3960",
+    30,
+    8.385048000000001,
+    "feasible_not_proven"
+   ],
+   [
+    5,
+    "T40-800/5215",
+    38,
+    8.473696,
+    "feasible_not_proven"
+   ],
+   [
+    6,
+    "HTS40/MTM45-1",
+    40,
+    8.549639999999998,
+    "feasible_not_proven"
+   ],
+   [
+    7,
+    "IM7G/EP2202",
+    30,
+    8.658486,
+    "feasible_not_proven"
+   ],
+   [
+    8,
+    "T650/5320-1",
+    40,
+    8.795511999999999,
+    "feasible_not_proven"
+   ],
+   [
+    9,
+    "AS4/3501-6",
+    42,
+    8.818992,
+    "feasible_not_proven"
+   ],
+   [
+    10,
+    "MR60H/NB4708",
+    18,
+    8.88768,
+    "proven_optimal"
+   ]
+  ],
+  "n_included": 12,
+  "n_excluded": 14,
+  "not_ranked": [],
+  "compare_s": 52.5,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The comparison involved 12 materials, while 14 materials were excluded because their data were missing. The lightest laminate is IM7/BT250E-6, which has 36 plies, a cured ply thickness of 0.1473 mm, a density of 1.522 g/cm³ and a mass per unit area of 8.071 kg/m². Its status is feasible_not_proven. The next lightest material is IM7/8552 with a mass per unit area of 8.091 kg/m². The third lightest is T1100GC/TC380 with a mass per unit area of 8.142 kg/m².",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "61  feasible_not_proven  -  MATLAB PASS\n     2  IM7/8552                            28  0.1829   1.58   8.091  [-45_2/45_4/-45/45/-45_2/0_2/90_2]s              21    1.5  proven_optimal       -  MATLAB PASS\n     3  T1100GC/TC380                       44  0.1219  1.518   8.142  [-45/45_3/-45_3/45/-45/45/-45/45/-45/45/-...   20.1   1.68  feasible_not_proven  -  MATLAB PASS\n     4  T1100G/3960                         30  0.1778  1.572   8.385  [45/-45_2/45_2/-45_2/45/-45/45/0_3/90_2]s      28.6   1.78  feasible_not_proven  -  MATLAB PASS\n     5  T40-800/5215                        38  0.1448   1.54   8.474  [-45_2/45_4/-45_2/45/-45/45/-45_2/45/0_3/...   14.2   1.72  feasible_not_proven  discontinued  MATLAB PASS\n     6  HTS40/MTM45-1                       40  0.1397   1.53    8.55  [-45/45/-45/45/-45/45_2/-45/45/-45/45_2/-...   14.1   1.58  feasible_not_proven  -  MATLAB PASS\n     7  IM7G/EP2202                         30  0.1829  1.578   8.658  [45/-45_2/45_2/-45_2/45/-45/45/0_3/90_2]s      26.3   1.79  feasible_not_proven  -  MATLAB PASS\n     8  T650/5320-1                         40  0.1397  1.574   8.796  [-45/45_2/-45/45/-45_2/45/-45/45_2/-45/45...   18.2    1.7  feasible_not_proven  -  MATLAB PASS\n     9  AS4/3501-6                          42  0.1346   1.56   8.819  [-45/45/-45/45/-45/45_3/-45_2/45/-45_2/45...   21.6   1.62  feasible_not_proven  density / CPT from another data set of the same system  MATLAB PASS\n    10  MR60H/NB4708                        18    0.32  1.543   8.888  [-45/45_2/-45/45/-45/0_2/90]s                  20.6   1.87  proven_optimal       -  MATLAB PASS\n  excluded (14 materials, data missing):\n    - T300/5208: missing density and cured ply thickness (CPT)\n    - AS/3501: missing density and cured ply thickness (CPT)\n    - T300/BSL914C: missing density and cured ply thickness (CPT)\n    - IM7/8551-7: missing density and cured ply thickness (CPT)\n    - AS4/MTM45-1: missing density\n    - IM7/MTM45-1: missing density\n    - HITEX 33/E7K8 (MIL-HDBK-17-2F 4.2.2 HITEX 33 6k/E7K8 UD t...: missing ply properties: G12, Yc\n    - AS4/E7K8 (MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - Celion/E7K8 (MIL-HDBK-17-2F 4.2.4 Celion 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - AS4/938 (MIL-HDBK-17-2F 4.2.5 AS4 12k/938 UD tape): missing ply properties: G12, nu12\n    - Celion/938 (MIL-HDBK-17-2F 4.2.7 Celion 12k/938 UD tape): missing ply properties: G12, Yc\n    - AS4/3502 (MIL-HDBK-17-2F 4.2.8 AS4 12k/3502 UD tape): missing ply properties: nu12\n    - AS4/997 (MIL-HDBK-17-2F 4.2.28 AS4 12k/997 UD tape): missing ply properties: G12, nu12, S\n    - T650-35/976 (MIL-HDBK-17-2F 4.2.29 T650-35 12k/976 UD tape): missing ply properties: nu12, Xc\n  left out by the request (22):\n    - B(4)/5505: fibre boron (the request asks for carbon)\n    - Scotchply 1002: fibre glass (the request asks for carbon)\n    - Kevlar 49/epoxy: fibre aramid (the request asks for carbon)\n    - E-glass/LY556: fibre glass (the request asks for carbon)\n    - E-glass/MY750: fibre glass (the request asks for carbon)\n    - T650/5250-5: matrix bismaleimide (the request asks for epoxy)\n    - T700GC/TC1225: matrix PAEK (the request asks for epoxy)\n    - S2-glass/BT250E-6: fibre glass (the request asks for carbon)\n    - T700G/2510 (Toray 2510 / T700G UD 150 gsm (P707AG-15)): typical datasheet value (the request leaves them out)\n    - T800SC/2511 (Toray 2511 / T800SC-24K UD 200 gsm (P211AS-2...: typical datasheet value (the request leaves them out)\n    - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): typical datasheet value (the request leaves them out)\n    - T800S/3900 (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)): typical datasheet value (the request leaves them out)\n    - T1100G/4000 (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-1...: matrix bismaleimide (the request asks for epoxy)\n    - IM7/F655 (HexPly F655 / IM7 12K carbon tape): matrix bismaleimide (the request asks for epoxy)\n    - AS4/5250-3 (MIL-HDBK-17-2F 4.4.4 AS4/5250-3 UD tape): matrix bismaleimide (the request asks for epoxy)\n    - IM6/APC-2 (MIL-HDBK-17-2F 4.9.1 IM6/APC-2 UD tape): matrix PAEK (the request asks for epoxy)\n    - S2-449 43.5k/SP381 (MIL-HDBK-17-2F 6.2.1 S2-449 43.5k/SP3...: fibre glass (the request asks for carbon)\n    - S2-449 17k/SP381 (MIL-HDBK-17-2F 6.2.2 S2-449 17k/SP381 U...: fibre glass (the request asks for carbon)\n    - IMS65/EP2190 (Syensqo (Solvay) EP2190 / IMS65 Unitape Gr ...: matrix unknown (the request asks for epoxy)\n    - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): matrix PAEK (the request asks for epoxy)\n    - AS7/LMPAEK (Victrex LMPAEK UDT AS7-192-34 (NCAMP)): matrix PAEK (the request asks for epoxy)\n    - T700GC-12K/TC1225 (Toray Cetex TC1225 (LM PAEK) T700GC 14...: matrix PAEK (the request asks for epoxy)\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n",
+  "total_s": 62.6,
+  "group": "material_compare",
+  "hf_used_after": 36
+ }
+]

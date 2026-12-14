@@ -65,6 +65,11 @@ class GAConfig:
     # (and, with probability 1/2, one single-ply change), re-climbed, kept if better. 0 = off (default).
     ils_kicks: int = 0
     ils_patience: int = 40
+    # max_stiffness only (modes.py, round 3): another order of stiffness.py ("compliance": smallest c with the buckling
+    # constraint; "bending": largest D of `direction`) and the bending-stiffness direction 0 = D11, 1 = D22, 2 = D66
+    # used by it; None = as before (objective_kind of the load, main load direction)
+    stiffness_kind: Optional[str] = None
+    direction: Optional[int] = None
 
 
 def _rank(res: Dict[str, np.ndarray], sf: float, objective: str) -> np.ndarray:
@@ -84,8 +89,10 @@ class GeneticAlgorithm:
         if self.stiff:
             from .stiffness import check_problem, objective_kind
             check_problem(problem)                      # fixed ply count
-            self.kind = objective_kind(problem)
+            self.kind = self.cfg.stiffness_kind or objective_kind(problem)
         self.ev = Evaluator(problem, n_genes=self.repairer.n_genes, objective="max_stiffness" if self.stiff else None)
+        if self.stiff and self.cfg.direction is not None:
+            self.ev.direction = int(self.cfg.direction)
         self.n_genes = self.repairer.n_genes
         self.nsym = problem.enc.n_symbols
         self.pm = self.cfg.p_mutation if self.cfg.p_mutation is not None else 1.0 / self.n_genes

@@ -1,0 +1,49 @@
+$ python D:\CompositeAgent\tests\opt_modes\test_pareto.py
+(free RAM before: 4.65 GB)
+
+PASS A lambda-compliance {'Nxy': 10000.0}               N=16: 1 points (reference 1)
+PASS A lambda-D11        {'Nxy': 10000.0}               N=16: 28 points (reference 28)
+PASS A lambda-D22        {'Nx': -3000.0, 'Nxy': 2000.0} N=14: 20 points (reference 20)
+PASS A lambda-compliance {'Nx': -3000.0, 'Ny': -2000.0} N=14: 0 points (reference 0)
+PASS A lambda-D11        {'Nx': -5000.0}                N=16: 25 points (reference 25)
+PASS A lambda-D22        {'Ny': -4000.0}                N=12: 0 points (reference 0)
+PASS A plies -lambda     {'Nxy': 3000.0}                N=8-16: 3 points (reference 3)
+PASS A plies -lambda     {'Nx': -5000.0}                N=8-14: 0 points (reference 0)
+PASS A lambda-compliance {'Nxy': 80000.0}               N=12: 0 points (reference 0)
+PASS A plies -lambda     {'Nx': -200000.0}              N=8-16: 0 points (reference 0)
+PASS A lambda-D11        {'Nx': -15000.0, 'Nxy': 8000.0} N=16: 0 points (reference 0)
+   (55 s)
+PASS B NSGA-II lambda-D11 {'Nxy': 10000.0} N=16: found 28 of 28, missed 0, extra 0, verified True
+PASS B NSGA-II lambda-D22 {'Nx': -3000.0, 'Nxy': 2000.0} N=14: found 20 of 20, missed 0, extra 0, verified True
+PASS B NSGA-II plies-lambda {'Nxy': 3000.0} N=8-16: found 3 of 3, missed 0, extra 0, verified True
+PASS C time limit 0.3 s: stopped by time limit after 572 designs; verified False (missed 20)
+PASS C N = 24: no enumeration, not verified (1 NSGA-II points)
+PASS D clear knee: index 1, distance 0.495
+PASS D straight line: no knee (distance 0.000)
+PASS D two points: no knee
+PASS D table rows of 28 points with the knee 13: [0, 3, 6, 9, 13, 15, 18, 21, 24, 27]
+PASS E tension only: no buckling -> refused
+PASS E fixed-N pair with a ply-count range -> refused
+PASS E unsupported pair (D66, compliance) -> refused
+PASS E refused: 'Pareto front of the buckling load factor and the bending stiffness of a 16-ply I...'
+PASS E refused: 'Show the trade-off between mass and strength of an IM7/8552 laminate under Nx = ...'
+PASS E refused: 'Pareto set of buckling load factor and in-plane stiffness for IM7/8552 under Nx ...'
+PASS F table 10 rows, files ['pareto_lambda-D11_IM7-8552_Nxy10k.csv', 'pareto_lambda-D11_IM7-8552_Nxy10k.pdf', 'pareto_lambda-D11_IM7-8552_Nxy10k.png']
+PASS F status proven_optimal
+PASS F pre-built explanation (en) passes the guardrail []
+PASS F pre-built explanation (vi) passes the guardrail []
+PASS F caught 'We recommend the first design of the table.': ["the program does not choose a design from the Pareto set, but the text says 'recommend'"]
+PASS F caught 'Design 3 is the best compromise between the two objectives.': ["the program does not choose a design from the Pareto set, but the text says 'is the best'"]
+PASS F caught 'Nên chọn phương án 2.': ["the program does not choose a design from the Pareto set, but the text says 'nên chọn'"]
+PASS F caught 'The knee of the set is the third design.': ["the Pareto set has no knee, but the text says 'knee'"]
+PASS F correct sentence passes: 'The Pareto set has 28 designs; one end is [45/-45_2/45/-45/45/0/90]s with a buck...'
+PASS F wrong number caught: 'The Pareto set has 35 designs.'
+PASS F caught 'Design 12 has the largest buckling load factor.': ['the table has no design 12 (designs 1 to 10)']
+PASS F caught 'Design 3 has a buckling load factor of 1.7357.': ["'1.7357' is not a value of design 3, the design named in its sentence (it belongs to another design)"]
+PASS F caught 'The two ends of the set are design 1 and design 5.': ['the ends of the set are design 1 and design 10, but the sentence calls design 5 an end']
+PASS F caught 'Design 3 is the knee of the set.': ['the sentence calls design 3 the knee, but the set has no knee']
+PASS F correct design references pass: 'Design 3 has a buckling load factor of 1.8347; the two ends of the set...'
+
+cases of the pareto mode: 22
+41/41 checks passed
+ALL PASS

@@ -1,0 +1,4 @@
+source,in_table,knee,sequence,n_plies,number of plies (plies),buckling load factor,buckling factor 8x8 (search model),strength reserve factor,in-plane compliance (N/m),D11 (N m),D22 (N m),D66 (N m)
+nsga2,True,False,[45/-45_2/0/45/90]s,12,12,2.77156919,2.77156919,173.5196273,0.2049002395,16.57905948,12.96992012,10.73339523
+nsga2,True,False,[45/-45_2/45/0/90_2]s,14,14,4.318259607,4.318259607,178.1515512,0.1995728522,24.33553697,22.1299518,17.27283231
+nsga2,True,False,[45/-45_2/45/-45/45/0/90]s,16,16,6.709079022,6.709079022,255.6475171,0.139075136,33.72970728,32.52666083,27.33495083
