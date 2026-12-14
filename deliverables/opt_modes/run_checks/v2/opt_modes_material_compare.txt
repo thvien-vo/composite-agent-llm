@@ -1,0 +1,67 @@
+$ python D:\CompositeAgent\tests\opt_modes\test_material_compare.py
+(free RAM before: 5.11 GB)
+
+PASS G1 marks: 2.9 % tied, 3.0 % and 8 % not (['tied within data uncertainty (nominal CPT, source density)', 'tied within data uncertainty (nominal CPT, source density)', None, None])
+PASS G2 3.1 % above the lightest: no tie, nothing marked
+PASS G3 equal masses: tied
+PASS G4 table: tie note on ranks 1-2 only, note under the table
+PASS G5 pre-built explanation with a tie (en) says the tie and passes the guardrail []
+PASS G5 pre-built explanation with a tie (vi) says the tie and passes the guardrail []
+PASS G claim of a single lightest caught: 'IM7/8552 gives the lightest laminate with 24 plies and 4.936 kg/m².'
+PASS G claim of a single lightest caught: 'The lightest laminate is made of IM7/8552: 24 plies, mass per unit area 4.936 kg/m².'
+PASS G claim of a single lightest caught: 'IM7/8552 cho tấm nhẹ nhất với 24 lớp và khối lượng 4.936 kg/m².'
+PASS G claim of a single lightest caught: 'IM7/8552 is ranked first with 4.936 kg/m².'
+PASS G claim of a single lightest caught: 'T700GC/TC1225 gives the lightest laminate.'
+PASS G tie said, passes: 'IM7/8552 gives the lightest laminate, tied within data uncertainty with T700GC/TC1225.' []
+PASS G tie said, passes: 'IM7/8552 and T700GC/TC1225 are tied within data uncertainty for the lightest laminate.' []
+PASS G tie said, passes: 'T700GC/TC1225 is tied with the lightest material within data uncertainty, 2.9 % above it.' []
+PASS G tie said, passes: 'IM7/8552 và T700GC/TC1225 ngang nhau trong phạm vi bất định của số liệu, nên không có vật liệu nhẹ nhất duy nhất.' []
+PASS G tie claimed outside the group caught: 'AS4/8552 is tied with the lightest material within data uncertainty.' ["the sentence calls AS4/8552 'lightest', but the lightest material is IM7/8552", "the sentence calls AS4/8552 tied ('tied'), but only IM7/8552, T700GC/TC1225 are less than 3 % above the lightest"]
+PASS G16 explanation prompt: 'tie' line and the rule
+PASS G17 no tie: pre-built text and prompt as before
+PASS G18 no tie: 'IM7/8552 gives the lightest laminate with 24 plies and 4.936 kg/m².' passes []
+PASS G19 no tie: a claimed tie is caught: 'IM7/8552 and AS4/8552 are tied within data uncertainty.'
+PASS G20 'than the lightest' is a reference, not a claim: 'AS4/8552 is heavier than the lightest material.' []
+PASS A named: ['IM7/8552', 'AS4/8552', 'T700GC/TC1225']
+PASS A carbon/epoxy: {'fibres': ['carbon'], 'matrices': ['epoxy'], 'named': [], 'unknown_names': [], 'exclude_datasheet': False}
+PASS A data-sheet rows left out
+PASS A Vietnamese glass fibre: ['glass']
+PASS A unknown name listed: {'fibres': [], 'matrices': [], 'named': ['IM7/8552'], 'unknown_names': ['XQ9/1234'], 'exclude_datasheet': False}
+PASS B 17 materials included, each with a density and a CPT of the data
+PASS B excluded T650/5250-5: 'missing ply properties: S'
+PASS B excluded AS4/MTM45-1: 'missing density'
+PASS B excluded T300/5208: 'missing density and cured ply thickness (CPT)'
+PASS B every row included or excluded (48 rows)
+PASS B carbon/epoxy: 13 included, 18 filtered out
+PASS B data-sheet rows left out: 16 included
+PASS C 4 ranked of 4
+PASS C ranked by mass: [2.6903, 2.8898, 2.9397, 2.9607]
+PASS C 3 % tie marks: IM7/BT250E-6 0.00 %, IM7/8552 7.42 %, AS4/3501-6 9.27 %, T1100GC/TC380 10.05 %
+PASS C IM7/BT250E-6   N = 12 (enumeration 12), CPT 0.1473 mm, density 1.522 g/cm3, 2.6903 kg/m2, status proven_optimal
+PASS C IM7/8552       N = 10 (enumeration 10), CPT 0.1829 mm, density 1.58 g/cm3, 2.8898 kg/m2, status proven_optimal
+PASS C AS4/3501-6     N = 14 (enumeration 14), CPT 0.1346 mm, density 1.56 g/cm3, 2.9397 kg/m2, status proven_optimal
+PASS C T1100GC/TC380  N = 16 (enumeration 16), CPT 0.1219 mm, density 1.518 g/cm3, 2.9607 kg/m2, status proven_optimal
+PASS D total limit 3 s: 17 of 17 timeout_no_design, 0 ranked, 2.6 s
+PASS E aramid/bismaleimide: refused (no material of the data has all the ply properties, a density and a cured ply th)
+PASS F mode material_compare, named ['IM7/8552', 'AS4/3501-6', 'T1100GC/TC380', 'IM7/BT250E-6']
+PASS F 3 % tie marks: tied []
+PASS F pre-built explanation (en) passes the guardrail []
+PASS F pre-built explanation (vi) passes the guardrail []
+PASS F correct sentence passes: 'IM7/BT250E-6 gives the lightest laminate with 12 plies and 2.69 kg/m².' []
+PASS F number of another material caught: 'IM7/BT250E-6 has a mass per unit area of 2.89 kg/m².'
+PASS F wrong 'lightest' caught: 'IM7/8552 gives the lightest laminate.'
+PASS F 'second lightest' of rank 2 passes: 'The second lightest laminate is IM7/8552 with 2.89 kg/m².' []
+PASS F wrong rank in words caught: 'The third lightest laminate is IM7/8552.'
+PASS F label the material does not have caught: 'IM7/BT250E-6 is discontinued.'
+PASS H ply counts = enumeration: AS4/3501-6 12 (12), HTS40/MTM45-1 12 (12), T1100GC/TC380 14 (14), T700GC/TC1225 12 (12), IM7/8552 10 (10)
+PASS H tied: AS4/3501-6 +0.00 % tied, HTS40/MTM45-1 +1.79 % tied, T1100GC/TC380 +2.81 % tied, T700GC/TC1225 +2.98 % tied, IM7/8552 +14.69 %
+PASS H table: 4 rows marked tied and the note line
+PASS H pre-built explanation (en) says the tie and passes the guardrail []
+PASS H pre-built explanation (vi) says the tie and passes the guardrail []
+PASS H single lightest caught: 'AS4/3501-6 gives the lightest laminate with 12 plies and 2.52 kg/m².'
+PASS H tie said, passes: 'AS4/3501-6, HTS40/MTM45-1, T1100GC/TC380 and T700GC/TC1225 are tied within data uncertainty (nominal CPT, source density).' []
+PASS H tie claimed for IM7/8552 (+14.7 %) caught
+
+cases of the material_compare mode: 39
+60/60 checks passed
+ALL PASS

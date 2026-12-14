@@ -1,0 +1,167 @@
+start 2026-12-14 14:32:07 COMPOSITE_DATA=<unset, v2 default>
+14:32:07 test_checks: free RAM 8.98 GB
+test_checks              exit=0 3.0 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:32
+
+| step | exit | result | s |
+|---|---|---|---|
+| test_checks | 0 | ALL_PASS=True, PASS_marker=False | 3.0 |
+14:32:12 test_checks: run_checks exit 0
+14:32:12 test_explain_checks: free RAM 8.97 GB
+test_explain_checks      exit=0 3.5 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:32
+
+| step | exit | result | s |
+|---|---|---|---|
+| test_explain_checks | 0 | ALL_PASS=True, PASS_marker=False | 3.5 |
+14:32:16 test_explain_checks: run_checks exit 0
+14:32:16 test_design_checks: free RAM 8.98 GB
+test_design_checks       exit=0 17.6 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:32
+
+| step | exit | result | s |
+|---|---|---|---|
+| test_design_checks | 0 | ALL_PASS=True, PASS_marker=False | 17.6 |
+14:32:35 test_design_checks: run_checks exit 0
+14:32:35 test_ml: free RAM 8.99 GB
+test_ml                  exit=0 3.1 s  ALL_PASS=False PASS_marker=False
+# Checks run 2026-12-14 14:32
+
+| step | exit | result | s |
+|---|---|---|---|
+| test_ml | 0 | ALL_PASS=False, PASS_marker=False | 3.1 |
+14:32:39 test_ml: run_checks exit 0
+14:32:39 demo_reference: free RAM 8.99 GB
+demo_reference           exit=0 8.6 s  ALL_PASS=False PASS_marker=True
+# Checks run 2026-12-14 14:32
+
+| step | exit | result | s |
+|---|---|---|---|
+| demo_reference | 0 | ALL_PASS=False, PASS_marker=True | 8.6 |
+14:32:49 demo_reference: run_checks exit 0
+14:32:49 pytest_optimization: free RAM 8.33 GB
+pytest_optimization      exit=0 194.9 s  passed=176 ALL_PASS=False PASS_marker=False
+# Checks run 2026-12-14 14:36
+
+| step | exit | result | s |
+|---|---|---|---|
+| pytest_optimization | 0 | passed=176, ALL_PASS=False, PASS_marker=False | 194.9 |
+14:36:05 pytest_optimization: run_checks exit 0
+14:36:05 demo_analysis: free RAM 8.3 GB
+demo_analysis            exit=0 20.0 s  ALL_PASS=False PASS_marker=False max_FI=0.3405 ABD11=7.637e+07 critical_ply=4 safety_factor=2.937 explanation_source=llm guardrail=[guardrail] every number in the explanation matches the CLT data and is named as what it is
+# Checks run 2026-12-14 14:36
+
+| step | exit | result | s |
+|---|---|---|---|
+| demo_analysis | 0 | ALL_PASS=False, PASS_marker=False, max_FI=0.3405, ABD11=7.637e+07, critical_ply=4, safety_factor=2.937, explanation_source=llm, guardrail=[guardrail] every number in the explanation matches the CLT data and is named as what it is | 20.0 |
+14:36:26 demo_analysis: run_checks exit 0
+  stopped gemma3:4b
+14:36:27 demo_design: free RAM 8.05 GB
+demo_design              exit=0 21.4 s  ALL_PASS=False PASS_marker=False sequence=[-45/45_2/-45/45/-45_2/45/90/0_2/90]s plies=24 status=proven optimum matlab=PASS explanation_source=llm
+# Checks run 2026-12-14 14:36
+
+| step | exit | result | s |
+|---|---|---|---|
+| demo_design | 0 | ALL_PASS=False, PASS_marker=False, sequence=[-45/45_2/-45/45/-45_2/45/90/0_2/90]s, plies=24, status=proven optimum, matlab=PASS, explanation_source=llm | 21.4 |
+14:36:49 demo_design: run_checks exit 0
+  stopped gemma3:4b
+14:36:50 guardrail_compare: free RAM 7.32 GB
+guardrail_compare        exit=0 0.1 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:36
+
+| step | exit | result | s |
+|---|---|---|---|
+| guardrail_compare | 0 | ALL_PASS=True, PASS_marker=False | 0.1 |
+14:36:51 guardrail_compare: run_checks exit 0
+14:36:51 guardrail_wiring: free RAM 8.09 GB
+guardrail_wiring         exit=0 7.9 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:37
+
+| step | exit | result | s |
+|---|---|---|---|
+| guardrail_wiring | 0 | ALL_PASS=True, PASS_marker=False | 7.9 |
+14:37:00 guardrail_wiring: run_checks exit 0
+  stopped nomic-embed-text:latest
+14:37:01 unit_reader: free RAM 6.37 GB
+unit_reader              exit=0 5.1 s  ALL_PASS=True PASS_marker=False scores=['172/172']
+# Checks run 2026-12-14 14:37
+
+| step | exit | result | s |
+|---|---|---|---|
+| unit_reader | 0 | ALL_PASS=True, PASS_marker=False, scores=['172/172'] | 5.1 |
+14:37:07 unit_reader: run_checks exit 0
+14:37:07 rag_guarantee: free RAM 6.43 GB
+rag_guarantee            exit=0 14.0 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:37
+
+| step | exit | result | s |
+|---|---|---|---|
+| rag_guarantee | 0 | ALL_PASS=True, PASS_marker=False | 14.0 |
+14:37:23 rag_guarantee: run_checks exit 0
+  stopped nomic-embed-text:latest
+14:37:23 benchmarks_classic: free RAM 6.14 GB
+benchmarks_classic       exit=0 76.0 s  ALL_PASS=True PASS_marker=False scores=['60/60']
+# Checks run 2026-12-14 14:38
+
+| step | exit | result | s |
+|---|---|---|---|
+| benchmarks_classic | 0 | ALL_PASS=True, PASS_marker=False, scores=['60/60'] | 76.0 |
+14:38:40 benchmarks_classic: run_checks exit 0
+14:38:40 fsdt_plate_mode: free RAM 5.09 GB
+fsdt_plate_mode          exit=0 4.6 s  ALL_PASS=True PASS_marker=False scores=['47/47']
+# Checks run 2026-12-14 14:38
+
+| step | exit | result | s |
+|---|---|---|---|
+| fsdt_plate_mode | 0 | ALL_PASS=True, PASS_marker=False, scores=['47/47'] | 4.6 |
+14:38:46 fsdt_plate_mode: run_checks exit 0
+14:38:46 fsdt_validation: free RAM 5.18 GB
+fsdt_validation          exit=0 51.4 s  ALL_PASS=True PASS_marker=False scores=['37/37']
+# Checks run 2026-12-14 14:39
+
+| step | exit | result | s |
+|---|---|---|---|
+| fsdt_validation | 0 | ALL_PASS=True, PASS_marker=False, scores=['37/37'] | 51.4 |
+14:39:39 fsdt_validation: run_checks exit 0
+14:39:39 data_v2: free RAM 4.34 GB
+data_v2                  exit=0 10.9 s  ALL_PASS=True PASS_marker=False
+# Checks run 2026-12-14 14:39
+
+| step | exit | result | s |
+|---|---|---|---|
+| data_v2 | 0 | ALL_PASS=True, PASS_marker=False | 10.9 |
+14:39:51 data_v2: run_checks exit 0
+  stopped nomic-embed-text:latest
+14:39:51 opt_modes_exact: free RAM 4.93 GB
+opt_modes_exact          exit=0 40.9 s  ALL_PASS=True PASS_marker=False scores=['58/58']
+# Checks run 2026-12-14 14:40
+
+| step | exit | result | s |
+|---|---|---|---|
+| opt_modes_exact | 0 | ALL_PASS=True, PASS_marker=False, scores=['58/58'] | 40.9 |
+14:40:34 opt_modes_exact: run_checks exit 0
+14:40:34 opt_modes_pareto: free RAM 4.64 GB
+opt_modes_pareto         exit=0 129.1 s  ALL_PASS=True PASS_marker=False scores=['41/41']
+# Checks run 2026-12-14 14:42
+
+| step | exit | result | s |
+|---|---|---|---|
+| opt_modes_pareto | 0 | ALL_PASS=True, PASS_marker=False, scores=['41/41'] | 129.1 |
+14:42:44 opt_modes_pareto: run_checks exit 0
+14:42:44 opt_modes_material_compare: free RAM 5.09 GB
+opt_modes_material_compare exit=0 29.9 s  ALL_PASS=True PASS_marker=False scores=['60/60']
+# Checks run 2026-12-14 14:43
+
+| step | exit | result | s |
+|---|---|---|---|
+| opt_modes_material_compare | 0 | ALL_PASS=True, PASS_marker=False, scores=['60/60'] | 29.9 |
+14:43:15 opt_modes_material_compare: run_checks exit 0
+14:43:16 opt_modes_routing: free RAM 5.01 GB
+opt_modes_routing        exit=0 4.2 s  ALL_PASS=True PASS_marker=False scores=['52/52']
+# Checks run 2026-12-14 14:43
+
+| step | exit | result | s |
+|---|---|---|---|
+| opt_modes_routing | 0 | ALL_PASS=True, PASS_marker=False, scores=['52/52'] | 4.2 |
+14:43:21 opt_modes_routing: run_checks exit 0
+end 2026-12-14 14:43:21
