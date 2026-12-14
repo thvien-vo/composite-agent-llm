@@ -206,6 +206,13 @@ def _name_tokens(s):
     return [w.replace("-", "") for w in _NAME_TOKEN.findall(s)]
 
 
+def _hyphen_parts(s):
+    """'AS4/8552-1' -> {'8552', '1'}: the parts of the words written with '-', for the PARTIAL name score only (the
+    full-name match keeps '8552-1' as one word, so AS4/8552 is still not AS4/8552-1)."""
+    s = re.sub("[‐‑‒–−]", "-", str(s).lower())
+    return {p for w in _NAME_TOKEN.findall(s) if "-" in w for p in w.split("-") if p}
+
+
 def _contains(seq, sub):
     n = len(sub)
     return n > 0 and any(seq[i:i + n] == sub for i in range(len(seq) - n + 1))
@@ -241,12 +248,14 @@ def _name_parts(material):
 def name_boost(question, material):
     """1.0 if the full material name (or, with data v2, its short name) is written in the question as whole words
     (case, spaces, '/' and '-' ignored), else 0.25 per distinctive word of the fibre or resin name found as a whole
-    word of the question, max 0.5. A word is never matched inside a longer word ('t300' is not in 'T3000')."""
+    word of the question, max 0.5; for this partial score a word written with '-' also gives its parts ('8552-1'
+    gives '8552', so the closest names of AS4/8552-1 include AS4/8552). A word is never matched inside a longer word
+    ('t300' is not in 'T3000')."""
     q = _name_tokens(question)
     names, words = _name_parts(material)
     if any(_contains(q, n) for n in names):
         return 1.0
-    return min(0.25 * len(words & set(q)), 0.5)
+    return min(0.25 * len(words & (set(q) | _hyphen_parts(question))), 0.5)
 
 
 def search(question, k=TOP_K):
