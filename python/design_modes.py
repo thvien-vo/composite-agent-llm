@@ -932,7 +932,7 @@ def print_compare(r):
         m = x.get("matlab")
         print(f"    {x['rank']:>2}  {_short(x['name']):<34} {x['n']:>3} {x['cpt_mm']:>7.4g} {x['rho_gcm3']:>6.4g} "
               f"{x['mass_kg_m2']:>7.4g}  {_short(x['notation'], 44):<44} {x['strength_margin']:>6.3g} {lam:>6}  "
-              f"{x['status']:<20} {', '.join(x['labels']) or '-'}"
+              f"{x['status']:<20} {', '.join(x['labels'] + ([x['tie_note']] if x.get('tie_note') else [])) or '-'}"
               + ("" if m is None else "  MATLAB " + ("n/a" if m.get("pass") is None else
                                                      "PASS" if m["pass"] else "FAIL")))
     for x in r["not_ranked"]:
@@ -947,6 +947,11 @@ def print_compare(r):
         print(f"  left out by the request ({len(r['filtered_out'])}):")
         for name, why in r["filtered_out"]:
             print(f"    - {_short(name, 60)}: {why}")
+    tie = _tie_group(r)
+    if tie:
+        import material_compare as mc
+        print(f"  [note] ranks 1-{len(tie)} ({', '.join(_short_name(x) for x in tie)}): mass per unit area less than "
+              f"{100 * mc.TIE_REL:g} % above the lightest -> {mc.TIE_NOTE}; no single material is the lightest")
     print("  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; "
           "a ranking is proven only when every design above it is proven_optimal")
 
@@ -1048,12 +1053,20 @@ def data_compare(r):
             ("materials compared", r["compare"]["n_included"], "materials", "all ply properties, a density and a cured "
              "ply thickness in the data"),
             ("materials excluded", len(r["excluded"]), "materials", "data missing")]
+    tie = _tie_group(r)
+    if tie:
+        import material_compare as mc
+        rows.append(("tie", f"{len(tie)} materials ({', '.join(_short_name(x) for x in tie)})", "",
+                     f"mass per unit area less than {100 * mc.TIE_REL:g} % above the lightest: {mc.TIE_NOTE}; do not "
+                     "call any one of them the lightest"))
     for x in rk[:5]:
         rows.append((f"rank {x['rank']}", x["name"].split(" (")[0], "",
                      f"{x['n']} plies, cured ply thickness {x['cpt_mm']:g} mm, density {x['rho_gcm3']:g} g/cm³, "
                      f"mass per unit area {x['mass_kg_m2']:.4g} kg/m², strength reserve factor "
                      f"{x['strength_margin']:.4g}, status {x['status']}"
-                     + (f", label: {', '.join(x['labels'])}" if x["labels"] else "")))
+                     + (f", label: {', '.join(x['labels'])}" if x["labels"] else "")
+                     + ((f", {x['above_lightest_pct']:.1f} % above the lightest" if x["rank"] > 1 else "")
+                        + ", tied within data uncertainty" if x.get("tie_note") else "")))
     if not rk:
         rows.append(("result", "no material gives a design that meets the safety factor", "", ""))
     return rows
@@ -1159,7 +1172,9 @@ def _material_rows(x):
             (x["mass_kg_m2"], "mass", f"the mass per unit area of {x['name']}"),
             (x["thickness_mm"] * 1e-3, "thickness", f"the laminate thickness of {x['name']}"),
             (x["strength_margin"], "safety_factor", f"the strength reserve factor of {x['name']}"),
-            (x["margin"], "safety_factor", f"the margin of {x['name']}"), (x["rank"], "rank", "a rank")] + lam
+            (x["margin"], "safety_factor", f"the margin of {x['name']}"), (x["rank"], "rank", "a rank")] + lam + \
+        ([(x["above_lightest_pct"], "percent", f"how much the mass per unit area of {x['name']} is above the lightest")]
+         if x.get("tie_note") and x["rank"] > 1 else [])
 
 
 def table_compare(r):
@@ -1170,6 +1185,11 @@ def table_compare(r):
             (sp["safety_factor"], "safety_factor", "the required safety factor")]
     for x in r["ranked"][:10]:
         rows += _material_rows(x)
+    tie = _tie_group(r)
+    if tie:
+        import material_compare as mc
+        rows += [(100 * mc.TIE_REL, "percent", "the tie threshold of the mass per unit area"),
+                 (len(tie), "count", "the number of tied materials")]
     rows += [(a, "angle", "a ply angle") for a in (45.0, 90.0)]
     rows += _loads_rows(sp)
     return [(float(v), k, lab) for v, k, lab in rows if v is not None and float(v) != 0]
@@ -1204,8 +1224,24 @@ LABEL_WORDS = {"discontinued": r"discontinued|no\s+longer\s+(?:made|produced|ava
                    r"another\s+data\s*set|same\s+system|bộ\s+số\s+liệu\s+khác"}
 
 
+# words that say materials are tied (3 % rule of material_compare.mark_ties); "tie-break" is not one
+TIE_CUE_RE = (r"\bti(?:e|ed|es)\b(?![\s-]*break)|\btying\b|within\s+(?:the\s+)?(?:data\s+)?uncertaint|"
+              r"within\s+3\s*%|indistinguishable|(?:cannot|can't|can\s+not)\s+be\s+(?:separated|distinguished|told\s+apart)|"
+              r"ngang\s+(?:nhau|bằng)|hòa\s+nhau|tương\s+đương|bất\s+định|trong\s+(?:phạm\s+vi\s+|ngưỡng\s+)?sai\s+số|"
+              r"không\s+(?:thể\s+)?phân\s+biệt")
+# "lighter than the lightest", "3 % above the lightest", "so với vật liệu nhẹ nhất": the lightest is the reference of a
+# comparison, the sentence does not call the material it names the lightest
+RANK1_REF_RE = (r"(?:\b(?:than|above|over|below|from|of)\s+the\s+|(?:so\s+với|hơn)\s+(?:vật\s+liệu\s+|tấm\s+)?)"
+                r"(?:[\w/-]+\s+){0,2}$")
+
+
 def _short_name(x):
     return x["name"].split(" (")[0]
+
+
+def _tie_group(r):
+    """Ranked results tied with the lightest (material_compare.mark_ties): empty when no other material is within 3 %."""
+    return [x for x in r.get("ranked") or [] if x.get("tie_note")]
 
 
 def _material_names_in(sent, ranked):
@@ -1289,11 +1325,16 @@ def pareto_issues(text, r):
 
 def compare_issues(text, r):
     """Material comparison: the numbers of a sentence that names ONE material must be that material's; a sentence
-    that calls a material the lightest (rank 1) must name the material ranked first."""
+    that calls a material the lightest (rank 1) must name the material ranked first. When other materials are less
+    than 3 % above the lightest (tied within data uncertainty), a sentence that names a material and calls it the
+    lightest must say in the same sentence that they are tied; a sentence that calls materials tied must name at least
+    one tied material."""
     issues = []
     rk = r["ranked"][:10]
     if not rk:
         return issues
+    tie = _tie_group(r)
+    tie_ids = {id(x) for x in tie}
     general = table_compare(dict(r, ranked=[]))
     t = llm._normalize(text).lower()
     for sm in re.finditer(r"(?:[^.!?;\n]|\.(?=\d))+", t):
@@ -1318,9 +1359,25 @@ def compare_issues(text, r):
         m = re.search(RANK1_RE, sent)
         if m and ordm and ordm.start() <= m.start() <= ordm.end():
             m = None                         # "second lightest" is not a claim of the first place
-        if m and len(names) == 1 and not llm._negated(sent, m.start()) and names[0] is not rk[0]:
+        if m and re.search(RANK1_REF_RE, sent[:m.start()]):
+            m = None                         # "3 % above the lightest": the lightest is the reference
+        cue = re.search(TIE_CUE_RE, sent)
+        if cue and (llm._negated(sent, cue.start()) or re.search(r"\b(?:no|none|neither)\b[^,;]*$",
+                                                                  sent[:cue.start()])):
+            cue = None
+        if m and names and tie and not cue and not llm._negated(sent, m.start()):
+            issues.append(f"the sentence calls {', '.join(_short_name(x) for x in names)} '{m.group()}', but "
+                          f"{len(tie)} materials ({', '.join(_short_name(x) for x in tie)}) have a mass per unit area "
+                          "less than 3 % above the lightest (tied within data uncertainty: nominal CPT, source "
+                          "density): no single material is the lightest; say in the same sentence that they are tied")
+        if m and len(names) == 1 and not llm._negated(sent, m.start()) and names[0] is not rk[0] \
+                and id(names[0]) not in tie_ids:
             issues.append(f"the sentence calls {_short_name(names[0])} '{m.group()}', but the lightest material is "
                           f"{_short_name(rk[0])}")
+        if cue and names and not any(id(x) in tie_ids for x in names):
+            issues.append(f"the sentence calls {', '.join(_short_name(x) for x in names)} tied ('{cue.group()}'), but "
+                          + (f"only {', '.join(_short_name(x) for x in tie)} are less than 3 % above the lightest" if tie
+                             else "no other material is less than 3 % above the lightest"))
         if ordm and len(names) == 1:
             k = ORDINAL.get(next(g for g in ordm.groups() if g))
             if k and names[0]["rank"] != k:
@@ -1502,7 +1559,13 @@ def prebuilt_compare(r, lang="en"):
            "vật liệu bị loại vì thiếu số liệu." if vi else
            f"{nin} materials with all ply properties, a density and a cured ply thickness were compared; {nex} "
            "materials were excluded for missing data."]
-    if rk:
+    tie = _tie_group(r)
+    if tie:
+        out += _prebuilt_tie(r, tie, vi)
+        for y in rk[len(tie):3]:
+            out.append(f"Hạng {y['rank']}: {_short_name(y)} với {y['mass_kg_m2']:.4g} kg/m²." if vi else
+                       f"Rank {y['rank']}: {_short_name(y)} with {y['mass_kg_m2']:.4g} kg/m².")
+    elif rk:
         x = rk[0]
         nm = _short_name(x)
         out.append(f"Vật liệu cho tấm nhẹ nhất là {nm}: {x['n']} lớp, CPT {x['cpt_mm']:g} mm, khối lượng riêng "
@@ -1523,6 +1586,32 @@ def prebuilt_compare(r, lang="en"):
             "kiểm tra)" if vi else "(pre-built explanation written by Python from the results (correct by "
                                    "construction): the LLM text did not pass the checks)")
     return " ".join(out), note
+
+
+def _prebuilt_tie(r, tie, vi):
+    """Sentences of the pre-built explanation when materials are tied with the lightest (at most 5 named one by one)."""
+    out = [f"{len(tie)} vật liệu có khối lượng trên một mét vuông chênh dưới 3 % so với vật liệu nhẹ nhất, nên được xem "
+           "là ngang nhau trong phạm vi bất định của số liệu (CPT danh nghĩa, khối lượng riêng theo nguồn): không có "
+           "một vật liệu nhẹ nhất duy nhất." if vi else
+           f"{len(tie)} materials have a mass per unit area less than 3 % above the lightest one, so they are tied "
+           "within data uncertainty (nominal CPT, source density): no single material is the lightest."]
+    for x in tie[:5]:
+        above = x["rank"] > 1
+        if vi:
+            out.append(f"{_short_name(x)} (hạng {x['rank']}, ngang nhau): {x['n']} lớp, CPT {x['cpt_mm']:g} mm, khối "
+                       f"lượng riêng {x['rho_gcm3']:g} g/cm³, khối lượng {x['mass_kg_m2']:.4g} kg/m²"
+                       + (f", cao hơn mức nhẹ nhất {x['above_lightest_pct']:.1f} %" if above else "")
+                       + f", trạng thái {x['status']}" + (f", nhãn: {', '.join(x['labels'])}" if x["labels"] else "")
+                       + ".")
+        else:
+            out.append(f"{_short_name(x)} (rank {x['rank']}, tied): {x['n']} plies, CPT {x['cpt_mm']:g} mm, density "
+                       f"{x['rho_gcm3']:g} g/cm³, mass per unit area {x['mass_kg_m2']:.4g} kg/m²"
+                       + (f", {x['above_lightest_pct']:.1f} % above the lightest" if above else "")
+                       + f", status {x['status']}" + (f", label: {', '.join(x['labels'])}" if x["labels"] else "")
+                       + ".")
+    if len(tie) > 5:
+        out.append("Các vật liệu ngang nhau còn lại có trong bảng." if vi else "The other tied materials are in the table.")
+    return out
 
 
 def prebuilt_explanation(r, lang="en"):
@@ -1572,6 +1661,9 @@ def explain_prompt(r, lang):
     for name, v, unit, meaning in design_data(r):
         lines.append(f"- {name} = {v}{(' ' + unit) if unit else ''}" + (f" - {meaning}" if meaning else ""))
     what, rule, task = EXPLAIN_TASK[r["mode"]]
+    if r["mode"] == "material_compare" and _tie_group(r):
+        task += (" Several materials are tied within data uncertainty (the 'tie' line of the data): name them together "
+                 "as tied, and do not call any one of them the lightest.")
     return (EXPLAIN_HEAD.format(language="Vietnamese" if lang == "vi" else "English", what=what, extra_rule=rule,
                                 data="\n".join(lines))
             + task + ' Write natural sentences (do not copy the data lines as "name = value") and answer only with the '

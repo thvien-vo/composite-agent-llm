@@ -11,7 +11,9 @@ per unit area is
 
 and the materials are ranked by m. For one material the fewest plies is also the smallest mass (CPT and rho are
 fixed), so the ranking is exact when every search is proven. CPT and density are the values of the data, as the
-source gives them (nominal / typical / mean): none is derived here. A typical data-sheet row, a discontinued material
+source gives them (nominal / typical / mean): none is derived here. Because of that, materials whose m is less than
+3 % (TIE_REL) above the lightest are marked "tied within data uncertainty (nominal CPT, source density)": the rank
+order is kept, but no single one of them is called the lightest. A typical data-sheet row, a discontinued material
 and a density or CPT taken from another data set of the same system are labelled; data-sheet rows can be left out.
 
 At most WORKERS searches run at the same time (separate processes) and the whole comparison has a time limit
@@ -32,6 +34,10 @@ WORKERS = 2
 TOTAL_TIME_LIMIT = 300.0         # s, whole comparison
 EXACT_TIME_LIMIT = 30.0          # s, exact search of one material (then GA + local search)
 TABLE_ROWS = 10
+# CPT and density are nominal / source values: materials whose mass per unit area is less than TIE_REL above the
+# lightest are tied with it (no single lightest material is named)
+TIE_REL = 0.03
+TIE_NOTE = "tied within data uncertainty (nominal CPT, source density)"
 FIBRE_WORDS = {"carbon": r"carbon|graphite|cfrp|sợi\s+các[\s-]?bon|cacbon",
                "glass": r"glass|gfrp|sợi\s+thủy\s+tinh|thuỷ\s+tinh|thủy\s+tinh",
                "aramid": r"aramid|kevlar"}
@@ -146,6 +152,25 @@ def _problem(info: Dict, loads: Dict[str, float], sf: float, a: float, b: float,
                         ply_thickness=info["cpt_mm"] * 1e-3, ritz_terms=ritz_terms, shear_both_signs=shear_both), mat
 
 
+def mark_ties(ranked: List[Dict], rel: float = TIE_REL) -> List[Dict]:
+    """ranked: feasible results, lightest first. Each gets above_lightest_pct (100 (m - m1) / m1) and tie_note: TIE_NOTE
+    when its mass per unit area is less than `rel` (3 %) above the lightest AND at least one other material is (the
+    lightest included), else None. Returns the tied results (lightest first; empty when no other material is within
+    `rel`)."""
+    if not ranked:
+        return []
+    m1 = ranked[0]["mass_kg_m2"]
+    for r in ranked:
+        r["above_lightest_pct"] = 100.0 * (r["mass_kg_m2"] - m1) / m1
+    group = [r for r in ranked if round((r["mass_kg_m2"] - m1) / m1, 12) < rel]
+    if len(group) < 2:
+        group = []
+    ids = {id(r) for r in group}
+    for r in ranked:
+        r["tie_note"] = TIE_NOTE if id(r) in ids else None
+    return group
+
+
 def status4(search: Dict, feasible: bool) -> str:
     if search["proven"] and search["status"] == "infeasible":
         return "infeasible"
@@ -245,8 +270,10 @@ def compare(loads: Dict[str, float], safety_factor: float = 1.5, a: float = 0.5,
     ok.sort(key=lambda r: (round(r["mass_kg_m2"], 12), r["n"], r["name"]))
     for i, r in enumerate(ok, 1):
         r["rank"] = i
+    tied = mark_ties(ok)
     rest = sorted((r for r in results.values() if not r.get("feasible")), key=lambda r: r["name"])
     return {"ranked": ok, "not_ranked": rest, "excluded": cand["excluded"], "filtered_out": cand["filtered_out"],
+            "tied": [r["material"] for r in tied], "tie_rel": TIE_REL,
             "n_included": len(infos), "time_s": time.time() - t0, "workers": workers,
             "total_time_limit": total_time_limit, "setup": setup}
 
