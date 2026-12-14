@@ -1,0 +1,469 @@
+[
+ {
+  "id": "C1",
+  "text": "Design the laminate with the highest in-plane stiffness, 16 plies, IM7/8552, Nx = 500 N/mm",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design words: design",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "min_compliance",
+  "spec": {
+   "mode": "min_compliance",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 500000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 5.4,
+  "status4": "proven_optimal",
+  "sequence": "[0_4/45/0/-45/90]s",
+  "n": 16,
+  "value": 1121.3259586467734,
+  "value_name": "in-plane compliance",
+  "lambda_16x16": Infinity,
+  "strength_margin": 3.099738769456938,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 45.413555495826316,
+  "enumeration_sequence": "[0_4/45/0/-45/90]s",
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The laminate has stacking sequence [0_4/45/0/-45/90]s, which for the 16 plies consists of 0 deg plies = 10 plies, +45 deg plies = 2 plies, ‑45 deg plies = 2 plies, and 90 deg plies = 2 plies, and the number of plies = 16 plies is fixed as required. The result status = proven_optimal, indicating that the design is the proven optimum for the given ply count. The in‑plane compliance = 1121.3 N/m, which is the quantity minimised (smaller = stiffer in the plane). The order of the plies does not affect the in‑plane compliance because the compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser therefore chooses the order by the tie‑break rules: the larger strength reserve factor, then the larger bending stiffness D11 (main load direction), then the lexicographic order of the sequence. The strength reserve factor = 3.0997, which exceeds the required safety factor = 1.5, so the verdict = the design meets the safety factor. The in‑plane compliance of this design is 45.4 % lower than that of the quasi‑isotropic laminate [0/45/-45/90]_2s with the same number of plies (2054.2 N/m).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "same_as_enumeration": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "Starting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.0 s)\n  RESULT   : [0_4/45/0/-45/90]s   16 plies (2 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 10   +45: 2   -45: 2   90: 2\n  objective: in-plane compliance c = 1121.33 N/m (minimised)\n  [order] the in-plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser chooses these numbers, then a valid order by the tie-break rules: the larger strength reserve factor, then the larger bending stiffness D11 (main load direction), then the lexicographic order of the sequence\n  bending stiffness: D11 101.941   D22 8.50474   D66 5.24009 N m;  in-plane compliance 1121.33 N/m\n  buckling factor: none (the loads cannot make the plate buckle)\n  strength reserve factor: 3.09974 (Max Stress 3.523, Tsai-Wu 3.1); MATLAB clt_engine.m 3.09974 -> PASS\n  margin   : 3.1 (required 1.5) governed by Tsai-Wu  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  in-plane compliance 2054.22 N/m  -> this design 45.4 % lower\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 13.2,
+  "group": "min_compliance",
+  "hf_used_after": 38
+ },
+ {
+  "id": "C2",
+  "text": "Thiết kế tấm 24 lớp IM7/8552 cứng nhất trong mặt phẳng chịu Nx = 300 kN/m và Nxy = 100 kN/m",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design words: thiết kế, tấm 24 lớp im7/8552 cứng nhất",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "min_compliance",
+  "spec": {
+   "mode": "min_compliance",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 300000.0,
+    "Ny": 0.0,
+    "Nxy": 100000.0
+   },
+   "n": [
+    24,
+    24
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 1.5,
+  "status4": "proven_optimal",
+  "sequence": "[0_4/45/0_2/45/-45_2/90_2]s",
+  "n": 24,
+  "value": 513.3608956686123,
+  "value_name": "in-plane compliance",
+  "lambda_16x16": 2.6415475772769943,
+  "strength_margin": 4.614204546184172,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 19.422047694149093,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The stacking sequence is [0_4/45/0_2/45/-45_2/90_2]s, which gives 12 plies at 0°, 4 plies at +45°, 4 plies at –45°, and 4 plies at 90°, for a total of 24 plies as required. The design mode is min_compliance, and the result status is proven_optimal, meaning the laminate has the smallest in‑plane compliance for the fixed ply count. The in‑plane compliance is 513.36 N/m, and because the in‑plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies), the optimiser first selected these numbers and then chose a valid order by the tie‑break rules: larger strength reserve factor, then larger bending stiffness D11, then lexicographic order of the sequence. The strength reserve factor is 4.6142 and the buckling load factor is 2.6415, both of which exceed the required safety factor of 1.5, so the verdict is that the design meets the safety factor. The bending stiffness values are D11 = 322.74 N m, D22 = 36.811 N m, and D66 = 24.29 N m. The in‑plane compliance of this design is 19.4 % lower than that of the quasi‑isotropic laminate [0/45/-45/90]_3s with the same number of plies (637.1 N/m).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  ply count: 24 plies, fixed by given in the request\n  search   : exact search optimal (0.1 s)\n  RESULT   : [0_4/45/0_2/45/-45_2/90_2]s   24 plies (3 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 12   +45: 4   -45: 4   90: 4\n  objective: in-plane compliance c = 513.361 N/m (minimised)\n  [order] the in-plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser chooses these numbers, then a valid order by the tie-break rules: the larger strength reserve factor, then the larger bending stiffness D11 (main load direction), then the lexicographic order of the sequence\n  bending stiffness: D11 322.735   D22 36.8113   D66 24.2897 N m;  in-plane compliance 513.361 N/m\n  buckling factor: 2.64155 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 2.63977 (+0.067 %); search model 8x8 2.66233\n  strength reserve factor: 4.6142 (Max Stress 6.2, Tsai-Wu 4.614); MATLAB clt_engine.m 4.6142 -> PASS\n  margin   : 2.642 (required 1.5) governed by buckling  -> MEETS the safety factor\n  quasi-isotropic with the same 24 plies: [0/45/-45/90]_3s  in-plane compliance 637.098 N/m  -> this design 19.4 % lower\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 8.3,
+  "group": "min_compliance",
+  "hf_used_after": 40
+ },
+ {
+  "id": "C3",
+  "text": "Minimise the in-plane compliance of a 16-ply IM7/8552 laminate under Nx = 200 kN/m and Ny = -12 kN/m",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design mode words: minimise the in-plane compliance + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "min_compliance",
+  "spec": {
+   "mode": "min_compliance",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 200000.0,
+    "Ny": -12000.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 0.7,
+  "status4": "proven_optimal",
+  "sequence": "[0_4/45/0/-45/90]s",
+  "n": 16,
+  "value": 188.1440948519662,
+  "value_name": "in-plane compliance",
+  "lambda_16x16": 2.06331344838293,
+  "strength_margin": 7.3730043391407865,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 45.03343867012492,
+  "enumeration_sequence": "[0_4/45/0/-45/90]s",
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The laminate has a symmetric stacking sequence [0_4/45/0/-45/90]s, giving a total of 16 plies: 10 plies at 0°, 2 plies at +45°, 2 plies at –45°, and 2 plies at 90°, with the ply count fixed at 16 plies. The optimisation result status is proven_optimal and the in‑plane compliance is 188.14 N/m. The in‑plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser first selects these numbers and then picks a valid order by the tie‑break rules: the larger strength reserve factor, then the larger bending stiffness D11 (main load direction), then the lexicographic order of the sequence. The design achieves a strength reserve factor of 7.373 and a buckling load factor of 2.0633, so it meets the required safety factor of 1.5 (verdict: the design meets the safety factor). The in-plane compliance of this design is 45.0 % lower than that of the quasi-isotropic laminate [0/45/-45/90]_2s with the same number of plies (342.29 N/m).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "same_as_enumeration": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.0 s)\n  RESULT   : [0_4/45/0/-45/90]s   16 plies (2 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 10   +45: 2   -45: 2   90: 2\n  objective: in-plane compliance c = 188.144 N/m (minimised)\n  [order] the in-plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser chooses these numbers, then a valid order by the tie-break rules: the larger strength reserve factor, then the larger bending stiffness D11 (main load direction), then the lexicographic order of the sequence\n  bending stiffness: D11 101.941   D22 8.50474   D66 5.24009 N m;  in-plane compliance 188.144 N/m\n  buckling factor: 2.06331 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 2.06288 (+0.021 %); search model 8x8 2.06458\n  strength reserve factor: 7.373 (Max Stress 9.198, Tsai-Wu 7.373); MATLAB clt_engine.m 7.373 -> PASS\n  margin   : 2.063 (required 1.5) governed by buckling  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  in-plane compliance 342.288 N/m  -> this design 45.0 % lower\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 10.6,
+  "group": "min_compliance",
+  "hf_used_after": 42
+ },
+ {
+  "id": "C4",
+  "text": "Tấm IM7/8552 16 lớp có độ cứng trong mặt phẳng lớn nhất, chịu cắt Nxy = 10 kN/m",
+  "expected": "min_compliance",
+  "class": "design",
+  "why": "design mode words: độ cứng trong mặt phẳng + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "min_compliance",
+  "spec": {
+   "mode": "min_compliance",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 10000.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [
+   "the LLM said 'one direction', but the text does not say so -> both directions"
+  ],
+  "solve_s": 1.4,
+  "status4": "proven_optimal",
+  "sequence": "[45_2/-45_2/45/-45/0/90]s",
+  "n": 16,
+  "value": 1.5452792883916047,
+  "value_name": "in-plane compliance",
+  "lambda_16x16": 1.568588656436813,
+  "strength_margin": 76.69425511543895,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 28.501760091628913,
+  "enumeration_sequence": "[45_2/-45_2/45/-45/0/90]s",
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The laminate has stacking sequence [45_2/-45_2/45/-45/0/90]s, which for the 16 plies consists of 2 plies at 0°, 6 plies at +45°, 6 plies at -45°, and 2 plies at 90°, and the number of plies is fixed at 16 plies. The design mode is min_compliance and the result status is proven_optimal, indicating the optimum for the smallest in‑plane compliance has been found. The in‑plane compliance is 1.5453 N/m, the smallest possible for this ply count. The in‑plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser first selected the ply counts, then chose a valid order by the tie‑break rules of larger strength reserve factor, then larger bending stiffness D66, then lexicographic order of the sequence. The strength reserve factor is 76.6943 and the buckling load factor is 1.5686, both of which exceed the required safety factor of 1.5, and the verdict is the design meets the safety factor. The in‑plane compliance of this design is 28.5 % lower than that of the quasi‑isotropic laminate [0/45/-45/90]_2s with the same number of plies (2.1613 N/m).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "same_as_enumeration": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.1 s)\n  RESULT   : [45_2/-45_2/45/-45/0/90]s   16 plies (2 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 2   +45: 6   -45: 6   90: 2\n  objective: in-plane compliance c = 1.54528 N/m (minimised)\n  [order] the in-plane compliance depends only on the number of plies at each angle (A does not depend on the order of the plies); the optimiser chooses these numbers, then a valid order by the tie-break rules: the larger strength reserve factor, then the larger bending stiffness D66 (main load direction), then the lexicographic order of the sequence\n  bending stiffness: D11 33.7297   D22 32.5267   D66 27.335 N m;  in-plane compliance 1.54528 N/m\n  buckling factor: 1.56859 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 1.56383 (+0.304 %); search model 8x8 1.57524\n  strength reserve factor: 76.6943 (Max Stress 125.7, Tsai-Wu 76.69); MATLAB clt_engine.m 76.6943 -> PASS\n  margin   : 1.569 (required 1.5) governed by buckling  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  in-plane compliance 2.16128 N/m  -> this design 28.5 % lower\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 12.7,
+  "group": "min_compliance",
+  "hf_used_after": 44
+ },
+ {
+  "id": "B1",
+  "text": "Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate under Nx = -200 N/mm",
+  "expected": "max_bending",
+  "class": "design",
+  "why": "design mode words: bending stiffness, d11  + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "max_bending",
+  "spec": {
+   "mode": "max_bending",
+   "direction": "D11",
+   "pair": null,
+   "loads": {
+    "Nx": -200000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    24,
+    24
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 0.6,
+  "status4": "infeasible",
+  "sequence": "[0_4/45/0_4/-45/90_2]s",
+  "n": 24,
+  "value": 337.267405899229,
+  "value_name": "bending stiffness D11",
+  "lambda_16x16": 0.09370621744257891,
+  "strength_margin": 18.612249831465434,
+  "feasible": false,
+  "matlab": true,
+  "vs_qi_pct": 81.95508956683737,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The stacking sequence is [0_4/45/0_4/-45/90_2]s, which for a total of 24 plies consists of 16 plies at 0°, 2 plies at +45°, 2 plies at -45°, and 4 plies at 90°, and the number of plies was fixed at 24 plies. The result status is infeasible (proven infeasible: no design meets the constraints). The design mode is max_bending, so the bending stiffness along x D11 = 337.27 N m is the quantity that is maximised. The strength reserve factor = 18.6122 and the buckling load factor = 0.0937, but the verdict is that the design does NOT meet the safety factor (required safety factor = 1.5). The bending stiffness D11 of this design is 82.0 % higher than that of the quasi-isotropic laminate [0/45/-45/90]_3s with the same number of plies (185.36 N m). Material properties are measured (measured: NCAMP NCP‑RP‑2009‑028 Rev B, p.37).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  ply count: 24 plies, fixed by given in the request\n  search   : exact search infeasible (0.0 s)\n  RESULT   : [0_4/45/0_4/-45/90_2]s   24 plies (3 mm)  ->  status infeasible (proven infeasible: no design meets the constraints)\n  plies per angle: 0: 16   +45: 2   -45: 2   90: 4\n  objective: D11 = 337.267 N m (bending stiffness along x, maximised)\n  bending stiffness: D11 337.267   D22 31.6936   D66 19.5826 N m;  in-plane compliance 114.55 N/m\n  buckling factor: 0.0937062 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 0.0936341 (+0.077 %); search model 8x8 0.0937656\n  strength reserve factor: 18.6122 (Max Stress 18.61, Tsai-Wu 20.57); MATLAB clt_engine.m 18.6122 -> PASS\n  margin   : 0.09371 (required 1.5) governed by buckling  -> DOES NOT MEET the safety factor\n  quasi-isotropic with the same 24 plies: [0/45/-45/90]_3s  bending stiffness D11 185.358 N m  -> this design 82.0 % higher\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 8.3,
+  "group": "max_bending",
+  "hf_used_after": 46
+ },
+ {
+  "id": "B2",
+  "text": "Tối đa hóa độ cứng xoắn của tấm IM7/8552 16 lớp chịu Nxy = 10 kN/m",
+  "expected": "max_bending",
+  "class": "design",
+  "why": "design mode words: độ cứng xoắn + loads",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "max_bending",
+  "spec": {
+   "mode": "max_bending",
+   "direction": "D66",
+   "pair": null,
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 10000.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 1.5,
+  "status4": "proven_optimal",
+  "sequence": "[45_2/-45_2/45/-45/0/90]s",
+  "n": 16,
+  "value": 27.334950826871417,
+  "value_name": "twisting stiffness D66",
+  "lambda_16x16": 1.568588656436813,
+  "strength_margin": 76.69425511543895,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 84.11651416237143,
+  "enumeration_sequence": "[45_2/-45_2/45/-45/0/90]s",
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The laminate uses the symmetric stacking sequence [45_2/-45_2/45/-45/0/90]s, giving a total of 16 plies: 2 plies at 0 deg, 6 plies at +45 deg, 6 plies at –45 deg, and 2 plies at 90 deg. The number of plies was fixed at 16 plies as required. The result status is proven_optimal, and the design mode max_bending targets the largest twisting stiffness D66, which is 27.335 N m. The strength reserve factor is 76.6943 and the buckling load factor is 1.5686; both exceed the required safety factor of 1.5, so the verdict is that the design meets the safety factor. The twisting stiffness D66 of this design is 84.1 % higher than that of the quasi‑isotropic laminate [0/45/-45/90]_2s with the same number of plies (14.847 N m).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "same_as_enumeration": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.1 s)\n  RESULT   : [45_2/-45_2/45/-45/0/90]s   16 plies (2 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 2   +45: 6   -45: 6   90: 2\n  objective: D66 = 27.335 N m (twisting stiffness, maximised)\n  bending stiffness: D11 33.7297   D22 32.5267   D66 27.335 N m;  in-plane compliance 1.54528 N/m\n  buckling factor: 1.56859 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 1.56383 (+0.304 %); search model 8x8 1.57524\n  strength reserve factor: 76.6943 (Max Stress 125.7, Tsai-Wu 76.69); MATLAB clt_engine.m 76.6943 -> PASS\n  margin   : 1.569 (required 1.5) governed by buckling  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  twisting stiffness D66 14.8466 N m  -> this design 84.1 % higher\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 14.6,
+  "group": "max_bending",
+  "hf_used_after": 48
+ },
+ {
+  "id": "B3",
+  "text": "Design a 16-ply IM7/8552 laminate with the largest bending stiffness along y for Ny = -12 kN/m and Nx = 100 kN/m",
+  "expected": "max_bending",
+  "class": "design",
+  "why": "design words: design, laminate with the largest bending stiffness",
+  "parse_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "mode": "max_bending",
+  "spec": {
+   "mode": "max_bending",
+   "direction": "D22",
+   "pair": null,
+   "loads": {
+    "Nx": 100000.0,
+    "Ny": -12000.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 0.8,
+  "status4": "proven_optimal",
+  "sequence": "[90_4/45/90/-45/0]s",
+  "n": 16,
+  "value": 101.94135062690691,
+  "value_name": "bending stiffness D22",
+  "lambda_16x16": 11.400349878160453,
+  "strength_margin": 5.191720969804041,
+  "feasible": true,
+  "matlab": true,
+  "vs_qi_pct": 226.94439349198504,
+  "enumeration_sequence": "[90_4/45/90/-45/0]s",
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The laminate uses the stacking sequence [90_4/45/90/-45/0]s, which for a fixed total of 16 plies consists of 10 plies at 90°, 2 plies at +45°, 2 plies at -45°, and 2 plies at 0°. The result status is proven_optimal, meaning this is the proven optimum for the max_bending design mode. The maximised bending stiffness along y, D22, is 101.94 N m (with D11 = 8.5047 N m and D66 = 5.2401 N m). The strength reserve factor is 5.1917 and the buckling load factor is 11.4003, both well above the required safety factor of 1.5, so the verdict is that the design meets the safety factor. The bending stiffness D22 of this design is 226.9 % higher than that of the quasi‑isotropic laminate [0/45/-45/90]_2s with the same number of plies (31.18 N m).",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Hugging Face (openai/gpt-oss-120b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "same_as_enumeration": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  ply count: 16 plies, fixed by given in the request\n  search   : exact search optimal (0.0 s)\n  RESULT   : [90_4/45/90/-45/0]s   16 plies (2 mm)  ->  status proven_optimal (proven optimum (exact search))\n  plies per angle: 0: 2   +45: 2   -45: 2   90: 10\n  objective: D22 = 101.941 N m (bending stiffness along y, maximised)\n  bending stiffness: D11 8.50474   D22 101.941   D66 5.24009 N m;  in-plane compliance 139.096 N/m\n  buckling factor: 11.4003 (Ritz sine series 16x16, reported); check: polynomial Ritz p = 16 11.4002 (+0.001 %); search model 8x8 11.4004\n  strength reserve factor: 5.19172 (Max Stress 5.448, Tsai-Wu 5.192); MATLAB clt_engine.m 5.19172 -> PASS\n  margin   : 5.192 (required 1.5) governed by Tsai-Wu  -> MEETS the safety factor\n  quasi-isotropic with the same 16 plies: [0/45/-45/90]_2s  bending stiffness D22 31.18 N m  -> this design 226.9 % higher\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 7.8,
+  "group": "max_bending",
+  "hf_used_after": 50
+ }
+]

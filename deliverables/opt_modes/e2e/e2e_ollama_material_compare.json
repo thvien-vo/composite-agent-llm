@@ -1,0 +1,516 @@
+[
+ {
+  "id": "M1",
+  "text": "Which material gives the lightest laminate for Nx = -300 N/mm and Nxy = 50 N/mm?",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "design words: lightest",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": -300000.0,
+    "Ny": 0.0,
+    "Nxy": 50000.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [],
+    "matrices": [],
+    "named": [],
+    "exclude_datasheet": false
+   },
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 121.8,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "T1100GC/TC380",
+    62,
+    11.4727404,
+    "feasible_not_proven"
+   ],
+   [
+    2,
+    "IM7/BT250E-6",
+    52,
+    11.6579112,
+    "feasible_not_proven"
+   ],
+   [
+    3,
+    "T1100G/3960",
+    42,
+    11.739067200000003,
+    "feasible_not_proven"
+   ],
+   [
+    4,
+    "IMS65/EP2190",
+    54,
+    11.9251764,
+    "feasible_not_proven"
+   ],
+   [
+    5,
+    "T40-800/5215",
+    54,
+    12.041568000000002,
+    "feasible_not_proven"
+   ],
+   [
+    6,
+    "IM7G/EP2202",
+    42,
+    12.1218804,
+    "feasible_not_proven"
+   ],
+   [
+    7,
+    "IM7/8552",
+    42,
+    12.137244,
+    "feasible_not_proven"
+   ],
+   [
+    8,
+    "T650/5320-1",
+    56,
+    12.3137168,
+    "feasible_not_proven"
+   ],
+   [
+    9,
+    "HTS40/MTM45-1",
+    58,
+    12.396977999999999,
+    "feasible_not_proven"
+   ],
+   [
+    10,
+    "T700G/2510",
+    54,
+    12.451535999999999,
+    "feasible_not_proven"
+   ]
+  ],
+  "n_included": 17,
+  "n_excluded": 31,
+  "not_ranked": [],
+  "compare_s": 111.0,
+  "explanation": {
+   "source": "llm-retry",
+   "first_issues": [
+    "the sentence gives T1100GC/TC380 the label 'discontinued', but its labels are none"
+   ],
+   "issues": [],
+   "text": "The design mode compared 17 materials, while 31 materials were excluded due to missing data. The lightest laminate of the compared materials was T1100GC/TC380 with 62 plies, a cured ply thickness of 0.1219 mm, a density of 1.518 g/cm³, and a mass per unit area of 11.47 kg/m². The next lightest laminate was IM7/BT250E-6 with a mass per unit area of 11.66 kg/m². The third lightest laminate was T1100G/3960 with a mass per unit area of 11.74 kg/m². The status of T1100GC/TC380 is feasible_not_proven.",
+   "prebuilt_self_check": null,
+   "rejected": [
+    "The design mode compared 17 materials, while 31 materials were excluded due to missing data. The lightest laminate among the compared materials was T1100GC/TC380 with 62 plies, a cured ply thickness of 0.1219 mm, a density of 1.518 g/cm³, and a mass per unit area of 11.47 kg/m². The second lightest laminate was IM7/BT250E-6 with a mass per unit area of 11.66 kg/m². The third lightest laminate was T1100G/3960 with a mass per unit area of 11.74 kg/m². The status of the first laminate, T1100GC/TC380, is feasible_not_proven and it has a label: discontinued."
+   ]
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "nds)...\nMATLAB engine is ready.\n  search   : 17 materials, lightest laminate of each (exact search within 30 s, else GA + local search), 2 processes, total limit 300 s, 111.0 s\n  ranking by mass per unit area m = N x CPT x density (top 10 of 17 with a design that meets the safety factor):\n     #  material                             N  CPT mm  g/cm3   kg/m2  stacking sequence                            str.RF lambda  status               label\n     1  T1100GC/TC380                       62  0.1219  1.518   11.47  [45/-45/45/-45/45/-45_3/45_2/-45_2/45_4/-...     10   1.55  feasible_not_proven  -  MATLAB PASS\n     2  IM7/BT250E-6                        52  0.1473  1.522   11.66  [45/-45/45_2/-45/45/-45_3/45/-45/45/-45_3...   6.76   1.61  feasible_not_proven  -  MATLAB PASS\n     3  T1100G/3960                         42  0.1778  1.572   11.74  [-45/45/-45/45_2/-45/45/-45/45/-45_2/45_2...     13   1.62  feasible_not_proven  -  MATLAB PASS\n     4  IMS65/EP2190 (Syensqo (Solvay) ...  54  0.1422  1.553   11.93  [45/-45_2/45_2/-45/45_2/-45_4/45/-45/45_3...   8.57   1.59  feasible_not_proven  -  MATLAB PASS\n     5  T40-800/5215                        54  0.1448   1.54   12.04  [45/-45/45/-45_2/45/-45/45/-45/45/-45/45/...   6.56   1.64  feasible_not_proven  discontinued  MATLAB PASS\n     6  IM7G/EP2202                         42  0.1829  1.578   12.12  [-45/45/-45/45_2/-45/45/-45/45/-45_2/45_2...   11.9   1.63  feasible_not_proven  -  MATLAB PASS\n     7  IM7/8552                            42  0.1829   1.58   12.14  [-45/45/-45/45_2/-45/45/-45/45/-45_2/45_2...   12.1   1.67  feasible_not_proven  -  MATLAB PASS\n     8  T650/5320-1                         56  0.1397  1.574   12.31  [45/-45_2/45/-45/45_2/-45_2/45/-45/45_2/-...   8.81   1.55  feasible_not_proven  -  MATLAB PASS\n     9  HTS40/MTM45-1                       58  0.1397   1.53    12.4  [45/-45/45/-45_2/45_2/-45_3/45_3/-45_2/45...   7.86    1.6  feasible_not_proven  -  MATLAB PASS\n    10  T700G/2510 (Toray 2510 / T700G ...  54   0.152  1.517   12.45  [45/-45/45/-45_2/45/-45/45/-45/45/-45/45/...   8.37   1.61  feasible_not_proven  typical datasheet value  MATLAB PASS\n  excluded (31 materials, data missing):\n    - T300/5208: missing density and cured ply thickness (CPT)\n    - B(4)/5505: missing density and cured ply thickness (CPT)\n    - AS/3501: missing density and cured ply thickness (CPT)\n    - Scotchply 1002: missing density and cured ply thickness (CPT)\n    - Kevlar 49/epoxy: missing density and cured ply thickness (CPT)\n    - T300/BSL914C: missing density and cured ply thickness (CPT)\n    - IM7/8551-7: missing density and cured ply thickness (CPT)\n    - E-glass/LY556: missing density and cured ply thickness (CPT)\n    - E-glass/MY750: missing density and cured ply thickness (CPT)\n    - AS4/MTM45-1: missing density\n    - IM7/MTM45-1: missing density\n    - T650/5250-5: missing ply properties: S\n    - S2-glass/BT250E-6: missing density\n    - T800SC/2511 (Toray 2511 / T800SC-24K UD 200 gsm (P211AS-2...: missing ply properties: nu12\n    - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): missing ply properties: E2, G12, nu12, Yt, Yc\n    - T800S/3900 (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)): missing ply properties: nu12\n    - T1100G/4000 (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-1...: missing ply properties: nu12, Yc\n    - IM7/F655 (HexPly F655 / IM7 12K carbon tape): missing ply properties: nu12, Yc\n    - HITEX 33/E7K8 (MIL-HDBK-17-2F 4.2.2 HITEX 33 6k/E7K8 UD t...: missing ply properties: G12, Yc\n    - AS4/E7K8 (MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - Celion/E7K8 (MIL-HDBK-17-2F 4.2.4 Celion 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - AS4/938 (MIL-HDBK-17-2F 4.2.5 AS4 12k/938 UD tape): missing ply properties: G12, nu12\n    - Celion/938 (MIL-HDBK-17-2F 4.2.7 Celion 12k/938 UD tape): missing ply properties: G12, Yc\n    - AS4/3502 (MIL-HDBK-17-2F 4.2.8 AS4 12k/3502 UD tape): missing ply properties: nu12\n    - AS4/997 (MIL-HDBK-17-2F 4.2.28 AS4 12k/997 UD tape): missing ply properties: G12, nu12, S\n    - T650-35/976 (MIL-HDBK-17-2F 4.2.29 T650-35 12k/976 UD tape): missing ply properties: nu12, Xc\n    - AS4/5250-3 (MIL-HDBK-17-2F 4.4.4 AS4/5250-3 UD tape): missing ply properties: Yc\n    - IM6/APC-2 (MIL-HDBK-17-2F 4.9.1 IM6/APC-2 UD tape): missing ply properties: Yc\n    - S2-449 43.5k/SP381 (MIL-HDBK-17-2F 6.2.1 S2-449 43.5k/SP3...: missing ply properties: nu12, Yc\n    - S2-449 17k/SP381 (MIL-HDBK-17-2F 6.2.2 S2-449 17k/SP381 U...: missing ply properties: nu12, Yc\n    - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): missing ply properties: E2, Yt\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - the sentence gives T1100GC/TC380 the label 'discontinued', but its labels are none\n",
+  "total_s": 137.7,
+  "group": "material_compare"
+ },
+ {
+  "id": "M2",
+  "text": "so sánh vật liệu nhẹ nhất cho tấm chịu cắt Nxy = 40 kN/m",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "design words: nhẹ nhất",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 40000.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [],
+    "matrices": [],
+    "named": [],
+    "exclude_datasheet": false
+   },
+   "shear_both": true
+  },
+  "notes": [
+   "Nx = 40 kN/m: the text has no Nx -> ignored",
+   "LLM read Nxy = 0, the text says Nxy = 40000 (SI) -> using the text"
+  ],
+  "solve_s": 15.3,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "T1100GC/TC380",
+    24,
+    4.4410608,
+    "proven_optimal"
+   ],
+   [
+    2,
+    "T1100G/3960",
+    16,
+    4.4720256,
+    "proven_optimal"
+   ],
+   [
+    3,
+    "IM7/BT250E-6",
+    20,
+    4.4838119999999995,
+    "proven_optimal"
+   ],
+   [
+    4,
+    "IM7G/EP2202",
+    16,
+    4.617859200000001,
+    "proven_optimal"
+   ],
+   [
+    5,
+    "IM7/8552",
+    16,
+    4.623712,
+    "proven_optimal"
+   ],
+   [
+    6,
+    "T650/5320-1",
+    22,
+    4.8375316,
+    "proven_optimal"
+   ],
+   [
+    7,
+    "IMS65/EP2190",
+    22,
+    4.8584052,
+    "proven_optimal"
+   ],
+   [
+    8,
+    "T40-800/5215",
+    22,
+    4.905824000000001,
+    "proven_optimal"
+   ],
+   [
+    9,
+    "AS4/3501-6",
+    24,
+    5.039424,
+    "proven_optimal"
+   ],
+   [
+    10,
+    "T700G/2510",
+    22,
+    5.072848,
+    "proven_optimal"
+   ]
+  ],
+  "n_included": 17,
+  "n_excluded": 31,
+  "not_ranked": [],
+  "compare_s": 12.2,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The design mode compared 17 materials, while 31 materials were excluded due to missing data. The lightest laminate among the compared materials was T1100GC/TC380 with 24 plies, a cured ply thickness of 0.1219 mm, a density of 1.518 g/cm³, and a mass per unit area of 4.441 kg/m². The second lightest laminate was T1100G/3960 with a mass per unit area of 4.472 kg/m². The third lightest laminate was IM7/BT250E-6 with a mass per unit area of 4.484 kg/m². The T1100GC/TC380 laminate is proven_optimal.",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : 17 materials, lightest laminate of each (exact search within 30 s, else GA + local search), 2 processes, total limit 300 s, 12.2 s\n  ranking by mass per unit area m = N x CPT x density (top 10 of 17 with a design that meets the safety factor):\n     #  material                             N  CPT mm  g/cm3   kg/m2  stacking sequence                            str.RF lambda  status               label\n     1  T1100GC/TC380                       24  0.1219  1.518   4.441  [-45/45_2/-45/45/-45_2/45/0/90_2/0]s           26.8   1.53  proven_optimal       -  MATLAB PASS\n     2  T1100G/3960                         16  0.1778  1.572   4.472  [-45/45_2/-45/45/-45/0/90]s                    28.9   1.52  proven_optimal       -  MATLAB PASS\n     3  IM7/BT250E-6                        20  0.1473  1.522   4.484  [45/-45/45/-45_3/45_2/90/0]s                   20.6   1.56  proven_optimal       -  MATLAB PASS\n     4  IM7G/EP2202                         16  0.1829  1.578   4.618  [-45/45_2/-45/45/-45/0/90]s                    29.3   1.53  proven_optimal       -  MATLAB PASS\n     5  IM7/8552                            16  0.1829   1.58   4.624  [-45/45_2/-45/45/-45/90/0]s                    28.1   1.58  proven_optimal       -  MATLAB PASS\n     6  T650/5320-1                         22  0.1397  1.574   4.838  [-45/45_2/-45/45/-45/0/90_3/0]s                21.6   1.53  proven_optimal       -  MATLAB PASS\n     7  IMS65/EP2190 (Syensqo (Solvay) ...  22  0.1422  1.553   4.858  [-45/45_2/-45/45/-45/90/0_3/90]s               21.6   1.75  proven_optimal       -  MATLAB PASS\n     8  T40-800/5215                        22  0.1448   1.54   4.906  [-45/45_2/-45/45/-45/90/0_3/90]s               15.3   1.81  proven_optimal       discontinued  MATLAB PASS\n     9  AS4/3501-6                          24  0.1346   1.56   5.039  [-45/45_2/-45/45/-45_2/45/0/90_2/0]s           17.3   1.71  proven_optimal       density / CPT from another data set of the same system  MATLAB PASS\n    10  T700G/2510 (Toray 2510 / T700G ...  22   0.152  1.517   5.073  [-45/45_2/-45/45/-45/90/0_3/90]s               16.6   1.78  proven_optimal       typical datasheet value  MATLAB PASS\n  excluded (31 materials, data missing):\n    - T300/5208: missing density and cured ply thickness (CPT)\n    - B(4)/5505: missing density and cured ply thickness (CPT)\n    - AS/3501: missing density and cured ply thickness (CPT)\n    - Scotchply 1002: missing density and cured ply thickness (CPT)\n    - Kevlar 49/epoxy: missing density and cured ply thickness (CPT)\n    - T300/BSL914C: missing density and cured ply thickness (CPT)\n    - IM7/8551-7: missing density and cured ply thickness (CPT)\n    - E-glass/LY556: missing density and cured ply thickness (CPT)\n    - E-glass/MY750: missing density and cured ply thickness (CPT)\n    - AS4/MTM45-1: missing density\n    - IM7/MTM45-1: missing density\n    - T650/5250-5: missing ply properties: S\n    - S2-glass/BT250E-6: missing density\n    - T800SC/2511 (Toray 2511 / T800SC-24K UD 200 gsm (P211AS-2...: missing ply properties: nu12\n    - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): missing ply properties: E2, G12, nu12, Yt, Yc\n    - T800S/3900 (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)): missing ply properties: nu12\n    - T1100G/4000 (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-1...: missing ply properties: nu12, Yc\n    - IM7/F655 (HexPly F655 / IM7 12K carbon tape): missing ply properties: nu12, Yc\n    - HITEX 33/E7K8 (MIL-HDBK-17-2F 4.2.2 HITEX 33 6k/E7K8 UD t...: missing ply properties: G12, Yc\n    - AS4/E7K8 (MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - Celion/E7K8 (MIL-HDBK-17-2F 4.2.4 Celion 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - AS4/938 (MIL-HDBK-17-2F 4.2.5 AS4 12k/938 UD tape): missing ply properties: G12, nu12\n    - Celion/938 (MIL-HDBK-17-2F 4.2.7 Celion 12k/938 UD tape): missing ply properties: G12, Yc\n    - AS4/3502 (MIL-HDBK-17-2F 4.2.8 AS4 12k/3502 UD tape): missing ply properties: nu12\n    - AS4/997 (MIL-HDBK-17-2F 4.2.28 AS4 12k/997 UD tape): missing ply properties: G12, nu12, S\n    - T650-35/976 (MIL-HDBK-17-2F 4.2.29 T650-35 12k/976 UD tape): missing ply properties: nu12, Xc\n    - AS4/5250-3 (MIL-HDBK-17-2F 4.4.4 AS4/5250-3 UD tape): missing ply properties: Yc\n    - IM6/APC-2 (MIL-HDBK-17-2F 4.9.1 IM6/APC-2 UD tape): missing ply properties: Yc\n    - S2-449 43.5k/SP381 (MIL-HDBK-17-2F 6.2.1 S2-449 43.5k/SP3...: missing ply properties: nu12, Yc\n    - S2-449 17k/SP381 (MIL-HDBK-17-2F 6.2.2 S2-449 17k/SP381 U...: missing ply properties: nu12, Yc\n    - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): missing ply properties: E2, Yt\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n",
+  "total_s": 21.8,
+  "group": "material_compare"
+ },
+ {
+  "id": "M3",
+  "text": "Compare IM7/8552, AS4/3501-6 and T1100GC/TC380 for Nx = -100 kN/m",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "compare 3 materials (IM7/8552, AS4/3501-6, T1100GC/TC380) + loads",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": -100000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [],
+    "matrices": [],
+    "named": [
+     "IM7/8552",
+     "AS4/3501-6",
+     "T1100GC/TC380"
+    ],
+    "exclude_datasheet": false
+   },
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 18.8,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "IM7/8552",
+    28,
+    8.091496000000001,
+    "proven_optimal"
+   ],
+   [
+    2,
+    "T1100GC/TC380",
+    44,
+    8.1419448,
+    "feasible_not_proven"
+   ],
+   [
+    3,
+    "AS4/3501-6",
+    42,
+    8.818992,
+    "feasible_not_proven"
+   ]
+  ],
+  "n_included": 3,
+  "n_excluded": 0,
+  "not_ranked": [],
+  "compare_s": 18.3,
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "We compared three materials in this design mode, and none were excluded due to missing data. The lightest laminate among the three materials was IM7/8552, which utilized 28 plies, a cured ply thickness of 0.1829 mm, and a density of 1.58 g/cm³, resulting in a mass per unit area of 8.091 kg/m². The second lightest laminate was T1100GC/TC380, with a mass per unit area of 8.142 kg/m². Finally, AS4/3501-6 had a mass per unit area of 8.819 kg/m². The IM7/8552 laminate was designated as proven_optimal.",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : 3 materials, lightest laminate of each (exact search within 30 s, else GA + local search), 2 processes, total limit 300 s, 18.3 s\n  ranking by mass per unit area m = N x CPT x density (top 3 of 3 with a design that meets the safety factor):\n     #  material                             N  CPT mm  g/cm3   kg/m2  stacking sequence                            str.RF lambda  status               label\n     1  IM7/8552                            28  0.1829   1.58   8.091  [-45_2/45_4/-45/45/-45_2/0_2/90_2]s              21    1.5  proven_optimal       -  MATLAB PASS\n     2  T1100GC/TC380                       44  0.1219  1.518   8.142  [-45/45_3/-45_3/45/-45/45/-45/45/-45/45/-...   20.1   1.68  feasible_not_proven  -  MATLAB PASS\n     3  AS4/3501-6                          42  0.1346   1.56   8.819  [-45/45/-45/45/-45/45_3/-45_2/45/-45_2/45...   21.6   1.62  feasible_not_proven  density / CPT from another data set of the same system  MATLAB PASS\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n",
+  "total_s": 25.8,
+  "group": "material_compare"
+ },
+ {
+  "id": "M4",
+  "text": "Vật liệu carbon/epoxy nào cho tấm nhẹ nhất chịu Nx = -100 kN/m, không dùng số liệu datasheet?",
+  "expected": "material_compare",
+  "class": "design",
+  "why": "design words: nhẹ nhất",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "material_compare",
+  "spec": {
+   "mode": "material_compare",
+   "direction": "",
+   "pair": null,
+   "loads": {
+    "Nx": -100000.0,
+    "Ny": 0.0,
+    "Nxy": 0.0
+   },
+   "n": [
+    8,
+    64
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "",
+   "filters": {
+    "fibres": [
+     "carbon"
+    ],
+    "matrices": [
+     "epoxy"
+    ],
+    "named": [],
+    "exclude_datasheet": true
+   },
+   "shear_both": false
+  },
+  "notes": [],
+  "solve_s": 55.8,
+  "status4": null,
+  "ranked": [
+   [
+    1,
+    "IM7/BT250E-6",
+    36,
+    8.070861599999999,
+    "feasible_not_proven"
+   ],
+   [
+    2,
+    "IM7/8552",
+    28,
+    8.091496000000001,
+    "proven_optimal"
+   ],
+   [
+    3,
+    "T1100GC/TC380",
+    44,
+    8.1419448,
+    "feasible_not_proven"
+   ],
+   [
+    4,
+    "T1100G/3960",
+    30,
+    8.385048000000001,
+    "feasible_not_proven"
+   ],
+   [
+    5,
+    "T40-800/5215",
+    38,
+    8.473696,
+    "feasible_not_proven"
+   ],
+   [
+    6,
+    "HTS40/MTM45-1",
+    40,
+    8.549639999999998,
+    "feasible_not_proven"
+   ],
+   [
+    7,
+    "IM7G/EP2202",
+    30,
+    8.658486,
+    "feasible_not_proven"
+   ],
+   [
+    8,
+    "T650/5320-1",
+    40,
+    8.795511999999999,
+    "feasible_not_proven"
+   ],
+   [
+    9,
+    "AS4/3501-6",
+    42,
+    8.818992,
+    "feasible_not_proven"
+   ],
+   [
+    10,
+    "MR60H/NB4708",
+    18,
+    8.88768,
+    "proven_optimal"
+   ]
+  ],
+  "n_included": 12,
+  "n_excluded": 14,
+  "not_ranked": [],
+  "compare_s": 54.0,
+  "explanation": {
+   "source": "llm-retry",
+   "first_issues": [
+    "the sentence gives IM7/BT250E-6 the label 'discontinued', but its labels are none"
+   ],
+   "issues": [],
+   "text": "The design mode compared 12 materials, while 14 materials were excluded due to missing data. The lightest laminate of the compared materials was IM7/BT250E-6 with 36 plies, a cured ply thickness of 0.1473 mm, a density of 1.522 g/cm³, and a mass per unit area of 8.071 kg/m². The next lightest laminate was IM7/8552 with a mass per unit area of 8.091 kg/m². T1100GC/TC380 had a mass per unit area of 8.142 kg/m², and the fourth lightest laminate was T1100G/3960 with a mass per unit area of 8.385 kg/m². The status of IM7/BT250E-6 was feasible_not_proven.",
+   "prebuilt_self_check": null,
+   "rejected": [
+    "The design mode compared 12 materials, while 14 materials were excluded due to missing data. The lightest laminate among the compared materials was IM7/BT250E-6 with 36 plies, a cured ply thickness of 0.1473 mm, a density of 1.522 g/cm³, and a mass per unit area of 8.071 kg/m². The next lightest laminate was IM7/8552 with a mass per unit area of 8.091 kg/m². T1100GC/TC380 had a mass per unit area of 8.142 kg/m². The status of IM7/BT250E-6 was feasible_not_proven, and it had a label: discontinued."
+   ]
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "time_le_330s": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  proven_optimal       -  MATLAB PASS\n     3  T1100GC/TC380                       44  0.1219  1.518   8.142  [-45/45_3/-45_3/45/-45/45/-45/45/-45/45/-...   20.1   1.68  feasible_not_proven  -  MATLAB PASS\n     4  T1100G/3960                         30  0.1778  1.572   8.385  [45/-45_2/45_2/-45_2/45/-45/45/0_3/90_2]s      28.6   1.78  feasible_not_proven  -  MATLAB PASS\n     5  T40-800/5215                        38  0.1448   1.54   8.474  [-45_2/45_4/-45_2/45/-45/45/-45_2/45/0_3/...   14.2   1.72  feasible_not_proven  discontinued  MATLAB PASS\n     6  HTS40/MTM45-1                       40  0.1397   1.53    8.55  [-45/45/-45/45/-45/45_2/-45/45/-45/45_2/-...   14.1   1.58  feasible_not_proven  -  MATLAB PASS\n     7  IM7G/EP2202                         30  0.1829  1.578   8.658  [45/-45_2/45_2/-45_2/45/-45/45/0_3/90_2]s      26.3   1.79  feasible_not_proven  -  MATLAB PASS\n     8  T650/5320-1                         40  0.1397  1.574   8.796  [-45/45_2/-45/45/-45_2/45/-45/45_2/-45/45...   18.2    1.7  feasible_not_proven  -  MATLAB PASS\n     9  AS4/3501-6                          42  0.1346   1.56   8.819  [-45/45/-45/45/-45/45_3/-45_2/45/-45_2/45...   21.6   1.62  feasible_not_proven  density / CPT from another data set of the same system  MATLAB PASS\n    10  MR60H/NB4708                        18    0.32  1.543   8.888  [-45/45_2/-45/45/-45/0_2/90]s                  20.6   1.87  proven_optimal       -  MATLAB PASS\n  excluded (14 materials, data missing):\n    - T300/5208: missing density and cured ply thickness (CPT)\n    - AS/3501: missing density and cured ply thickness (CPT)\n    - T300/BSL914C: missing density and cured ply thickness (CPT)\n    - IM7/8551-7: missing density and cured ply thickness (CPT)\n    - AS4/MTM45-1: missing density\n    - IM7/MTM45-1: missing density\n    - HITEX 33/E7K8 (MIL-HDBK-17-2F 4.2.2 HITEX 33 6k/E7K8 UD t...: missing ply properties: G12, Yc\n    - AS4/E7K8 (MIL-HDBK-17-2F 4.2.3 AS4 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - Celion/E7K8 (MIL-HDBK-17-2F 4.2.4 Celion 12k/E7K8 UD tape): missing ply properties: G12, Yc\n    - AS4/938 (MIL-HDBK-17-2F 4.2.5 AS4 12k/938 UD tape): missing ply properties: G12, nu12\n    - Celion/938 (MIL-HDBK-17-2F 4.2.7 Celion 12k/938 UD tape): missing ply properties: G12, Yc\n    - AS4/3502 (MIL-HDBK-17-2F 4.2.8 AS4 12k/3502 UD tape): missing ply properties: nu12\n    - AS4/997 (MIL-HDBK-17-2F 4.2.28 AS4 12k/997 UD tape): missing ply properties: G12, nu12, S\n    - T650-35/976 (MIL-HDBK-17-2F 4.2.29 T650-35 12k/976 UD tape): missing ply properties: nu12, Xc\n  left out by the request (22):\n    - B(4)/5505: fibre boron (the request asks for carbon)\n    - Scotchply 1002: fibre glass (the request asks for carbon)\n    - Kevlar 49/epoxy: fibre aramid (the request asks for carbon)\n    - E-glass/LY556: fibre glass (the request asks for carbon)\n    - E-glass/MY750: fibre glass (the request asks for carbon)\n    - T650/5250-5: matrix bismaleimide (the request asks for epoxy)\n    - T700GC/TC1225: matrix PAEK (the request asks for epoxy)\n    - S2-glass/BT250E-6: fibre glass (the request asks for carbon)\n    - T700G/2510 (Toray 2510 / T700G UD 150 gsm (P707AG-15)): typical datasheet value (the request leaves them out)\n    - T800SC/2511 (Toray 2511 / T800SC-24K UD 200 gsm (P211AS-2...: typical datasheet value (the request leaves them out)\n    - M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): typical datasheet value (the request leaves them out)\n    - T800S/3900 (Toray 3900 / T800S-24K UD 191 gsm (P2362W-19L)): typical datasheet value (the request leaves them out)\n    - T1100G/4000 (Toray 4000 / T1100G-12K UD Gr 145 (P17C1AG-1...: matrix bismaleimide (the request asks for epoxy)\n    - IM7/F655 (HexPly F655 / IM7 12K carbon tape): matrix bismaleimide (the request asks for epoxy)\n    - AS4/5250-3 (MIL-HDBK-17-2F 4.4.4 AS4/5250-3 UD tape): matrix bismaleimide (the request asks for epoxy)\n    - IM6/APC-2 (MIL-HDBK-17-2F 4.9.1 IM6/APC-2 UD tape): matrix PAEK (the request asks for epoxy)\n    - S2-449 43.5k/SP381 (MIL-HDBK-17-2F 6.2.1 S2-449 43.5k/SP3...: fibre glass (the request asks for carbon)\n    - S2-449 17k/SP381 (MIL-HDBK-17-2F 6.2.2 S2-449 17k/SP381 U...: fibre glass (the request asks for carbon)\n    - IMS65/EP2190 (Syensqo (Solvay) EP2190 / IMS65 Unitape Gr ...: matrix unknown (the request asks for epoxy)\n    - AS4/LMPAEK (Victrex LMPAEK UDT AS4-143-34 (NCAMP)): matrix PAEK (the request asks for epoxy)\n    - AS7/LMPAEK (Victrex LMPAEK UDT AS7-192-34 (NCAMP)): matrix PAEK (the request asks for epoxy)\n    - T700GC-12K/TC1225 (Toray Cetex TC1225 (LM PAEK) T700GC 14...: matrix PAEK (the request asks for epoxy)\n  [note] CPT and density are the values of the data (nominal / typical / mean of the source), not derived; a ranking is proven only when every design above it is proven_optimal\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - the sentence gives IM7/BT250E-6 the label 'discontinued', but its labels are none\n",
+  "total_s": 65.2,
+  "group": "material_compare"
+ }
+]

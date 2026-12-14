@@ -1,0 +1,505 @@
+[
+ {
+  "id": "P1",
+  "text": "Show the Pareto front of the buckling load factor and the bending stiffness D11 for a 16-ply IM7/8552 laminate under Nxy = 10 kN/m",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: pareto, bending stiffness, d11  + loads",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "lambda",
+    "D11"
+   ],
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 10000.0
+   },
+   "n": [
+    16,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 33.4,
+  "status4": "proven_optimal",
+  "n_points": 28,
+  "knee": null,
+  "verified": true,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.png"
+  },
+  "enumeration": {
+   "n_exact": 28,
+   "n_matched": 28,
+   "n_missing": 0,
+   "n_extra": 0
+  },
+  "table": [
+   [
+    "[45/-45_2/45/-45/45/0/90]s",
+    [
+     2.0127237066065367,
+     33.729707283235996
+    ],
+    76.69425511543895
+   ],
+   [
+    "[45/-45_2/45/0_3/90]s",
+    [
+     1.9126029893996628,
+     42.03373342942203
+    ],
+    54.83504251837472
+   ],
+   [
+    "[45/0/-45_3/45/90/45]s",
+    [
+     1.8347241076834802,
+     51.210719656071944
+    ],
+    76.69425511543895
+   ],
+   [
+    "[45/-45/0/-45/0/45/0/90]s",
+    [
+     1.8291121620326645,
+     52.71033847451834
+    ],
+    54.83504251837472
+   ],
+   [
+    "[45/-45/0_2/-45/0/45/90]s",
+    [
+     1.7357285022168811,
+     58.04864099706649
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45_2/45/0_2/90]s",
+    [
+     1.6941625126099262,
+     61.607509345431936
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45_2/0/45/0/90]s",
+    [
+     1.6787887029739794,
+     64.276660606706
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45/0/-45/0/90/45]s",
+    [
+     1.6239433499590414,
+     69.30163376026292
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0/45/-45/0_2/-45/45/90]s",
+    [
+     1.5318969992580425,
+     72.28411439052825
+    ],
+    54.83504251837472
+   ],
+   [
+    "[0_2/45/-45_2/0/45/90]s",
+    [
+     1.5072624570826805,
+     79.40185108725912
+    ],
+    54.83504251837472
+   ]
+  ],
+  "explanation": {
+   "source": "prebuilt",
+   "first_issues": [
+    "'2.0127' is the buckling load factor of design 1 (a buckling load factor), but the sentence calls it 'designs' (a number of materials or designs)",
+    "the ends of the set are design 1 and design 10, but the sentence calls design 2 an end"
+   ],
+   "issues": [
+    "the ends of the set are design 1 and design 10, but the sentence calls design 2 an end"
+   ],
+   "text": "The Pareto set of the buckling load factor and the bending stiffness D11 has 28 designs: improving one objective makes the other worse. One end of the set is [45/-45_2/45/-45/45/0/90]s (buckling load factor 2.0127, bending stiffness D11 33.73 N·m); the other end is [0_2/45/-45_2/0/45/90]s (buckling load factor 1.5073, bending stiffness D11 79.402 N·m). The set has no clear knee. Check by enumeration of every valid design: the exact set has 28 designs, NSGA-II found 28 and missed 0; status: exact Pareto set: checked by enumeration of every valid design.",
+   "prebuilt_self_check": [],
+   "rejected": [
+    "The composite laminate design resulted in a Pareto set of 28 designs, reflecting a trade-off between buckling load factor and bending stiffness D11. Improving the buckling load factor, as seen in designs like design 1 with a value of 2.0127, invariably led to a decrease in bending stiffness, such as design 2’s value of 42.034 N m. The two ends of this Pareto set are design 1 with a buckling load factor of 2.0127 and design 2 with a bending stiffness of 42.034 N m.  The NSGA-II algorithm identified this exact Pareto set of 28 designs, confirmed by a check by enumeration, and the status is proven_optimal. There is no knee design in this set.",
+    "The composite laminate design resulted in a Pareto set of 28 designs, demonstrating a trade-off between buckling load factor and bending stiffness D11 – improving one objective invariably worsened the other. The two ends of this Pareto set are design 1 with a buckling load factor of 2.0127 and design 2 with a bending stiffness D11 of 42.034 N m.  The NSGA-II algorithm identified this exact Pareto set of 28 designs, confirmed by a check by enumeration, and the status is proven_optimal. There is no knee design in this set."
+   ]
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "Starting MATLAB engine (this takes 10-30 seconds)...\nMATLAB engine is ready.\n  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 8000 designs analysed, 1475 generations, stopped by budget, 16.5 s); every analysed design kept\n  ply count: 16 plies, fixed by given in the request\n  check    : enumeration of every valid design (10056 designs, 2268 feasible, 3.7 s): exact Pareto set 28 points; NSGA-II found 28, missed 0, 0 of its points are not in the exact set\n  RESULT   : 28 Pareto designs -> status proven_optimal (the set is the exact one: checked by enumeration)\n  table (10 of 28 designs, from one end of the set to the other):\n     #  stacking sequence                            buckling load factor bending stiffness D11 [N m] strength RF lambda 16x16 poly diff MATLAB\n     1  [45/-45_2/45/-45/45/0/90]s                                 2.0127                      33.73       76.69       2.0116    +0.00%   PASS\n     2  [45/-45_2/45/0_3/90]s                                      1.9126                     42.034       54.84       1.9114    +0.01%   PASS\n     3  [45/0/-45_3/45/90/45]s                                     1.8347                     51.211       76.69       1.8339    +0.00%   PASS\n     4  [45/-45/0/-45/0/45/0/90]s                                  1.8291                      52.71       54.84       1.8283    +0.00%   PASS\n     5  [45/-45/0_2/-45/0/45/90]s                                  1.7357                     58.049       54.84       1.7347    +0.01%   PASS\n     6  [0/45/-45_2/45/0_2/90]s                                    1.6942                     61.608       54.84       1.6932    +0.01%   PASS\n     7  [0/45/-45_2/0/45/0/90]s                                    1.6788                     64.277       54.84       1.6779    +0.00%   PASS\n     8  [0/45/-45/0/-45/0/90/45]s                                  1.6239                     69.302       54.84       1.6232    +0.00%   PASS\n     9  [0/45/-45/0_2/-45/45/90]s                                  1.5319                     72.284       54.84       1.5307    +0.01%   PASS\n    10  [0_2/45/-45_2/0/45/90]s                                    1.5073                     79.402       54.84       1.5066    +0.00%   PASS\n  knee     : none (no point is 0.05 or more from the line between the two ends of the scaled set)\n  [note] lambda of the search and of the table columns: Ritz 8x8 (search model); 'lambda 16x16' is the reported value with the polynomial Ritz check\n  files    : deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.csv, deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.pdf, deliverables\\opt_modes\\pareto_lambda-D11_IM7-8552_Nxy10k.png\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n  [check] the explanation has 2 problem(s) -> asking the LLM again (once):\n          - '2.0127' is the buckling load factor of design 1 (a buckling load factor), but the sentence calls it 'designs' (a number of materials or designs)\n          - the ends of the set are design 1 and design 10, but the sentence calls design 2 an end\n",
+  "total_s": 48.1,
+  "group": "pareto"
+ },
+ {
+  "id": "P2",
+  "text": "Đánh đổi giữa số lớp và hệ số tải tới hạn mất ổn định của tấm IM7/8552 chịu Nxy = 3 kN/m, từ 8 đến 16 lớp",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: đánh đổi + loads",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "plies",
+    "lambda"
+   ],
+   "loads": {
+    "Nx": 0.0,
+    "Ny": 0.0,
+    "Nxy": 3000.0
+   },
+   "n": [
+    8,
+    16
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [
+   "the LLM said 'one direction', but the text does not say so -> both directions"
+  ],
+  "solve_s": 28.7,
+  "status4": "proven_optimal",
+  "n_points": 3,
+  "knee": null,
+  "verified": true,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.png"
+  },
+  "enumeration": {
+   "n_exact": 3,
+   "n_matched": 3,
+   "n_missing": 0,
+   "n_extra": 0
+  },
+  "table": [
+   [
+    "[45/-45_2/0/45/90]s",
+    [
+     12.0,
+     2.7715691904493225
+    ],
+    173.51962729104383
+   ],
+   [
+    "[45/-45_2/45/0/90_2]s",
+    [
+     14.0,
+     4.318259607447815
+    ],
+    178.15155117614648
+   ],
+   [
+    "[45/-45_2/45/-45/45/0/90]s",
+    [
+     16.0,
+     6.709079022021785
+    ],
+    255.64751705146315
+   ]
+  ],
+  "explanation": {
+   "source": "llm",
+   "first_issues": [],
+   "issues": [],
+   "text": "The analysis resulted in a Pareto set of three designs, representing the optimal trade-off between the number of plies and the buckling load factor.  Design 1 yielded 12 plies with a buckling load factor of 2.7716, while Design 3 achieved 16 plies and a buckling load factor of 6.7091.  There was no discernible knee in the relationship between these two objectives, as indicated by the “none” value.  The entire Pareto set was verified through exhaustive enumeration, confirming the exact set of three designs. The result status is proven_optimal, confirming that these three designs represent the best possible solutions given the constraints.",
+   "prebuilt_self_check": null,
+   "rejected": []
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 8000 designs analysed, 1919 generations, stopped by budget, 21.3 s); every analysed design kept\n  check    : enumeration of every valid design (13236 designs, 13004 feasible, 5.2 s): exact Pareto set 3 points; NSGA-II found 3, missed 0, 0 of its points are not in the exact set\n  RESULT   : 3 Pareto designs -> status proven_optimal (the set is the exact one: checked by enumeration)\n  table (3 of 3 designs, from one end of the set to the other):\n     #  stacking sequence                                 number of plies       buckling load factor strength RF lambda 16x16 poly diff MATLAB\n     1  [45/-45_2/0/45/90]s                                            12                     2.7716       173.5       2.7702    +0.00%   PASS\n     2  [45/-45_2/45/0/90_2]s                                          14                     4.3183       178.2       4.3152    +0.01%   PASS\n     3  [45/-45_2/45/-45/45/0/90]s                                     16                     6.7091       255.6       6.7053    +0.00%   PASS\n  knee     : none (no point is 0.05 or more from the line between the two ends of the scaled set)\n  [note] lambda of the search and of the table columns: Ritz 8x8 (search model); 'lambda 16x16' is the reported value with the polynomial Ritz check\n  files    : deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.csv, deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.pdf, deliverables\\opt_modes\\pareto_plies-lambda_IM7-8552_Nxy3k.png\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n",
+  "total_s": 34.9,
+  "group": "pareto"
+ },
+ {
+  "id": "P3",
+  "text": "Pareto set of buckling load factor versus in-plane stiffness, 24-ply IM7/8552 laminate, Nx = -100 kN/m and Nxy = 20 kN/m",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: pareto, in-plane stiffness + loads",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "lambda",
+    "compliance"
+   ],
+   "loads": {
+    "Nx": -100000.0,
+    "Ny": 0.0,
+    "Nxy": 20000.0
+   },
+   "n": [
+    24,
+    24
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [],
+  "solve_s": 4.5,
+  "status4": "timeout_no_design",
+  "n_points": 0,
+  "knee": null,
+  "verified": false,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-compliance_IM7-8552_Nx-100k_Nxy20k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-compliance_IM7-8552_Nx-100k_Nxy20k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-compliance_IM7-8552_Nx-100k_Nxy20k.png"
+  },
+  "enumeration": null,
+  "table": [],
+  "explanation": {
+   "source": "prebuilt",
+   "first_issues": [
+    "'1.25' is not one of the numbers given",
+    "'0.12' is not one of the numbers given"
+   ],
+   "issues": [
+    "'1.25' is not one of the numbers given",
+    "'0.12' is not one of the numbers given"
+   ],
+   "text": "No design meets the constraints. No enumeration (more than 16 plies); status: no feasible design found within the limits (not a proof that there is none).",
+   "prebuilt_self_check": [],
+   "rejected": [
+    "The NSGA-II optimization process yielded a Pareto set of two designs, focusing on buckling load factor and in-plane compliance, where improving one inevitably leads to a deterioration in the other.  A total of zero designs were found within the specified constraints, representing the entire Pareto set. The two ends of this Pareto set are a buckling load factor of 1.25 and an in-plane compliance of 0.12. There is no discernible knee in the relationship between these two objectives, as indicated by the “none” value.  The set was not checked by enumeration due to the complexity, and the result status is “timeout_no_design,” suggesting that no feasible design was found within the defined limits.",
+    "The NSGA-II optimization process resulted in a Pareto set of two objectives: buckling load factor and in-plane compliance. A total of zero designs were found within the specified constraints, representing the entire Pareto set. The two ends of this Pareto set are a buckling load factor of 1.25 and an in-plane compliance of 0.12. There is no discernible knee in the relationship between these two objectives, as indicated by the “none” value. The set was not checked by enumeration due to the complexity, and the result status is “timeout_no_design,” suggesting that no feasible design was found within the defined limits."
+   ]
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 8002 designs analysed, 230 generations, stopped by budget, 4.3 s); every analysed design kept\n  ply count: 24 plies, fixed by given in the request\n  check    : no enumeration (more than 16 plies); the Pareto set of NSGA-II is not proven\n  RESULT   : 0 Pareto designs -> status timeout_no_design (no feasible design found within the limits (not a proof that there is none))\n  [check] the explanation has 2 problem(s) -> asking the LLM again (once):\n          - '1.25' is not one of the numbers given\n          - '0.12' is not one of the numbers given\n",
+  "total_s": 12.8,
+  "group": "pareto"
+ },
+ {
+  "id": "P4",
+  "text": "Tập Pareto giữa hệ số tải tới hạn và độ cứng uốn D22 của tấm IM7/8552 14 lớp chịu Nx = -3 kN/m và Nxy = 2 kN/m",
+  "expected": "pareto",
+  "class": "design",
+  "why": "design mode words: pareto, độ cứng uốn, d22  + loads",
+  "parse_backend": "Ollama (gemma3:4b)",
+  "mode": "pareto",
+  "spec": {
+   "mode": "pareto",
+   "direction": "",
+   "pair": [
+    "lambda",
+    "D22"
+   ],
+   "loads": {
+    "Nx": -3000.0,
+    "Ny": 0.0,
+    "Nxy": 2000.0
+   },
+   "n": [
+    14,
+    14
+   ],
+   "sf": 1.5,
+   "t": 0.000125,
+   "plate": [
+    0.5,
+    0.5
+   ],
+   "row": "IM7/8552",
+   "filters": {},
+   "shear_both": true
+  },
+  "notes": [
+   "LLM read the mode 'max_bending', the rules of the text say 'pareto' -> 'pareto'"
+  ],
+  "solve_s": 30.3,
+  "status4": "proven_optimal",
+  "n_points": 20,
+  "knee": 5,
+  "verified": true,
+  "files": {
+   "csv": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.csv",
+   "pdf": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.pdf",
+   "png": "D:\\CompositeAgent\\deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.png"
+  },
+  "enumeration": {
+   "n_exact": 20,
+   "n_matched": 20,
+   "n_missing": 0,
+   "n_extra": 0
+  },
+  "table": [
+   [
+    "[45/-45_2/45/0_2/90]s",
+    [
+     1.7965333868411628,
+     20.726397599263223
+    ],
+    253.9208704155844
+   ],
+   [
+    "[45/-45_2/45/0/90_2]s",
+    [
+     1.7964463956366319,
+     22.129951798026266
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45_2/45/90_2/0]s",
+    [
+     1.7960233988171117,
+     25.739091166274086
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45_2/90/45/0_2]s",
+    [
+     1.7633876400685013,
+     27.004688228785124
+    ],
+    253.9208704155844
+   ],
+   [
+    "[45/-45_2/90/45/90/0]s",
+    [
+     1.7631713450085138,
+     28.408242427548167
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45/90/-45/45/0/90]s",
+    [
+     1.6880402712657336,
+     30.764064319830993
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/-45/90/-45/90/45/0]s",
+    [
+     1.6786070430565596,
+     33.74654495009633
+    ],
+    237.46210749513924
+   ],
+   [
+    "[45/90/-45_2/90/45/0]s",
+    [
+     1.5572734213051747,
+     38.19513038555312
+    ],
+    237.46210749513924
+   ],
+   [
+    "[90/45/-45_2/45/0/90]s",
+    [
+     1.542386500454019,
+     40.550952277835954
+    ],
+    237.46210749513924
+   ],
+   [
+    "[90/45/-45_2/90/45/0]s",
+    [
+     1.5321660088942608,
+     43.53343290810128
+    ],
+    237.46210749513924
+   ]
+  ],
+  "explanation": {
+   "source": "llm-retry",
+   "first_issues": [
+    "the ends of the set are design 1 and design 10, but the sentence calls design 6 an end"
+   ],
+   "issues": [],
+   "text": "The composite laminate design resulted in a Pareto set of twenty designs, reflecting a trade-off between buckling load factor and bending stiffness D22, where improving one objective invariably worsened the other. The two ends of the set are design 1 with a buckling load factor of 1.7965 and bending stiffness D22 of 20.726 N m, and design 10 with a buckling load factor of 1.5322 and bending stiffness D22 of 43.533 N m. Design 3, referred to as the “knee,” possesses a buckling load factor of 1.796 and a bending stiffness D22 of 25.739 N m. The NSGA-II algorithm found this exact Pareto set of twenty designs, which was checked by enumeration, confirming that every valid design was evaluated and the result is proven_optimal.",
+   "prebuilt_self_check": null,
+   "rejected": [
+    "The composite laminate design resulted in a Pareto set of twenty designs, reflecting a trade-off between buckling load factor and bending stiffness D22, where improving one objective invariably worsened the other.  The two ends of the Pareto set are design 1 with a buckling load factor of 1.7965 and bending stiffness D22 of 20.726 N m, and design 6 with a buckling load factor of 1.688 and bending stiffness D22 of 30.764 N m. Design 3, referred to as the “knee,” possesses a buckling load factor of 1.796 and a bending stiffness D22 of 25.739 N m.  The NSGA-II algorithm identified this exact Pareto set of twenty designs, confirmed by a check by enumeration, which demonstrated that every valid design was evaluated and the result is proven_optimal."
+   ]
+  },
+  "explain_backend": "Ollama (gemma3:4b)",
+  "checks": {
+   "router": true,
+   "mode": true,
+   "same_form_as_python": true,
+   "table_le_10": true,
+   "matlab": true,
+   "explanation_checked": true
+  },
+  "correct": true,
+  "printed": "  search   : NSGA-II (pymoo, GA operators and repair of this project; seed 0, population 40, 2423 designs analysed, 2521 generations, stopped by stall, 22.3 s); every analysed design kept\n  ply count: 14 plies, fixed by given in the request\n  check    : enumeration of every valid design (2448 designs, 372 feasible, 1.0 s): exact Pareto set 20 points; NSGA-II found 20, missed 0, 0 of its points are not in the exact set\n  RESULT   : 20 Pareto designs -> status proven_optimal (the set is the exact one: checked by enumeration)\n  table (10 of 20 designs, from one end of the set to the other):\n     #  stacking sequence                            buckling load factor bending stiffness D22 [N m] strength RF lambda 16x16 poly diff MATLAB\n     1  [45/-45_2/45/0_2/90]s                                      1.7965                     20.726       253.9       1.7963    +0.01%   PASS\n     2  [45/-45_2/45/0/90_2]s                                      1.7964                      22.13       237.5       1.7962    +0.01%   PASS\n     3  [45/-45_2/45/90_2/0]s                                       1.796                     25.739       237.5       1.7958    +0.01%   PASS   <- knee\n     4  [45/-45_2/90/45/0_2]s                                      1.7634                     27.005       253.9       1.7633    +0.00%   PASS\n     5  [45/-45_2/90/45/90/0]s                                     1.7632                     28.408       237.5        1.763    +0.00%   PASS\n     6  [45/-45/90/-45/45/0/90]s                                    1.688                     30.764       237.5       1.6877    +0.01%   PASS\n     7  [45/-45/90/-45/90/45/0]s                                   1.6786                     33.747       237.5       1.6785    +0.00%   PASS\n     8  [45/90/-45_2/90/45/0]s                                     1.5573                     38.195       237.5       1.5564    +0.04%   PASS\n     9  [90/45/-45_2/45/0/90]s                                     1.5424                     40.551       237.5       1.5422    +0.01%   PASS\n    10  [90/45/-45_2/90/45/0]s                                     1.5322                     43.533       237.5       1.5321    +0.00%   PASS\n  knee     : [45/-45_2/45/90_2/0]s (largest distance to the line between the two ends of the scaled set: 0.154); the program names it, it does not choose a design for you\n  [note] lambda of the search and of the table columns: Ritz 8x8 (search model); 'lambda 16x16' is the reported value with the polynomial Ritz check\n  files    : deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.csv, deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.pdf, deliverables\\opt_modes\\pareto_lambda-D22_IM7-8552_Nx-3k_Nxy2k.png\n  [data] S used: S_5pct (shear stress at 5 % shear strain; source definition: F12s at 5% strain; test method: pm45)\n  [data] database CPT: 0.1829 mm (information only, not used in the calculation)\n  [check] the explanation has 1 problem(s) -> asking the LLM again (once):\n          - the ends of the set are design 1 and design 10, but the sentence calls design 6 an end\n",
+  "total_s": 41.2,
+  "group": "pareto"
+ }
+]
