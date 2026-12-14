@@ -76,6 +76,23 @@ each one has its reason.
     The digits inside material names and "design k" are not checked as values.
 18. **RAG near names (task 5).** The hyphen split is added to the question words of the partial score only
     (`rag._hyphen_parts`); the full-name match, the exact-name list and "no exact name, no number" are unchanged.
+19. **Tied materials, 3 % rule (asked by the user on 2026-12-14).** In material_compare, a material whose mass per
+    unit area is less than 3 % above the lightest, (m - m1) / m1 < 0.03 (3.0 % exactly is not tied), is marked
+    "tied within data uncertainty (nominal CPT, source density)" (`material_compare.mark_ties`). The lightest one is
+    marked too, but only when at least one other material is within 3 %. The rank order is kept (by kg/m², as
+    before). The table shows the note in the label column, with a note line under it; the data given to the LLM has
+    a "tie" line and each tied rank says how far above the lightest it is; the prompt then asks to name the tied
+    materials together. Guardrail: when there is a tie, a sentence that names a material and calls it the lightest
+    ("lightest", "nhẹ nhất", "rank 1", "first place"...) must say in the same sentence that they are tied ("tied",
+    "within data uncertainty", "ngang nhau"...), otherwise it is caught; a sentence that calls materials tied must
+    name at least one tied material. "than / above / of the lightest" (the lightest as the reference of a comparison)
+    is no longer read as calling the named material the lightest. Without a tie, the table, the prompt, the pre-built
+    explanation and the value table are byte-identical to before (checked against HEAD b6ed628 on a synthetic
+    result). Tests: G (synthetic results, 21 checks, v1 and v2) and H (a real comparison, Nxy = 5 kN/m, five named
+    materials, ply counts checked by enumeration: AS4/3501-6, HTS40/MTM45-1 +1.79 %, T1100GC/TC380 +2.81 %,
+    T700GC/TC1225 +2.98 % are tied; IM7/8552 +14.69 % is not). The end-to-end runs were not repeated: case M1 of the
+    gemma3 run (T1100GC/TC380 11.47 kg/m², IM7/BT250E-6 +1.6 %, T1100G/3960 +2.3 %) is now a three-way tie, and its
+    accepted explanation ("The lightest laminate ... was T1100GC/TC380") would now be caught.
 
 ## RAG near names (task 5): top-3 before / after
 
@@ -100,3 +117,27 @@ Files: `rag_near_name/before_v1.txt`, `before_v2.txt`, `after_v1.txt`, `after_v2
   `e2e/e2e_hf_min_compliance_max_bending.json`, `e2e/e2e_hf_rerun_console.txt`.
 - End to end with gemma3:4b (Ollama), 16 requests in 4 groups with `ollama stop` between groups: 16/16 passed
   (`e2e/e2e_ollama_<group>.json`); the guardrail changes made after the first runs are listed in decision 17.
+
+## run_checks (no --llm), 2026-12-14, after the 3 % rule
+
+Run step by step (`tests/run_checks.py --only <step>`, one process at a time, every Ollama model stopped between
+steps, the RAM threshold of the script unchanged at 1.5 GB; free RAM never fell below 4.3 GB with v2 and 2.5 GB with
+v1, so no step waited). Outputs: `run_checks/v2/`, `run_checks/v1/` (`summary.md`, one `<step>.txt` per step,
+`driver.log`). Baseline: the runs of the previous round, `deliverables/switch_v2/fix_round/run_checks/branch_v2` and
+`branch_v1` (2026-12-12). A first v2 run of this session gave the same summary lines, but its step files were lost
+by a merge script of mine (it removed the step folder after a parsing error); v2 was run again in full.
+
+- **Data v2 and COMPOSITE_DATA=v1: the 16 earlier steps give the same summary as the baseline** (exit codes, ALL
+  PASS markers, pytest 176 passed, unit_reader 172/172, benchmarks_classic 60/60, fsdt_plate_mode 47/47,
+  fsdt_validation 37/37, data_v2 ALL PASS with v2 and skipped with v1; demo_analysis max FI 0.3405, ABD11 7.637e+07,
+  critical ply 4, safety factor 2.937; demo_design [-45/45_2/-45/45/-45_2/45/90/0_2/90]s, 24 plies, proven optimum,
+  MATLAB PASS). The whole output text is identical too (times and free RAM masked) in 14 of the 16 steps, the LLM
+  explanations of both demos included (with v1 demo_analysis again passes after one retry, as in the baseline).
+- The two other steps differ only as expected: pytest_optimization in its run time (563.64 s -> 193.66 s with v2);
+  rag_guarantee case A9 (still PASS, refusal pre-built) in the closest names of AS4/8552-1, the intended change of
+  task 5: v2 `AS4/3502, AS4/E7K8, AS4/5250-3` -> `AS4/8552, AS4/3502, AS4/E7K8`; v1 `AS4/MTM45-1, AS4/8552,
+  AS4/3501-6` -> `AS4/8552, AS4/MTM45-1, AS4/3501-6` (the number in the fake LLM answer follows the first row
+  found).
+- New suites: v2 opt_modes_exact 58/58, opt_modes_pareto 41/41, opt_modes_material_compare 60/60, opt_modes_routing
+  52/52; v1 56/56 (the two refusals of v2-only materials with a missing property are not run), 41/41, 22/22 (the 3 %
+  rule checks G on synthetic results and the refusal of the comparison with v1), 52/52.
