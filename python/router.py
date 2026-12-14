@@ -2,7 +2,10 @@
 router.py - what does the user want? Three kinds of request, decided by Python rules first:
   "analysis" : a GIVEN laminate (stacking sequence in the text) under loads -> CLT agent (main.py, unchanged)
   "design"   : choose the stacking sequence (lightest / strongest for a ply count / stiffest laminate) -> design.py
-               (optimiser)
+               (optimiser); also the modes of round 3 (mode_words.py: in-plane stiffness, bending stiffness D11 / D22 /
+               D66 with a word asking to optimise, Pareto set, material comparison), only when the text gives loads and
+               no stacking sequence (so that "Which material is the stiffest?", "Compare Xt of IM7/8552 and AS4/8552"
+               or "What is D11 of a 0/90/90/0 laminate under Nx = 1 kN/m?" keep their earlier route)
   "question" : a question about the material data -> RAG (rag.py)
   "plate"    : a GIVEN laminate as a plate under a transverse pressure, with FSDT words (thick plate, transverse shear,
                FSDT, deflection, tấm dày, độ võng...) -> FSDT finite elements (plate.py); only when the text also gives
@@ -14,6 +17,7 @@ a hint, never guessed.
 """
 import re
 
+import mode_words
 from layup import LayupError, expand_layup
 from numwords import convert as numbers_from_words
 
@@ -82,6 +86,7 @@ def signals(text):
         "weak_design": [m.group(0) for m in re.finditer(WEAK_DESIGN_CUES, low)],
         "question": bool(re.search(QUESTION_CUES, low)),
         "plate": [m.group(0) for m in re.finditer(PLATE_CUES, low)],
+        "mode": [w for ws in mode_words.routing_cues(t).values() for w in ws],
     }
 
 
@@ -138,6 +143,13 @@ def classify(text, backend=None, use_llm=True):
                                                                  f"plies {s['angle_list']}"))
     if s["design"]:
         return "design", f"design words: {', '.join(dict.fromkeys(s['design']))}"
+    if s["mode"] and s["loads"]:          # round 3: words of a design mode + loads
+        return "design", f"design mode words: {', '.join(dict.fromkeys(s['mode']))} + loads"
+    if s["loads"] and re.search(mode_words.COMPARE_VERB, text.lower()):
+        import material_compare           # "compare IM7/8552, AS4/8552 and T700GC/TC1225 for Nx = ..."
+        named = material_compare.read_filters(numbers_from_words(text.strip())[0])["named"]
+        if len(named) >= 2:
+            return "design", f"compare {len(named)} materials ({', '.join(named)}) + loads"
     if s["question"] and not s["loads"]:
         return "question", "a question without loads or stacking sequence"
     if s["weak_design"] and s["loads"] and use_llm:

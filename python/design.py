@@ -21,6 +21,10 @@ see optimization/stiffness.py); plies 0, +45, -45, 90; symmetric and balanced la
 limit of identical plies in a row can be changed); simply supported a x b plate. A shear load is checked in both
 directions unless the text says that it acts in one direction only.
 
+Round 3 (design_modes.py): four more modes, chosen by Python rules and handed to design_modes.py - min_compliance
+(stiffest in the plane), max_bending (largest D11, D22 or D66), pareto (two objectives) and material_compare (lightest
+laminate in kg/m^2 of every material of data v2). The modes above run as before.
+
 Run:  python design.py "Design the lightest IM7/8552 laminate for Nx = -50 kN/m" [--backend ollama] [--lang vi]
 """
 import argparse
@@ -582,6 +586,10 @@ def parse_design(user_text, backend=None):
     """LLM copies the request -> Python checks it against the text (one retry when a check fails; requests that
     are not supported or unclear are refused at once, asking again cannot help)."""
     global LAST_DESIGN
+    import design_modes
+    info = design_modes.detect(user_text)
+    if info and info.get("mode"):          # a mode of round 3: its own form and checks
+        return design_modes.parse(user_text, info, backend=backend)
     text, words = numbers_from_words(user_text.strip())
     base = DESIGN_PROMPT.format(text=text)
     prompt, attempts = base, []
@@ -616,6 +624,8 @@ def parse_design(user_text, backend=None):
                       f"It has this problem: {e}.\nRead the TEXT again and answer with the corrected JSON.")
     for w, v in words:
         spec.notes.insert(0, f"number written in words '{w}' read as {v:g}")
+    if info and info.get("note"):          # two modes named: the earlier rules decided
+        spec.notes.append(info["note"])
     LAST_DESIGN = {"raw": raw, "attempts": attempts, "backend": llm.LAST_BACKEND, "spec": asdict(spec)}
     return spec
 
@@ -661,6 +671,9 @@ def solve(spec, check_matlab=True):
     from optimization.api import design_search, quasi_isotropic
     from optimization.evaluate import analyze_design
     from optimization.rules import ANGLES, check_rules, notation
+    if getattr(spec, "mode", ""):          # a mode of round 3 (design_modes.ModeSpec)
+        import design_modes
+        return design_modes.solve(spec, check_matlab=check_matlab)
     if spec.objective == "max_stiffness":
         return solve_stiffness(spec, check_matlab=check_matlab)
     t0 = time.time()
@@ -1296,6 +1309,9 @@ def prebuilt_explanation(r, lang="en"):
 
 def explain_design(r, backend=None, lang="en"):
     """LLM explanation + checks; one retry with the list of problems; else the pre-built explanation."""
+    if r.get("mode"):                      # a mode of round 3
+        import design_modes
+        return design_modes.explain(r, backend=backend, lang=lang)
     prompt = _explain_prompt(r, lang)
     text = llm.ask_llm(prompt, backend=backend)
     issues = design_explanation_issues(text, r)
@@ -1321,6 +1337,9 @@ def explain_design(r, backend=None, lang="en"):
 
 # ---------------------------------------------------------------------------------------------- printing / CLI
 def print_spec(spec, material_source):
+    if getattr(spec, "mode", ""):          # a mode of round 3
+        import design_modes
+        return design_modes.print_spec(spec, material_source)
     L = spec.loads
     print(f"  material : {spec.row or spec.group} -> {material_source}")
     print(f"  loads    : Nx={L['Nx']:g}  Ny={L['Ny']:g}  Nxy={L['Nxy']:g} N/m"
@@ -1390,6 +1409,9 @@ def print_result_stiffness(r):
 
 
 def print_result(r):
+    if r.get("mode"):                      # a mode of round 3
+        import design_modes
+        return design_modes.print_result(r)
     if r.get("objective") == "max_stiffness":
         return print_result_stiffness(r)
     s = r["search"]
@@ -1445,6 +1467,11 @@ def print_result(r):
 
 
 def main(user_text, backend=None, lang="en", explain=True, check_matlab=True):
+    import design_modes
+    info = design_modes.detect(user_text)
+    if info and info.get("mode"):          # a mode of round 3
+        return design_modes.main(user_text, info, backend=backend, lang=lang, explain_it=explain,
+                                 check_matlab=check_matlab)
     t_all = time.time()
     print("\n[1/4] LLM reads the design request ...")
     t = time.time()
@@ -1479,6 +1506,9 @@ def print_material_data(out):
 
 
 def print_explanation(out):
+    if out.get("mode"):                    # a mode of round 3
+        import design_modes
+        return design_modes.print_explanation(out)
     if not out.get("answer"):
         return
     info = out.get("explanation") or {}
