@@ -57,6 +57,13 @@ EXTRA = [  # suites added by the autorun of 2026-12-09 (absolute paths; run from
     # data v2 (2026-12-12): new rows, datasheet label, missing values refused, S definition, E2c, v1 switch; skipped
     # with COMPOSITE_DATA=v1
     ("data_v2", [os.path.join(ROOT, "tests", "data_switch", "test_data_v2.py")], "unit"),
+    # opt-modes (round 3): min_compliance and max_bending against the enumeration of every valid sequence (N <= 16),
+    # Pareto sets against the definition of dominance, the material comparison (needs data v2: with v1 only the
+    # refusal is checked), mode words / router / guardrail of the explanations / RAG near names; no LLM
+    ("opt_modes_exact", [os.path.join(ROOT, "tests", "opt_modes", "test_exact_modes.py")], "unit"),
+    ("opt_modes_pareto", [os.path.join(ROOT, "tests", "opt_modes", "test_pareto.py")], "unit"),
+    ("opt_modes_material_compare", [os.path.join(ROOT, "tests", "opt_modes", "test_material_compare.py")], "unit"),
+    ("opt_modes_routing", [os.path.join(ROOT, "tests", "opt_modes", "test_routing_guardrail.py")], "unit"),
 ]
 LLM_STEPS.append(  # RAG "no exact name, no number": 27 questions, 1 run each (the full 3-run test is run by hand)
     ("rag_no_guess", [os.path.join(ROOT, "tests", "rag_no_guess", "run_rag_no_guess.py"), "--label", "regression",
@@ -65,6 +72,9 @@ LLM_STEPS.append(  # stiffest-laminate mode end to end (task 4 of the autorun): 
     ("max_stiffness_e2e", [os.path.join(ROOT, "tests", "max_stiffness", "run_e2e.py"), "--backend", "ollama"], "llm"))
 LLM_STEPS.append(  # FSDT plate mode end to end (task 6): 8 requests, gemma3:4b
     ("fsdt_e2e", [os.path.join(ROOT, "tests", "fsdt", "run_e2e.py"), "--backend", "ollama"], "llm"))
+LLM_STEPS.append(  # opt-modes end to end (round 3): 16 requests EN / VI, 4 per mode, gemma3:4b, Ollama stopped per group
+    ("opt_modes_e2e", [os.path.join(ROOT, "tests", "opt_modes", "run_e2e.py"), "--backend", "ollama",
+                       "--stop-ollama"], "llm"))
 
 
 def free_ram_gb():
