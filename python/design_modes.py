@@ -443,8 +443,11 @@ def parse(user_text, info, backend=None):
     base = PROMPT.format(text=text)
     prompt, attempts = base, []
     raw = None
+    invalid_before = False
     for attempt in (1, 2):
-        reply = llm.ask_llm(prompt, json_schema=SCHEMA, backend=backend)
+        # after a reply that was not valid JSON the schema is not sent: gpt-oss-120b through the Hugging Face router
+        # (openrouter, 12/12/2026) breaks off into whitespace up to the token limit under the JSON schema
+        reply = llm.ask_llm(prompt, json_schema=None if invalid_before else SCHEMA, backend=backend)
         try:
             raw = llm._extract_json(reply)
         except ValueError as e:
@@ -455,6 +458,7 @@ def parse(user_text, info, backend=None):
             print(f"[design.py] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
             prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
                              "JSON object.")
+            invalid_before = True
             continue
         attempts.append(raw)
         try:

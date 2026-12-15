@@ -593,8 +593,11 @@ def parse_design(user_text, backend=None):
     text, words = numbers_from_words(user_text.strip())
     base = DESIGN_PROMPT.format(text=text)
     prompt, attempts = base, []
+    invalid_before = False
     for attempt in (1, 2):
-        reply = llm.ask_llm(prompt, json_schema=DESIGN_SCHEMA, backend=backend)
+        # after a reply that was not valid JSON the schema is not sent: gpt-oss-120b through the Hugging Face router
+        # (openrouter, 12/12/2026) breaks off into whitespace up to the token limit under the JSON schema
+        reply = llm.ask_llm(prompt, json_schema=None if invalid_before else DESIGN_SCHEMA, backend=backend)
         try:
             raw = llm._extract_json(reply)
         except ValueError as e:      # not valid JSON (e.g. a provider that broke off): ask again once
@@ -605,6 +608,7 @@ def parse_design(user_text, backend=None):
             print(f"[design.py] the LLM answer is not valid JSON ({str(e)[:200]}) -> asking the LLM again")
             prompt = base + (f"\nYour previous answer was not valid JSON ({str(e)[:200]}). Answer only with the "
                              "JSON object.")
+            invalid_before = True
             continue
         attempts.append(raw)
         try:
