@@ -295,6 +295,41 @@ def json_retry():
         except design.DesignRefusal as e:
             ok = "valid JSON twice" in str(e)
         check(ok, "invalid JSON twice -> refusal")
+        # a reply cut off under the JSON schema (gpt-oss-120b through the Hugging Face router, 12/12/2026: the object
+        # broke off into whitespace up to the token limit): the one retry is sent without the schema, in the design
+        # of the earlier rules and in the modes of round 3 (design_modes.parse); the values are still checked
+        cut = '{\n  "fibre_words": "",\n  "material": "CFRP",\n  "ply_thickness":' + " " * 3000
+        mode_text = "Design the laminate with the highest in-plane stiffness, 16 plies, IM7/8552, Nx = 500 N/mm"
+        mode_good = _json.dumps(dict(EMPTY, material_name="IM7/8552", material="CFRP", ply_count=16,
+                                     loads=[{"name": "Nx", "value": 500, "unit": "N/mm"}], mode="min_compliance",
+                                     bending_direction="", pareto_objectives=[], material_names=[],
+                                     material_filter="", exclude_datasheet=False))
+        import design_modes
+        for t, reply, schema, want in ((text, good, design.DESIGN_SCHEMA, "max_stiffness"),
+                                       (mode_text, mode_good, design_modes.SCHEMA, "min_compliance")):
+            replies, schemas = iter([cut, reply]), []
+            llm.ask_llm = lambda *a, **k: schemas.append(k.get("json_schema")) or next(replies)
+            spec = design.parse_design(t)
+            check(spec.objective == want and "invalid_json" in design.LAST_DESIGN["attempts"][0],
+                  f"cut JSON then valid JSON ({want}) -> read: {spec.objective}")
+            check(len(schemas) == 2 and schemas[0] is schema and schemas[1] is None,
+                  f"cut JSON ({want}): the one retry is sent without the JSON schema: "
+                  f"{[None if s is None else 'schema' for s in schemas]}")
+            replies, schemas = iter([cut, cut]), []
+            try:
+                design.parse_design(t)
+                ok = False
+            except design.DesignRefusal as e:
+                ok = "valid JSON twice" in str(e)
+            check(ok and len(schemas) == 2, f"cut JSON twice ({want}) -> refusal after one retry ({len(schemas)} calls)")
+        # the retry without the schema still goes through the checks of Python: a load that is not in the text is
+        # ignored and the value of the text is used (as with the schema)
+        bad = _json.dumps(dict(EMPTY, material_name="IM7/8552", material="CFRP", objective_words="stiffest",
+                               loads=[{"name": "Nx", "value": -99, "unit": "kN/m"}], ply_count=24))
+        replies, schemas = iter([cut, bad]), []
+        spec = design.parse_design(text)
+        check(spec.loads["Nx"] == -10e3 and any("-99" in n and "ignored" in n for n in spec.notes)
+              and schemas[1] is None, f"cut JSON then a load not in the text -> the text value: {spec.loads}")
     finally:
         llm.ask_llm = real
     # lengths as a bare number or a string (provider without schema enforcement): no crash, unit from the text
