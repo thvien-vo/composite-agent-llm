@@ -1,0 +1,66 @@
+$ python D:\CompositeAgent\tests\opt_modes\test_exact_modes.py
+(free RAM before: 2.35 GB)
+
+PASS A min_compliance     {'Nx': -200000.0}              N=16: [0_4/45/0/-45/90]s infeasible (reference infeasible)
+PASS A max_bending    D11 {'Nx': -200000.0}              N=16: [0_4/45/0/-45/90]s infeasible (reference infeasible)
+PASS A max_bending    D22 {'Nx': -200000.0}              N=16: [90_4/45/90/-45/0]s infeasible (reference infeasible)
+PASS A max_bending    D66 {'Nx': -200000.0}              N=16: [45_3/-45_3/0/90]s infeasible (reference infeasible)
+PASS A min_compliance     {'Nx': 500000.0}               N=16: [0_4/45/0/-45/90]s optimal (reference optimal)
+PASS A max_bending    D11 {'Nx': 500000.0}               N=16: [0_4/45/0/-45/90]s optimal (reference optimal)
+PASS A max_bending    D22 {'Nx': 500000.0}               N=16: [90_4/45/-45/0_2]s optimal (reference optimal)
+PASS A max_bending    D66 {'Nx': 500000.0}               N=16: [45_2/-45_2/0_3/90]s optimal (reference optimal)
+PASS A min_compliance     {'Nxy': 80000.0}               N=12: [45_2/-45_2/0/90]s infeasible (reference infeasible)
+PASS A max_bending    D11 {'Nxy': 80000.0}               N=12: [0_3/45/-45/90]s infeasible (reference infeasible)
+PASS A max_bending    D22 {'Nxy': 80000.0}               N=12: [90_3/45/-45/0]s infeasible (reference infeasible)
+PASS A max_bending    D66 {'Nxy': 80000.0}               N=12: [45_2/-45_2/0/90]s infeasible (reference infeasible)
+PASS A min_compliance     {'Nxy': 10000.0}               N=16: [45_2/-45_2/45/-45/0/90]s optimal (reference optimal)
+PASS A max_bending    D11 {'Nxy': 10000.0}               N=16: [0_2/45/-45_2/0/45/90]s optimal (reference optimal)
+PASS A max_bending    D22 {'Nxy': 10000.0}               N=16: [90_2/45/-45_2/90/45/0]s optimal (reference optimal)
+PASS A max_bending    D66 {'Nxy': 10000.0}               N=16: [45_2/-45_2/45/-45/0/90]s optimal (reference optimal)
+PASS A min_compliance     {'Nx': -15000.0, 'Nxy': 8000.0} N=16: [0_3/45_2/-45_2/90]s infeasible (reference infeasible)
+PASS A max_bending    D11 {'Nx': -15000.0, 'Nxy': 8000.0} N=16: [0_4/45/0/-45/90]s infeasible (reference infeasible)
+PASS A max_bending    D22 {'Nx': -15000.0, 'Nxy': 8000.0} N=16: [90_4/45/90/-45/0]s infeasible (reference infeasible)
+PASS A max_bending    D66 {'Nx': -15000.0, 'Nxy': 8000.0} N=16: [45_3/-45_3/0/90]s infeasible (reference infeasible)
+PASS A min_compliance     {'Nx': 300000.0, 'Nxy': 20000.0} N=16: [0_4/45/0/-45/90]s optimal (reference optimal)
+PASS A max_bending    D11 {'Nx': 300000.0, 'Nxy': 20000.0} N=16: [0_4/45/0/-45/90]s optimal (reference optimal)
+PASS A max_bending    D22 {'Nx': 300000.0, 'Nxy': 20000.0} N=16: [90_4/45/90/-45/0]s optimal (reference optimal)
+PASS A max_bending    D66 {'Nx': 300000.0, 'Nxy': 20000.0} N=16: [45_3/-45_3/0/90]s optimal (reference optimal)
+PASS A min_compliance     {'Ny': -12000.0, 'Nx': 100000.0} N=16: [0_4/90/0/45/-45]s optimal (reference optimal)
+PASS A max_bending    D11 {'Ny': -12000.0, 'Nx': 100000.0} N=16: [0_4/90/0/45/-45]s optimal (reference optimal)
+PASS A max_bending    D22 {'Ny': -12000.0, 'Nx': 100000.0} N=16: [90_4/45/90/-45/0]s optimal (reference optimal)
+PASS A max_bending    D66 {'Ny': -12000.0, 'Nx': 100000.0} N=16: [45_3/-45_3/0/90]s optimal (reference optimal)
+PASS A min_compliance     {'Nxy': 6000.0}                N=16: [45_3/-45_3/0/90]s optimal (reference optimal)
+PASS A max_bending    D11 {'Nxy': 6000.0}                N=16: [0_4/45/0/-45/90]s optimal (reference optimal)
+PASS A max_bending    D22 {'Nxy': 6000.0}                N=16: [90_4/45/90/-45/0]s optimal (reference optimal)
+PASS A max_bending    D66 {'Nxy': 6000.0}                N=16: [45_3/-45_3/0/90]s optimal (reference optimal)
+PASS A min_compliance     {'Nxy': 3000.0}                N=12: [45_2/-45_2/0/90]s optimal (reference optimal)
+PASS A max_bending    D11 {'Nxy': 3000.0}                N=12: [0_3/45/-45/90]s optimal (reference optimal)
+PASS A max_bending    D22 {'Nxy': 3000.0}                N=12: [90_3/45/-45/0]s optimal (reference optimal)
+PASS A max_bending    D66 {'Nxy': 3000.0}                N=12: [45_2/-45_2/0/90]s optimal (reference optimal)
+PASS A min_compliance     {'Nx': -3000.0, 'Nxy': 2000.0} N=14: [0/45/-45_2/0/45/90]s optimal (reference optimal)
+PASS A max_bending    D11 {'Nx': -3000.0, 'Nxy': 2000.0} N=14: [0/45/-45_2/0/45/90]s optimal (reference optimal)
+PASS A max_bending    D22 {'Nx': -3000.0, 'Nxy': 2000.0} N=14: [90/45/-45_2/90/45/0]s optimal (reference optimal)
+PASS A max_bending    D66 {'Nx': -3000.0, 'Nxy': 2000.0} N=14: [45_2/-45_2/0_2/90]s optimal (reference optimal)
+   (10 min_compliance and 30 max_bending cases, 24 s)
+PASS A both optimal and infeasible answers are among the cases
+PASS B min_compliance     {'Nxy': 40000.0}   N=24: optimal / proven_optimal, objective 18.2134 vs best random 18.2134 (35 of 2000 random laminates feasible)
+PASS B max_bending    D11 {'Nxy': 40000.0}   N=24: optimal / proven_optimal, objective 191.65 vs best random 166.341 (35 of 2000 random laminates feasible)
+PASS B max_bending    D66 {'Nxy': 40000.0}   N=24: optimal / proven_optimal, objective 90.4783 vs best random 90.4783 (35 of 2000 random laminates feasible)
+PASS B min_compliance     {'Nx': -60000.0}   N=32: infeasible / infeasible, objective 7.03985 vs best random nan (0 of 2000 random laminates feasible)
+PASS B max_bending    D11 {'Nx': -60000.0}   N=32: infeasible / infeasible, objective 790.026 vs best random nan (0 of 2000 random laminates feasible)
+PASS B max_bending    D66 {'Nx': -60000.0}   N=32: infeasible / infeasible, objective 218.68 vs best random nan (0 of 2000 random laminates feasible)
+PASS C min_compliance  N=64, node limit 200: exact search incomplete
+PASS C min_compliance  N=64, time limit 0.05 s: GA used, status best found -> feasible_not_proven
+PASS C max_bending D22 N=64, node limit 200: exact search incomplete
+PASS C max_bending D22 N=64, time limit 0.05 s: GA used, status best found -> feasible_not_proven
+PASS D refused 'Maximize the bending stiffness of a 24-ply IM7/8552 laminate under Nx ...': the bending stiffness to maximise is not given: say which bending stiffness to maximise: 'bending stiffness along x' (D11), 'bending stiffness along y
+PASS D refused 'Thiết kế tấm IM7/8552 16 lớp có độ cứng uốn lớn nhất chịu Nx = -20 kN/...': the bending stiffness to maximise is not given: say which bending stiffness to maximise: 'bending stiffness along x' (D11), 'bending stiffness along y
+PASS D refused 'Maximize D11 and D22 of a 16-ply IM7/8552 laminate under Nx = -20 kN/m...': the text names several bending stiffnesses (D11, D22); maximise one of them, or ask for a Pareto set of two objectives
+PASS D refused 'Design the IM7/8552 laminate with the highest in-plane stiffness, 16 t...': mode min_compliance with a range of ply counts: the design is made for ONE ply count; give it ('with 24 plies'), or none (default: the smallest quasi-
+PASS D refused 'Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate, 8 to...': mode max_bending with a range of ply counts: the design is made for ONE ply count; give it ('with 24 plies'), or none (default: the smallest quasi-iso
+PASS D refused 'Design the T650/5250-5 laminate with the highest in-plane stiffness, 1...': T650/5250-5: the database has no usable value for S (in-plane shear strength) (empty cell). A value missing from the database is not filled by the Ran
+PASS D refused 'Maximize the bending stiffness D11 of a 16-ply M46JB/2511 laminate und...': M46JB/2511 (Toray 2511 / M46JB-12K UD 200 gsm (P6111-200)): the database has no usable value for E2 (transverse modulus) (empty cell); G12 (in-plane s
+
+cases: min_compliance 15, max_bending 40
+58/58 checks passed
+ALL PASS

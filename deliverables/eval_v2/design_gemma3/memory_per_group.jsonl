@@ -1,0 +1,8 @@
+{"suite": "bench_design", "group": ["DS1", "DS2", "DS3"], "exit": 0, "s": 100, "free_before": 4.5, "free_lowest": 1.76, "free_after_unload": 5.24, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS4", "DS5", "DS6"], "exit": 0, "s": 45, "free_before": 5.24, "free_lowest": 2.17, "free_after_unload": 5.32, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS7", "DS8", "DS9"], "exit": 0, "s": 50, "free_before": 5.32, "free_lowest": 1.76, "free_after_unload": 5.16, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS10", "DS11", "DS12"], "exit": 0, "s": 52, "free_before": 5.16, "free_lowest": 1.56, "free_after_unload": 5.11, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS13", "DS20", "DS21"], "exit": 0, "s": 39, "free_before": 5.11, "free_lowest": 2.7, "free_after_unload": 5.76, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS15", "DS14", "DS22"], "exit": 0, "s": 31, "free_before": 5.76, "free_lowest": 3.16, "free_after_unload": 5.85, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS16", "DS17", "DS18"], "exit": 0, "s": 24, "free_before": 5.85, "free_lowest": 4.04, "free_after_unload": 5.85, "stopped_low_memory": false}
+{"suite": "bench_design", "group": ["DS19"], "exit": 0, "s": 10, "free_before": 5.85, "free_lowest": 5.65, "free_after_unload": 5.84, "stopped_low_memory": false}

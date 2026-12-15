@@ -1,0 +1,58 @@
+$ python D:\CompositeAgent\tests\opt_modes\test_routing_guardrail.py
+(free RAM before: 2.45 GB)
+
+PASS A 'Design the laminate with the highest in-plane stiffness, 16 plies, IM7/8' -> min_compliance
+PASS A 'Thiết kế tấm 24 lớp IM7/8552 cứng nhất trong mặt phẳng chịu Nx = 300 kN/' -> min_compliance
+PASS A 'Minimise the in-plane compliance of a 16-ply AS4/8552 laminate under Nx ' -> min_compliance
+PASS A 'Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate under N' -> max_bending
+PASS A 'Tối đa hóa độ cứng xoắn của tấm IM7/8552 16 lớp chịu Nxy = 30 kN/m' -> max_bending
+PASS A 'Thiết kế tấm 16 lớp IM7/8552 có độ cứng uốn theo phương y lớn nhất, Ny =' -> max_bending
+PASS A 'Show the Pareto front of buckling load factor and in-plane stiffness for' -> pareto
+PASS A 'Đánh đổi giữa số lớp và hệ số tải tới hạn của tấm IM7/8552 chịu Nxy = 3 ' -> pareto
+PASS A 'Which material gives the lightest laminate for Nx = -300 N/mm and Nxy = ' -> material_compare
+PASS A 'so sánh vật liệu nhẹ nhất cho tấm chịu cắt Nxy = 40 kN/m' -> material_compare
+PASS A 'Compare IM7/8552, AS4/8552 and T700GC/TC1225 for Nx = -200 kN/m' -> material_compare
+PASS A 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m' -> None
+PASS A 'Design the stiffest IM7/8552 laminate with 24 plies for Nx = -10 kN/m.' -> None
+PASS A 'Design the strongest 16-ply IM7/8552 laminate for Nx = 300 kN/m' -> None
+PASS A 'Thiết kế tấm IM7/8552 nhẹ nhất chịu Nx = -50 kN/m' -> None
+PASS A two modes -> earlier rules + note: the text asks for 'bending stiffness' and for 'lightest': two objectives -> the mode of th
+PASS A two modes -> earlier rules + note: the text asks for 'in-plane stiffness' and for 'bending stiffness': two modes -> the mode 
+PASS B router 'Design the laminate with the highest in-plane stiffness, 16 plies, IM7' -> design (expected design)
+PASS B router 'Maximize the bending stiffness D11 of a 24-ply IM7/8552 laminate under' -> design (expected design)
+PASS B router 'Show the Pareto front of buckling load factor and in-plane stiffness f' -> design (expected design)
+PASS B router 'so sánh vật liệu nhẹ nhất cho tấm chịu cắt Nxy = 40 kN/m' -> design (expected design)
+PASS B router 'Compare IM7/8552, AS4/8552 and T700GC/TC1225 for Nx = -200 kN/m' -> design (expected design)
+PASS B router 'Which material is the stiffest?' -> question (expected question)
+PASS B router 'What is the bending stiffness D11 of [0/90]s IM7/8552 with 0.125 mm pl' -> analysis (expected analysis)
+PASS B router 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m' -> design (expected design)
+PASS B router 'What is D11 of a 0/90/90/0 IM7/8552 laminate with 0.125 mm plies under' -> unclear (expected unclear)
+PASS B router 'In-plane stiffness of plies 0, 90, 90, 0 of IM7/8552, 0.125 mm plies, ' -> unclear (expected unclear)
+PASS B router 'Tính độ cứng uốn D11 của tấm 0/90/90/0 IM7/8552 lớp 0.125 mm chịu Nx =' -> unclear (expected unclear)
+PASS C max_bending D11, 24 plies, Nx = -200 kN/m: D11, 24, {'Nx': -200000.0, 'Ny': 0.0, 'Nxy': 0.0}
+PASS C twisting -> D66: D66
+PASS C 'độ cứng uốn theo phương y' -> D22
+PASS C Pareto pair ('lambda', 'compliance')
+PASS C plies pair ('plies', 'lambda') 8-16
+PASS D pre-built min_compliance (en) passes []
+PASS D pre-built min_compliance (vi) passes []
+PASS D pre-built max_bending D66 (en) passes []
+PASS D pre-built max_bending D66 (vi) passes []
+PASS D pre-built max_bending D11 infeasible (en) passes []
+PASS D pre-built max_bending D11 infeasible (vi) passes []
+PASS D caught (wrong number): 'The in-plane compliance of the design is 1457.7 N/m.' -> ["'1457.7' is not one of the numbers given"]
+PASS D caught (number with the name of another quantity): 'The strength reserve factor is 1121.3.' -> ["'1121.3' is the in-plane compliance (an in-plane compliance), but the sentence calls it 'reserve factor' (a reserve factor / safety factor)"]
+PASS D caught (false verdict): 'The design does not meet the safety factor.' -> ["the design meets the safety factor, but the text says 'does not meet'"]
+PASS D caught (compliance called a bending stiffness): 'The bending stiffness D11 is 1.5453 N/m.' -> ["'1.5453' is the in-plane compliance (an in-plane compliance), but the sentence calls it 'D11' (a bending stiffness (N m))"]
+PASS D caught (wrong D66): 'The twisting stiffness D66 is 21.868 N·m.' -> ["'21.868' is not one of the numbers given"]
+PASS D caught (false verdict (infeasible design)): 'The design meets the safety factor.' -> ["the design does NOT meet the safety factor, but the text says 'meets the safety'"]
+PASS D correct sentence passes: 'The twisting stiffness D66 of this design is 27.335 N·m and its buckling load factor is 1.569.'
+PASS D 'proven optimum' of a result not proven caught: ["the result is not proven (feasible_not_proven), but the text says 'proven'"]
+PASS E AS4/8552-1: partial score of AS4/8552 is 0.50 ('8552-1' gives '8552')
+PASS E full name AS4/8552: 1.00
+PASS E AS4/8552-1 is not the exact name AS4/8552 (no number given)
+PASS E T3000/5208: T300/5208 still 0.25 (5208 only, 't300' not inside 'T3000')
+PASS E AS4/8552-1: AS4/3501-6 still 0.25
+   (data v2)
+52/52 checks passed
+ALL PASS

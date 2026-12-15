@@ -1,0 +1,71 @@
+{
+ "when": "2026-12-15 22:31",
+ "steps": {
+  "test_design_checks": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 17.7,
+   "kind": "unit"
+  },
+  "demo_design": {
+   "exit": 0,
+   "ALL_PASS": false,
+   "PASS_marker": false,
+   "sequence": "[-45/45_2/-45/45/-45_2/45/90/0_2/90]s",
+   "plies": "24",
+   "status": "proven optimum",
+   "matlab": "PASS",
+   "explanation_source": "llm",
+   "seconds": 55.9,
+   "kind": "demo"
+  },
+  "guardrail_wiring": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "seconds": 6.1,
+   "kind": "unit"
+  },
+  "opt_modes_exact": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "58/58"
+   ],
+   "seconds": 39.1,
+   "kind": "unit"
+  },
+  "opt_modes_pareto": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "41/41"
+   ],
+   "seconds": 127.1,
+   "kind": "unit"
+  },
+  "opt_modes_material_compare": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "60/60"
+   ],
+   "seconds": 28.2,
+   "kind": "unit"
+  },
+  "opt_modes_routing": {
+   "exit": 0,
+   "ALL_PASS": true,
+   "PASS_marker": false,
+   "scores": [
+    "52/52"
+   ],
+   "seconds": 4.5,
+   "kind": "unit"
+  }
+ }
+}

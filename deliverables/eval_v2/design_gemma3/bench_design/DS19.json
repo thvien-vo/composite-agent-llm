@@ -1,0 +1,12 @@
+[
+ {
+  "id": "DS19",
+  "name": "DS19 stacking sequence given AND a design asked (conflict)",
+  "expected": "refuse",
+  "class": "refused",
+  "class_reason": "the text gives a stacking sequence ([0/90]2s) AND asks for a design ('optimis'): to check that laminate, remove the design words; to design a new one, remove the stacking sequence. Write it as one of: (1) an ANALYSIS of a given laminate, e.g. 'CFRP [0/90]s, 0.125 mm plies, Nx = 1 kN/m'; (2) a DESIGN request, e.g. 'Design the lightest IM7/8552 laminate for Nx = -50 kN/m'; (3) a QUESTION about material data, e.g. 'What is Xt of IM7/8552?'; (4) a THICK PLATE (FSDT) under pressure, e.g. 'Deflection of a CFRP [0/90]s plate, 2 mm plies, 200 mm x 200 mm, uniform pressure 0.5 MPa'",
+  "outcome": "refused",
+  "correct": true,
+  "seconds": 0.0
+ }
+]

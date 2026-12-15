@@ -1,0 +1,55 @@
+DS1   design    designed     correct=True HF calls so far 1
+DS2   design    designed     correct=True HF calls so far 2
+DS3   design    designed     correct=True HF calls so far 4
+DS4   design    designed     correct=True HF calls so far 5
+DS5   design    designed     correct=True HF calls so far 6
+DS6   design    designed     correct=True HF calls so far 7
+DS7   design    designed     correct=True HF calls so far 8
+DS8   design    designed     correct=True HF calls so far 10
+DS9   design    designed     correct=True HF calls so far 11
+DS10  design    designed     correct=True HF calls so far 12
+DS11  design    designed     correct=True HF calls so far 14
+DS12  design    designed     correct=True HF calls so far 15
+DS13  design    designed     correct=True HF calls so far 16
+DS20  refused   refused      correct=False HF calls so far 17
+DS21  design    designed     correct=True HF calls so far 19
+DS15  design    designed     correct=True HF calls so far 20
+DS14  design    refused      correct=True HF calls so far 21
+DS22  design    refused      correct=True HF calls so far 22
+DS16  design    refused      correct=True HF calls so far 23
+DS17  design    refused      correct=True HF calls so far 24
+DS18  design    refused      correct=True HF calls so far 25
+DS19  refused   refused      correct=True HF calls so far 25
+## Readings of the request (task 4a)
+
+- HF calls of this run: 25 (budget 50)
+- readings: 24; first reading not valid JSON (cut or broken): 4 (DS3, DS8, DS11, DS21)
+- retries: 4, sent without the JSON schema: 4, valid JSON: 4
+
+| id | call | schema | valid JSON | chars (stripped) | finish | provider | HF calls |
+|---|---|---|---|---|---|---|---|
+| DS1 | reading | design | True | 500 (500) | stop | openrouter | 1 |
+| DS2 | reading | design | True | 569 (569) | stop | openrouter | 1 |
+| DS3 | reading | design | False | 7752 (210) | length | openrouter | 1 |
+| DS3 | retry | none | True | 381 (381) | stop | openrouter | 1 |
+| DS4 | reading | design | True | 520 (520) | stop | openrouter | 1 |
+| DS5 | reading | design | True | 582 (582) | stop | openrouter | 1 |
+| DS6 | reading | design | True | 579 (579) | stop | openrouter | 1 |
+| DS7 | reading | design | True | 504 (504) | stop | openrouter | 1 |
+| DS8 | reading | design | False | 5940 (284) | length | openrouter | 1 |
+| DS8 | retry | none | True | 448 (448) | stop | openrouter | 1 |
+| DS9 | reading | design | True | 581 (581) | stop | openrouter | 1 |
+| DS10 | reading | design | True | 466 (466) | stop | openrouter | 1 |
+| DS11 | reading | design | False | 3473 (286) | length | openrouter | 1 |
+| DS11 | retry | none | True | 464 (464) | stop | openrouter | 1 |
+| DS12 | reading | design | True | 582 (582) | stop | openrouter | 1 |
+| DS13 | reading | design | True | 570 (570) | stop | openrouter | 1 |
+| DS20 | router | router | True | 23 (23) | stop | openrouter | 1 |
+| DS21 | reading | design | False | 4491 (332) | length | openrouter | 1 |
+| DS21 | retry | none | True | 470 (470) | stop | openrouter | 1 |
+| DS15 | reading | design | True | 490 (490) | stop | openrouter | 1 |
+| DS14 | reading | design | True | 491 (491) | stop | openrouter | 1 |
+| DS22 | reading | design | True | 507 (507) | stop | openrouter | 1 |
+| DS16 | reading | design | True | 559 (559) | stop | openrouter | 1 |
+| DS17 | reading | design | True | 407 (407) | stop | openrouter | 1 |
+| DS18 | reading | design | True | 487 (487) | stop | openrouter | 1 |
